@@ -193,47 +193,51 @@
       "Essentials: what things cost, situations & tips, emergency",
       "Manual trip planning and editing",
       "Bring your plan",
-      "The first automatic plans",
+      "Two saved places and two saved routes",
       "A saved trip, place pages and the emergency page open offline",
       "Trip notes and the currency converter",
       "Today card and next stop"
     ],
     "state": "plan",
-    "source": "Plan 43 §4",
-    "note": "The free automatic-plan limit is remote config freeAutomaticTripLimit (Plan 43 decision D6 = 10). The site says 'the first automatic plans' and no number (D5). F5 (a): widgets and Live Activity removed from this list until confirmed shipping."
+    "source": "Plan 43 §4; app WhatsIncludedView + CommuteStore free limits (3.14)",
+    "note": "Owner 2026-12-07: automatic trip plans are Pro-only (freeAutomaticTripLimit 0; Build Plan, Siri and presets all gated). Never say the first plans are free. F5 (a): widgets and Live Activity stay off this list until confirmed shipping."
   },
   "paid": {
     "value": [
       "Offline route search",
       "Offline Discover and city pages",
-      "More automatic plans",
+      "Automatic trip plans",
+      "Route options: departure times and transport filters",
+      "Routes inside your itinerary",
+      "Unlimited saved places and routes",
       "10-day weather forecast",
       "Trip expenses"
     ],
     "state": "plan",
-    "source": "Plan 43 §4",
+    "source": "Plan 43 §4; app WhatsIncludedView (3.14)",
     "note": "Plan 43 also lists 'fare advisor detail' as paid; Plan 47 §5 keeps the AI fare check off the site."
   },
   "prices": {
     "currency": "USD",
     "proMonthly": {
-      "value": "$2.99",
+      "value": "$5.99",
       "state": "owner",
-      "note": "Owner 2026-11-17: show $2.99 for now (was $3.99)"
+      "note": "Owner 2026-12-07: live App Store Connect price. No first-month introductory offer."
     },
     "proYearly": {
-      "value": "$19.99",
-      "state": "plan"
+      "value": "$24.99",
+      "state": "owner",
+      "note": "Owner 2026-12-07: live App Store Connect price."
     },
     "tripPass7": {
       "value": "$4.99",
       "state": "plan",
-      "note": "Superseded on the site by tripPass (owner 2026-11-17)"
+      "note": "Not shown: 3.14 sells the 14-day pass (RemoteConfig showPass7d off); pass.7d stays for restores."
     },
     "tripPass14": {
       "value": "$7.99",
-      "state": "plan",
-      "note": "Superseded on the site by tripPass (owner 2026-11-17)"
+      "state": "owner",
+      "note": "Owner 2026-12-07: the Trip Pass on sale is the 14-day pass; facts.prices.tripPass shows it."
     },
     "passesOnSale": {
       "value": true,
@@ -251,19 +255,27 @@
       "note": "Owner 2026-11-17: Lifetime is shown on the Pro page"
     },
     "familySharing": {
-      "value": null,
+      "value": [
+        "Yearly",
+        "Lifetime"
+      ],
       "state": "owner",
-      "note": "F4 (a): unknown, never mentioned on the site"
+      "note": "Owner 2026-12-07: Family Sharing is on for Yearly and Lifetime only (not Monthly, not the Trip Pass)."
     },
     "tripPass": {
-      "value": "$3.99",
+      "value": "$7.99",
       "state": "owner",
-      "note": "Owner 2026-11-17: one Trip Pass at $3.99 on the Pro page; covers the whole trip, one payment (app copy)"
+      "note": "Owner 2026-12-07: one 14-day Trip Pass at $7.99, one payment, no renewal."
     },
     "lifetime": {
       "value": "$49.99",
       "state": "owner",
-      "note": "Owner 2026-11-17: Lifetime Access at $49.99 (StoreKit test file says 44.99)"
+      "note": "Owner 2026-12-07: live App Store Connect price."
+    },
+    "introOffer": {
+      "value": false,
+      "state": "owner",
+      "note": "Owner 2026-12-07: no first-month offer; never advertise one."
     }
   },
   "iphoneFeatures": {

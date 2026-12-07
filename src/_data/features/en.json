@@ -14,7 +14,7 @@
           "name": "Automatic trip plan",
           "benefit": "Dates and what you like in, a day-by-day plan out.",
           "detail": "Choose when you travel, how long and what you like. InEgypt builds each day in a sensible order with real travel time between stops, and tells you why it chose that order. Trips across cities are joined by real transport, such as the train to Luxor.",
-          "limit": "Works best for the main visitor cities; smaller cities have fewer places. The first automatic plans are free; more are part of InEgypt Pro.",
+          "limit": "Works best for the main visitor cities; smaller cities have fewer places. Automatic plans are part of InEgypt Pro.",
           "tag": "Mixed",
           "screen": "screens/s02-planner-input-light-framed"
         },

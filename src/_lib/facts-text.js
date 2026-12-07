@@ -11,7 +11,7 @@ const TOKENS = {
 };
 export const fillFacts = (text) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in TOKENS ? String(TOKENS[k]) : m));
 
-/** Every Pro option on sale, as one phrase: "$2.99 a month or $19.99 a year, or one payment: …".
+/** Every Pro option on sale, as one phrase: "$5.99 a month or $24.99 a year, or one payment: …".
     One-time options appear only while facts.prices says they are on sale. `html` wraps prices in <bdi> for Arabic pages. */
 export function proPrices(lang = "en", html = true) {
   const $ = (v) => (html ? `<bdi>${v}</bdi>` : v);

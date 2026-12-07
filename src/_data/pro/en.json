@@ -1,9 +1,9 @@
 {
-  "_source": "Rows mirror the app's What's Included table (InEgyptUI WhatsIncludedView.swift, en.lproj). Site rules: widgets and the AI price check stay off the site (facts.iphoneFeatures, Plan 47 §5); no Trip Pass, lifetime or trial (facts.prices).",
-  "title": "InEgypt Pro: offline routes, more trip plans, weather and expenses",
-  "description": "What InEgypt Pro adds to the free app: offline route search, more automatic plans, a 10-day forecast and expense tracking. From {monthly} a month, or one payment from {pass} (US prices).",
+  "_source": "Rows mirror the app's What's Included screen (WhatsIncludedView.swift; titles from en/ar Localizable.strings), updated 2026-12-07. Kept off the site on purpose: widgets (facts.iphoneFeatures), microbus (untested), 'exact' fares (fares are estimates). Automatic plans are Pro-only (owner 2026-12-07): no 'first ones are free'. Family Sharing: Yearly and Lifetime only (facts.prices.familySharing).",
+  "title": "InEgypt Pro: offline routes, trip plans, weather and expenses",
+  "description": "What InEgypt Pro adds to the free app: offline route search, automatic trip plans, route options, a 10-day forecast and expense tracking. From {monthly} a month, or one payment from {pass} (US prices).",
   "h1": "Find your way in Egypt, even offline.",
-  "lead": "Pro adds offline route search, more automatic plans, the weather for your trip and expense tracking. Most of InEgypt stays free.",
+  "lead": "Pro adds offline route search, automatic trip plans, route options, the weather for your trip and expense tracking. Most of InEgypt stays free.",
   "plansTitle": "Choose a plan",
   "priceNote": "Prices are for the US App Store; yours shows the price in your currency. Subscriptions renew until you cancel them in your Apple account settings.",
   "compareTitle": "What's Included",
@@ -35,8 +35,16 @@
   ],
   "pro": [
     [
-      "More automatic plans",
-      "The first automatic plans are free"
+      "Offline Access",
+      "Route search, stops, schedules, Discover and city pages"
+    ],
+    [
+      "Automatic Trip Plans",
+      "Day-by-day plans for your Egypt trip, built for you"
+    ],
+    [
+      "Route Options & Unlimited Saves",
+      "Departure times, transport filters, routes inside your plan, and unlimited saved places and routes (2 free)"
     ],
     [
       "Expense Tracking",
@@ -45,10 +53,6 @@
     [
       "10-Day Weather Forecast",
       "Plan around the weather for every day of your trip"
-    ],
-    [
-      "Offline Access",
-      "Route search, stops, schedules, Discover and city pages"
     ]
   ],
   "offlineNote": "A saved trip, place pages and the emergency page open offline in the free app too.",
@@ -63,14 +67,14 @@
           "name": "Trip Pass",
           "price": "{pass}",
           "unit": "one payment",
-          "note": "Covers your whole trip."
+          "note": "14 days, one payment, no renewal: offline access, automatic plans, and weather and expenses for your trip."
         },
         {
           "id": "lifetime",
           "name": "Lifetime",
           "price": "{lifetime}",
           "unit": "one payment",
-          "note": "All Pro features forever. No subscription."
+          "note": "All Pro features forever. No subscription. Family Sharing included."
         }
       ]
     },
@@ -90,7 +94,7 @@
           "name": "Yearly",
           "price": "{yearly}",
           "unit": "a year",
-          "note": "Renews yearly · cancel anytime",
+          "note": "Renews yearly · cancel anytime · Family Sharing included",
           "flag": "Best value"
         }
       ]

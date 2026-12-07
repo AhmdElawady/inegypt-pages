@@ -70,7 +70,7 @@ const BOX = {
     <p style="margin:0 0 8px;font-weight:700">In plain words</p>
     <ul style="margin:0;padding-inline-start:1.2em">
         <li>InEgypt is free to download. Routes, places, the price guide and trip planning are free.</li>
-        <li>InEgypt Pro is optional: ${proPrices("en", false)} in the US (your App Store shows your price). It adds offline routes and Discover, more automatic plans, a 10-day weather forecast and expenses.</li>
+        <li>InEgypt Pro is optional: ${proPrices("en", false)} in the US (your App Store shows your price). It adds offline routes and Discover, automatic trip plans, route options, a 10-day weather forecast and expenses.</li>
         <li>Subscriptions renew automatically. Cancel any time in iOS Settings → your name → Subscriptions; Pro stays on until the end of the paid period.${hasOneTime() ? " One-time purchases do not renew." : ""}</li>
         <li>To restore a purchase: in the app, Settings → Your Plan → Restore Purchases.</li>
         <li>Questions: <a href="mailto:${MAIL}">${MAIL}</a>. The full terms follow.</li>

@@ -13,12 +13,16 @@ const BANNED = [
   [/live tracking/i, "live tracking"], [/\blive (bus|train|metro) /i, "live vehicles"], [/100\s?% offline/i, "100% offline"],
   [/works fully offline/i, "works fully offline"], [/\bandroid\b/i, "Android"],
   [/book tickets in the app/i, "ticket sales"], [/all of egypt'?s buses/i, "all buses"], [/900\+/, "900+ stops (the count is 897)"],
-  [/family sharing/i, "Family Sharing (F4: unknown)"], [/\bweekly plan\b/i, "weekly product (F3)"],
+  [/\bweekly plan\b/i, "weekly product (F3)"],
   [/seamless/i, "voice: seamless"], [/\bultimate\b/i, "voice: ultimate"], [/ai-powered/i, "voice: AI-powered"],
   [/hidden gems?/i, "voice: hidden gems"], [/like a local/i, "voice: like a local"],
   [/تجربة مجانية/, "free trial (ar)"],
 ];
 if (!facts.prices.lifetimeProduct.value) BANNED.push([/lifetime/i, "Lifetime while it is not on sale (F3)"], [/مدى الحياة/, "lifetime (ar)"]);
+// Family Sharing only once the owner confirmed which plans carry it (2026-12-07: Yearly and Lifetime).
+if (!facts.prices.familySharing.value?.length) BANNED.push([/family sharing/i, "Family Sharing (F4: unknown)"], [/المشاركة العائلية/, "Family Sharing (ar)"]);
+// No introductory offer is on sale (owner 2026-12-07): never advertise one.
+if (!facts.prices.introOffer?.value) BANNED.push([/first month|introductory (offer|price)|\$1\.99/i, "intro offer (none on sale)"], [/الشهر الأول/, "intro offer (ar)"]);
 if (!facts.prices.passesOnSale.value) BANNED.push([/trip pass/i, "Trip Pass while passes are not on sale (D6)"], [/تذكرة الرحلة|باقة الرحلة/, "Trip Pass (ar)"]);
 for (const [key, label] of [["widgets", "widgets"], ["liveActivity", "Live Activity"], ["controlCenter", "Control Center"]]) {
   if (!facts.iphoneFeatures[key].onSite) BANNED.push([key === "widgets" ? /\bwidgets?\b/i : key === "liveActivity" ? /live activit/i : /control cent(er|re)/i, `${label} (F5: not confirmed shipping)`]);
