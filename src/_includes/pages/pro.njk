@@ -1,5 +1,6 @@
 {#- InEgypt Pro page, English and Arabic. Dark page: wordmark, two plans, one comparison table.
-    Copy: _data/pro/<lang>.json. Rows mirror the app's What's Included table; prices come from facts.json through fillFacts. -#}
+    Copy: _data/pro/<lang>.json. The table mirrors the app's What's Included screen (title, "All you can do", a line under
+    every row, Free rows first, then Pro rows in the app's order); prices come from facts.json through fillFacts. -#}
 {%- set p = pro[lang] -%}
 {%- set ct = "web_ar_pro_" if lang == "ar" else "web_pro_" -%}
 {%- macro mark(inc, isPro) -%}
@@ -45,18 +46,19 @@
 </section>
 
 <section class="pro-section" aria-labelledby="compare-title">
+  <h2 id="compare-title" class="pro-section__title pro-section__title--table">{{ p.compareTitle }}</h2>
   <table class="pro-table">
     <caption class="visually-hidden">{{ p.compareTitle }}</caption>
     <thead>
       <tr>
-        <th scope="col"><span id="compare-title" class="pro-table__title">{{ p.compareTitle }}</span></th>
+        <th scope="col"><span class="pro-table__title">{{ p.compareHead }}</span></th>
         <th scope="col">{{ p.free }}</th>
         <th scope="col"><span class="pro-badge">PRO</span><span class="visually-hidden"> (Pro)</span></th>
       </tr>
     </thead>
     <tbody>
       {%- for r in p.shared %}
-      <tr><th scope="row">{{ r[0] }}</th>{{ mark(true, false) }}{{ mark(true, true) }}</tr>
+      <tr><th scope="row">{{ r[0] }}{% if r[1] %}<span class="pro-table__sub">{{ r[1] }}</span>{% endif %}</th>{{ mark(true, false) }}{{ mark(true, true) }}</tr>
       {%- endfor %}
       {%- for r in p.pro %}
       <tr class="pro-table__pro"><th scope="row">{{ r[0] }}{% if r[1] %}<span class="pro-table__sub">{{ r[1] }}</span>{% endif %}</th>{{ mark(false, false) }}{{ mark(true, true) }}</tr>

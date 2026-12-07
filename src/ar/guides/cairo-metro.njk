@@ -2,6 +2,7 @@
 footerQr: true
 qrCt: web_ar_guide_metro_qr
 layout: layouts/guide.njk
+shareImage: /assets/share/cairo-metro-ar.png
 permalink: /ar/guides/cairo-metro/index.html
 title: كيف يعمل مترو القاهرة، وكم سعر التذكرة؟
 description: أسعار تذاكر مترو القاهرة حسب عدد المحطات، والخطوط الثلاثة وأماكن التقائها، وطريقة شراء التذكرة والركوب، والحيل التي تتجنبها.
@@ -9,7 +10,7 @@ lang: ar
 navCt: web_ar_guide_metro
 altUrls: { en: "/guides/cairo-metro/", ar: "/ar/guides/cairo-metro/" }
 atomIds: [price_metro_single_journey, scam_metro_ticket, scam_metro_route, scam_metro_helper, process_metro_access_fares]
-related: [cairo-airport-to-city, egypt-prices]
+related: [egypt-trains, cairo-airport-to-city, egypt-prices]
 ---
 {#- Arabic of src/guides/cairo-metro.njk: same facts (atoms.json, metro.json), same sources. Keep the two in step. -#}
 {%- from "components/content.njk" import appbox with context -%}
@@ -32,7 +33,7 @@ related: [cairo-airport-to-city, egypt-prices]
 </table></div>
 <p>توجد أسعار مخفّضة واشتراكات لبعض الفئات. {{ access.ar.detail or access.ar.note }} <span class="meta">({{ source(access) }})</span></p>
 
-{{ appbox("ابحث بين أي مكانين، ويعطيك InEgypt الخط والاتجاه والتبديل والأجرة.", [], "web_ar_guide_metro", "", true, "ar") }}
+{{ appbox("ابحث بين أي مكانين، ويعطيك InEgypt الخط والاتجاه والتبديل والأجرة.", [], "web_ar_guide_metro", compact=true, lang="ar") }}
 
 <h2>الخطوط الثلاثة</h2>
 <div class="table-wrap"><table class="facts-table">

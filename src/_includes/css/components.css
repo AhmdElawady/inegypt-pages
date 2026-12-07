@@ -8,7 +8,7 @@
 .sign__second { font-size: var(--fs-sign); color: var(--ink-2); }
 .sign__second:lang(en) { text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
 .line-plan { --line: var(--plan); } .line-route { --line: var(--route); } .line-price { --line: var(--price); }
-.line-safe { --line: var(--safe); } .line-nile { --line: var(--nile); } .line-dusk { --line: var(--dusk); }
+.line-safe { --line: var(--safe); } .line-tips { --line: var(--tips); } .line-nile { --line: var(--nile); } .line-dusk { --line: var(--dusk); }
 
 /* ---------- Line (the motif): 4 px, 24 px outside the content edge, ≥ 1024 only ---------- */
 .has-line { position: relative; }
@@ -131,7 +131,7 @@
 .facts-table .meta { color: var(--ink-2); font-size: 13px; }
 .table-wrap { overflow-x: auto; }
 .watch { display: grid; gap: var(--s3); list-style: none; padding: 0; }
-.watch li { background: var(--surface); border-radius: 16px; padding: var(--s4) var(--s5); box-shadow: 0 0 0 1px var(--hairline); border-inline-start: 4px solid var(--safe); }
+.watch li { background: var(--surface); border-radius: 16px; padding: var(--s4) var(--s5); box-shadow: 0 0 0 1px var(--hairline); border-inline-start: 4px solid var(--tips); } /* the app's Situations & tips colour */
 .watch b { display: block; font-family: var(--font-head); margin-block-end: 2px; }
 .sources { font-size: 14px; color: var(--ink-2); }
 .line-chip { display: inline-block; padding: 1px 8px; border-radius: 6px; color: #fff; font: 600 13px/1.5 var(--font-head); background: var(--c); }
@@ -139,6 +139,10 @@
 .facts-table th .meta { font-weight: 400; }
 .feature-row { display: grid; gap: var(--s6); align-items: center; padding-block: var(--s6); border-block-start: 1px solid var(--hairline); }
 .feature-row h3 { font-size: clamp(24px, 1.2vw + 18px, 30px); }
+/* Features page: each group heading carries its app area's tile; an Essentials item carries its own door tile */
+.feature-group__title { display: flex; align-items: center; gap: 14px; }
+.feature-row__name { display: flex; align-items: center; gap: 12px; }
+.modes li .tiles { gap: 3px; }
 @media (min-width: 1024px) { .feature-row { grid-template-columns: 7fr 4fr; } .feature-row:nth-child(odd of .feature-row) .feature-row__media { order: -1; } }
 .feature-row__media:empty { display: none; }
 .feature-row:not(:has(.device, .missing)) { grid-template-columns: 1fr; }
@@ -155,3 +159,55 @@
 .pro-badge { display: inline-block; padding: 3px 6px; border-radius: 6px; color: var(--ink); vertical-align: middle;
   font: 700 11px/1.1 ui-rounded, "SF Pro Rounded", var(--font-head); letter-spacing: .03em;
   background: linear-gradient(to top left, #CC4600, #F25C00); }
+
+/* ---------- App identity (2026-12-04): the app's own parts, so each area of the site looks like its screen ----------
+   .area-*        one colour per part of the app (tokens.css): plan, route, price, tips, safe; discover and iphone stay ink
+   .tile          IconTile: a glyph on a 15 % wash of the area colour; .tile--filled = white glyph on the colour
+                  (the plan tile is the action gradient, as Home's planning button). 32 px like a row, 44 px like Home's
+                  route tile (.tile--lg)
+   .eyebrow       a section's area: tile + the app's name for that area, above the heading
+   .grouped       a grouped card of rows (IconTileRow): tile, title, one line, chevron; hairline inset past the tile
+   .mode-badges   the transit modes in their line colours (LineBadge); light fills take dark text, as in the app
+   .btn--plan     the app's primary planning button (action gradient) */
+.area-plan     { --tint: var(--plan);  --tile-bg: linear-gradient(to top left, var(--action-deep), var(--action)); }
+.area-route    { --tint: var(--route); --tile-bg: var(--route); }
+.area-price    { --tint: var(--price); --tile-bg: var(--price); }
+.area-tips     { --tint: var(--tips);  --tile-bg: var(--tips); }
+.area-safe     { --tint: var(--safe);  --tile-bg: var(--safe); }
+.area-discover, .area-iphone, .area-essentials, .area-privacy { --tint: var(--ink); --tile-bg: var(--ink); }
+
+.tile { --size: 32px; display: inline-grid; place-items: center; flex: none; inline-size: var(--size); block-size: var(--size);
+  border-radius: calc(var(--size) / 4); color: var(--tint, var(--ink)); background: color-mix(in srgb, var(--tint, var(--ink)) 15%, transparent); }
+.tile .icon { inline-size: 56%; block-size: 56%; }
+.tile--filled { color: #fff; background: var(--tile-bg, var(--tint, var(--ink))); }
+.tile--sm { --size: 24px; border-radius: 6px; }
+.tile--lg { --size: 44px; border-radius: 12px; }
+.tiles { display: inline-flex; gap: 6px; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--tint, var(--ink));
+  font: 600 15px/1.25 var(--font-head); letter-spacing: 0; }
+.eyebrow--on-dark { color: var(--deep-ink); }
+.eyebrow--on-dark .tile--filled { box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+
+.grouped { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-card);
+  box-shadow: var(--e1), 0 0 0 1px var(--hairline); overflow: hidden; text-align: start; }
+.grouped > li { position: relative; }
+.grouped > li + li::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 62px 0; border-block-start: 1px solid var(--hairline); }
+.grouped__row { display: flex; align-items: center; gap: 14px; min-block-size: 64px; padding: 12px 16px; color: var(--ink); text-decoration: none; }
+a.grouped__row:hover { background: var(--soft); }
+a.grouped__row:focus-visible { outline: none; box-shadow: inset var(--focus); }
+.grouped__text { flex: 1; display: grid; gap: 2px; min-inline-size: 0; }
+.grouped__title { font: 600 16px/1.3 var(--font-head); }
+.grouped__sub { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.grouped__chev { flex: none; inline-size: 14px; block-size: 14px; color: color-mix(in srgb, var(--ink-2) 70%, transparent); }
+.grouped__chev .icon { inline-size: 100%; block-size: 100%; }
+:dir(rtl) .grouped__chev { transform: scaleX(-1); }
+
+.mode-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mode-badge { display: inline-flex; align-items: center; min-block-size: 28px; padding: 2px 10px; border-radius: 6px;
+  color: #fff; background: var(--c); font: 600 14px/1.3 var(--font-head); }
+.mode-badge--light { color: var(--ink); }
+
+.btn--plan { background: linear-gradient(to top left, var(--action-deep), var(--action)); color: #fff; }
+.btn--plan:hover { background: linear-gradient(to top left, var(--action-deep), var(--action)); filter: brightness(.94); }
+.modes li:has(.tile) { padding-inline-start: 6px; }

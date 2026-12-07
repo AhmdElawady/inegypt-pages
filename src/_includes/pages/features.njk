@@ -1,6 +1,10 @@
 {#- Features page, English and Arabic. Copy: _data/features/<lang>.json (same ids, screens and tags in both). -#}
 {%- from "components/media.njk" import device with context -%}
 {%- from "components/calls.njk" import inlineCall with context -%}
+{%- from "components/identity.njk" import tile, essentialsTiles with context -%}
+{#- Each group is one area of the app and takes its colour and tile (components/identity.njk). The anchors keep the old
+    line names (#plan, #route, #price, #nile, #dusk) so links from the home page and guides still land. -#}
+{%- set areaOf = { plan: "plan", route: "route", price: "essentials", nile: "discover", dusk: "iphone" } -%}
 {%- set fx = features[lang] -%}
 {%- set L = fx.labels -%}
 {%- set ct = "web_ar_features" if lang == "ar" else "web_features" -%}
@@ -8,18 +12,19 @@
   <div class="container stack" style="max-inline-size: 860px">
     <h1 style="font-size: var(--fs-h2)">{{ fx.h1 }}</h1>
     <p class="lead">{{ fx.lead }}</p>
-    <ul class="modes" aria-label="{{ L.sections }}">{% for g in fx.groups %}<li><span class="dot" style="--c: var(--{{ g.line }})" aria-hidden="true"></span><a href="#{{ g.line }}" style="color: inherit; text-decoration: none">{{ g.title }}</a></li>{% endfor %}</ul>
+    <ul class="modes" aria-label="{{ L.sections }}">{% for g in fx.groups %}{% set a = areaOf[g.line] %}<li>{% if a == "essentials" %}{{ essentialsTiles("sm") }}{% else %}{{ tile(a, "sm") }}{% endif %}<a href="#{{ g.line }}" style="color: inherit; text-decoration: none">{{ g.title }}</a></li>{% endfor %}</ul>
   </div>
 </section>
 {%- for g in fx.groups %}
-<section class="section has-line line-{{ g.line }}" id="{{ g.line }}" style="--line: var(--{{ g.line }})" aria-labelledby="h-{{ g.line }}">
+{%- set a = areaOf[g.line] %}
+<section class="section has-line area-{{ a }}" id="{{ g.line }}" style="--line: var(--tint)" aria-labelledby="h-{{ g.line }}">
   <div class="container stack-lg">
-    <h2 id="h-{{ g.line }}">{{ g.title }}</h2>
+    <h2 class="feature-group__title" id="h-{{ g.line }}">{% if a == "essentials" %}{{ essentialsTiles() }}{% else %}{{ tile(a, "lg") }}{% endif %}<span>{{ g.title }}</span></h2>
     {%- for it in g.items %}
     <article class="feature-row" id="{{ it.id | lower }}">
       <div class="stack">
         <p><span class="chip {{ 'chip--free' if it.tag == 'Free' else 'chip--pro' }}">{{ L.free if it.tag == "Free" else (L.pro if it.tag == "Pro" else L.mixed) }}</span></p>
-        <h3>{{ it.name }}</h3>
+        <h3{% if it.area %} class="feature-row__name"{% endif %}>{% if it.area %}{{ tile(it.area) }}{% endif %}{{ it.name }}</h3>
         <p class="lead" style="color: var(--ink)">{{ it.benefit }}</p>
         <p>{{ it.detail | fillFacts }}</p>
         {%- if it.phrases %}

@@ -1,0 +1,69 @@
+---
+footerQr: true
+qrCt: web_guide_expat_cairo_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/living-in-cairo-transit.png
+permalink: /guides/living-in-cairo-transit/index.html
+title: "Living in Cairo without a car: Metro, Monorail, LRT, BRT and fair fares"
+description: A practical transit guide for expats, foreign students and long-stay residents in Cairo covering Metro, Monorail, LRT, BRT, metered taxis, microbuses and fare rules.
+lang: en
+navCt: web_guide_expat_cairo
+atomIds: [price_metro_single_journey, process_metro_access_fares, price_city_taxi_metered, price_microbus, contact_cairo_transport_complaints, process_cairo_transport_fare_complaint, scam_metro_route, scam_ridehail_pickup]
+related: [cairo-metro, egypt-prices, egypt-emergency-numbers]
+faq:
+  - q: "Can expats and foreign residents get a Cairo Metro subscription or reduced fare?"
+    a: "Reduced fares and smart-card subscriptions apply to specific eligible groups such as students, seniors, or regular commuters; check eligibility and required documents on the official Cairo Metro portal."
+  - q: "What public rail options connect East Cairo and New Administrative Capital?"
+    a: "Metro Line 3 runs east to Adly Mansour interchange, where it connects with the Light Rail Transit (LRT) toward Badr, 10th of Ramadan, and the New Administrative Capital, alongside East Cairo Monorail corridors and Ring Road BRT."
+  - q: "What is the best InEgypt plan for expats living in Egypt?"
+    a: "Online route search is free with no daily limit. Expats and frequent commuters who want offline route search and saved commute places choose InEgypt Pro Yearly ($19.99/year US) or Lifetime."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set metroFare = atoms.atoms.price_metro_single_journey -%}
+{%- set metroSub = atoms.atoms.process_metro_access_fares -%}
+{%- set taxi = atoms.atoms.price_city_taxi_metered -%}
+{%- set microbus = atoms.atoms.price_microbus -%}
+{%- set complaint = atoms.atoms.contact_cairo_transport_complaints -%}
+{%- set tariff = atoms.atoms.process_cairo_transport_fare_complaint -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">You can cross Greater Cairo without a car by combining <b>Cairo Metro</b> (<bdi>{{ metroFare | priceText }}</bdi>, {{ source(metroFare) }}), <b>Adly Mansour LRT</b>, <b>Monorail</b>, <b>Ring Road BRT</b>, and ride-hailing or metered white taxis (<bdi>{{ taxi | priceText }}</bdi>). Searching every mode in InEgypt is free with no daily limit.</p>
+</div>
+<p>InEgypt is a free iPhone app built in Egypt for both visitors and residents. Set your persona to <b>Resident</b> to keep Home and Work shortcuts, saved commute places, and local transit routes up front.</p>
+
+<h2>Greater Cairo daily transit modes &amp; fair fares</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Everyday Cairo transport modes and reference fares</caption>
+  <thead><tr><th scope="col">Mode</th><th scope="col">Where it helps most</th><th scope="col">Fare / rule</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cairo Metro (Lines 1–3)</th><td>Maadi, Downtown, Zamalek (Safaa Hegazy), Dokki, Heliopolis, Cairo University, Adly Mansour</td><td class="num-cell"><bdi>{{ metroFare | priceText }}</bdi><div class="meta">{{ source(metroFare) }}</div></td></tr>
+    <tr><th scope="row">LRT &amp; Monorail</th><td>El Shorouk, Badr, New Administrative Capital, Fifth Settlement corridor</td><td class="meta">Connected at Adly Mansour &amp; Line 3 interchanges; shown in InEgypt route results</td></tr>
+    <tr><th scope="row">Ring Road BRT</th><td>Rapid bus lanes along the Greater Cairo Ring Road</td><td class="meta">Included in InEgypt fixed-mode routing</td></tr>
+    <tr><th scope="row">Metered white taxi</th><td>Short neighborhood hops &amp; last-mile rides</td><td class="num-cell"><bdi>{{ taxi | priceText }}</bdi><div class="meta">{{ source(taxi) }}</div></td></tr>
+    <tr><th scope="row">Shared microbus</th><td>Point-to-point arterial corridors</td><td class="num-cell"><bdi>{{ microbus | priceText }}</bdi><div class="meta">{{ source(microbus) }}</div></td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("Save Home, Work and frequent Cairo stops in InEgypt for one-tap free routing.", [], "web_guide_expat_cairo", compact=true) }}
+
+<h2>Subscriptions, posted tariffs &amp; overcharge reporting</h2>
+<ul>
+  <li><b>Metro subscriptions:</b> {{ metroSub.en.detail }} (<span class="meta">{{ source(metroSub) }}</span>).</li>
+  <li><b>Posted bus &amp; microbus tariffs:</b> {{ tariff.en.detail }} (<span class="meta">{{ source(tariff) }}</span>).</li>
+  <li><b>Cairo transport fare complaints:</b> Call <bdi>{{ complaint.number }}</bdi> (<span class="meta">{{ source(complaint) }}</span>).</li>
+</ul>
+
+<h2>Watch out for</h2>
+{{ watch(["scam_metro_route", "scam_ridehail_pickup"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt covers Cairo Metro, Monorail, LRT, BRT, national rail and intercity coaches with published timetables and fares; informal microbus coverage is partial. Online route search is completely free; InEgypt Pro (Yearly or Lifetime) adds offline routing when underground or without mobile data.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Metro fares &amp; subscriptions: <a href="{{ metroFare.source.url }}" rel="noopener">sis.gov.eg</a> &amp; <a href="{{ metroSub.source.url }}" rel="noopener">cairometro.gov.eg</a>.</li>
+  <li>Cairo tariff rules &amp; complaints hotline <bdi>{{ complaint.number }}</bdi>: <a href="{{ tariff.source.url }}" rel="noopener">cairo.gov.eg</a>, checked {{ tariff.lastVerifiedAt | monthYear }}.</li>
+  <li>Taxi &amp; microbus estimates: InEgypt price list, checked {{ taxi.lastVerifiedAt | monthYear }}.</li>
+</ul>
+
+{{ appbox("Navigate Cairo daily without a car", ["Metro, Monorail, LRT, BRT and buses in one search", "Save Home, Work & favorite stops", "Free online routing — upgrade only if you want offline search"], "web_guide_expat_cairo") }}

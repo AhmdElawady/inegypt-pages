@@ -1,0 +1,50 @@
+---
+footerQr: true
+qrCt: web_guide_scams_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-scams.png
+permalink: /guides/egypt-scams/index.html
+title: What are the most common tourist scams in Egypt, and how do you avoid them?
+description: Practical, non-alarmist guide to avoiding taxi, airport, Pyramids, ticket, ATM and shopping scams in Egypt, with exact rules to follow.
+lang: en
+navCt: web_guide_scams
+atomIds: [scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination, scam_closed_road, scam_unofficial_guides, scam_museum_helpers, scam_fake_tickets, scam_ride_pricing, scam_metro_ticket, scam_metro_helper, scam_station_tout, scam_porter_grab, scam_atm_dcc, scam_currency_mixup, scam_sim_markup, scam_menu_no_prices, scam_service_vs_tip, scam_free_gift, scam_no_price_anchor]
+related: [cairo-airport-to-city, gem-and-pyramids, egypt-prices]
+faq:
+  - q: "How do I avoid taxi scams at Cairo Airport?"
+    a: "Walk past anyone offering rides inside the terminal, use the official taxi rank or a ride-hailing app, and confirm the meter or app fare before the car moves."
+  - q: "Can someone really be an official guide or sell tickets outside the Pyramids?"
+    a: "No. Buy attraction tickets only at official ticket windows or official online portals, and ignore anyone claiming the site or road is closed."
+  - q: "Should I pay in EGP or my home currency at ATMs and card machines in Egypt?"
+    a: "Always choose EGP (the local currency) when an ATM or card terminal asks whether to charge in your home currency. Paying in your home currency triggers Dynamic Currency Conversion with an extra markup."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import watch with context -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Most tourist scams in Egypt happen in four predictable moments: airport arrivals and taxis, tickets and guides at major sights, train stations, and currency or shopping exchanges. Knowing the fair price first, buying only at official windows, and saying a calm <b>"la, shukran"</b> (no, thank you) prevents nearly all of them.</p>
+</div>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, finds routes by metro, train, bus and other public transport, and shows fair prices and common scams before you pay.</p>
+
+<h2>Airport and taxis</h2>
+{{ watch(["scam_airport_taxi", "warning_airport_taxi_meter", "scam_ridehail_pickup", "scam_different_destination", "scam_closed_road"]) }}
+
+{{ appbox("InEgypt shows fair prices and scam warnings right next to the place you are visiting.", [], "web_guide_scams", compact=true) }}
+
+<h2>Pyramids, temples and museums</h2>
+{{ watch(["scam_fake_tickets", "scam_unofficial_guides", "scam_museum_helpers", "scam_ride_pricing"]) }}
+
+<h2>Metro and train stations</h2>
+{{ watch(["scam_metro_ticket", "scam_metro_helper", "scam_station_tout", "scam_porter_grab"]) }}
+
+<h2>Money, SIM cards, food and shopping</h2>
+{{ watch(["scam_atm_dcc", "scam_currency_mixup", "scam_sim_markup", "scam_menu_no_prices", "scam_service_vs_tip", "scam_free_gift", "scam_no_price_anchor"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt does not replace police or emergency services, and it never charges for safety information. All scam warnings, fair prices and emergency contacts are free in the app, and the emergency page opens offline.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Every warning above comes from InEgypt's reviewed safety list, with individual source links and checked dates shown inline.</li>
+</ul>
+
+{{ appbox("Keep fair prices and scam checks in your pocket", ["20+ reviewed scam warnings grouped by situation", "Fair price ranges in EGP with checked dates", "Emergency numbers available offline for free"], "web_guide_scams") }}

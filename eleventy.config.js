@@ -8,15 +8,18 @@ const facts = JSON.parse(fs.readFileSync("src/_data/facts.json", "utf8"));
 const SITE_URL = facts.site.url.value;            // https://ahmdelawady.github.io
 const PATH_PREFIX = facts.site.pathPrefix.value;  // /inegypt-pages/
 
-/** App Store link with campaign token (§9.6). `pt` is added once D4 gives the provider ID. */
+/** Use the App Store Connect campaign URL format once the provider token is configured. */
 export function appLink(ct) {
   const base = facts.app.appStoreUrl.value;
+  if (!ct) return base;
   const pt = facts.app.campaignProviderId_pt.value;
-  const params = new URLSearchParams();
-  if (pt) params.set("pt", String(pt));
-  if (ct) params.set("ct", ct);
-  const q = params.toString();
-  return q ? `${base}?${q}` : base;
+  const link = pt ? new URL(`/app/apple-store/id${facts.app.appStoreId.value}`, base) : new URL(base);
+  if (pt) {
+    link.searchParams.set("pt", String(pt));
+    link.searchParams.set("mt", "8");
+  }
+  link.searchParams.set("ct", ct);
+  return link.href;
 }
 
 export default function (eleventyConfig) {

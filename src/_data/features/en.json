@@ -30,10 +30,18 @@
           "id": "F3",
           "name": "Trip day view",
           "benefit": "Your day, stop by stop.",
-          "detail": "Each day shows its visits, meal breaks, the walk or ride between stops and the time you should be done. You can add, move or remove stops, and the day is checked again.",
+          "detail": "Each day shows its visits, meal breaks, the walk or ride between stops and the time you should be done. You can add, move or remove stops, and the day is checked again. The train, coach or flight between cities is drawn on the day’s map, trains along their real track.",
           "limit": "Opening hours come from the app's data and can change; check on the day.",
           "tag": "Free",
           "screen": "screens/s03-trip-day-light-framed"
+        },
+        {
+          "id": "F22",
+          "name": "Bookings in your trip",
+          "benefit": "Your hotels, flights and car rentals, on the right days.",
+          "detail": "Add the stays, flights and car rentals you booked. They appear on the right day of your plan, with check-in and check-out, airports and times, and Trip Places shows how far each place is from your hotel. If a city in your plan has no hotel yet, InEgypt reminds you to add one.",
+          "limit": "InEgypt does not sell hotels, flights or car rentals: you add the bookings you made elsewhere.",
+          "tag": "Free"
         },
         {
           "id": "F4",
@@ -71,7 +79,7 @@
           "id": "F7",
           "name": "Train timetables",
           "benefit": "National trains in the same search.",
-          "detail": "Cairo–Alexandria and the line to Luxor and Aswan, with train numbers and departure times from the published timetable. InEgypt links to the official seller for tickets.",
+          "detail": "Cairo–Alexandria and the line to Luxor and Aswan, with train numbers and departure times from the published timetable. InEgypt links to the official seller for tickets. Departures run into the next morning, so a late search still finds tomorrow’s first trains.",
           "limit": "No ticket sales in the app. Check the time before you travel.",
           "tag": "Free"
         },
@@ -95,7 +103,7 @@
       ]
     },
     {
-      "title": "Know the price, stay safe",
+      "title": "Egypt essentials",
       "line": "price",
       "items": [
         {
@@ -105,7 +113,8 @@
           "detail": "Price ranges for taxis, tips, food, drinks and tickets, each with its source and the date it was last checked.",
           "limit": "A range, not a quote. Prices in Egypt change; the date tells you how fresh it is.",
           "tag": "Free",
-          "screen": "screens/s09-prices-light-framed"
+          "screen": "screens/s09-prices-light-framed",
+          "area": "price"
         },
         {
           "id": "F12",
@@ -114,7 +123,8 @@
           "detail": "Short, plain notes on what happens at the airport, in taxis, at the sights, in shops and at stations, and what to do. They also appear in context, on the place or route where they matter.",
           "limit": "",
           "tag": "Free",
-          "screen": "screens/s10-tips-light-framed"
+          "screen": "screens/s10-tips-light-framed",
+          "area": "tips"
         },
         {
           "id": "F13",
@@ -123,7 +133,8 @@
           "detail": "Police, ambulance, tourist police and the tourism hotline on one page that opens offline.",
           "limit": "",
           "tag": "Free",
-          "screen": "screens/s11-emergency-light-framed"
+          "screen": "screens/s11-emergency-light-framed",
+          "area": "safe"
         }
       ]
     },
@@ -136,7 +147,7 @@
           "name": "Discover",
           "benefit": "Cities, places and things to do, chosen for Egypt.",
           "detail": "{attractions} places to visit in {cities} cities, with trip ideas and activities. Any place can be added to your trip from its page.",
-          "limit": "Not a booking service: no hotels, flights or tours are sold.",
+          "limit": "Not a booking service: no hotels, flights or tours are sold. You can add the bookings you made elsewhere to your trip.",
           "tag": "Free",
           "screen": "screens/s12-categories-light-framed"
         },

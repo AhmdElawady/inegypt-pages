@@ -6,46 +6,31 @@
   "lead": "Pro adds offline route search, more automatic plans, the weather for your trip and expense tracking. Most of InEgypt stays free.",
   "plansTitle": "Choose a plan",
   "priceNote": "Prices are for the US App Store; yours shows the price in your currency. Subscriptions renew until you cancel them in your Apple account settings.",
-  "compareTitle": "Compare plans",
+  "compareTitle": "What's Included",
+  "compareHead": "All you can do",
   "free": "Free",
   "included": "Included",
   "notIncluded": "Not included",
   "shared": [
     [
-      "Unlimited Route Planning"
+      "Unlimited Route Planning",
+      "Metro, trains, coaches and buses, with fares and no daily limit"
     ],
     [
-      "Full Trip Planner"
+      "Full Trip Planner",
+      "Build a day-by-day plan or paste your own, then share it"
     ],
     [
-      "Ready-Made Itineraries"
+      "Explore Attractions & Cities",
+      "Curated sights, hours, maps and local tips across Egypt"
     ],
     [
-      "Export & Share Trip"
+      "Scam Shield & Fair Prices",
+      "Dated local price ranges, scam alerts and emergency numbers"
     ],
     [
-      "Explore Attractions & Cities"
-    ],
-    [
-      "Interactive Map"
-    ],
-    [
-      "Multi-Language Support"
-    ],
-    [
-      "Siri & Shortcuts"
-    ],
-    [
-      "Currency Converter"
-    ],
-    [
-      "Trip Notes"
-    ],
-    [
-      "Customize Your Itinerary"
-    ],
-    [
-      "Scam Shield & Fair Prices"
+      "Customize Your Itinerary",
+      "Reorder stops, add notes and bookings, convert currency"
     ]
   ],
   "pro": [

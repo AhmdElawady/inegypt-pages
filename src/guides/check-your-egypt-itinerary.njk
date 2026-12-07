@@ -1,0 +1,67 @@
+---
+footerQr: true
+qrCt: web_guide_itinerary_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/check-your-egypt-itinerary.png
+permalink: /guides/check-your-egypt-itinerary/index.html
+title: Made an Egypt itinerary with ChatGPT? How to check if it actually works
+description: Five common mistakes AI-generated Egypt itineraries make (Cairo–Luxor distances, Friday hours, Giza traffic, ENR train booking, tram closures) and how to verify yours for free.
+lang: en
+navCt: web_guide_itinerary
+atomIds: [process_gem_timed_entry, process_giza_ticket_scope, process_enr_official_booking, warning_alexandria_tram_suspended, scam_closed_road]
+related: [gem-and-pyramids, egypt-trains, getting-around-egypt]
+faq:
+  - q: "Can I paste a ChatGPT itinerary into InEgypt?"
+    a: "Yes. Open Plan → Bring your plan, paste any itinerary from ChatGPT, a blog, or a friend, and InEgypt matches the places, orders the stops, adds travel times, and flags scheduling issues for free."
+  - q: "Why is Cairo to Luxor not a realistic day trip by road?"
+    a: "Luxor is roughly 650+ km south of Cairo. A road or daytime train trip takes most of the day each way, so Cairo and Luxor belong on separate trip days connected by an overnight sleeper train or a short flight."
+  - q: "What happens on Friday mornings in Cairo?"
+    a: "Friday is the weekly prayer day: traffic patterns shift, some mosques restrict tourist entry around midday prayers, and several markets or offices open later."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set gem = atoms.atoms.process_gem_timed_entry -%}
+{%- set enr = atoms.atoms.process_enr_official_booking -%}
+{%- set tram = atoms.atoms.warning_alexandria_tram_suspended -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">General AI tools write fluent Egypt itineraries, but they regularly underestimate Cairo traffic, treat Luxor as a casual day trip, ignore Friday prayer hours, and assume foreigners can book regular trains online or ride suspended tram lines. You can paste any itinerary into <b>InEgypt → Bring your plan</b> to check it against real Egypt locations, travel times and dates for free.</p>
+</div>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. Its <b>Bring your plan</b> tool reads pasted text, finds the real Egyptian sights and cities, orders your days by geography, and shows what fits and what needs checking.</p>
+
+<h2>Five things AI Egypt plans get wrong</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Common itinerary mistakes vs. ground reality in Egypt</caption>
+  <thead><tr><th scope="col">What AI plans often suggest</th><th scope="col">What happens on the ground</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1. "Day trip from Cairo to Luxor"</th><td>Luxor is over 650 km from Cairo. Driving or taking a daytime train consumes the entire day each way — plan overnight sleeper trains or flights and stay at least 2–3 nights.</td></tr>
+    <tr><th scope="row">2. Giza Pyramids + GEM + Khan el-Khalili in one morning</th><td>Giza and GEM are on the western plateau; Islamic Cairo is across the city. Mixing both sides of Cairo in a tight morning burns hours in traffic and misses GEM timed-entry slots ({{ source(gem) }}).</td></tr>
+    <tr><th scope="row">3. "Buy your Cairo–Luxor train online on ENR"</th><td>The ENR website and app normally sell Egyptian-national fares; foreign visitors buy regular intercity tickets with a passport at the station window, or sleeper trains on Abela Trains ({{ source(enr) }}).</td></tr>
+    <tr><th scope="row">4. Mosque visits on Friday midday</th><td>Islamic Cairo mosques close to sightseeing around Friday midday prayers, and many shops/markets open later on Fridays.</td></tr>
+    <tr><th scope="row">5. "Take the historic Alexandria Raml Tram"</th><td>Alexandria's Raml Tram is suspended during rehabilitation works; use buses or taxis instead ({{ source(tram) }}).</td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("Paste your ChatGPT plan into InEgypt — free, no account needed.", [], "web_guide_itinerary", compact=true) }}
+
+<h2>How to check your itinerary in 30 seconds</h2>
+<ol>
+  <li><b>Copy your draft</b> from ChatGPT, Gemini, Notes, or a travel blog.</li>
+  <li><b>Open InEgypt → Plan → Bring your plan</b> and paste the text.</li>
+  <li><b>Review the three lists:</b> places InEgypt matched on the map, items to double-check (such as Friday hours or tight transfers), and your own custom notes.</li>
+  <li><b>Save the trip:</b> your itinerary, travel times between stops, and emergency numbers stay available offline for free.</li>
+</ol>
+
+<h2>Watch out for</h2>
+{{ watch(["process_gem_timed_entry", "process_giza_ticket_scope", "process_enr_official_booking", "warning_alexandria_tram_suspended"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>Bring your plan is free and requires no account. InEgypt checks your itinerary against its Egypt places, transit network and calendar rules; it does not book hotels, flights or attraction tickets.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>GEM timed entry: <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>, checked {{ gem.lastVerifiedAt | monthYear }}.</li>
+  <li>ENR booking rules: <a href="{{ enr.source.url }}" rel="noopener">enr.gov.eg</a>, checked {{ enr.lastVerifiedAt | monthYear }}.</li>
+  <li>Alexandria tram suspension: <a href="{{ tram.source.url }}" rel="noopener">sis.gov.eg</a>, checked {{ tram.lastVerifiedAt | monthYear }}.</li>
+</ul>
+
+{{ appbox("Turn an AI draft into a plan that works", ["Paste any itinerary from ChatGPT, a blog or Notes — free", "See realistic travel times and Friday/holiday warnings", "Get metro, train and coach directions for every stop"], "web_guide_itinerary") }}

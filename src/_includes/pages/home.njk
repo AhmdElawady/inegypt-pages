@@ -2,9 +2,11 @@
 {%- from "components/media.njk" import picture with context -%}
 {%- from "components/content.njk" import ticket with context -%}
 {%- from "components/calls.njk" import cta with context -%}
+{%- from "components/identity.njk" import tile, eyebrow, grouped, modeBadges with context -%}
 {%- set h = home[lang] -%}
 {%- set arabic = lang == "ar" -%}
 {%- set ct = "web_ar_home_" if arabic else "web_home_" -%}
+{%- set areas = h.areas -%}
 {%- set cov = facts.coverage -%}
 {%- set proofValues = {
   attractions: '<bdi dir="ltr">' + cov.attractions.display + '</bdi>',
@@ -43,6 +45,7 @@
 {%- set td = h.tripDay -%}
 <section class="trip-stage" id="trip" aria-labelledby="trip-title">
   <div class="home-intro" data-reveal>
+    {{ eyebrow("plan", areas.plan) }}
     <h2 id="trip-title">{{ td.title }}</h2>
     <p>{{ td.body }}</p>
   </div>
@@ -52,12 +55,19 @@
     <div class="trip-card trip-card--{{ c.slot }}" data-reveal style="--i: {{ loop.index }}">{{ picture("cards/" + c.key, c.alt, "(max-width: 760px) 46vw, 300px") }}</div>
     {%- endfor %}
   </div>
+  {%- if td.bookings %}
+  {#- The bookings a trip holds, as the app's Trip Places scopes (Stays, Flights, Car Rentals). -#}
+  <ul class="trip-bookings" aria-label="{{ td.bookings.label }}" data-reveal>
+    {%- for b in td.bookings.items %}<li>{{ tile("plan", "sm", false, b.glyph) }}<span>{{ b.text }}</span></li>{% endfor %}
+  </ul>
+  {%- endif %}
   <p class="trip-stage__note journey-note">{{ td.proNote }}</p>
 </section>
 
 {#- Each section below follows one pattern: a centred heading with one line, then one large visual. -#}
 <section class="journey-plan" id="plan" aria-labelledby="plan-title">
   <div class="home-intro" data-reveal>
+    {{ eyebrow("plan", areas.planDays) }}
     <h2 id="plan-title">{{ h.plan.title }}</h2>
     <p>{{ h.plan.body }}</p>
     {{ textLink(h.plan.href | url, h.plan.link) }}
@@ -76,6 +86,7 @@
 
 <section class="journey-discover" id="discover" aria-labelledby="discover-title">
   <div class="home-intro" data-reveal>
+    {{ eyebrow("discover", areas.discover) }}
     <h2 id="discover-title">{{ h.discover.title }}</h2>
     <p>{{ h.discover.body }}</p>
   </div>
@@ -95,8 +106,10 @@
   <div class="route-band__scene">{{ picture("photos/P14", "", "(max-width: 760px) 300vw, 100vw") }}</div>
   <div class="route-band__inner">
     <div class="journey-text route-band__text" data-reveal>
+      {{ eyebrow("route", areas.route, true) }}
       <h2 id="rail-title">{{ h.train.title }}</h2>
       <p>{{ h.train.body }}</p>
+      {{ modeBadges(lang, h.train.modesLabel) }}
       {{ textLink(h.train.href | url, h.train.link) }}
     </div>
     <ul class="route-band__cards" aria-label="{{ h.train.cardsLabel }}">
@@ -107,8 +120,27 @@
   </div>
 </section>
 
+{#- Egypt essentials: the app's card with its three doors (same names, colours and glyphs as the app), each opening
+    the part of the features page that explains it. The two sections after it are two of those doors. -#}
+{%- set es = h.essentials -%}
+<section class="home-essentials" id="essentials" aria-labelledby="essentials-title">
+  <div class="home-intro" data-reveal>
+    {{ eyebrow("essentials", areas.essentials) }}
+    <h2 id="essentials-title">{{ es.title }}</h2>
+    <p>{{ es.body }}</p>
+  </div>
+  <div class="essentials-card" data-reveal style="--i: 1">
+    {{ grouped([
+      { area: "price", title: es.doors.price.title, sub: es.doors.price.sub, href: (es.doors.price.href | url) },
+      { area: "tips", title: es.doors.tips.title, sub: es.doors.tips.sub, href: (es.doors.tips.href | url) },
+      { area: "safe", title: es.doors.safe.title, sub: es.doors.safe.sub, href: (es.doors.safe.href | url) }
+    ], es.title) }}
+  </div>
+</section>
+
 <section class="home-price" id="prices" aria-labelledby="arrival-title">
   <div class="home-intro" data-reveal>
+    {{ eyebrow("price", es.doors.price.title) }}
     <h2 id="arrival-title">{{ h.price.title }}</h2>
     <p>{{ h.price.body }}</p>
     {{ textLink(h.price.href | url, h.price.link) }}
@@ -121,6 +153,7 @@
 
 <section class="home-safety" id="safety" aria-labelledby="safety-title">
   <div class="home-intro" data-reveal>
+    {{ eyebrow("safe", es.doors.safe.title) }}
     <h2 id="safety-title">{{ h.safety.title }}</h2>
     <p>{{ h.safety.body }}</p>
     {{ textLink(h.safety.href | url, h.safety.link) }}
@@ -128,6 +161,21 @@
   <div class="safe-phones">
     <div data-reveal style="--i: 1">{{ picture("screens/s11-emergency-light-framed", h.safety.emergencyAlt, "(max-width: 760px) 44vw, 250px") }}</div>
     <div data-reveal style="--i: 2">{{ picture("screens/s10-tips-light-framed", h.safety.tipsAlt, "(max-width: 760px) 44vw, 250px") }}</div>
+  </div>
+</section>
+
+{#- Privacy: what stays on the phone and what does not, in the words of the app's own privacy policy (src/legal).
+    Never "no data collected": analytics and crash reports are on until the user turns them off. -#}
+{%- set pv = h.privacy -%}
+<section class="home-privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="home-intro" data-reveal>
+    {{ eyebrow("privacy", areas.privacy) }}
+    <h2 id="privacy-title">{{ pv.title }}</h2>
+    <p>{{ pv.body }}</p>
+  </div>
+  <div class="privacy-card" data-reveal style="--i: 1">
+    {{ grouped(pv.rows, pv.title, "privacy") }}
+    <p class="privacy-card__links">{{ textLink('/privacy.html' | url, pv.policyLink) }}{{ textLink(pv.aboutHref | url, pv.aboutLink) }}</p>
   </div>
 </section>
 

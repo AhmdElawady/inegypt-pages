@@ -1,0 +1,57 @@
+---
+footerQr: true
+qrCt: web_guide_emergency_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-emergency-numbers.png
+permalink: /guides/egypt-emergency-numbers/index.html
+title: What are the emergency numbers in Egypt?
+description: Official emergency and tourist police phone numbers in Egypt (112, 122, 123, 180, 126, 19654), with government sources and checked dates.
+lang: en
+altUrls: { en: "/guides/egypt-emergency-numbers/", ar: "/ar/guides/egypt-emergency-numbers/" }
+navCt: web_guide_emergency
+atomIds: [emergency_unified, emergency_police, emergency_ambulance, emergency_fire, emergency_tourist_police, contact_tourism_hotline, emergency_traffic, emergency_gas, emergency_electricity, contact_cairo_transport_complaints]
+related: [egypt-scams, cairo-airport-to-city, egypt-prices]
+faq:
+  - q: "What is the general emergency number in Egypt?"
+    a: "112 is Egypt's general emergency number, alongside 122 for Police, 123 for Ambulance, and 180 for the Fire Department."
+  - q: "What is the Tourist Police number in Egypt?"
+    a: "Call 126 for Tourist Police, or 19654 for the Ministry of Tourism and Antiquities hotline."
+  - q: "Does the InEgypt emergency page work without internet?"
+    a: "Yes. The emergency numbers page in InEgypt opens offline for free."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source with context -%}
+{%- set contactIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline", "emergency_traffic", "emergency_gas", "emergency_electricity", "contact_cairo_transport_complaints"] -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">In Egypt, call <bdi>112</bdi> for general emergencies, <bdi>122</bdi> for Police, <bdi>123</bdi> for Ambulance, <bdi>180</bdi> for Fire, <bdi>126</bdi> for Tourist Police, and <bdi>19654</bdi> for the Ministry of Tourism and Antiquities hotline.</p>
+</div>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. Its emergency numbers page opens offline for free, with no account or subscription.</p>
+
+<h2>Official emergency and service numbers</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Emergency and visitor assistance numbers in Egypt</caption>
+  <thead><tr><th scope="col">Service</th><th scope="col">Number</th><th scope="col">What it covers</th></tr></thead>
+  <tbody>
+    {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}
+    <tr>
+      <th scope="row">{{ c.en.title }}</th>
+      <td class="num-cell"><bdi>{{ c.number }}</bdi></td>
+      <td>{{ c.en.subtitle }}<div class="meta">{{ source(c) }}</div></td>
+    </tr>
+    {%- endif %}{% endfor %}
+  </tbody>
+</table></div>
+
+{{ appbox("The emergency page opens offline in InEgypt, for free.", [], "web_guide_emergency", compact=true) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt lists official Egyptian emergency and visitor hotline numbers for quick offline access and one-tap calling on your iPhone. InEgypt is an independent app and is not affiliated with any government ministry or emergency service.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>National Telecommunications Regulatory Authority (NTRA), <a href="https://www.tra.gov.eg/ar/atrc-faq/important-telephone-numbers/" rel="noopener">important telephone numbers</a>.</li>
+  <li>Ministry of Interior, <a href="https://moi.gov.eg/home/EmergancyNumber" rel="noopener">emergency numbers</a>.</li>
+  <li>Ministry of Tourism and Antiquities hotline <bdi>19654</bdi> and Cairo Governorate fare complaints <bdi>15496</bdi>.</li>
+</ul>
+
+{{ appbox("Save emergency numbers offline before you fly", ["112, 122, 123, 126 and 19654 always open offline for free", "Scam warnings and fair local prices in 9 languages", "Your saved trip itinerary works without signal"], "web_guide_emergency") }}

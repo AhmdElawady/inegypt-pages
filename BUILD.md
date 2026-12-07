@@ -8,7 +8,8 @@ repo root until the relaunch (phase 8). `materials/` stays out of git (`.git/inf
 npm install            # once; exact versions are pinned in package.json
 npm run sync           # copy privacy/terms + published knowledge atoms from the app repo (~/Desktop/InEgyptUI)
 npm run images         # grade photos and size screens from materials/ → src/assets/img/ (slow: ~1.5 min)
-npm run share          # rebuild the two link-preview images (src/assets/share/)
+npm run share          # rebuild the home and guide link-preview images (src/assets/share/)
+npm run share -- --guides  # rebuild only the guide link previews
 npm run build          # icons + fonts + Eleventy → _site/
 npm run check          # contrast, banned claims, legal byte-equality, logical CSS, links/anchors/hreflang
 npm run serve          # preview at http://localhost:8080/inegypt-pages/
@@ -54,5 +55,9 @@ Never hand-write `"/ar/…" if lang == "ar"` in shared templates. `npm run check
 - **Links** (`check-links`): every internal link and `#anchor` resolves, every hreflang pair is reciprocal, and no Arabic link is marked "(بالإنجليزية)" while pointing to an Arabic page.
 
 The address lives in `facts.json` (`site.url` + `site.pathPrefix`); a domain later is a two-value change (§9.5).
-App Store links go through the `appLink` filter; `pt` is added automatically once `app.campaignProviderId_pt` is set.
+App Store badges and QR codes use the `appLink` filter, the App Store Connect provider token in `app.campaignProviderId_pt`, and a campaign label for each source.
 CSS and JS URLs carry `?v=<hash>` of their sources, so browsers can cache them for long.
+
+When the guides go live, set `publishedOn` for each guide in `src/_data/guideIndex.json`. Set `updatedOn` after a substantial editorial update. The visible fact-check date still comes from the underlying sources.
+
+The new homepage includes the Google Search Console verification tag for the current GitHub Pages URL. After deploying, verify that URL-prefix property and submit the new `sitemap.xml`.

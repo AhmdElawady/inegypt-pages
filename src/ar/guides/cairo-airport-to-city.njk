@@ -2,6 +2,7 @@
 footerQr: true
 qrCt: web_ar_guide_airport_qr
 layout: layouts/guide.njk
+shareImage: /assets/share/cairo-airport-to-city-ar.png
 permalink: /ar/guides/cairo-airport-to-city/index.html
 title: كيف أصل من مطار القاهرة إلى المدينة؟
 description: التاكسي أو سيارات التطبيقات أو الأتوبيس والمترو من مطار القاهرة الدولي، والأجرة المناسبة للتاكسي، والحيل التي تتجنبها عند الوصول.
@@ -9,7 +10,7 @@ lang: ar
 navCt: web_ar_guide_airport
 altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/" }
 atomIds: [price_airport_taxi, scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination]
-related: [egypt-prices, cairo-metro]
+related: [egypt-prices, cairo-metro, egypt-emergency-numbers]
 ---
 {#- Arabic of src/guides/cairo-airport-to-city.njk: same facts, same sources. Keep the two in step. -#}
 {%- from "components/content.njk" import appbox with context -%}
@@ -33,7 +34,7 @@ related: [egypt-prices, cairo-metro]
   </tbody>
 </table></div>
 
-{{ appbox("يعرض InEgypt الطرق من صالة وصولك إلى فندقك، والسعر المناسب لكل طريقة.", [], "web_ar_guide_airport", "", true, "ar") }}
+{{ appbox("يعرض InEgypt الطرق من صالة وصولك إلى فندقك، والسعر المناسب لكل طريقة.", [], "web_ar_guide_airport", compact=true, lang="ar") }}
 
 <h2>خطوة بخطوة عند الوصول</h2>
 <ol>

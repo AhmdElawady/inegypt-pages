@@ -2,13 +2,14 @@
 footerQr: true
 qrCt: web_guide_prices_qr
 layout: layouts/guide.njk
+shareImage: /assets/share/egypt-prices.png
 permalink: /guides/egypt-prices/index.html
 title: What do things cost in Egypt?
 description: Fair price ranges in Egyptian pounds for taxis, the metro, food, tips, SIM cards and sights, each with the month it was checked and its source.
 lang: en
 altUrls: { en: "/guides/egypt-prices/", ar: "/ar/guides/egypt-prices/" }
 navCt: web_guide_prices
-related: [cairo-airport-to-city, cairo-metro]
+related: [egypt-scams, gem-and-pyramids, cairo-airport-to-city]
 atomIdsFrom: prices
 ---
 {%- from "components/content.njk" import appbox with context -%}
@@ -33,7 +34,7 @@ atomIdsFrom: prices
   </tbody>
 </table></div>
 {%- if loop.first %}
-{{ appbox("The same list is in the app, updated, next to the place you are at.", [], "web_guide_prices", "", true) }}
+{{ appbox("The same list is in the app, updated, next to the place you are at.", [], "web_guide_prices", compact=true) }}
 {%- endif %}
 {%- endfor %}
 

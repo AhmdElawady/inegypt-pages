@@ -1,0 +1,69 @@
+---
+footerQr: true
+qrCt: web_guide_gem_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/gem-and-pyramids.png
+permalink: /guides/gem-and-pyramids/index.html
+title: How do you visit the Grand Egyptian Museum and Giza Pyramids?
+description: Official cashless ticket rules for the Grand Egyptian Museum and Giza Plateau, foreign adult entry fees, getting there from Cairo, camel ride fair prices, and scams to avoid.
+lang: en
+navCt: web_guide_gem
+atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
+related: [egypt-scams, cairo-metro, check-your-egypt-itinerary]
+faq:
+  - q: "Can I pay cash at the Grand Egyptian Museum or Giza Pyramids ticket windows?"
+    a: "No. Both the Grand Egyptian Museum and the Giza Plateau ticket windows require bank cards or official online booking — cash is not accepted."
+  - q: "How much is Giza Plateau entry for a foreign adult?"
+    a: "Giza Plateau area entry for a foreign adult is 700 EGP (official Ministry of Tourism and Antiquities price), excluding separately ticketed pyramid interiors and tombs."
+  - q: "Can I visit the Grand Egyptian Museum and Giza Pyramids on the same day?"
+    a: "Yes, they sit in the same Giza area, so pairing them in one day avoids crossing Cairo twice. Book your timed GEM slot first and allow enough buffer between them."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set gem = atoms.atoms.process_gem_timed_entry -%}
+{%- set gizaPrice = atoms.atoms.price_giza_plateau_area_entry_foreign_adult -%}
+{%- set gizaScope = atoms.atoms.process_giza_ticket_scope -%}
+{%- set camelShort = atoms.atoms.price_camel_ride_short -%}
+{%- set camelTour = atoms.atoms.price_camel_tour -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Both the <b>Grand Egyptian Museum (GEM)</b> and the <b>Giza Pyramids Plateau</b> require bank cards or official online booking — cash is not accepted at the ticket gates. Giza Plateau area entry for a foreign adult is <bdi>{{ gizaPrice | priceText }}</bdi> ({{ source(gizaPrice) }}), while the Grand Egyptian Museum requires a timed-entry slot booked via <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> ({{ source(gem) }}).</p>
+</div>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, links to official attraction ticket portals, and shows routes and fair prices before you pay.</p>
+
+<h2>Tickets, prices and rules</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Grand Egyptian Museum and Giza Plateau visitor essentials</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col">Rule or fair price</th><th scope="col">Source &amp; date</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Grand Egyptian Museum (GEM)</th><td>Timed-entry slot required; cashless card payment only via <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>.</td><td class="meta">{{ source(gem) }}</td></tr>
+    <tr><th scope="row">Giza Plateau area entry (foreign adult)</th><td class="num-cell"><bdi>{{ gizaPrice | priceText }}</bdi></td><td class="meta">{{ source(gizaPrice) }}</td></tr>
+    <tr><th scope="row">Giza ticket scope &amp; payment</th><td>Bank cards or <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a> only (no cash). Pyramid interiors &amp; tombs cost extra.</td><td class="meta">{{ source(gizaScope) }}</td></tr>
+    <tr><th scope="row">Short camel ride (15–20 min)</th><td class="num-cell"><bdi>{{ camelShort | priceText }}</bdi></td><td class="meta">{{ source(camelShort) }}</td></tr>
+    <tr><th scope="row">Camel tour (1–2 hours)</th><td class="num-cell"><bdi>{{ camelTour | priceText }}</bdi></td><td class="meta">{{ source(camelTour) }}</td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("InEgypt shows public transport routes to Giza & GEM, official ticket links, and fair ride prices.", [], "web_guide_gem", compact=true) }}
+
+<h2>Getting there and planning the day</h2>
+<ol>
+  <li><b>Pair GEM and the Pyramids on the same day.</b> Both sit on the western Giza plateau, saving hours of cross-Cairo traffic.</li>
+  <li><b>Book your GEM time slot ahead</b> on <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> and bring a physical bank card.</li>
+  <li><b>Use ride-hailing or Metro + bus/taxi</b> to the official Giza Plateau visitor entrance rather than stopping along approach roads.</li>
+  <li><b>Agree any camel or horse ride price in writing or clearly in EGP</b> (including duration and whether the return is included) before mounting.</li>
+</ol>
+
+<h2>Watch out for</h2>
+{{ watch(["scam_closed_road", "scam_fake_tickets", "scam_unofficial_guides", "scam_ride_pricing"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt does not sell museum or pyramid tickets; it links directly to the official portals (<bdi>tickets.gem.eg</bdi> and <bdi>egymonuments.gov.eg</bdi>). Inside the trip planner, it groups Giza and GEM sensibly and warns you when a day is overloaded.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Grand Egyptian Museum ticketing: <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>, checked {{ gem.lastVerifiedAt | monthYear }}.</li>
+  <li>Giza Plateau entry &amp; card-only rules: Ministry of Tourism and Antiquities, <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a>, checked {{ gizaScope.lastVerifiedAt | monthYear }}.</li>
+  <li>Camel ride ranges: InEgypt price estimates, checked {{ camelShort.lastVerifiedAt | monthYear }}.</li>
+</ul>
+
+{{ appbox("Visit Giza and GEM without guesswork", ["Official ticket links for GEM and Giza Plateau", "Transit routes from central Cairo & Maadi", "Scam warnings and fair EGP price ranges"], "web_guide_gem") }}

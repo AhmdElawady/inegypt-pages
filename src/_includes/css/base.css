@@ -60,7 +60,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: inline-flex; align-items: center; gap: var(--s1); padding: 3px 10px; border-radius: var(--r-chip);
   font: 600 13px/1.4 var(--font-body); background: var(--sand); color: var(--ink);
 }
-.chip--free { background: rgba(78, 122, 40, .14); color: var(--plan); }
+.chip--free { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); }
 .chip--pro { background: rgba(242, 92, 0, .14); color: var(--link); }
 
 /* nav (§3, §4 section 0) */

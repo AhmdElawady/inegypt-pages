@@ -45,7 +45,8 @@
 .pro-table { inline-size: 100%; border-collapse: collapse; }
 .pro-table th, .pro-table td { padding-block: 15px; border-block-end: 1px solid rgba(255, 255, 255, .1); text-align: start; vertical-align: middle; font-weight: 400; }
 .pro-table thead th { padding-block: 10px 14px; border-block-end-color: rgba(255, 255, 255, .22); color: var(--paper); font: 600 18px/1.2 var(--font-head); }
-.pro-table__title { font-size: clamp(22px, 2vw, 26px); }
+.pro-table__title { font-size: 15px; font-weight: 400; color: var(--deep-muted); } /* the app's "All you can do" */
+.pro-section__title--table { margin-block-end: 8px; }
 .pro-table th + th, .pro-table th + td, .pro-table td + td { inline-size: clamp(64px, 14vw, 120px); text-align: center; }
 .pro-table tbody th { color: var(--deep-ink); font-size: 16px; padding-inline-end: 12px; }
 .pro-table__pro th { color: var(--paper); font-weight: 600; }

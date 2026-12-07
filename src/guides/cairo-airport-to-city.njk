@@ -2,6 +2,7 @@
 footerQr: true
 qrCt: web_guide_airport_qr
 layout: layouts/guide.njk
+shareImage: /assets/share/cairo-airport-to-city.png
 permalink: /guides/cairo-airport-to-city/index.html
 title: How do I get from Cairo Airport to the city?
 description: Taxi, ride-hailing car or bus and metro from Cairo International Airport, what a fair taxi fare is, and the tricks to avoid at arrivals.
@@ -9,7 +10,7 @@ lang: en
 altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/" }
 navCt: web_guide_airport
 atomIds: [price_airport_taxi, scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination]
-related: [cairo-metro, egypt-prices]
+related: [egypt-scams, cairo-metro, egypt-prices, apps-for-egypt]
 ---
 {%- from "components/content.njk" import appbox with context -%}
 {%- from "components/guide.njk" import source, watch with context -%}
@@ -32,7 +33,7 @@ related: [cairo-metro, egypt-prices]
   </tbody>
 </table></div>
 
-{{ appbox("InEgypt shows the options from your terminal to your hotel and the fair price for each.", [], "web_guide_airport", "", true) }}
+{{ appbox("InEgypt shows the options from your terminal to your hotel and the fair price for each.", [], "web_guide_airport", compact=true) }}
 
 <h2>Step by step at arrivals</h2>
 <ol>

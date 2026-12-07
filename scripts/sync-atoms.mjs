@@ -43,6 +43,7 @@ for (const f of fs.readdirSync(path.join(K, "topics")).filter((f) => f.endsWith(
       en: a.content.en,
       ar: a.content.ar,
       ...(a.kind === "price" ? { min, max, currency: p.currency ?? null, unit: p.unit ?? null, negotiable: !!p.negotiable } : {}),
+      ...(a.kind === "contact" ? { number: p.number ?? null, channel: p.channel ?? null, role: p.role ?? null, hours: p.hours ?? null } : {}),
       lastVerifiedAt: a.lastVerifiedAt ?? null,
       siteUsable: !!a.lastVerifiedAt && (a.kind !== "price" || min !== null),
       evidence: a.provenance?.evidence ?? null,

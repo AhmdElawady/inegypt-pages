@@ -2,13 +2,14 @@
 footerQr: true
 qrCt: web_ar_guide_prices_qr
 layout: layouts/guide.njk
+shareImage: /assets/share/egypt-prices-ar.png
 permalink: /ar/guides/egypt-prices/index.html
 title: كم تكلّف الأشياء في مصر؟
 description: نطاقات أسعار مناسبة بالجنيه المصري للتاكسي والمترو والطعام والبقشيش وشرائح الاتصال والمزارات، مع شهر المراجعة والمصدر لكل منها.
 lang: ar
 navCt: web_ar_guide_prices
 altUrls: { en: "/guides/egypt-prices/", ar: "/ar/guides/egypt-prices/" }
-related: [cairo-airport-to-city, cairo-metro]
+related: [cairo-airport-to-city, cairo-metro, egypt-trains, egypt-emergency-numbers]
 atomIdsFrom: prices
 ---
 {#- Arabic of src/guides/egypt-prices.njk: the same rows from atoms.json (Arabic titles and notes), same sources. -#}
@@ -35,7 +36,7 @@ atomIdsFrom: prices
   </tbody>
 </table></div>
 {%- if loop.first %}
-{{ appbox("القائمة نفسها في التطبيق، محدّثة، بجوار المكان الذي أنت فيه.", [], "web_ar_guide_prices", "", true, "ar") }}
+{{ appbox("القائمة نفسها في التطبيق، محدّثة، بجوار المكان الذي أنت فيه.", [], "web_ar_guide_prices", compact=true, lang="ar") }}
 {%- endif %}
 {%- endfor %}
 

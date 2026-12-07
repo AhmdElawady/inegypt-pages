@@ -1,20 +1,30 @@
 // Share cards, 1200 × 630 PNG (Plan 47 §7.4): station photograph, logo, page title (≤ 8 words), one photo, the line motif.
-// Run: npm run share. Output: src/assets/share/<name>.png (each < 300 KB).
+// Run npm run share for all cards or npm run share -- --guides for the guides.
 import fs from "node:fs";
 import sharp from "sharp";
 
-const CARDS = [
-  { name: "home", title: ["Plan your Egypt trip.", "Get around with", "confidence."], sub: ["Day-by-day trip plans, metro and train", "routes, fair prices. Free on iPhone."], photo: "photos/P19", position: "centre" },
-];
-// Arabic home card: mirrored, words taken from src/_data/home/ar.json (the owner's copy), not written here.
-const ar = JSON.parse(fs.readFileSync("src/_data/home/ar.json", "utf8"));
-CARDS.push({ name: "home-ar", rtl: true, title: ar.hero.h1.split(/(?<=\.)\s+/), sub: [ar.hero.underBadge], photo: "photos/P19", position: "centre" });
+const guideIndex = JSON.parse(fs.readFileSync("src/_data/guideIndex.json", "utf8"));
+const cards = [];
+if (!process.argv.includes("--guides")) {
+  const ar = JSON.parse(fs.readFileSync("src/_data/home/ar.json", "utf8"));
+  cards.push(
+    { name: "home", title: ["Plan your Egypt trip.", "Get around with", "confidence."], sub: ["Day-by-day trip plans, metro and train", "routes, fair prices. Free on iPhone."], photo: "photos/P19", position: "centre" },
+    { name: "home-ar", rtl: true, title: ar.hero.h1, sub: [ar.hero.underBadge], photo: "photos/P19", position: "centre" },
+  );
+}
+for (const [slug, guide] of Object.entries(guideIndex)) {
+  for (const [locale, copy] of [["en", guide], ["ar", guide.ar]]) {
+    if (!copy?.shareTitle) continue;
+    const rtl = locale === "ar";
+    cards.push({ name: rtl ? `${slug}-ar` : slug, rtl, title: copy.shareTitle, sub: copy.shareSubtitle, photo: guide.thumb, position: "centre" });
+  }
+}
 const images = JSON.parse(fs.readFileSync("src/_data/images.json", "utf8"));
 const mark = fs.readFileSync("src/assets/logo/mark-orange.svg", "utf8").replace(/^<svg[^>]*>/, "").replace("</svg>", "");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 fs.mkdirSync("src/assets/share", { recursive: true });
 
-for (const c of CARDS) {
+for (const c of cards) {
   const im = images[c.photo];
   const photo = await sharp(`src/assets/img/${im.dir}/${im.base}-1024.jpg`).resize(480, 630, { fit: "cover", position: c.position || "right" })
     .composite([{ input: Buffer.from(c.rtl
@@ -22,7 +32,7 @@ for (const c of CARDS) {
       : '<svg width="480" height="630"><polygon points="0,0 452,0 480,28 480,630 0,630" fill="#fff"/></svg>'), blend: "dest-in" }])
     .png().toBuffer();
   const R = !!c.rtl;                       // RTL: photo on the left, text anchored at the right edge
-  const tx = R ? 1104 : 96, anchor = R ? "end" : "start", photoLeft = R ? 0 : 720;
+  const tx = R ? 1104 : 96, anchor = R ? "end" : "start";
   const lineX = R ? 1142 : 56;
   const font = R ? "SF Arabic Rounded, SF Arabic, Rubik, Geeza Pro, Arial" : "SF Pro Rounded, Rubik, Helvetica, Arial";
   const bodyFont = R ? "SF Arabic, Geeza Pro, Arial" : "SF Pro Text, Helvetica, Arial";

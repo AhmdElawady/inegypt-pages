@@ -11,7 +11,7 @@
   display: grid;
   gap: clamp(26px, 3vw, 44px);
 }
-.journey-plan, .journey-discover, .home-price, .home-safety, .journey-maker, .home-review, .journey-plans, .journey-faq {
+.journey-plan, .journey-discover, .home-essentials, .home-price, .home-safety, .home-privacy, .journey-maker, .home-review, .journey-plans, .journey-faq {
   padding-block-start: var(--section-gap);
 }
 /* The one section pattern: a centred heading, one line, an optional link, then one large visual below. */
@@ -19,6 +19,8 @@
 .home-intro h2 { max-inline-size: 22ch; text-wrap: balance; }
 .home-intro p { color: var(--ink-2); max-inline-size: 46ch; text-wrap: pretty; }
 .home-intro .journey-link { margin-block-start: -4px; }
+/* The area label sits a little apart from the heading, as a group header does in the app */
+.home-intro .eyebrow { margin-block-end: 2px; }
 .home-intro + * { margin-block-start: clamp(40px, 5vw, 64px); }
 .journey-home main h2 { font-size: var(--home-heading); line-height: var(--lh-h2); }
 .journey-text { display: grid; justify-items: start; gap: 16px; }
@@ -105,7 +107,12 @@
 .trip-card--route { inset-block-start: 61%; }
 .trip-card--budget { inset-block-start: 15%; }
 .trip-card--expenses { inset-block-start: 45%; }
-.trip-stage__note { inline-size: var(--home-width); margin: 28px auto 0; text-align: center; }
+/* What a trip holds besides the days: the bookings, in the app's Trip Places names */
+.trip-bookings { list-style: none; margin: clamp(32px, 4vw, 48px) auto 0; padding: 0; inline-size: var(--home-width);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.trip-bookings li { display: inline-flex; align-items: center; gap: 8px; padding-block: 6px; padding-inline: 8px 14px; border-radius: 999px;
+  background: var(--surface); box-shadow: var(--e1), 0 0 0 1px var(--hairline); font: 600 15px/1.3 var(--font-head); }
+.trip-stage__note { inline-size: var(--home-width); margin: 18px auto 0; text-align: center; }
 
 /* Plan: one wide photo with the day's map on a phone standing in it. */
 .day-photo { position: relative; overflow: hidden; isolation: isolate; inline-size: var(--home-width); margin-inline: auto; border-radius: var(--r-soft); background: var(--soft); }
@@ -132,6 +139,12 @@
   color: #fff; font: 600 15px/1.2 var(--font-head); border: 1px solid rgba(255, 255, 255, .55); background: rgba(0, 0, 0, .12);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
+/* Egypt essentials: the app's card of three doors, centred, as wide as a phone screen is on a desk */
+.essentials-card { inline-size: min(var(--home-width), 520px); margin-inline: auto; }
+/* Privacy: one card of plain facts (no chevrons: nothing to open), then the policy */
+.privacy-card { inline-size: min(var(--home-width), 620px); margin-inline: auto; display: grid; gap: 12px; }
+.privacy-card__links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; max-inline-size: none; }
+
 /* Transport, followed by two practical guides. */
 /* Cairo to Luxor: a full-width band. Ramses Station fills it; the start side is shaded for the white text, the route
    results float over the hall on the end side, each a whole card from the app with its own shadow. */
@@ -152,6 +165,7 @@
   min-block-size: clamp(620px, 52vw, 800px); padding-block: clamp(72px, 8vw, 112px);
 }
 .route-band__text p { color: var(--deep-ink); }
+.route-band .mode-badges { max-inline-size: 46ch; margin-block: 4px; }
 .route-band .journey-link { color: var(--deep-accent); }
 .route-band__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .route-card img { inline-size: 100%; block-size: auto; filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .34)) drop-shadow(0 3px 8px rgba(0, 0, 0, .18)); }

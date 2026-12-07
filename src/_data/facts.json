@@ -3,7 +3,7 @@
     "version": "v1",
     "drafted": "2026-11-16",
     "by": "agent, from the app repo (read-only) and Plan 46 §3",
-    "status": "SIGNED by the owner on 2026-11-16 ('apply all recommended F1–F10'). Only open item: app.campaignProviderId_pt (D4/F10), needed before phase 4. Becomes src/_data/facts.json in phase 1.",
+    "status": "SIGNED by the owner on 2026-11-16 ('apply all recommended F1–F10'). The App Store campaign provider token (D4/F10) was configured on 2026-11-19.",
     "stateKey": {
       "code": "read from the shipped app data or code on 2026-11-16",
       "plan": "owner-approved text in Plan 46 / Plan 43; not re-derived",
@@ -19,7 +19,7 @@
       "F7": "a",
       "F8": "a",
       "F9": "a",
-      "F10": "open"
+      "F10": "configured"
     }
   },
   "site": {
@@ -68,9 +68,9 @@
       "state": "plan"
     },
     "campaignProviderId_pt": {
-      "value": null,
+      "value": "122121518",
       "state": "owner",
-      "note": "D4/F10 still open: App Store Connect → Analytics → campaign link generator. Needed before phase 4, not before phase 1"
+      "note": "D4/F10: copied from the App Store Connect campaign link for web_guide_airport. Used across all InEgypt campaigns."
     },
     "maker": {
       "value": "Ahmed Elawady, independent developer in Egypt",

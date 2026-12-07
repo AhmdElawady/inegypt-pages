@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-11-16",
-  "contentRevision": 5,
-  "count": 78,
+  "syncedAt": "2026-12-07",
+  "contentRevision": 7,
+  "count": 119,
   "atoms": {
     "scam_unofficial_guides": {
       "kind": "warning",
@@ -103,19 +103,19 @@
         "note": "اتفق على السعر الإجمالي أولاً",
         "title": "رحلة قصيرة على ظهر الجمل (15-20 دقيقة)"
       },
-      "min": 180,
-      "max": 450,
+      "min": 250,
+      "max": 500,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_camel_tour": {
@@ -130,19 +130,19 @@
         "note": "الاتفاق على المدة والسعر",
         "title": "جولة على ظهر الجمال (1-2 ساعة)"
       },
-      "min": 540,
-      "max": 1080,
+      "min": 600,
+      "max": 1500,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_horse_carriage": {
@@ -157,19 +157,19 @@
         "note": "مشهور في الأقصر",
         "title": "جولة بعربة تجرها الخيول"
       },
-      "min": 180,
-      "max": 450,
+      "min": 150,
+      "max": 400,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_felucca_hour": {
@@ -184,19 +184,19 @@
         "note": "التفاوض قبل الركوب",
         "title": "رحلة بالفلوكة (النيل)"
       },
-      "min": 180,
-      "max": 540,
+      "min": 300,
+      "max": 600,
       "currency": "EGP",
       "unit": "per_hour",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_nile_dinner_cruise": {
@@ -209,19 +209,19 @@
       "ar": {
         "title": "عشاء على متن رحلة نيلية مع قارب فاخر"
       },
-      "min": 900,
-      "max": 2160,
+      "min": 1000,
+      "max": 2500,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_viator_egypt_experiences_2026",
+        "kind": "operator_site",
+        "url": "https://www.viator.com/Egypt/d722-ttd"
       }
     },
     "price_tour_guide_day": {
@@ -234,19 +234,19 @@
       "ar": {
         "title": "مرشد سياحي (نصف يوم)"
       },
-      "min": 540,
-      "max": 1080,
+      "min": 1000,
+      "max": 2000,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_viator_egypt_experiences_2026",
+        "kind": "operator_site",
+        "url": "https://www.viator.com/Egypt/d722-ttd"
       }
     },
     "price_private_driver_day": {
@@ -259,19 +259,19 @@
       "ar": {
         "title": "سائق خاص (يوم كامل)"
       },
-      "min": 720,
-      "max": 1440,
+      "min": 1800,
+      "max": 3500,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_viator_egypt_experiences_2026",
+        "kind": "operator_site",
+        "url": "https://www.viator.com/Egypt/d722-ttd"
       }
     },
     "price_major_sites": {
@@ -284,19 +284,19 @@
       "ar": {
         "title": "المواقع الرئيسية (الأهرامات، الأقصر)"
       },
-      "min": 360,
-      "max": 1080,
+      "min": 500,
+      "max": 800,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
       }
     },
     "price_museums": {
@@ -309,19 +309,19 @@
       "ar": {
         "title": "المتاحف"
       },
-      "min": 180,
-      "max": 810,
+      "min": 300,
+      "max": 1850,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
       }
     },
     "price_temples": {
@@ -334,19 +334,19 @@
       "ar": {
         "title": "المعابد والمواقع التاريخية"
       },
-      "min": 250,
-      "max": 720,
+      "min": 300,
+      "max": 750,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
       }
     },
     "process_giza_ticket_scope": {
@@ -354,11 +354,11 @@
       "topic": "attractions",
       "rank": 5,
       "en": {
-        "detail": "Giza Plateau area entry does not automatically include the separately listed pyramids, tombs, and interior spaces. Check the site's official page for current options before buying.",
+        "detail": "Giza Plateau area entry does not automatically include separately ticketed pyramid interiors or tombs, and ticket windows accept bank cards or official online booking only (no cash). Check the site's official page for current options before buying.",
         "title": "Check what the Giza ticket includes"
       },
       "ar": {
-        "detail": "تذكرة دخول منطقة هضبة الجيزة لا تشمل تلقائيًا دخول أهرامات الجيزة أو المقابر والمناطق الداخلية المدرجة بشكل منفصل. راجع صفحة الموقع الرسمية لمعرفة الخيارات الحالية قبل الشراء.",
+        "detail": "تذكرة دخول منطقة هضبة الجيزة لا تشمل تلقائيًا دخول الأهرامات من الداخل أو المقابر المدرجة بشكل منفصل، وتُقبل البطاقات البنكية فقط عند البوابات أو عبر الموقع الرسمي (لا يُقبل الدفع النقدي). راجع الخيارات الحالية قبل الشراء.",
         "title": "تحقق مما تشمله تذكرة الجيزة"
       },
       "lastVerifiedAt": "2026-08-27",
@@ -396,6 +396,160 @@
         "id": "src_mota_giza_plateau_2026_08",
         "kind": "national_authority",
         "url": "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/"
+      }
+    },
+    "process_gem_timed_entry": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 6,
+      "en": {
+        "detail": "The Grand Egyptian Museum requires a timed-entry ticket booked through the official portal, with cashless card payment only. Reserve your time slot and check category rules on the official page before visiting.",
+        "title": "Book a timed-entry ticket for the Grand Egyptian Museum"
+      },
+      "ar": {
+        "detail": "يتطلب المتحف المصري الكبير حجز تذكرة بموعد دخول محدد عبر البوابة الرسمية، ويتم الدفع بالبطاقات البنكية فقط. احجز الفترة الزمنية المناسبة وتحقق من شروط الفئة قبل التوجه للمتحف.",
+        "title": "احجز تذكرة المتحف المصري الكبير بموعد محدد"
+      },
+      "lastVerifiedAt": "2026-11-22",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_mota_gem_tickets_2026",
+        "kind": "national_authority",
+        "url": "https://tickets.gem.eg/"
+      }
+    },
+    "process_egyptian_museum_tahrir_entry": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 7,
+      "en": {
+        "detail": "Tickets for the Egyptian Museum in Tahrir Square are sold via the official Ministry portal or at the gate by bank card only (no cash). This is the historic central Cairo museum, separate from the Grand Egyptian Museum near Giza.",
+        "title": "Egyptian Museum (Tahrir) ticketing"
+      },
+      "ar": {
+        "detail": "تتوفر تذاكر المتحف المصري بالتحرير عبر بوابة وزارة السياحة والآثار الرسمية أو بشباك التذاكر باستخدام البطاقات البنكية فقط (دون نقد). هذا هو المتحف التاريخي بميدان التحرير، وهو موقع منفصل عن المتحف المصري الكبير بالجيزة.",
+        "title": "تذاكر المتحف المصري بالتحرير"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
+      }
+    },
+    "process_nmec_royal_mummies_rules": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 8,
+      "en": {
+        "detail": "Photography and video recording are strictly prohibited inside the Royal Mummies Hall at the National Museum of Egyptian Civilization (NMEC), and flash and tripods are banned across galleries. Tickets are available online or by bank card at the gate.",
+        "title": "NMEC Royal Mummies photography & ticket rules"
+      },
+      "ar": {
+        "detail": "يُمنع التصوير الفوتوغرافي أو تصوير الفيديو تمامًا داخل قاعة المومياوات الملكية في المتحف القومي للحضارة المصرية، كما يُحظر استخدام الفلاش والحوامل الثلاثية في القاعات. تُباع التذاكر عبر الموقع الرسمي أو بشباك المتحف بالبطاقة البنكية.",
+        "title": "قواعد التصوير والتذاكر في متحف الحضارة (NMEC)"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_nmec_visitor_guide_2026",
+        "kind": "national_authority",
+        "url": "https://nmec.gov.eg/"
+      }
+    },
+    "process_karnak_temple_tickets": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 9,
+      "en": {
+        "detail": "Karnak Temple tickets are sold via the official portal or at the gate by bank card only (no cash). Standard entry covers the Precinct of Amun-Re, while the Open Air Museum inside the complex requires a separate add-on ticket.",
+        "title": "Karnak Temple ticketing and Open Air Museum"
+      },
+      "ar": {
+        "detail": "تُباع تذاكر معبد الكرنك عبر البوابة الرسمية أو بشباك التذاكر بالبطاقة البنكية فقط (دون نقد). تغطي التذكرة الأساسية بهو آمون-رع، بينما يتطلب المتحف المفتوح داخل المجمع تذكرة إضافية منفصلة.",
+        "title": "نطاق تذكرة معبد الكرنك"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
+      }
+    },
+    "process_valley_of_the_kings_tickets": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 10,
+      "en": {
+        "detail": "Valley of the Kings tickets are sold by bank card or online only and cover three standard open tombs. Extra tombs such as Tutankhamun, Seti I, and Ramesses V & VI require separate add-on tickets, and an electric shuttle links the visitor center to the tomb area.",
+        "title": "Valley of the Kings tomb tickets & shuttle"
+      },
+      "ar": {
+        "detail": "تُباع تذاكر وادي الملوك بالبطاقة البنكية فقط أو عبر البوابة الرسمية، وتشمل التذكرة الأساسية دخول ثلاث مقابر مفتوحة، بينما تتطلب مقابر مثل توت عنخ آمون وسيتي الأول ورمسيس الخامس والسادس تذاكر إضافية منفصلة. كما تتوفر عربة كهربائية لنقل الزوار من مركز الزوار إلى منطقة المقابر.",
+        "title": "تذاكر وادي الملوك والمقابر الإضافية"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
+      }
+    },
+    "process_philae_temple_boat_transfer": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 11,
+      "en": {
+        "detail": "The card-only or online ticket for Philae Temple covers entry to Agilkia Island only and does NOT include the motorboat crossing from the Philae marina. Agree the round-trip boat fare and wait time before boarding.",
+        "title": "Philae Temple ticketing & boat crossing"
+      },
+      "ar": {
+        "detail": "تُباع تذكرة معبد فيلة بالبطاقة البنكية فقط أو عبر البوابة الرسمية لدخول المعبد على جزيرة أجيليكا، ولا تشمل رحلة القارب من مرسى فيلة. اتفق مع القارب على سعر الذهاب والعودة ومدة الانتظار قبل الصعود.",
+        "title": "تذكرة معبد فيلة وقارب الجزيرة"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
+      }
+    },
+    "process_abu_simbel_entry_planning": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 12,
+      "en": {
+        "detail": "Abu Simbel Temples tickets are sold via the official portal or at the gate by bank card only (no cash). Note that the twice-yearly Sun Alignment dates (22 February and 22 October) use separate special-event ticketing and draw heavy crowds.",
+        "title": "Abu Simbel ticketing & Sun Alignment dates"
+      },
+      "ar": {
+        "detail": "تُباع تذاكر معبدي أبو سمبل عبر البوابة الرسمية أو بشباك التذاكر بالبطاقة البنكية فقط (دون نقد). لاحظ أن يومي تعامد الشمس (22 فبراير و22 أكتوبر) يخضعان لتذاكر وتنظيم خاص وازدحام كبير.",
+        "title": "تذاكر أبو سمبل وتواريخ تعامد الشمس"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_egymonuments_portal_2026",
+        "kind": "national_authority",
+        "url": "https://egymonuments.com/"
       }
     },
     "scam_sim_markup": {
@@ -479,14 +633,14 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_numbeo_cairo_prices_2026",
+        "kind": "operator_site",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cairo"
       }
     },
     "price_local_restaurant": {
@@ -499,19 +653,19 @@
       "ar": {
         "title": "وجبة من مطعم محلي"
       },
-      "min": 90,
-      "max": 270,
+      "min": 150,
+      "max": 350,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_numbeo_cairo_prices_2026",
+        "kind": "operator_site",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cairo"
       }
     },
     "price_midrange_restaurant": {
@@ -524,19 +678,19 @@
       "ar": {
         "title": "مطعم متوسط ​​المستوى"
       },
-      "min": 180,
-      "max": 450,
+      "min": 350,
+      "max": 750,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_numbeo_cairo_prices_2026",
+        "kind": "operator_site",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cairo"
       }
     },
     "price_coffee_tea": {
@@ -549,19 +703,19 @@
       "ar": {
         "title": "قهوة/شاي في المقهى"
       },
-      "min": 27,
-      "max": 90,
+      "min": 25,
+      "max": 100,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_numbeo_cairo_prices_2026",
+        "kind": "operator_site",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cairo"
       }
     },
     "price_hotel_porter": {
@@ -575,18 +729,18 @@
         "title": "عامل نقل الأمتعة في الفندق (لكل حقيبة)"
       },
       "min": 20,
-      "max": 50,
+      "max": 100,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_housekeeping_day": {
@@ -604,14 +758,14 @@
       "currency": "EGP",
       "unit": "per_day",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_restaurant_tip": {
@@ -631,14 +785,14 @@
       "currency": null,
       "unit": "percent",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_bathroom_attendant": {
@@ -652,18 +806,18 @@
         "title": "عامل نظافة الحمامات"
       },
       "min": 10,
-      "max": 10,
+      "max": 20,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_sim_card_tourist": {
@@ -698,11 +852,11 @@
       "topic": "money",
       "rank": 100,
       "en": {
-        "note": "Pay USD cash at an official bank counter before passport control; eligibility depends on your passport",
+        "note": "Pay USD cash at an official bank counter before passport control (or by card at Cairo Airport self-service kiosks with a service fee); eligibility depends on your passport",
         "title": "Visa on arrival"
       },
       "ar": {
-        "note": "تُدفع نقدًا بالدولار في شباك بنك رسمي قبل الجوازات؛ الأهلية حسب جواز السفر",
+        "note": "تُدفع نقدًا بالدولار في شباك بنك رسمي قبل الجوازات (أو بالبطاقة عبر أكشاك مطار القاهرة مع رسوم خدمة)؛ الأهلية والرسوم حسب جواز السفر",
         "title": "تأشيرة عند الوصول"
       },
       "min": 30,
@@ -764,6 +918,512 @@
         "url": null
       }
     },
+    "process_sim_registration_and_phone_exemption": {
+      "kind": "process",
+      "topic": "money",
+      "rank": 22,
+      "en": {
+        "detail": "Buying an Egyptian SIM requires presenting your original passport for registration at an official carrier desk or store. Under NTRA's Telephony rules, foreign mobile devices using a local Egyptian SIM receive a temporary 90-day tourist exemption; international roaming and foreign travel eSIMs are unaffected.",
+        "title": "SIM passport registration & 90-day phone rule"
+      },
+      "ar": {
+        "detail": "يتطلب شراء شريحة هاتف مصرية تقديم جواز السفر الأصلي للتسجيل في فرع أو منفذ شركة الاتصالات الرسمي. وبموجب قواعد منظومة تليفوني من الجهاز القومي لتنظيم الاتصالات، تحصل هواتف الزوار الأجانب العاملة بشريحة مصرية على إعفاء مؤقت لمدة 90 يومًا، بينما لا تتأثر شرائح التجوال أو شرائح السفر الإلكترونية الأجنبية.",
+        "title": "تسجيل الشريحة وإعفاء الـ 90 يومًا للزوار"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_ntra_telephony_90day_2026",
+        "kind": "national_authority",
+        "url": "https://www.telephony.gov.eg/"
+      }
+    },
+    "process_south_sinai_free_stamp": {
+      "kind": "process",
+      "topic": "transport",
+      "rank": 29,
+      "en": {
+        "detail": "Eligible travelers arriving directly into South Sinai (Sharm El Sheikh Airport, Taba, or Nuweiba) can request the free 15-day 'Sinai Only' entry stamp covering Sharm El Sheikh, Dahab, Nuweiba, Taba, and St. Catherine. Traveling onward to Cairo, Luxor, Aswan, or Hurghada requires a standard Egypt tourist visa.",
+        "title": "South Sinai 15-day free entry stamp"
+      },
+      "ar": {
+        "detail": "يمكن للمسافرين المؤهلين القادمين مباشرة إلى جنوب سيناء (مطار شرم الشيخ أو طابا أو نويبع) طلب ختم «سيناء فقط» المجاني لمدة 15 يومًا، ويشمل شرم الشيخ ودهب ونويبع وطابا وسانت كاترين. أما السفر إلى القاهرة أو الأقصر أو أسوان أو الغردقة فيتطلب تأشيرة دخول مصرية قياسية.",
+        "title": "ختم الدخول المجاني لجنوب سيناء (15 يومًا)"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_experience_egypt_faq_2026_08",
+        "kind": "national_authority",
+        "url": "https://www.experienceegypt.eg/en/home/faq"
+      }
+    },
+    "warning_luxor_west_bank_transfers": {
+      "kind": "warning",
+      "topic": "attractions",
+      "rank": 55,
+      "en": {
+        "detail": "When arranging a boat or driver to Luxor's West Bank, confirm whether the quoted price is one-way or round-trip and how long the driver will wait at each temple or tomb. Archaeological entry tickets are bought separately at official card-only booths.",
+        "title": "Luxor West Bank transfers & wait times"
+      },
+      "ar": {
+        "detail": "عند التوجه إلى البر الغربي بالأقصر عبر قارب أو سائق خاص، أكد بوضوح إن كان السعر للذهاب فقط أم ذهاب وعودة، ومدة انتظار السائق عند كل معبد أو مقبرة، وتذكر أن تذاكر المواقع الأثرية تُشترى بشكل منفصل من الشبابيك الرسمية بالبطاقة البنكية.",
+        "title": "تنقلات البر الغربي في الأقصر"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "warning_aswan_boat_agreements": {
+      "kind": "warning",
+      "topic": "attractions",
+      "rank": 56,
+      "en": {
+        "detail": "Before boarding a felucca or motorboat in Aswan (along the Corniche or at the Philae marina), agree whether the total covers the whole boat or per person, along with exact stops and wait time, so the return trip brings no surprises.",
+        "title": "Agree Aswan boat terms before boarding"
+      },
+      "ar": {
+        "detail": "قبل ركوب فلوكة أو قارب آلي في أسوان (على الكورنيش أو مرسى فيلة)، اتفق على الإجمالي للقارب كله مقابل السعر للفرد، وحدد المحطات ومدة الانتظار حتى لا تظهر رسوم مفاجئة في العودة.",
+        "title": "اتفق على شروط القارب في أسوان قبل الإبحار"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "warning_red_sea_excursion_inclusions": {
+      "kind": "warning",
+      "topic": "attractions",
+      "rank": 57,
+      "en": {
+        "detail": "Before paying for Red Sea boat, diving, or snorkeling excursions, get written confirmation of whether national marine park/environmental fees, gear rental, lunch, and hotel transfers are included or billed separately on board.",
+        "title": "Confirm Red Sea excursion inclusions in writing"
+      },
+      "ar": {
+        "detail": "قبل دفع رسوم رحلات القوارب أو الغوص أو السنوركل في البحر الأحمر، احصل على تأكيد مكتوب يوضح إن كانت رسوم المحميات البحرية وإيجار المعدات والغداء وتوصيل الفندق مشمولة في السعر أم تُدفع بشكل منفصل على القارب.",
+        "title": "تأكد من بنود رحلات البحر الأحمر كتابةً"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_entry_visa_and_passport": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 10,
+      "en": {
+        "detail": "Your passport must be valid for at least 6 months from your arrival date. Eligible nationalities can apply online at visa2egypt.gov.eg at least 7 days before travel or buy a Visa on Arrival at airport bank kiosks before passport control.",
+        "title": "Entry visa & 6-month passport rule"
+      },
+      "ar": {
+        "detail": "يجب أن يكون جواز سفرك سارياً لمدة 6 أشهر على الأقل من تاريخ الوصول. يمكن للجنسيات المؤهلة التقديم عبر موقع visa2egypt.gov.eg قبل السفر بـ 7 أيام على الأقل أو شراء تأشيرة الوصول من شبابيك البنوك في المطار قبل الجوازات.",
+        "title": "تأشيرة الدخول وصلاحية الجواز 6 أشهر"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_moi_visa2egypt_2026",
+        "kind": "national_authority",
+        "url": "https://visa2egypt.gov.eg/"
+      }
+    },
+    "process_lost_or_stolen_passport": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 11,
+      "en": {
+        "detail": "File a police report immediately (Tourist Police 126 or local station) and get the stamped report number. Contact your embassy for an emergency travel document, then visit Egypt's Passport & Immigration Authority to transfer your entry stamp before flying.",
+        "title": "Lost or stolen passport steps"
+      },
+      "ar": {
+        "detail": "حرر محضراً فورياً في الشرطة (شرطة السياحة 126 أو أقرب قسم) واحصل على رقم المحضر المختوم. تواصل مع سفارتك لاستخراج وثيقة سفر طارئة، ثم توجّه إلى مصلحة الجوازات والهجرة لنقل ختم الدخول قبل السفر.",
+        "title": "إجراءات فقدان أو سرقة جواز السفر"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_fcdo_egypt_entry_health_2026",
+        "kind": "foreign_government",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+      }
+    },
+    "process_customs_drones_and_medications": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 12,
+      "en": {
+        "detail": "Drones are strictly banned without prior Ministry of Defense clearance and will be confiscated at customs. Keep prescription medicines in original labeled packs with a signed doctor's letter—certain painkillers and sedatives (such as tramadol) are tightly controlled.",
+        "title": "Customs, drones & prescription meds"
+      },
+      "ar": {
+        "detail": "يُحظر إدخال الطائرات المُسيّرة (الدرون) تماماً دون تصريح مسبق وتُصادر في الجمارك. احتفظ بالأدوية الموصوفة في عبواتها الأصلية مع تقرير طبي معتمد، إذ تخضع بعض المسكنات والمهدئات (مثل الترامادول) لرقابة مشددة.",
+        "title": "الجمارك والطائرات المُسيّرة والأدوية"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_fcdo_egypt_entry_health_2026",
+        "kind": "foreign_government",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+      }
+    },
+    "process_water_pharmacies_and_healthcare": {
+      "kind": "process",
+      "topic": "food",
+      "rank": 10,
+      "en": {
+        "detail": "Drink only sealed bottled water and check that caps are intact. Pharmacies are widely open late or 24/7 and handle minor ailments well; for serious care, use accredited private hospitals with travel insurance or call 123 for an ambulance.",
+        "title": "Water, pharmacies & medical care"
+      },
+      "ar": {
+        "detail": "اشرب المياه المعبأة المختومة فقط وتأكد من سلامة الغطاء. تنتشر الصيدليات حتى ساعة متأخرة أو على مدار 24 ساعة للحالات البسيطة، وللحالات الطارئة استخدم المستشفيات الخاصة المعتمدة مع التأمين أو اتصل بالإسعاف 123.",
+        "title": "المياه والصيدليات والرعاية الطبية"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_heat_sun_and_desert_safety": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 13,
+      "en": {
+        "detail": "Open-air monuments in Giza, Luxor, and Aswan have little shade. Visit early morning, carry extra water and electrolytes, wear a hat and high-SPF sunscreen, and never venture into desert areas without a licensed guide and charged phone.",
+        "title": "Heat, sun & desert safety"
+      },
+      "ar": {
+        "detail": "تفتقر المواقع الأثرية المكشوفة في الجيزة والأقصر وأسوان للظل. زرها صباحاً باكراً، واحمل ماءً كافياً وأملاحاً وقبعة وواقي شمس، ولا تدخل المناطق الصحراوية إلا مع مرشد مرخّص وهاتف مشحون.",
+        "title": "السلامة من الحرارة والشمس والصحراء"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_power_plugs_and_connectivity": {
+      "kind": "process",
+      "topic": "shopping",
+      "rank": 10,
+      "en": {
+        "detail": "Egypt uses Type C and Type F two-round-pin European plugs at 220V / 50Hz. Download WhatsApp (used by hotels, guides, and shops), offline Google Maps, and Uber, Careem, or inDrive for rides.",
+        "title": "Power plugs, voltage & useful apps"
+      },
+      "ar": {
+        "detail": "تستخدم مصر القوابس الأوروبية ثنائية السنون (النوع C وF) بجهد 220 فولت / 50 هرتز. حمّل واتساب (للتواصل مع الفنادق والمرشدين) وخرائط غوغل دون اتصال وتطبيقات Uber أو Careem أو inDrive.",
+        "title": "القوابس والجهد الكهربائي والتطبيقات المهمة"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_cash_cards_and_atms": {
+      "kind": "process",
+      "topic": "money",
+      "rank": 10,
+      "en": {
+        "detail": "Cards work in malls, hotels, and major monuments, but bazaars, tips, and local cafés require EGP cash in small notes. Use ATMs attached to major banks (NBE, CIB, Banque Misr), always choose EGP over home-currency conversion, and keep small bills handy.",
+        "title": "Cash, cards & ATM tips"
+      },
+      "ar": {
+        "detail": "تُقبل البطاقات في المولات والفنادق والمعالم الكبرى، لكن البازارات والبقشيش والمقاهي تحتاج فئات صغيرة من الجنيه. استخدم ماكينات البنوك الكبرى (الأهلي، CIB، بنك مصر) واختر المحاسبة بالجنيه المصري دائماً.",
+        "title": "النقد والبطاقات وماكينات الصراف الآلي"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_dress_code_and_mosque_etiquette": {
+      "kind": "process",
+      "topic": "attractions",
+      "rank": 14,
+      "en": {
+        "detail": "Resort wear is fine inside Red Sea resorts, but in Cairo, Luxor, and local neighborhoods dress modestly (covering shoulders and knees). At mosques, remove shoes at the entrance, keep voices low, and carry a light scarf to cover hair and shoulders.",
+        "title": "Dress code & mosque etiquette"
+      },
+      "ar": {
+        "detail": "ملابس المنتجعات مقبولة داخل منتجعات البحر الأحمر، أما في القاهرة والأقصر والأحياء الشعبية فيُفضّل ارتداء ملابس محتشمة تغطي الكتفين والركبتين. في المساجد تُخلع الأحذية عند المدخل مع الهدوء وغطاء خفيف للرأس والكتفين.",
+        "title": "قواعد اللباس وآداب زيارة المساجد"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_weekends_hours_and_ramadan": {
+      "kind": "process",
+      "topic": "shopping",
+      "rank": 11,
+      "en": {
+        "detail": "Egypt's official weekend is Friday and Saturday—banks and government offices close then, while shops stay open late and quiet down briefly around Friday noon prayers. During Ramadan, sights and malls adjust hours and traffic peaks just before sunset iftar.",
+        "title": "Weekends, opening hours & Ramadan"
+      },
+      "ar": {
+        "detail": "العطلة الرسمية في مصر يومي الجمعة والسبت؛ تغلق البنوك والمصالح الحكومية بينما تفتح المتاجر حتى ساعة متأخرة وتهدأ الحركة وقت صلاة ظهر الجمعة. في رمضان تتعدل المواعيد وتزدحم الطرق قبيل أذان المغرب.",
+        "title": "عطلة نهاية الأسبوع والمواعيد ورمضان"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_residency_and_visa_extensions": {
+      "kind": "process",
+      "topic": "money",
+      "rank": 11,
+      "en": {
+        "detail": "To stay beyond your initial entry visa, apply in person at the Passport & Immigration Authority (Abbasiya in Cairo or your governorate office) before expiry. Bring your passport, photos, and supporting proof (notarized lease, work permit, or family ties) and avoid overstaying.",
+        "title": "Visa extensions & residency permits"
+      },
+      "ar": {
+        "detail": "للبقاء بعد مدة التأشيرة الأولى، قدّم شخصياً في الإدارة العامة للجوازات والهجرة (العباسية بالقاهرة أو فرع محافظتك) قبل الانتهاء. أحضر جواز السفر والصور والمستندات المؤيدة (عقد إيجار موثق أو تصريح عمل) وتجنب التأخير.",
+        "title": "تمديد التأشيرة وتصاريح الإقامة"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_fcdo_egypt_entry_health_2026",
+        "kind": "foreign_government",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+      }
+    },
+    "process_renting_and_lease_registration": {
+      "kind": "process",
+      "topic": "money",
+      "rank": 12,
+      "en": {
+        "detail": "Always sign a written contract (Arabic or bilingual), verify the landlord's national ID and ownership deed, and photograph utility meter readings at move-in. If you need a residency permit, have the landlord register the lease at the real estate registry (Shahr Aqari).",
+        "title": "Renting & notarized lease (Shahr Aqari)"
+      },
+      "ar": {
+        "detail": "وقّع دائماً عقداً مكتوباً، وتأكد من بطاقة المالك وسند الملكية، وصوّر قراءات العدادات عند الاستلام. إذا كنت بحاجة لإقامة، فاطلب من المالك توثيق العقد في الشهر العقاري وإثبات التاريخ.",
+        "title": "استئجار شقة وتوثيق العقد (الشهر العقاري)"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_driving_idp_and_morour": {
+      "kind": "process",
+      "topic": "money",
+      "rank": 13,
+      "en": {
+        "detail": "Short-term visitors should carry a valid home license plus an International Driving Permit (IDP). Long-term residents must apply for an Egyptian driving license through their local Traffic Department (Morour), with appointments and fees supported via Digital Egypt.",
+        "title": "Driving: IDP & Egyptian license (Morour)"
+      },
+      "ar": {
+        "detail": "يُشترط للزائرين حمل رخصة القيادة الأصلية مع رخصة قيادة دولية سارية (IDP). أما المقيمون لفترات طويلة فيلزمهم استخراج رخصة قيادة مصرية من وحدة المرور التابعة لمحل السكن مع إتاحة الحجز والسداد عبر مصر الرقمية.",
+        "title": "القيادة: الرخصة الدولية وإدارة المرور"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_digital_egypt_2026",
+        "kind": "national_authority",
+        "url": "https://digital.gov.eg/"
+      }
+    },
+    "process_local_banking_and_instapay": {
+      "kind": "process",
+      "topic": "money",
+      "rank": 14,
+      "en": {
+        "detail": "Opening an Egyptian bank account typically requires your passport, valid residency visa, and proof of address or employment. Once you have a local bank card and an Egyptian mobile number linked to it, register on InstaPay for instant, free EGP transfers.",
+        "title": "Local bank accounts & InstaPay"
+      },
+      "ar": {
+        "detail": "يتطلب فتح حساب بنكي في مصر عادةً جواز السفر وإقامة سارية وإثبات عنوان أو عمل. بعد استلام بطاقة البنك المحلية وربط رقم هاتف مصري بها، يمكنك التسجيل في تطبيق InstaPay للتحويل الفوري بالجنيه.",
+        "title": "الحسابات البنكية المحلية وتطبيق إنستا باي"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "operator_published",
+      "estimate": false,
+      "source": {
+        "id": "src_instapay_egypt_2026",
+        "kind": "operator_site",
+        "url": "https://www.instapay.eg/"
+      }
+    },
+    "process_utilities_meters_and_home_internet": {
+      "kind": "process",
+      "topic": "shopping",
+      "rank": 12,
+      "en": {
+        "detail": "Many apartments use prepaid smart cards for electricity, gas, and water—top them up at Fawry kiosks or via NFC phone apps before inserting the card into the meter. For home DSL or fiber, visit a WE, Vodafone, Orange, or e& store with your passport and lease.",
+        "title": "Prepaid utility meters & home internet"
+      },
+      "ar": {
+        "detail": "تعتمد شقق كثيرة على كروت شحن مسبقة الدفع للكهرباء والغاز والمياه؛ اشحنها عبر منافذ فوري أو تطبيقات NFC ثم أدخل الكارت في العداد. للاشتراك في الإنترنت المنزلي، توجّه لفرع WE أو فودافون أو أورنج أو e& بجواز السفر وعقد الإيجار.",
+        "title": "عدادات المرافق مسبقة الدفع والإنترنت المنزلي"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "warning_drones_strictly_prohibited": {
+      "kind": "warning",
+      "topic": "attractions",
+      "rank": 15,
+      "en": {
+        "detail": "Bringing a camera drone or RC aircraft without written Egyptian government permission is illegal. Customs will confiscate it on arrival and penalties can be severe.",
+        "title": "Drones are banned without prior clearance"
+      },
+      "ar": {
+        "detail": "يُحظر إدخال أي طائرة مُسيّرة أو طائرة تحكم عن بُعد دون إذن كتابي مسبق من الجهات المختصة، وتُصادر فوراً في المطار مع تعرّض صاحبها للمساءلة القانونية.",
+        "title": "الطائرات المُسيّرة ممنوعة دون تصريح مسبق"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_fcdo_egypt_entry_health_2026",
+        "kind": "foreign_government",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+      }
+    },
+    "warning_tap_water_not_potable": {
+      "kind": "warning",
+      "topic": "food",
+      "rank": 11,
+      "en": {
+        "detail": "Tap water in Egypt is not recommended for drinking. Use sealed bottled water for drinking and brushing teeth, and avoid ice in informal street stalls.",
+        "title": "Do not drink tap water"
+      },
+      "ar": {
+        "detail": "لا يُنصح بشرب مياه الصنبور في مصر. استخدم المياه المعبأة المختومة للشرب وتنظيف الأسنان، وتجنب الثلج في الأكشاك غير الموثوقة.",
+        "title": "لا تشرب مياه الصنبور"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "warning_photography_restricted_sites": {
+      "kind": "warning",
+      "topic": "attractions",
+      "rank": 16,
+      "en": {
+        "detail": "Never photograph military sites, police checkpoints, bridges, or government buildings. Inside certain tombs and museums, flash or professional tripods are prohibited—always check signage.",
+        "title": "Restricted photography zones"
+      },
+      "ar": {
+        "detail": "يُمنع تماماً تصوير المنشآت العسكرية أو الأكمنة الأمنية أو الكباري أو المباني الحكومية. كما يُحظر الفلاش أو الحامل الثلاثي داخل بعض المقابر والمتاحف، لذا التزم باللافتات.",
+        "title": "مناطق يُحظر فيها التصوير"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "warning_prescription_meds_documentation": {
+      "kind": "warning",
+      "topic": "attractions",
+      "rank": 17,
+      "en": {
+        "detail": "Some common prescription painkillers, sedatives, and ADHD medications are strictly controlled in Egypt. Carry medicines in original packaging with a signed prescription and doctor's letter.",
+        "title": "Controlled medicines require a doctor's letter"
+      },
+      "ar": {
+        "detail": "تخضع بعض المسكنات والمهدئات وأدوية فرط الحركة لرقابة مشددة في مصر. احمل أدويتك في عبواتها الأصلية مع روشتة وتقرير طبي معتمد.",
+        "title": "الأدوية الخاضعة للرقابة تتطلب تقريراً طبياً"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_fcdo_egypt_entry_health_2026",
+        "kind": "foreign_government",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+      }
+    },
     "emergency_unified": {
       "kind": "contact",
       "topic": "emergency",
@@ -778,6 +1438,10 @@
         "subtitle": "رقم الطوارئ العام في مصر",
         "title": "الطوارئ العامة"
       },
+      "number": "112",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -802,6 +1466,10 @@
         "subtitle": "بلاغات الشرطة العاجلة",
         "title": "شرطة"
       },
+      "number": "122",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -826,6 +1494,10 @@
         "subtitle": "حالات الطوارئ الطبية",
         "title": "سيارة إسعاف"
       },
+      "number": "123",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -850,6 +1522,10 @@
         "subtitle": "حالات الطوارئ المتعلقة بالحرائق",
         "title": "إدارة الإطفاء"
       },
+      "number": "180",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -874,6 +1550,10 @@
         "subtitle": "فيما يتعلق بالحوادث المتعلقة بالسياح",
         "title": "شرطة السياحة"
       },
+      "number": "126",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-22",
       "siteUsable": true,
       "evidence": "official",
@@ -898,6 +1578,10 @@
         "subtitle": "تسربات الغاز وحالات الطوارئ",
         "title": "حالة طوارئ تتعلق بالغاز الطبيعي"
       },
+      "number": "129",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -922,6 +1606,10 @@
         "subtitle": "حوادث المرور",
         "title": "شرطة المرور"
       },
+      "number": "128",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -946,6 +1634,10 @@
         "subtitle": "انقطاع التيار الكهربائي ومشاكل الكهرباء",
         "title": "حالة طوارئ كهربائية"
       },
+      "number": "121",
+      "channel": "tel",
+      "role": "emergency",
+      "hours": null,
       "lastVerifiedAt": "2026-08-21",
       "siteUsable": true,
       "evidence": "official",
@@ -970,6 +1662,10 @@
         "subtitle": "لاستفسارات وشكاوى الزوار خلال ساعات الخدمة المنشورة",
         "title": "خط السياحة والآثار"
       },
+      "number": "19654",
+      "channel": "tel",
+      "role": "service",
+      "hours": "published_service_hours",
       "lastVerifiedAt": "2026-08-22",
       "siteUsable": true,
       "evidence": "official",
@@ -1111,14 +1807,14 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-22",
       "siteUsable": false,
       "evidence": "official",
       "estimate": false,
       "source": {
-        "id": "src_egyptindependent_brt_fares_2025_05",
+        "id": "src_egyptindependent_brt_fares_2026_09",
         "kind": "press",
-        "url": "https://www.egyptindependent.com/ticket-prices-for-the-bus-rapid-transit-system-in-egypt-starting-from-le5/"
+        "url": "https://egyptindependent.com/egypt-launches-public-operations-for-2nd-phase-of-brt-project/"
       }
     },
     "price_transit_monorail": {
@@ -1186,14 +1882,14 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": false,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_cairotourism_transport_2026",
+        "kind": "operator_site",
+        "url": "https://cairotourism.org/"
       }
     },
     "rule_fare_metro": {
@@ -1233,10 +1929,10 @@
       "topic": "transport",
       "rank": 100,
       "en": {
-        "detail": "1-4 stops: 5 EGP, 5-9 stops: 10 EGP, 10+ stops: 15 EGP"
+        "detail": "1-4 stops: 5 EGP, 5-10 stops: 10 EGP, 11-14 stops: 15 EGP, 15-18 stops: 20 EGP, 19-22 stops: 25 EGP, 23-26 stops: 30 EGP, 27+ stops: 35 EGP"
       },
       "ar": {
-        "detail": "1-4 محطات: 5 جنيه، 5-9 محطات: 10 جنيه، +10 محطات: 15 جنيه"
+        "detail": "1-4 محطات: 5 جنيه، 5-10 محطات: 10 جنيه، 11-14 محطة: 15 جنيه، 15-18 محطة: 20 جنيه، 19-22 محطة: 25 جنيه، 23-26 محطة: 30 جنيه، +27 محطة: 35 جنيه"
       },
       "lastVerifiedAt": null,
       "siteUsable": false,
@@ -1323,6 +2019,144 @@
         "id": "src_cairo_metro_tickets_2026_06",
         "kind": "national_authority",
         "url": "https://cairo.gov.eg/en/governorate-services/transportation-services/metro/metro-tickets/"
+      }
+    },
+    "warning_alexandria_tram_suspended": {
+      "kind": "warning",
+      "topic": "transport",
+      "rank": 95,
+      "en": {
+        "detail": "Alexandria's Raml Tram is temporarily suspended for corridor rehabilitation beginning in 2026. Substitute buses and microbuses serve the Raml Station–Victoria corridor during construction; allow extra travel time.",
+        "title": "Alexandria Raml Tram suspended for rehabilitation"
+      },
+      "ar": {
+        "detail": "ترام الرمل بالإسكندرية متوقف مؤقتًا لإعادة التأهيل الشاملة منذ عام 2026. تعمل حافلات وميكروباصات بديلة على طول المسار بين محطة الرمل وفيكتوريا؛ خطط لوقت إضافي وتحقق من البدائل الحالية.",
+        "title": "ترام الرمل بالإسكندرية متوقف للتطوير"
+      },
+      "lastVerifiedAt": "2026-11-22",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_sis_alexandria_tram_2026",
+        "kind": "national_authority",
+        "url": "https://www.sis.gov.eg/Story/206541/Alexandria-Raml-Tram-rehabilitation-project?lang=en-us"
+      }
+    },
+    "process_lrt_subscriptions": {
+      "kind": "process",
+      "topic": "transport",
+      "rank": 26,
+      "en": {
+        "detail": "Mobility Cairo offers a rechargeable LRT Wallet Card alongside monthly and seasonal subscriptions (including standard and discounted categories) at LRT station ticket offices. Check current pricing, eligibility, and required documents on the official subscriptions page before applying.",
+        "title": "LRT subscriptions and Wallet Card"
+      },
+      "ar": {
+        "detail": "تتيح موبيليتي كايرو للقطار الكهربائي الخفيف (LRT) بطاقة محفظة قابلة لإعادة الشحن واشتراكات شهرية وموسمية (تشمل فئات عادية ومخفضة للطلاب) من مكاتب التذاكر بالمحطات. تحقق من الأسعار وشروط الأهلية والمستندات المطلوبة على صفحة الاشتراكات الرسمية قبل التقديم.",
+        "title": "اشتراكات القطار الكهربائي الخفيف وبطاقة المحفظة"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "operator_published",
+      "estimate": false,
+      "source": {
+        "id": "src_mobility_cairo_lrt_subscriptions_2026",
+        "kind": "operator_site",
+        "url": "https://www.mobilitycairo.com/en/tickets/subscriptions"
+      }
+    },
+    "contact_mobility_cairo_support": {
+      "kind": "contact",
+      "topic": "transport",
+      "rank": 27,
+      "en": {
+        "scope": "Cairo Metro Line 3 & LRT",
+        "subtitle": "Hotline 19549 for Green Line 3 and LRT inquiries and lost items",
+        "title": "Mobility Cairo customer support (Line 3 & LRT)"
+      },
+      "ar": {
+        "scope": "الخط الثالث للمترو والقطار الكهربائي الخفيف",
+        "subtitle": "الخط الساخن 19549 للاستفسارات والمفقودات على الخط الأخضر الثالث وLRT",
+        "title": "خدمة عملاء موبيليتي كايرو (الخط الثالث وLRT)"
+      },
+      "number": "19549",
+      "channel": "tel",
+      "role": "service",
+      "hours": null,
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "operator_published",
+      "estimate": false,
+      "source": {
+        "id": "src_mobility_cairo_support_2026",
+        "kind": "operator_site",
+        "url": "https://www.mobilitycairo.com/en/contact-us"
+      }
+    },
+    "process_mobility_cairo_lost_property": {
+      "kind": "process",
+      "topic": "transport",
+      "rank": 28,
+      "en": {
+        "detail": "If you lose an item on Metro Green Line 3 or the LRT, notify the nearest station office right away with your train time and direction, and contact Mobility Cairo customer service on 19549. For Metro Lines 1 and 2, report directly at the station office.",
+        "title": "Report lost property on Metro & LRT"
+      },
+      "ar": {
+        "detail": "إذا فقدت غرضًا في الخط الأخضر الثالث للمترو أو القطار الكهربائي الخفيف (LRT)، فأبلغ أقرب مكتب محطة فورًا مع ذكر وقت الرحلة والاتجاه، وتواصل مع خدمة عملاء موبيليتي كايرو على 19549. أما لخطي المترو 1 و2 فأبلغ مكتب المحطة مباشرة.",
+        "title": "الإبلاغ عن المفقودات في المترو وLRT"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "operator_published",
+      "estimate": false,
+      "source": {
+        "id": "src_mobility_cairo_support_2026",
+        "kind": "operator_site",
+        "url": "https://www.mobilitycairo.com/en/contact-us"
+      }
+    },
+    "warning_metro_women_cars": {
+      "kind": "warning",
+      "topic": "transport",
+      "rank": 10,
+      "en": {
+        "detail": "Cairo Metro trains reserve dedicated carriages for women (marked with pink signs on the platform and doors). Men should board mixed carriages; solo female travelers often prefer the women-only cars during rush hour.",
+        "title": "Watch for women-only Metro cars"
+      },
+      "ar": {
+        "detail": "تخصص قطارات مترو القاهرة عربات للسيدات فقط (تُميز بلافتات وردية على الرصيف والأبواب). يُرجى من الرجال ركوب العربات المختلطة، وغالباً ما تفضل السيدات العربات المخصصة لهن وقت الذروة.",
+        "title": "انتبه لعربات السيدات في المترو"
+      },
+      "lastVerifiedAt": "2026-11-27",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "process_brt_online_tickets": {
+      "kind": "process",
+      "topic": "transport",
+      "rank": 22,
+      "en": {
+        "detail": "Cairo Ring Road BRT tickets can be booked online at brt-eg.com or through the official BRT Egypt app (Android), in addition to station ticket offices. Sign in, choose your stations and trip time, and pay with Visa/Mastercard, Orange Cash, e-wallets, or a reloadable BRT Wallet. After payment, open My Tickets to scan your QR code at the boarding gate.",
+        "title": "Book BRT tickets online or in the app"
+      },
+      "ar": {
+        "detail": "يمكن حجز تذاكر الأتوبيس الترددي السريع (BRT) على الطريق الدائري أونلاين عبر موقع brt-eg.com أو تطبيق BRT مصر الرسمي (أندرويد)، بالإضافة إلى شبابيك المحطات. سجّل الدخول واختر محطتي القيام والوصول وموعد الرحلة، وادفع ببطاقات Visa/Mastercard أو أورنج كاش أو المحافظ الإلكترونية أو محفظة BRT. بعد الدفع افتح «رحلاتي» لعرض رمز QR ومسحه عند بوابات الصعود.",
+        "title": "حجز تذاكر الأتوبيس الترددي أونلاين أو عبر التطبيق"
+      },
+      "lastVerifiedAt": "2026-12-04",
+      "siteUsable": true,
+      "evidence": "operator_published",
+      "estimate": false,
+      "source": {
+        "id": "src_brt_official_booking_2026",
+        "kind": "operator_site",
+        "url": "https://brt-eg.com/"
       }
     },
     "scam_currency_mixup": {
@@ -1428,14 +2262,64 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_numbeo_cairo_prices_2026",
+        "kind": "operator_site",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cairo"
+      }
+    },
+    "contact_consumer_protection": {
+      "kind": "contact",
+      "topic": "shopping",
+      "rank": 15,
+      "en": {
+        "scope": "Nationwide",
+        "subtitle": "National hotline for retail, billing, and service disputes",
+        "title": "Consumer Protection Agency (19588)"
+      },
+      "ar": {
+        "scope": "على مستوى الجمهورية",
+        "subtitle": "الخط الساخن الوطني لشكاوى الشراء والفواتير والخدمات",
+        "title": "جهاز حماية المستهلك (19588)"
+      },
+      "number": "19588",
+      "channel": "tel",
+      "role": "service",
+      "hours": null,
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_cpa_hotline_19588_2026",
+        "kind": "national_authority",
+        "url": "https://www.cpa.gov.eg/"
+      }
+    },
+    "process_consumer_complaint_receipt": {
+      "kind": "process",
+      "topic": "shopping",
+      "rank": 10,
+      "en": {
+        "detail": "Ask for and keep an itemized receipt or invoice for retail, hotel, and service purchases. If you are overcharged or misled, you can file a formal complaint with Egypt's Consumer Protection Agency on 19588 or via its official portal.",
+        "title": "Keep receipts for Consumer Protection (19588)"
+      },
+      "ar": {
+        "detail": "اطلب فاتورة أو إيصالًا مفصلًا عند الشراء في المتاجر أو الفنادق أو الخدمات واحتفظ به. في حال فرض رسوم زائدة أو مخالفة السعر المعلن، يمكنك تقديم شكوى رسمية لدى جهاز حماية المستهلك على 19588 أو عبر البوابة الإلكترونية.",
+        "title": "احتفظ بالفاتورة وقدّم شكوى حماية المستهلك"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "official",
+      "estimate": false,
+      "source": {
+        "id": "src_cpa_hotline_19588_2026",
+        "kind": "national_authority",
+        "url": "https://www.cpa.gov.eg/"
       }
     },
     "scam_airport_taxi": {
@@ -1538,19 +2422,19 @@
         "note": "تطبيقات التوصيل أو الموقف الرسمي؛ اتفق على السعر قبل الركوب",
         "title": "تاكسي المطار (إلى وسط المدينة)"
       },
-      "min": 250,
+      "min": 200,
       "max": 500,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_city_taxi_metered": {
@@ -1565,19 +2449,19 @@
         "note": "أصرّ على استخدام العداد",
         "title": "سيارة أجرة (مزودة بعداد)"
       },
-      "min": 45,
-      "max": 110,
+      "min": 50,
+      "max": 150,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_numbeo_cairo_prices_2026",
+        "kind": "operator_site",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cairo"
       }
     },
     "price_microbus": {
@@ -1597,14 +2481,14 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_cairotourism_transport_2026",
+        "kind": "operator_site",
+        "url": "https://cairotourism.org/"
       }
     },
     "warning_airport_taxi_meter": {
@@ -1643,6 +2527,10 @@
         "subtitle": "شكاوى مخالفة تعريفة النقل المعلنة؛ ليست خدمة طوارئ",
         "title": "شكاوى تعريفة نقل القاهرة"
       },
+      "number": "15496",
+      "channel": "tel",
+      "role": "service",
+      "hours": null,
       "lastVerifiedAt": "2026-08-23",
       "siteUsable": true,
       "evidence": "official",
@@ -1673,6 +2561,72 @@
         "id": "src_cairo_transport_tariff_complaints_2026_03",
         "kind": "national_authority",
         "url": "https://www.cairo.gov.eg/ar/governor-tours/2026/mar/d8ae84e4a0e149eaaba0864f38c8ad2a"
+      }
+    },
+    "process_cairo_airport_apm": {
+      "kind": "process",
+      "topic": "transport",
+      "rank": 22,
+      "en": {
+        "detail": "Cairo International Airport operates a free Automated People Mover (APM) connecting Terminal 1, Air Mall, Car Park, Terminal 2, and Terminal 3 on both airside and landside. Follow terminal signage for the free shuttle rather than taking a paid ride between terminals.",
+        "title": "Free inter-terminal shuttle at Cairo Airport (APM)"
+      },
+      "ar": {
+        "detail": "يشغّل مطار القاهرة الدولي قطارًا آليًا مجانيًا (APM) يربط مبنى الركاب 1 ومول المطار وساحة الانتظار ومبنى الركاب 2 ومبنى الركاب 3 داخل وخارج المنطقة الجمركية. اتبع لافتات القطار الداخلي المجاني بدلًا من ركوب تاكسي أو سيارة مدفوعة للتنقل بين المباني.",
+        "title": "تنقل مجانًا بين مباني مطار القاهرة (APM)"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "operator_published",
+      "estimate": false,
+      "source": {
+        "id": "src_cairo_airport_apm_2026",
+        "kind": "operator_site",
+        "url": "https://www.cairo-airport.com/en-us/Services/Passenger-Guide/Automated-People-Mover"
+      }
+    },
+    "warning_sphinx_airport_transfer": {
+      "kind": "warning",
+      "topic": "transport",
+      "rank": 96,
+      "en": {
+        "detail": "Sphinx International Airport lies west of Giza and has no Metro or LRT connection. Pre-arrange a hotel transfer or book a ride-hailing pickup, verify the driver and license plate, and allow extra road time for Giza or central Cairo traffic.",
+        "title": "Sphinx Airport transfer planning"
+      },
+      "ar": {
+        "detail": "يقع مطار سفنكس الدولي غرب الجيزة ولا يرتبط حاليًا بشبكة المترو أو القطار الكهربائي الخفيف. رتّب توصيل الفندق مسبقًا أو اطلب سيارة عبر تطبيقات النقل مع التحقق من السائق ورقم اللوحة، واحسب وقتًا إضافيًا للازدحام نحو الجيزة ووسط القاهرة.",
+        "title": "التنقل من مطار سفنكس الدولي"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
+      }
+    },
+    "warning_intercity_bus_hubs": {
+      "kind": "warning",
+      "topic": "transport",
+      "rank": 97,
+      "en": {
+        "detail": "Intercity coach operators depart from several distinct Cairo hubs such as Tahrir, Ramses, Almaza, and suburban offices. Verify the exact departure branch printed on your ticket before setting out, and arrive early to check and tag luggage.",
+        "title": "Verify your intercity coach hub"
+      },
+      "ar": {
+        "detail": "تنطلق حافلات السفر بين المحافظات من عدة محطات مختلفة داخل القاهرة مثل التحرير ورمسيس وألماظة وفروع الضواحي. تأكد من عنوان نقطة المغادرة المحدد على تذكرتك قبل التحرك، واحضر مبكرًا لتسجيل الأمتعة واستلام بطاقتها.",
+        "title": "تحقق من محطة مغادرة حافلة السفر"
+      },
+      "lastVerifiedAt": "2026-11-25",
+      "siteUsable": true,
+      "evidence": "editorial_guidance",
+      "estimate": false,
+      "source": {
+        "id": "src_inegypt_safety_guidance",
+        "kind": "editorial",
+        "url": null
       }
     },
     "scam_station_tout": {
@@ -1736,14 +2690,14 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-08-21",
+      "lastVerifiedAt": "2026-11-26",
       "siteUsable": true,
-      "evidence": "uncorroborated_estimate",
-      "estimate": true,
+      "evidence": "corroborated_market_range",
+      "estimate": false,
       "source": {
-        "id": "src_inegypt_estimate",
-        "kind": "editorial",
-        "url": null
+        "id": "src_lonelyplanet_egypt_costs_2026",
+        "kind": "operator_site",
+        "url": "https://www.lonelyplanet.com/egypt"
       }
     },
     "price_transit_train": {
@@ -1788,11 +2742,11 @@
       "topic": "transport",
       "rank": 5,
       "en": {
-        "detail": "Egyptian National Railways lists station ticket windows, its booking website, and the Egyptian National Railways app as official channels. Check any eligibility restriction shown by the channel itself before paying.",
+        "detail": "Egyptian National Railways lists station ticket windows, its booking website, and the Egyptian National Railways app as official channels (sleeper trains book via Abela Trains). The ENR online portal and app generally issue Egyptian-national fares, while foreign visitors purchase intercity tickets with a passport at the station window; check eligibility rules before paying.",
         "title": "Book an ENR train through an official channel"
       },
       "ar": {
-        "detail": "تعلن هيئة سكك حديد مصر أن القنوات الرسمية تشمل شبابيك المحطات وموقع الحجز وتطبيق Egyptian National Railways. تحقق من قيود الأهلية الظاهرة في القناة نفسها قبل الدفع.",
+        "detail": "تعلن هيئة سكك حديد مصر أن القنوات الرسمية تشمل شبابيك المحطات وموقع الحجز وتطبيق Egyptian National Railways (وتُحجز قطارات النوم عبر Abela Trains). يبيع الموقع والتطبيق عادةً تذاكر فئة المصريين، بينما يشتري الزوار الأجانب تذاكر القطارات بين المدن من شباك المحطة بجواز السفر؛ تحقق من شروط الأهلية قبل الدفع.",
         "title": "احجز قطار ENR عبر قناة رسمية"
       },
       "lastVerifiedAt": "2026-08-22",

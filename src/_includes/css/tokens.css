@@ -9,13 +9,21 @@
   --ink-2: #555D69;
   --hairline: rgba(17, 19, 24, .10);
   --action: #F25C00;
-  --action-deep: #CC4600;
-  --focus-ring: #CC4600; /* #F25C00 is 2.98:1 on paper: below 3:1 for a focus indicator */
-  --link: #B34100;
-  --plan: #4E7A28;
-  --route: #B81D24;
-  --price: #B34100;
-  --safe: #0A5FC2;
+  --action-deep: #DF4900;
+  --focus-ring: #B84400; /* #F25C00 is 2.98:1 on paper: below 3:1 for a focus indicator */
+  --link: #B84400;
+  /* App areas (2026-12-04): the same colour for each part of the app as on the phone, so a reader who has seen the
+     site knows the app's screens. Text-safe on white (≥ 4.5:1) and used as icon-tile fills with a white glyph.
+     plan  = the action orange (Home's planning button is the #DF4900 → #F25C00 action gradient; text uses AA #B84400)
+     route = RouteAccent navy (Home's Find a route tile, Search's route rows); never a transit line colour
+     price = What things cost (green banknote tile), tips = Situations & tips (indigo), safe = Emergency (red)
+     The greens, indigo and red are Apple's system colours in their Increase Contrast variants, as the app shows them. */
+  --plan: #B84400;
+  --route: #28425D;
+  --price: #1E7A34;
+  --tips: #5856D6;
+  --safe: #D70015;
+  --success: #1E7A34;       /* "Free" chips and ticks (the app's Color.App.success) */
   --nile: #0E6B66;
   --dusk: #2E2A5E;
   /* dark surfaces: the night behind the hero photo, the closing band and footer (the app's dark-mode colours) */
@@ -24,7 +32,7 @@
   --deep-ink: #E5E7EB;      /* text on dark: the app's dark-mode TextPrimary */
   --deep-muted: #828385;    /* secondary text on dark: the app's dark-mode TextSecondary */
   --deep-link: #A6A7AB;     /* footer links at rest; white on hover and for the page you are on */
-  --deep-accent: #FF9F5A;   /* orange that reads on dark */
+  --deep-accent: #FF7A29;   /* orange that reads on dark (matches Dark ActionAccent) */
   /* card fills on white */
   --soft: #F5F5F7;
   --warm: #FFF4EC;
@@ -34,6 +42,7 @@
   --mode-monorail: #8BC34A;
   --mode-lrt: #C62828;
   --mode-brt: #0066CC;
+  --mode-tram: #0066CC;      /* Alexandria tram: the app's TRAM default, same blue as BRT */
   --mode-train: #C62128;
   --mode-coach: #F57C00;
   --mode-bus: #9E9E9E;
