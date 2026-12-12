@@ -7,17 +7,7 @@
 .sign__first { font-size: 17px; line-height: 1.1; } /* Arabic leads at full size (G8) */
 .sign__second { font-size: var(--fs-sign); color: var(--ink-2); }
 .sign__second:lang(en) { text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
-.line-plan { --line: var(--plan); } .line-route { --line: var(--route); } .line-price { --line: var(--price); }
-.line-safe { --line: var(--safe); } .line-tips { --line: var(--tips); } .line-nile { --line: var(--nile); } .line-dusk { --line: var(--dusk); }
-
-/* ---------- Line (the motif): 4 px, 24 px outside the content edge, ≥ 1024 only ---------- */
-.has-line { position: relative; }
-.has-line::before {
-  content: ""; position: absolute; inset-block: 0; inset-inline-start: -24px; inline-size: 4px; border-radius: 2px;
-  background: var(--line, var(--action)); display: none;
-}
-@media (min-width: 1024px) { .has-line::before { display: block; } }
-@keyframes line-draw { from { transform: scaleY(0); } to { transform: none; } }
+.line-route { --line: var(--route); }
 
 /* ---------- Device frame ---------- */
 .device { --w: 300px; inline-size: var(--w); max-inline-size: 100%; margin-inline: auto; position: relative; }
@@ -26,25 +16,8 @@
 .device--framed img { filter: drop-shadow(0 24px 40px rgba(17, 19, 24, .18)); }
 @media (max-width: 639px) { .device { --w: min(78vw, 300px); } }
 
-/* ---------- Photo frame (diagonal cut on the top trailing corner), ribbon, band ---------- */
-.photo { border-radius: var(--r-card); overflow: hidden; background: var(--sand);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
-:dir(rtl) .photo { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
-.photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-.ribbon { position: relative; }
-.ribbon__track { display: grid; grid-auto-flow: column; grid-auto-columns: min(72%, 280px); gap: var(--s5); overflow-x: auto;
-  scroll-snap-type: inline mandatory; padding-block-end: var(--s4); scrollbar-width: none; }
-.ribbon__track::-webkit-scrollbar { display: none; }
-.ribbon__card { scroll-snap-align: start; display: grid; gap: var(--s3); }
-.ribbon__card .photo { aspect-ratio: 3 / 4; }
-.ribbon__nav { display: flex; gap: var(--s2); justify-content: flex-end; margin-block-start: var(--s3); }
-.ribbon__nav button { inline-size: 44px; block-size: 44px; border-radius: 50%; border: 0; background: var(--surface);
-  color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline); display: grid; place-items: center; cursor: pointer; }
-:dir(rtl) .ribbon__nav .icon, :dir(rtl) .flip-rtl { transform: scaleX(-1); }
-.photo picture { display: block; inline-size: 100%; block-size: 100%; }
-
 /* ---------- Price ticket ---------- */
-.ticket { --notch: 14px; position: relative; background: var(--surface); border-radius: 16px; box-shadow: var(--e1), 0 0 0 1px var(--hairline);
+.ticket { --notch: 14px; position: relative; background: var(--surface); border-radius: var(--r-inner); box-shadow: var(--e1), 0 0 0 1px var(--hairline);
   padding: var(--s5); display: grid; gap: var(--s2); min-inline-size: 220px;
   -webkit-mask: radial-gradient(circle var(--notch) at 0 62%, #0000 98%, #000) , radial-gradient(circle var(--notch) at 100% 62%, #0000 98%, #000);
   -webkit-mask-composite: source-in; mask-composite: intersect;
@@ -55,30 +28,46 @@
 .ticket__tear { border-block-start: 2px dashed var(--hairline); margin-block: var(--s2); }
 .ticket__meta { font-size: 13px; color: var(--ink-2); display: grid; gap: 2px; }
 
-/* ---------- FAQ ---------- */
-.faq { display: grid; gap: var(--s3); }
-.faq details { background: var(--surface); border-radius: 16px; box-shadow: 0 0 0 1px var(--hairline); }
+/* ---------- FAQ: the same soft rows on Home, Support and (dark) Pricing ---------- */
+.faq { display: grid; gap: var(--s3) var(--s5); }
+.faq details { border-radius: var(--r-inner); background: var(--soft); box-shadow: inset 0 0 0 1px var(--hairline); }
 .faq summary { list-style: none; cursor: pointer; padding: var(--s4) var(--s5); display: flex; justify-content: space-between; gap: var(--s4); align-items: center; min-block-size: 44px; }
 .faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { border-radius: var(--r-inner); }
 .faq summary h3 { font-size: 18px; }
 .faq summary .icon { transition: transform var(--t-hover) var(--ease); }
 .faq details[open] summary .icon { transform: rotate(180deg); }
-.faq details > p { padding: 0 var(--s5) var(--s5); }
+.faq details > p { padding: 0 var(--s5) var(--s5); color: var(--ink-2); }
+@media (min-width: 1024px) { .faq--cols { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* ---------- Text link with an arrow. On a dark surface the surface sets the colour. ---------- */
+.arrow-link { display: inline-flex; align-items: center; gap: var(--s2); inline-size: fit-content; min-block-size: 44px;
+  color: var(--link); font: 600 15px/1.4 var(--font-head); text-decoration: none; }
+.arrow-link:hover, .arrow-link:focus-visible { text-decoration: underline; }
+:dir(rtl) .arrow-link > span[aria-hidden] { transform: scaleX(-1); }
+:dir(rtl) .flip-rtl { display: inline-block; transform: scaleX(-1); }
+
+/* ---------- Guide card: photo, question, one line (Home, Guides hub, Android) ---------- */
+.guide-card { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-card); overflow: hidden; background: var(--surface); color: var(--ink); text-decoration: none;
+  box-shadow: var(--e1), 0 0 0 1px var(--hairline); transition: transform var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease); }
+.guide-card:hover, .guide-card:focus-visible { transform: translateY(-2px); box-shadow: var(--e2), 0 0 0 2px var(--action); border-radius: var(--r-card); }
+.guide-card__media { aspect-ratio: 16 / 10; background: var(--soft); overflow: hidden; }
+.guide-card__media picture, .guide-card__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.guide-card__body { display: grid; align-content: start; gap: 6px; padding: 18px 20px 22px; }
+.guide-card__body :is(h2, h3) { font-size: 18px; line-height: 1.3; }
+.guide-card__body p { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.guide-card__lang { inline-size: fit-content; margin-block-end: 2px; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--ink-2); font: 600 12px/1.3 var(--font-head); }
 
 /* ---------- Answer box, app box, inline call, QR, share row, related guides ---------- */
 .answer { background: var(--surface); border-radius: var(--r-card); padding: var(--s5) var(--s6); box-shadow: 0 0 0 1px var(--hairline); display: grid; gap: var(--s3); border-inline-start: 4px solid var(--action); }
 .answer__checked { font-size: 13px; color: var(--ink-2); display: flex; gap: var(--s2); align-items: center; }
-.appbox { background: var(--sand); border-radius: var(--r-card); padding: var(--s6); display: grid; gap: var(--s5); align-items: center; }
-.appbox ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: var(--s2); }
+.appbox { background: var(--soft); border-radius: var(--r-card); padding: var(--s6); display: grid; gap: var(--s5); align-items: center; }
+.appbox ul { margin-block-end: 0; padding-inline-start: 1.1em; display: grid; gap: var(--s2); color: var(--ink-2); }
 .appbox--compact { padding: var(--s5); }
 @media (min-width: 1024px) { .appbox { grid-template-columns: 1fr auto; } }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); }
-.cta__note { font-size: var(--fs-small); color: var(--ink-2); }
-.inline-call { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; justify-content: center; padding-block: var(--s6); border-block: 1px solid var(--hairline); }
-.inline-call p { font: 600 18px/1.3 var(--font-head); }
 .badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .badge img { block-size: var(--badge-h, 48px); inline-size: auto; }
-.badge--small { --badge-h: 40px; }
 .qr { display: none; align-items: center; gap: var(--s3); }
 .qr__code { inline-size: 96px; block-size: 96px; padding: 8px; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--hairline); }
 @media (min-width: 1024px) { .qr { display: inline-flex; } }
@@ -89,68 +78,33 @@
 .related a:hover { box-shadow: 0 0 0 2px var(--action); }
 .related__title { font: 600 18px/1.3 var(--font-head); }
 .related__meta { font-size: 13px; color: var(--ink-2); }
-@media (max-width: 639px) { /* §4 section 1: phone + 2 cards on mobile */
-}
-
-/* ---------- Line art + the sleeper-train strip (section 4, touch 2) ---------- */
-.art { color: var(--line, var(--ink)); inline-size: var(--art, 120px); block-size: var(--art, 120px); }
-.art svg { inline-size: 100%; block-size: 100%; }
-.strip-line { --line: var(--plan); margin-block-start: var(--s8); }
-.strip-line__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; align-items: end; }
-.strip-line__track::before { content: ""; position: absolute; inset-inline: 4%; inset-block-end: 47px; block-size: 4px; border-radius: 2px; background: var(--line);
-  transform-origin: left; }
-:dir(rtl) .strip-line__track::before { transform-origin: right; }
-.js-reveal .strip-line:not(.is-in) .strip-line__track::before { transform: scaleX(0); }
-.strip-line__track::before { transition: transform var(--t-line) var(--ease); }
-.strip-line__stop { display: grid; justify-items: center; gap: var(--s3); position: relative; }
-.strip-line__stop .art { --art: clamp(64px, 9vw, 112px); color: var(--line); }
-.strip-line__stop .sign { flex-direction: column; gap: var(--s2); text-align: center; }
-.strip-line__stop .sign__dot { inline-size: 16px; block-size: 16px; }
-.strip-line__caption { margin-block-start: var(--s5); color: var(--ink-2); font-size: var(--fs-small); text-align: center; max-inline-size: none; }
-
-/* ---------- Mode chips ---------- */
-.modes { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0; margin: 0; list-style: none; }
-.modes li { display: inline-flex; align-items: center; gap: var(--s2); padding: 6px 12px; border-radius: 999px; background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--hairline); font-weight: 600; font-size: 15px; }
-.modes .dot { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--c); }
-
-/* FAQ in two columns on desktop */
-@media (min-width: 1024px) { .faq--cols { grid-template-columns: 1fr 1fr; align-items: start; } }
 
 /* ---------- Guides (Plan 46 §4.1, §4.4) ---------- */
 .guide__body { max-inline-size: 820px; display: grid; gap: var(--s6); }
-.guide__body h2 { font-size: clamp(24px, 1.6vw + 16px, 32px); margin-block-start: var(--s5); }
+.guide__body h2 { font-size: var(--fs-h2-narrow); margin-block-start: var(--s5); }
 .guide__body p, .guide__body li { max-inline-size: 70ch; }
 .guide__body ol, .guide__body ul { padding-inline-start: 1.3em; display: grid; gap: var(--s3); margin: 0; }
 .facts-table { inline-size: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 0 0 1px var(--hairline); font-size: 15px; }
 .facts-table caption { text-align: start; color: var(--ink-2); font-size: var(--fs-small); padding-block-end: var(--s3); }
 .facts-table th, .facts-table td { padding: 12px var(--s4); text-align: start; border-block-end: 1px solid var(--hairline); vertical-align: top; }
-.facts-table thead th { background: var(--sand); font-family: var(--font-head); font-size: 15px; }
+.facts-table thead th { background: var(--soft); font-family: var(--font-head); font-size: 15px; }
 .facts-table tr:last-child > * { border-block-end: 0; }
 .facts-table .num-cell { white-space: nowrap; font-family: var(--font-head); font-weight: 600; font-variant-numeric: tabular-nums; }
 .facts-table .meta { color: var(--ink-2); font-size: 13px; }
-.table-wrap { overflow-x: auto; }
-.watch { display: grid; gap: var(--s3); list-style: none; padding: 0; }
-.watch li { background: var(--surface); border-radius: 16px; padding: var(--s4) var(--s5); box-shadow: 0 0 0 1px var(--hairline); border-inline-start: 4px solid var(--tips); } /* the app's Situations & tips colour */
+.table-wrap { overflow-x: auto; margin-inline: -1px; padding: 1px; } /* 1 px: the table's own hairline is a shadow and must not be clipped */
+/* On a phone a wide table keeps readable columns and swipes sideways; item and price stay in the first view. */
+@media (max-width: 639px) {
+  .facts-table th, .facts-table td { padding-inline: var(--s3); }
+  .facts-table:has(thead th:nth-child(4)) { min-inline-size: 590px; }
+  .facts-table:has(thead th:nth-child(4)) tbody th { inline-size: 190px; }
+}
+.guide__body .watch { display: grid; gap: var(--s3); list-style: none; padding: 0; }
+.guide__body .watch li { max-inline-size: none; background: var(--surface); border-radius: var(--r-inner); padding: var(--s4) var(--s5); box-shadow: 0 0 0 1px var(--hairline); border-inline-start: 4px solid var(--tips); } /* the app's Situations & tips colour */
 .watch b { display: block; font-family: var(--font-head); margin-block-end: 2px; }
 .sources { font-size: 14px; color: var(--ink-2); }
 .line-chip { display: inline-block; padding: 1px 8px; border-radius: 6px; color: #fff; font: 600 13px/1.5 var(--font-head); background: var(--c); }
 .facts-table caption { padding-inline: 6px; } /* the rounded table clips overflow; keep the first glyph visible */
 .facts-table th .meta { font-weight: 400; }
-.feature-row { display: grid; gap: var(--s6); align-items: center; padding-block: var(--s6); border-block-start: 1px solid var(--hairline); }
-.feature-row h3 { font-size: clamp(24px, 1.2vw + 18px, 30px); }
-/* Features page: each group heading carries its app area's tile; an Essentials item carries its own door tile */
-.feature-group__title { display: flex; align-items: center; gap: 14px; }
-.feature-row__name { display: flex; align-items: center; gap: 12px; }
-.modes li .tiles { gap: 3px; }
-@media (min-width: 1024px) { .feature-row { grid-template-columns: 7fr 4fr; } .feature-row:nth-child(odd of .feature-row) .feature-row__media { order: -1; } }
-.feature-row__media:empty { display: none; }
-.feature-row:not(:has(.device, .missing)) { grid-template-columns: 1fr; }
-.copyblock { background: var(--surface); border-radius: var(--r-card); padding: var(--s5); box-shadow: 0 0 0 1px var(--hairline); }
-.logo-row { display: flex; flex-wrap: wrap; gap: var(--s4); }
-.logo-row a { display: grid; justify-items: center; gap: var(--s2); padding: var(--s4); border-radius: var(--r-card); background: var(--surface); box-shadow: 0 0 0 1px var(--hairline); color: var(--ink); text-decoration: none; font-size: 14px; }
-.logo-row a.on-dark { background: #0B0E13; color: #F2F4F7; }
-.logo-row img { inline-size: 72px; block-size: 72px; }
 /* A price in running text stays on one line, so "10–20 EGP" never splits with the unit on the next line (matters most in Arabic). */
 .answer bdi, .guide__body p bdi { white-space: nowrap; }
 
@@ -165,8 +119,6 @@
    .tile          IconTile: a glyph on a 15 % wash of the area colour; .tile--filled = white glyph on the colour
                   (the plan tile is the action gradient, as Home's planning button). 32 px like a row, 44 px like Home's
                   route tile (.tile--lg)
-   .eyebrow       a section's area: tile + the app's name for that area, above the heading
-   .grouped       a grouped card of rows (IconTileRow): tile, title, one line, chevron; hairline inset past the tile
    .mode-badges   the transit modes in their line colours (LineBadge); light fills take dark text, as in the app
    .btn--plan     the app's primary planning button (action gradient) */
 .area-plan     { --tint: var(--plan);  --tile-bg: linear-gradient(to top left, var(--action-deep), var(--action)); }
@@ -174,34 +126,14 @@
 .area-price    { --tint: var(--price); --tile-bg: var(--price); }
 .area-tips     { --tint: var(--tips);  --tile-bg: var(--tips); }
 .area-safe     { --tint: var(--safe);  --tile-bg: var(--safe); }
-.area-discover, .area-iphone, .area-essentials, .area-privacy { --tint: var(--ink); --tile-bg: var(--ink); }
+.area-discover, .area-iphone { --tint: var(--ink); --tile-bg: var(--ink); }
 
 .tile { --size: 32px; display: inline-grid; place-items: center; flex: none; inline-size: var(--size); block-size: var(--size);
   border-radius: calc(var(--size) / 4); color: var(--tint, var(--ink)); background: color-mix(in srgb, var(--tint, var(--ink)) 15%, transparent); }
 .tile .icon { inline-size: 56%; block-size: 56%; }
 .tile--filled { color: #fff; background: var(--tile-bg, var(--tint, var(--ink))); }
-.tile--sm { --size: 24px; border-radius: 6px; }
 .tile--lg { --size: 44px; border-radius: 12px; }
-.tiles { display: inline-flex; gap: 6px; }
 
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--tint, var(--ink));
-  font: 600 15px/1.25 var(--font-head); letter-spacing: 0; }
-.eyebrow--on-dark { color: var(--deep-ink); }
-.eyebrow--on-dark .tile--filled { box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
-
-.grouped { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-card);
-  box-shadow: var(--e1), 0 0 0 1px var(--hairline); overflow: hidden; text-align: start; }
-.grouped > li { position: relative; }
-.grouped > li + li::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 62px 0; border-block-start: 1px solid var(--hairline); }
-.grouped__row { display: flex; align-items: center; gap: 14px; min-block-size: 64px; padding: 12px 16px; color: var(--ink); text-decoration: none; }
-a.grouped__row:hover { background: var(--soft); }
-a.grouped__row:focus-visible { outline: none; box-shadow: inset var(--focus); }
-.grouped__text { flex: 1; display: grid; gap: 2px; min-inline-size: 0; }
-.grouped__title { font: 600 16px/1.3 var(--font-head); }
-.grouped__sub { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
-.grouped__chev { flex: none; inline-size: 14px; block-size: 14px; color: color-mix(in srgb, var(--ink-2) 70%, transparent); }
-.grouped__chev .icon { inline-size: 100%; block-size: 100%; }
-:dir(rtl) .grouped__chev { transform: scaleX(-1); }
 
 .mode-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .mode-badge { display: inline-flex; align-items: center; min-block-size: 28px; padding: 2px 10px; border-radius: 6px;
@@ -210,4 +142,3 @@ a.grouped__row:focus-visible { outline: none; box-shadow: inset var(--focus); }
 
 .btn--plan { background: linear-gradient(to top left, var(--action-deep), var(--action)); color: #fff; }
 .btn--plan:hover { background: linear-gradient(to top left, var(--action-deep), var(--action)); filter: brightness(.94); }
-.modes li:has(.tile) { padding-inline-start: 6px; }

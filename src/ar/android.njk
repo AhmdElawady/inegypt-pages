@@ -1,11 +1,12 @@
 ---
 layout: layouts/base.njk
+shareImage: /assets/share/home-ar.png
 permalink: /ar/android/index.html
 lang: ar
 navCt: web_ar_android
 altUrls: { en: "/android/", ar: "/ar/android/" }
 eleventyComputed:
-  title: "{{ android.ar.title }}"
-  description: "{{ android.ar.description }}"
+  title: "{{ android.ar.title | safe }}"
+  description: "{{ android.ar.description | safe }}"
 ---
 {% include "pages/android.njk" %}

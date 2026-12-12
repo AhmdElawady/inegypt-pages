@@ -1,6 +1,6 @@
 ---
 footerQr: true
-qrCt: web_guide_trains_qr
+qrCt: web_ar_guide_trains_qr
 layout: layouts/guide.njk
 shareImage: /assets/share/egypt-trains-ar.png
 permalink: /ar/guides/egypt-trains/index.html
@@ -8,9 +8,9 @@ title: كيف تعمل قطارات مصر، وكيف تحجز تذكرة؟
 description: خطوط القطارات بين القاهرة والإسكندرية والأقصر وأسوان، والقنوات الرسمية للحجز، والاحتفاظ بالتذكرة حتى الخروج، ونصائح المحطة.
 lang: ar
 altUrls: { en: "/guides/egypt-trains/", ar: "/ar/guides/egypt-trains/" }
-navCt: web_guide_trains
+navCt: web_ar_guide_trains
 atomIds: [process_enr_official_booking, warning_train_keep_ticket, scam_station_tout, scam_porter_grab, price_station_porter]
-related: [cairo-metro, cairo-airport-to-city, egypt-prices]
+related: [getting-around-egypt, cairo-metro, egypt-scams]
 faq:
   - q: "ما هي القنوات الرسمية لحجز قطارات سكك حديد مصر؟"
     a: "تشمل القنوات الرسمية شبابيك المحطات وموقع وتطبيق Egyptian National Railways (وتُحجز قطارات النوم عبر Abela Trains)."
@@ -27,7 +27,7 @@ faq:
 <div class="answer">
   <p class="lead" style="color: var(--ink)">تُشغّل هيئة سكك حديد مصر قطارات يومية بين القاهرة والإسكندرية والأقصر وأسوان، وتُحجز قطارات النوم عبر <a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a>. تشمل القنوات الرسمية شبابيك المحطات وموقع وتطبيق الهيئة ({{ source(booking) }})، مع الاحتفاظ بالتذكرة حتى الخروج من محطة الوصول.</p>
 </div>
-<p>{{ facts.sentence.ar }} البحث عن المواعيد والمسارات في التطبيق مجاني بدون حد يومي.</p>
+<p>{{ facts.sentence.ar }}</p>
 
 <h2>القنوات الرسمية والأسعار الإرشادية</h2>
 <div class="table-wrap"><table class="facts-table">
@@ -40,11 +40,11 @@ faq:
   </tbody>
 </table></div>
 
-{{ appbox("يعرض InEgypt مواعيد 681 رحلة قطار وطريقة الوصول للمحطة بالمترو والأتوبيس.", [], "web_guide_trains", compact=true, lang="ar") }}
+{{ appbox("يعرض InEgypt مواعيد " ~ facts.coverage.routes.breakdown.enrTrainServices ~ " رحلة قطار وطريقة الوصول للمحطة بالمترو والأتوبيس.", [], "web_ar_guide_trains", compact=true, lang="ar") }}
 
 <h2>خطوة بخطوة في المحطة</h2>
 <ol>
-  <li><b>تحقق من المحطة مسبقًا:</b> تنطلق أغلب الرحلات من محطة مصر (رمسيس — مترو الشهداء) أو محطة بشتيل لخطوط الصعيد.</li>
+  <li><b>تحقق من المحطة مسبقًا:</b> تنطلق أغلب الرحلات من محطة مصر (رمسيس، مترو الشهداء) أو محطة بشتيل لخطوط الصعيد.</li>
   <li><b>اشترِ من الشباك أو القناة الرسمية فقط</b> وتجاهل أي شخص يدّعي أن الشباك مغلق.</li>
   <li><b>راجع بيانات التذكرة قبل المغادرة:</b> التاريخ ورقم القطار والمحطتين والعربة والمقعد.</li>
   <li><b>احتفظ بالتذكرة حتى الخروج</b> من محطة الوصول (<span class="meta">{{ source(keepTicket) }}</span>).</li>
@@ -54,7 +54,7 @@ faq:
 {{ watch(["scam_station_tout", "scam_porter_grab", "warning_train_keep_ticket"]) }}
 
 <h2>ما يفعله التطبيق وما لا يفعله</h2>
-<p>لا يبيع InEgypt التذاكر ولا يعرض مواقع القطارات لحظيًا، بل يعتمد على الجداول المنشورة. يعرض لك القطار المناسب مع خيارات الأتوبيس بين المدن وطريقة الوصول للمحطة بالمترو والمواصلات مجانًا.</p>
+<p>لا يبيع InEgypt التذاكر ولا يعرض مواقع القطارات لحظيًا، بل يعتمد على الجداول المنشورة. يعرض لك القطار المناسب مع خيارات الأتوبيس بين المدن وطريقة الوصول للمحطة بالمترو والمواصلات.</p>
 
 <h2>المصادر</h2>
 <ul class="sources">
@@ -63,4 +63,4 @@ faq:
   <li>أجر حمّال المحطة: تقدير InEgypt، مراجعة {{ porter.lastVerifiedAt | monthYear("ar") }}.</li>
 </ul>
 
-{{ appbox("اعرف قطارك وطريقك للمحطة في بحث واحد", ["681 رحلة قطار و280 خط أتوبيس بين المدن", "ربط مباشر مع مترو القاهرة والمونوريل", "روابط الحجز الرسمية وتنبيهات المحطات"], "web_guide_trains", lang="ar") }}
+{{ appbox("اعرف قطارك وطريقك للمحطة في بحث واحد", [facts.coverage.routes.breakdown.enrTrainServices ~ " رحلة قطار و280 خط أتوبيس بين المدن", "ربط مباشر مع مترو القاهرة والمونوريل", "روابط الحجز الرسمية وتنبيهات المحطات"], "web_ar_guide_trains", lang="ar") }}

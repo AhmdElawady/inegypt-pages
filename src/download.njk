@@ -1,0 +1,14 @@
+---
+footerQr: true
+qrCt: web_download_qr
+layout: layouts/base.njk
+permalink: /download/index.html
+lang: en
+navCt: web_download
+shareImage: /assets/share/home.png
+altUrls: { en: "/download/", ar: "/ar/download/" }
+eleventyComputed:
+  title: "{{ download.en.title | safe }}"
+  description: "{{ download.en.description | safe }}"
+---
+{% include "pages/download.njk" %}

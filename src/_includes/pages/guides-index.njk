@@ -1,0 +1,40 @@
+{#- Photo-backed editorial Guides Hub (English & Arabic). Orders Arabic guides first on /ar/guides/. -#}
+{%- from "components/content.njk" import appbox, guideCard with context -%}
+{%- set ar = lang == "ar" -%}
+{%- set ct = "web_ar_guides_index" if ar else "web_guides_index" -%}
+{%- set totalGuides = (guideIndex | length) - 1 -%}
+
+<section class="page-body" aria-labelledby="guides-hub-title">
+  <div class="container">
+    <header class="page-hero__head">
+      <p class="page-label">
+        {%- if ar -%}<bdi>{{ totalGuides }}</bdi> دليلًا عمليًا · مراجَعة {{ factsAr[facts.coverage.countedAt.value] or facts.coverage.countedAt.value }}{%- else -%}{{ totalGuides }} fact-checked guides · Updated {{ facts.coverage.countedAt.value }}{%- endif -%}
+      </p>
+      <h1 id="guides-hub-title">{{ "أسئلة يطرحها المسافرون عن مصر، بإجابات مؤرخة." if ar else "Questions travelers ask about Egypt, answered with dates." }}</h1>
+      <p class="lead">{{ "كل دليل يجيب عن سؤال واحد بالكامل، بأسعار من قائمة InEgypt وروابط للمصادر الرسمية. الأدلة التي لم تُترجم بعد تظهر بالإنجليزية." if ar else "Each guide answers one question in full, with dated fair prices from InEgypt’s knowledge base and links to official sources." }}</p>
+      <ul class="chips" aria-label="{{ 'معايير الأدلة' if ar else 'Guide standards' }}">
+        <li>{{ "أسعار مؤرّخة" if ar else "Dated prices" }}</li>
+        <li>{{ "مصادر رسمية" if ar else "Official sources" }}</li>
+        <li>{{ "دون إعلانات" if ar else "Zero ads" }}</li>
+      </ul>
+    </header>
+
+    <div class="guides-hub__grid">
+      {#- Arabic page: the guides written in Arabic first, then the English ones, marked as such. -#}
+      {%- for slug, g in guideIndex %}{% if slug != "_note" and (not ar or g.ar) %}
+      {{ guideCard(slug, lang, "h2") }}
+      {%- endif %}{% endfor %}
+      {%- if ar %}{% for slug, g in guideIndex %}{% if slug != "_note" and not g.ar %}
+      {{ guideCard(slug, lang, "h2") }}
+      {%- endif %}{% endfor %}{% endif %}
+    </div>
+
+    <div class="page-close">
+      {%- if ar %}
+      {{ appbox("كل هذه الأدلة داخل تطبيق واحد على iPhone وiPad", ["مسارات المترو والقطارات والأتوبيسات في بحث واحد", "أسعار عادلة وتنبيهات حيل وأرقام طوارئ دون اتصال", "مخطّط رحلات يومًا بيوم مع خريطة اليوم"], ct, false, "ar") }}
+      {%- else %}
+      {{ appbox("Keep all of these guides inside your trip on iPhone & iPad", ["Metro, train and coach routes in one search", "Dated fair prices, scam alerts and offline emergency numbers", "Day-by-day trip planner on the map"], ct, false, "en") }}
+      {%- endif %}
+    </div>
+  </div>
+</section>

@@ -2,12 +2,14 @@
 layout: layouts/base.njk
 permalink: /ar/pro/index.html
 footerQr: true
+qrCt: web_ar_pro_qr
+shareImage: /assets/share/home-ar.png
 lang: ar
 navCt: web_ar_pro
 bodyClass: page-pro
 altUrls: { en: "/pro/", ar: "/ar/pro/" }
 eleventyComputed:
-  title: "{{ pro.ar.title }}"
-  description: "{{ pro.ar.description | fillFacts }}"
+  title: "{{ pro.ar.title | safe }}"
+  description: "{{ pro.ar.description | fillFacts | safe }}"
 ---
 {% include "pages/pro.njk" %}

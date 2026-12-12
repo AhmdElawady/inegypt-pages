@@ -5,7 +5,7 @@ layout: layouts/guide.njk
 shareImage: /assets/share/apps-for-egypt.png
 permalink: /guides/apps-for-egypt/index.html
 title: Which apps do you need for visiting Egypt?
-description: An honest guide to the apps travellers actually need in Egypt (ride-hailing, maps, official tickets, translation, local SIMs, and trip planning) — written by the maker of InEgypt.
+description: An honest guide to the apps travelers actually need in Egypt (ride-hailing, maps, official tickets, translation, local SIMs, and trip planning), written by the maker of InEgypt.
 lang: en
 navCt: web_guide_apps
 atomIds: [price_airport_taxi, price_metro_single_journey, price_sim_card_tourist, process_enr_official_booking, emergency_tourist_police]
@@ -35,14 +35,14 @@ faq:
   <tbody>
     <tr><th scope="row">Taxis &amp; airport rides</th><td><b>Uber</b> or <b>InDrive</b></td><td>Upfront fare and recorded route (compare against fair airport taxi range <bdi>{{ taxi | priceText }}</bdi>). InEgypt does not book rides.</td></tr>
     <tr><th scope="row">Walking &amp; driving navigation</th><td><b>Google Maps</b> or <b>Apple Maps</b></td><td>Best for walking turns, restaurant reviews and saving pins. Offline areas can be downloaded before flying.</td></tr>
-    <tr><th scope="row">Egypt trip planning, transit &amp; fair prices</th><td><b>InEgypt</b> (iPhone &amp; iPad)</td><td>Day-by-day planner + "Bring your plan" ChatGPT checker, 9 transit modes (Metro <bdi>{{ metro | priceText }}</bdi>, LRT, Monorail, BRT, 681 ENR trains, 280 coaches), dated fair prices &amp; scam warnings.</td></tr>
+    <tr><th scope="row">Egypt trip planning, transit &amp; fair prices</th><td><b>InEgypt</b> (iPhone &amp; iPad)</td><td>Day-by-day planner + "Bring your plan" ChatGPT checker, 9 transit modes (Metro <bdi>{{ metro | priceText }}</bdi>, LRT, Monorail, BRT, {{ facts.coverage.routes.breakdown.enrTrainServices }} ENR trains, 280 coaches), dated fair prices &amp; scam warnings.</td></tr>
     <tr><th scope="row">Attraction &amp; sleeper tickets</th><td><b>tickets.gem.eg</b> · <b>egymonuments.gov.eg</b> · <b>abelatrains.com</b></td><td>Official cashless portals. InEgypt links directly to these official sellers and does not charge commission on tickets.</td></tr>
     <tr><th scope="row">Arabic camera translation</th><td><b>Google Translate</b></td><td>Download the Arabic offline language pack before landing for menus, receipts and station signs.</td></tr>
     <tr><th scope="row">Local mobile data</th><td><b>e&amp; Egypt / Vodafone / Orange</b> (or travel eSIM)</td><td>Airport tourist SIM bundles such as e&amp; Traveler typically range <bdi>{{ sim | priceText }}</bdi> ({{ source(sim) }}).</td></tr>
   </tbody>
 </table></div>
 
-{{ appbox("Add InEgypt to your Egypt travel stack — free on iPhone & iPad.", [], "web_guide_apps", compact=true) }}
+{{ appbox("Add InEgypt to your Egypt travel stack, on iPhone & iPad.", [], "web_guide_apps", compact=true) }}
 
 <h2>What InEgypt does not replace</h2>
 <ul>
@@ -56,4 +56,4 @@ faq:
   <li>All fares and official links above come from InEgypt's published knowledge base, checked {{ sim.lastVerifiedAt | monthYear }} and {{ metro.lastVerifiedAt | monthYear }}.</li>
 </ul>
 
-{{ appbox("Make your Egypt trip work on the ground", ["Plan days or paste a ChatGPT itinerary for free", "Route across Metro, trains, Monorail, LRT & coaches", "Check fair EGP prices & emergency numbers offline"], "web_guide_apps") }}
+{{ appbox("Make your Egypt trip work on the ground", ["Plan days or paste a ChatGPT itinerary", "Route across Metro, trains, Monorail, LRT & coaches", "Check fair EGP prices & emergency numbers offline"], "web_guide_apps") }}

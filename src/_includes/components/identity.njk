@@ -12,36 +12,12 @@
 <span class="tile{% if filled %} tile--filled{% endif %}{% if size %} tile--{{ size }}{% endif %} area-{{ area }}" aria-hidden="true">{% icon glyphName %}</span>
 {%- endmacro %}
 
-{#- The three Essentials doors in a row of small tiles (the Essentials group has no single colour in the app). -#}
-{% macro essentialsTiles(size="") -%}
-<span class="tiles" aria-hidden="true">{{ tile("price", size) }}{{ tile("tips", size) }}{{ tile("safe", size) }}</span>
-{%- endmacro %}
-
-{#- A section's area above its heading: the tile and the app's own name for that part ("Find a route", "Egypt essentials"). -#}
-{% macro eyebrow(area, label, dark=false) -%}
-<p class="eyebrow area-{{ area }}{% if dark %} eyebrow--on-dark{% endif %}">{% if area == "essentials" %}{{ essentialsTiles() }}{% else %}{{ tile(area) }}{% endif %}<span>{{ label }}</span></p>
-{%- endmacro %}
-
-{#- A grouped card of rows, like the app's IconTileRow list. rows: [{ area, title, sub, href, glyph }];
-    a row without an area takes defaultArea; a row without href is a plain fact (no chevron). -#}
-{% macro grouped(rows, label="", defaultArea="") -%}
-<ul class="grouped"{% if label %} aria-label="{{ label }}"{% endif %}>
-  {%- for r in rows %}
-  <li>{% if r.href %}<a class="grouped__row" href="{{ r.href }}">{% else %}<div class="grouped__row">{% endif %}
-    {{ tile(r.area or defaultArea, "", true, r.glyph) }}
-    <span class="grouped__text"><span class="grouped__title">{{ r.title }}</span>{% if r.sub %}<span class="grouped__sub">{{ r.sub }}</span>{% endif %}</span>
-    {%- if r.href %}<span class="grouped__chev" aria-hidden="true">{% icon "caret-right" %}</span>{% endif %}
-  {% if r.href %}</a>{% else %}</div>{% endif %}</li>
-  {%- endfor %}
-</ul>
-{%- endmacro %}
-
 {#- The structured transit modes in their line colours (the app's LineBadge; TransportLineFormatter.defaultColorForMode).
     Light fills (monorail yellow-green, coach orange) take dark text, as filledBadgeTextColorHex does in the app. -#}
 {% macro modeBadges(lang, label="") -%}
 {%- set modes = [
   ["Metro", "--mode-metro", false], ["Monorail", "--mode-monorail", true], ["LRT", "--mode-lrt", false],
-  ["BRT", "--mode-brt", false], ["Tram", "--mode-tram", false], ["National trains", "--mode-train", false],
+  ["BRT", "--mode-brt", false], ["National trains", "--mode-train", false],
   ["Intercity coaches", "--mode-coach", true] ] -%}
 <ul class="mode-badges"{% if label %} aria-label="{{ label }}"{% endif %}>
   {%- for m in modes %}

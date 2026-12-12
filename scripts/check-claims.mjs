@@ -16,6 +16,7 @@ const BANNED = [
   [/\bweekly plan\b/i, "weekly product (F3)"],
   [/seamless/i, "voice: seamless"], [/\bultimate\b/i, "voice: ultimate"], [/ai-powered/i, "voice: AI-powered"],
   [/hidden gems?/i, "voice: hidden gems"], [/like a local/i, "voice: like a local"],
+  [/\u2014|&mdash;/, "voice: em dash"],
   [/تجربة مجانية/, "free trial (ar)"],
 ];
 if (!facts.prices.lifetimeProduct.value) BANNED.push([/lifetime/i, "Lifetime while it is not on sale (F3)"], [/مدى الحياة/, "lifetime (ar)"]);

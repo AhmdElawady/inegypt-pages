@@ -9,8 +9,13 @@
 
 <section class="pro-hero" aria-labelledby="pro-title">
   <p class="pro-wordmark" dir="ltr" aria-label="InEgypt Pro"><span aria-hidden="true">InEgypt</span> <span class="pro-badge" aria-hidden="true">PRO</span></p>
-  <h1 id="pro-title" data-reveal>{{ p.h1 }}</h1>
-  <p class="pro-hero__lead" data-reveal style="--i: 1">{{ p.lead }}</p>
+  <h1 id="pro-title">{{ p.h1 }}</h1>
+  <p class="pro-hero__lead">{{ p.lead }}</p>
+  {%- if p.trustChips %}
+  <ul class="pro-trust" aria-label="{{ p.plansTitle }}">
+    {%- for chip in p.trustChips %}<li>{% icon "check" %}<span>{{ chip }}</span></li>{% endfor %}
+  </ul>
+  {%- endif %}
 </section>
 
 <section class="pro-section" aria-labelledby="plans-title">
@@ -24,26 +29,38 @@
     </div>
   </div>
   {%- for g in p.groups %}
-  <div class="pro-panel" role="tabpanel" id="panel-{{ g.id }}" aria-labelledby="tab-{{ g.id }}">
+  <div class="pro-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="panel-{{ g.id }}" aria-labelledby="tab-{{ g.id }}"{% if not loop.first %} data-extra="true"{% endif %}>
   <h3 class="pro-panel__label">{{ g.label }}</h3>
   <div class="pro-plans">
     {%- for pl in g.plans %}
-    <article class="pro-plan{% if pl.flag %} pro-plan--best{% endif %}" data-reveal style="--i: {{ loop.index0 }}">
+    <article class="pro-plan{% if pl.flag %} pro-plan--best{% endif %}">
       <div class="pro-plan__top">
         <h3 class="pro-plan__name">{{ pl.name }}</h3>
         <span class="pro-badge" aria-hidden="true">PRO</span>
       </div>
       {%- if pl.flag %}<p class="pro-plan__flag">{{ pl.flag }}</p>{% endif %}
       <p class="pro-plan__price"><span class="num" dir="ltr">{{ pl.price | fillFacts }}</span> <span class="pro-plan__unit">{{ pl.unit }}</span></p>
-      <p class="pro-plan__note">{{ pl.note }}</p>
+      <p class="pro-plan__note">{{ pl.note | fillFacts }}</p>
     </article>
     {%- endfor %}
   </div>
   </div>
   {%- endfor %}
   <a class="btn pro-cta" href="{{ (ct + 'cta') | appLink }}">{% icon "arrow-circle-down-fill" %}{{ p.cta }}</a>
-  <p class="pro-note">{{ p.priceNote }}</p>
+  <p class="pro-note">{{ p.priceNote }} <a href="{{ '/terms.html' | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ p.legalLinks.terms }}</a> · <a href="{{ '/privacy.html' | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ p.legalLinks.privacy }}</a></p>
 </section>
+
+{#- Which plan fits: the same three audiences the app's paywall uses (visitor → pass, resident → yearly/monthly, lifetime). -#}
+{%- if p.fit %}
+<section class="pro-section" aria-labelledby="fit-title">
+  <h2 id="fit-title" class="pro-section__title">{{ p.fitTitle }}</h2>
+  <ul class="pro-fit">
+    {%- for f in p.fit %}
+    <li><p class="pro-fit__who">{{ f.who }}</p><p class="pro-fit__plan">{{ f.plan }}</p><p class="pro-plan__note">{{ f.why }}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
 
 <section class="pro-section" aria-labelledby="compare-title">
   <h2 id="compare-title" class="pro-section__title pro-section__title--table">{{ p.compareTitle }}</h2>
@@ -65,5 +82,23 @@
       {%- endfor %}
     </tbody>
   </table>
-  <p class="pro-note">{{ p.offlineNote }}</p>
+  <p class="pro-note">{{ p.offlineNote }}{% if p.featuresLink %} <a href="{{ ('/features/' | localUrl(lang)) | url }}">{{ p.featuresLink }} <span aria-hidden="true" class="flip-rtl">→</span></a>{% endif %}</p>
 </section>
+
+{#- Plans and payments: every answer comes from the bundled Terms of Use, section 3. -#}
+{%- if p.faq %}
+{%- set faqItems = [] -%}
+{%- for it in p.faq -%}
+  {%- set _ = faqItems.push({ "@type": "Question", "name": it.q, "acceptedAnswer": { "@type": "Answer", "text": it.a } }) -%}
+{%- endfor -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": faqItems } | json | safe }}</script>
+<section class="pro-section" aria-labelledby="pro-faq-title">
+  <h2 id="pro-faq-title" class="pro-section__title">{{ p.faqTitle }}</h2>
+  <div class="faq">
+    {%- for it in p.faq %}
+    <details><summary><h3>{{ it.q }}</h3>{% icon "caret-down" %}</summary><p>{{ it.a }}</p></details>
+    {%- endfor %}
+  </div>
+  <p class="pro-note"><a href="{{ '/terms.html' | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ p.legalLinks.terms }}</a></p>
+</section>
+{%- endif %}

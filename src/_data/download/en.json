@@ -1,0 +1,28 @@
+{
+  "title": "Download InEgypt for iPhone & iPad",
+  "description": "Free iPhone and iPad app for visiting and getting around Egypt: day-by-day trip planner, Cairo Metro and Egypt train routes, fair prices, and Scam Shield.",
+  "eyebrow": "Version 3.14 · Free on the App Store",
+  "h1": "Get InEgypt for iPhone & iPad.",
+  "lead": "Plan your Egypt trip day by day, search {routes} metro, train, and coach routes, and check dated fair prices and emergency numbers, with no account and zero ads.",
+  "ctaButton": "Download on the App Store",
+  "qrHeading": "On a computer? Scan with your iPhone camera",
+  "qrSub": "Opens InEgypt directly in the App Store.",
+  "compat": "iPhone, iPad & iPhone Duo · iOS 18 or later",
+  "chips": [
+    "Free to download",
+    "No account needed",
+    "Zero ads",
+    "9 languages"
+  ],
+  "highlightsTitle": "Included free from day one",
+  "highlights": [
+    "Day-by-day trip planner + Bring your plan from ChatGPT",
+    "Unlimited online route search across {routes} lines & {enrTrains} ENR trains",
+    "Fair prices, 20+ Scam Shield warnings, and offline emergency numbers"
+  ],
+  "androidNote": "Not on Android.",
+  "androidLink": "Join the Android waitlist",
+  "exploreLink": "Explore features",
+  "aboutLink": "About InEgypt",
+  "guidesLink": "Browse travel guides"
+}

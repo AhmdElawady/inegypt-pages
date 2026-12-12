@@ -12,8 +12,9 @@ const FILL = ["map-trifold", "path", "tag", "shield-check", "check-circle", "x-c
   "map-pin", "train", "tram", "bus", "airplane", "device-mobile", "microphone", "wifi-slash", "translate", "arrow-circle-down",
   // app-area tiles (components.css "App identity"): route, the three Essentials doors, Discover, trip bookings
   "arrow-bend-up-right", "money", "lightbulb", "siren", "compass", "airplane-tilt", "bed", "car",
-  // privacy section (home #privacy)
-  "lock-simple", "user-circle", "eye-slash", "navigation-arrow", "chart-bar", "credit-card"];
+  // privacy section (home #privacy) + 3.14 ecosystem / emergency tiles
+  "lock-simple", "user-circle", "eye-slash", "navigation-arrow", "chart-bar", "credit-card",
+  "squares-four", "devices", "bell-ringing", "device-tablet", "phone"];
 const inner = (file) => fs.readFileSync(file, "utf8").replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
 let out = '<svg xmlns="http://www.w3.org/2000/svg">\n';
 for (const n of REGULAR) out += `<symbol id="i-${n}" viewBox="0 0 256 256" fill="currentColor">${inner(`${ROOT}/regular/${n}.svg`)}</symbol>\n`;

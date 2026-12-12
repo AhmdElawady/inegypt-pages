@@ -1,45 +1,131 @@
-{#- Features page, English and Arabic. Copy: _data/features/<lang>.json (same ids, screens and tags in both). -#}
+{#- InEgypt 3.14 Features Showcase (English & Arabic). Preserves all legacy anchors (#plan, #route, #price, #nile, #dusk, #f1–#f24). -#}
 {%- from "components/media.njk" import device with context -%}
-{%- from "components/calls.njk" import inlineCall with context -%}
-{%- from "components/identity.njk" import tile, essentialsTiles with context -%}
-{#- Each group is one area of the app and takes its colour and tile (components/identity.njk). The anchors keep the old
-    line names (#plan, #route, #price, #nile, #dusk) so links from the home page and guides still land. -#}
-{%- set areaOf = { plan: "plan", route: "route", price: "essentials", nile: "discover", dusk: "iphone" } -%}
+{%- from "components/identity.njk" import tile with context -%}
+{%- from "components/calls.njk" import arrowLink with context -%}
+{%- set areaOf = { plan: "plan", route: "route", price: "price", nile: "discover", dusk: "iphone" } -%}
 {%- set fx = features[lang] -%}
 {%- set L = fx.labels -%}
-{%- set ct = "web_ar_features" if lang == "ar" else "web_features" -%}
-<section class="section" style="padding-block-end: 0">
-  <div class="container stack" style="max-inline-size: 860px">
-    <h1 style="font-size: var(--fs-h2)">{{ fx.h1 }}</h1>
-    <p class="lead">{{ fx.lead }}</p>
-    <ul class="modes" aria-label="{{ L.sections }}">{% for g in fx.groups %}{% set a = areaOf[g.line] %}<li>{% if a == "essentials" %}{{ essentialsTiles("sm") }}{% else %}{{ tile(a, "sm") }}{% endif %}<a href="#{{ g.line }}" style="color: inherit; text-decoration: none">{{ g.title }}</a></li>{% endfor %}</ul>
+{%- set ar = lang == "ar" -%}
+{%- set ct = "web_ar_features" if ar else "web_features" -%}
+
+{%- macro tierBadge(tier, labels) -%}
+  {%- if tier == "pro" -%}
+    <span class="pro-badge" dir="ltr" lang="en">{{ labels.pro }}</span>
+  {%- elif tier == "free" -%}
+    <span class="fx-tier fx-tier--free">{{ labels.free }}</span>
+  {%- else -%}
+    <span class="fx-tier fx-tier--mixed">{{ labels[tier] }}</span>
+  {%- endif -%}
+{%- endmacro -%}
+
+<section class="page-hero" aria-labelledby="fx-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <p class="page-label">{{ fx.eyebrow }}</p>
+      <h1 id="fx-title">{{ fx.h1 }}</h1>
+      <p class="lead">{{ fx.lead }}</p>
+      <div class="page-actions">
+        <a class="btn btn--plan" href="{{ ct | appLink }}">{% icon "arrow-circle-down-fill" %}<span>{{ fx.heroCta }}</span></a>
+        <a class="btn btn--quiet" href="{{ ('/pro/' | localUrl(lang)) | url }}">{{ fx.heroProCta }}</a>
+      </div>
+    </div>
+
+    <nav class="fx-jump" aria-label="{{ L.sections }}">
+      {%- for g in fx.groups %}
+      {%- set a = areaOf[g.line] %}
+      <a class="fx-jump__item area-{{ a }}" href="#{{ g.line }}">
+        {{ tile(a, "", true, g.glyph) }}
+        <span>{{ g.title }}</span>
+      </a>
+      {%- endfor %}
+    </nav>
   </div>
 </section>
+
 {%- for g in fx.groups %}
 {%- set a = areaOf[g.line] %}
-<section class="section has-line area-{{ a }}" id="{{ g.line }}" style="--line: var(--tint)" aria-labelledby="h-{{ g.line }}">
-  <div class="container stack-lg">
-    <h2 class="feature-group__title" id="h-{{ g.line }}">{% if a == "essentials" %}{{ essentialsTiles() }}{% else %}{{ tile(a, "lg") }}{% endif %}<span>{{ g.title }}</span></h2>
-    {%- for it in g.items %}
-    <article class="feature-row" id="{{ it.id | lower }}">
-      <div class="stack">
-        <p><span class="chip {{ 'chip--free' if it.tag == 'Free' else 'chip--pro' }}">{{ L.free if it.tag == "Free" else (L.pro if it.tag == "Pro" else L.mixed) }}</span></p>
-        <h3{% if it.area %} class="feature-row__name"{% endif %}>{% if it.area %}{{ tile(it.area) }}{% endif %}{{ it.name }}</h3>
-        <p class="lead" style="color: var(--ink)">{{ it.benefit }}</p>
+{%- set showcases = [] -%}
+{%- set bentoItems = [] -%}
+{%- for it in g.items -%}
+  {%- if it.screen -%}{%- set _ = showcases.push(it) -%}{%- else -%}{%- set _ = bentoItems.push(it) -%}{%- endif -%}
+{%- endfor -%}
+
+<section class="band{% if loop.index0 % 2 == 0 %} band--soft{% endif %} area-{{ a }}" id="{{ g.line }}" aria-labelledby="h-{{ g.line }}">
+  <div class="container">
+    <header class="band__head" data-reveal>
+      <div class="fx-title">
+        {{ tile(a, "lg", true, g.glyph) }}
+        <h2 id="h-{{ g.line }}">{{ g.title }}</h2>
+      </div>
+      <p>{{ g.summary | fillFacts }}</p>
+    </header>
+
+    {%- if showcases.length %}
+    <div class="fx-showcases">
+      {%- for it in showcases %}
+      {%- set itemArea = it.area or a -%}
+      <article class="card fx-showcase{% if loop.index0 % 2 == 1 %} fx-showcase--flip{% endif %}{% if it.wideScreen %} fx-showcase--wide{% endif %} area-{{ itemArea }}" id="{{ it.id | lower }}" data-reveal>
+        <div class="fx-showcase__copy">
+          {{ tierBadge(it.tier, fx.tierLabels) }}
+          <h3>{{ it.name }}</h3>
+          <p class="card__strong">{{ it.benefit | fillFacts }}</p>
+          <p>{{ it.detail | fillFacts }}</p>
+
+          {%- if it.phrases %}
+          <div class="fx-phrases">
+            {%- if L.phrasesNote %}<p class="fx-phrases__label">{{ L.phrasesNote }}</p>{% endif %}
+            {%- set phrases = facts.iphoneFeatures.siriPhrases.valueAr if (ar and facts.iphoneFeatures.siriPhrases.valueAr) else facts.iphoneFeatures.siriPhrases.value %}
+            <ul class="chips">
+              {%- for p in phrases %}<li>{{ "«" + p + "»" if ar else "“" + p + "”" }}</li>{% endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+
+          {%- if it.link %}
+          {{ arrowLink(it.link.href | url, it.link.text, ar and it.link.enOnly) }}
+          {%- endif %}
+        </div>
+
+        <div class="fx-showcase__stage">
+          {%- set mediaW = 340 if it.wideScreen else 230 -%}
+          {{ device(it.screen, it.name + L.inAppSuffix, mediaW) }}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if bentoItems.length %}
+    <div class="grid-2 fx-more{% if bentoItems.length == 1 %} fx-more--single{% endif %}">
+      {%- for it in bentoItems %}
+      {%- set itemArea = it.area or a -%}
+      <article class="card area-{{ itemArea }}" id="{{ it.id | lower }}" data-reveal style="--i: {{ loop.index0 }}">
+        <div class="fx-more__top">
+          {{ tile(itemArea, "", true, it.glyph) }}
+          {{ tierBadge(it.tier, fx.tierLabels) }}
+        </div>
+        <h3>{{ it.name }}</h3>
+        <p class="card__strong">{{ it.benefit | fillFacts }}</p>
         <p>{{ it.detail | fillFacts }}</p>
-        {%- if it.phrases %}
-        {%- if L.phrasesNote %}<p class="small muted">{{ L.phrasesNote }}</p>{% endif %}
-        {%- set phrases = facts.iphoneFeatures.siriPhrases.valueAr if (lang == "ar" and facts.iphoneFeatures.siriPhrases.valueAr) else facts.iphoneFeatures.siriPhrases.value %}
-        <ul class="small">{% for p in phrases %}<li>{{ "«" + p + "»" if lang == "ar" else "“" + p + "”" }}</li>{% endfor %}</ul>
+        {%- if it.link %}
+        {{ arrowLink(it.link.href | url, it.link.text, ar and it.link.enOnly) }}
         {%- endif %}
-        {%- if it.limit %}<p class="small muted"><b>{{ L.limit }}</b> {{ it.limit }}</p>{% endif %}
-      </div>
-      <div class="feature-row__media">
-        {%- if it.screen %}{{ device(it.screen, it.name + L.inAppSuffix, 210) }}{% endif %}
-      </div>
-    </article>
-    {%- endfor %}
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
   </div>
 </section>
 {%- endfor %}
-<div class="container">{{ inlineCall(ct, L.inline, lang) }}</div>
+
+<section class="band" aria-labelledby="fx-close-title">
+  <div class="container">
+    <div class="vault vault--action" data-reveal>
+      <div class="vault__main">
+        <h2 id="fx-close-title">{{ fx.closing.title }}</h2>
+        <p>{{ fx.closing.body | fillFacts }}</p>
+      </div>
+      <a class="btn btn--light" href="{{ ('/pro/' | localUrl(lang)) | url }}">{{ fx.closing.secondaryCta }}</a>
+    </div>
+  </div>
+</section>

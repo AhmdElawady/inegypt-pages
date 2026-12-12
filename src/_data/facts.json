@@ -53,11 +53,6 @@
       "value": "InEgypt",
       "state": "plan"
     },
-    "formerName": {
-      "value": "Egypt Trains & Cairo Metro",
-      "note": "say 'formerly' for one year after the rename",
-      "state": "plan"
-    },
     "appStoreId": {
       "value": "1533234023",
       "state": "code",
@@ -81,7 +76,7 @@
       "state": "plan"
     },
     "platforms": {
-      "value": "iPhone and iPad, iOS 18 or later",
+      "value": "iPhone, iPad and iPhone Duo, iOS 18 or later",
       "state": "plan"
     },
     "android": {
@@ -122,42 +117,43 @@
         "Monorail",
         "LRT",
         "BRT",
-        "Tram",
         "National trains",
         "Intercity coaches",
-        "City buses (fallback)",
+        "Nile ferries",
+        "City buses & microbuses",
         "Domestic flights"
       ],
       "state": "owner",
-      "note": "F2 (a): publish these 9. The data has 14 public-transit codes; flights are routed by IntercityGraphRouter"
+      "note": "Published 3.14 modes (Alexandria tram suspended in shipped data)."
     },
     "routes": {
-      "value": 975,
+      "value": 2412,
+      "display": "2,400+",
       "breakdown": {
         "urbanLines": 14,
-        "enrTrainServices": 681,
-        "intercityCoachRoutes": 280
+        "enrTrainServices": 822,
+        "intercityCoachRoutes": 280,
+        "operators": 43
       },
       "state": "code",
-      "source": "GTFS pack 2026.08.13-national-transit-candidate-4 (bundled, per EncryptGTFS/manifest.json); Plan 12 method: NAT 4 + ALEX_TRAM 6 + MONO 1 + LRT 2 + BRT 1 routes; ENR routes; INTERCITY_* routes. City/microbus agencies and the newer Madinaty, Shorouk, Mwaslat, Green Bus agencies are not counted."
+      "source": "Shipped 3.14 dataset (2026-12-10): 2,412 routes across 43 operators, including 822 ENR national rail routes and 280 intercity coach routes."
     },
     "stops": {
-      "value": 897,
-      "display": "nearly 900",
+      "value": 5380,
+      "display": "5,300+",
       "breakdown": {
-        "urban": 183,
+        "urban": 4666,
         "train": 620,
         "intercity": 94
       },
       "state": "owner",
-      "source": "same pack and method: unique stops served by fixed-mode trips",
-      "note": "F1 (a): display 'nearly 900' (the old '900+' was 3 short). Madinaty/Shorouk/Mwaslat/Green Bus stops not counted"
+      "source": "Shipped 3.14 dataset (2026-12-10): 5,380 stops across 43 operators."
     },
     "attractions": {
-      "value": 224,
-      "display": "220+",
+      "value": 296,
+      "display": "290+",
       "state": "code",
-      "source": "GeneratedExplore.bundle dataset 3cc3d01c… MANIFEST attractions.dat recordCount; Plan 45 intake may change it"
+      "source": "Shipped 3.14 Explore dataset (296 places across 34 cities)."
     },
     "cities": {
       "value": 34,
@@ -166,7 +162,7 @@
       "source": "same MANIFEST, cities.dat recordCount"
     },
     "countedAt": {
-      "value": "November 2026",
+      "value": "December 2026",
       "state": "code"
     }
   },
@@ -176,11 +172,10 @@
       "Monorail",
       "LRT",
       "BRT",
-      "Alexandria tram",
       "National trains",
       "Intercity coaches"
     ],
-    "fallback": "Local buses in Cairo and Alexandria are a fallback and less complete.",
+    "fallback": "Covers Cairo and Alexandria transit alongside regional governorate microbuses.",
     "liveTracking": false,
     "ticketSales": false,
     "timesSource": "published timetables",
@@ -286,15 +281,15 @@
         "My places",
         "Discover"
       ],
-      "onSite": false,
+      "onSite": true,
       "state": "owner",
-      "note": "F5 (a): only what the owner confirms ships goes on the site. None confirmed yet, so widgets stay off; flip onSite per widget when confirmed"
+      "note": "Confirmed live in 3.14 by owner on 2026-12-11."
     },
     "liveActivity": {
       "value": "trip day on the Lock Screen",
-      "onSite": false,
+      "onSite": true,
       "state": "owner",
-      "note": "F5 (a): off the site until confirmed shipping (Plan 40 stages 5 and 4b untested)"
+      "note": "Confirmed live in 3.14 by owner on 2026-12-11."
     },
     "siriPhrases": {
       "value": [
@@ -325,14 +320,14 @@
   },
   "knowledge": {
     "atoms": {
-      "value": 79,
-      "published": 78,
+      "value": 120,
+      "published": 119,
       "byKind": {
         "price": 34,
-        "warning": 23,
-        "contact": 11,
-        "rule": 6,
-        "process": 5
+        "warning": 34,
+        "process": 33,
+        "contact": 12,
+        "rule": 6
       },
       "state": "code",
       "source": "InEgypt/Resources/Knowledge/topics/*.json"
@@ -360,9 +355,7 @@
       "No live tracking",
       "No ticket sales",
       "No hotel, flight or tour booking",
-      "No Android version",
-      "Local buses less complete",
-      "No sync between devices"
+      "No Android version"
     ],
     "state": "owner",
     "note": "F8 (a): 'No sync between devices' confirmed for publishing"

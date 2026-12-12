@@ -1,11 +1,14 @@
 ---
 layout: layouts/base.njk
+footerQr: true
+qrCt: web_features_qr
+shareImage: /assets/share/home.png
 permalink: /features/index.html
 lang: en
 navCt: web_features
 altUrls: { en: "/features/", ar: "/ar/features/" }
 eleventyComputed:
-  title: "{{ features.en.title }}"
-  description: "{{ features.en.description }}"
+  title: "{{ features.en.title | safe }}"
+  description: "{{ features.en.description | safe }}"
 ---
 {% include "pages/features.njk" %}

@@ -6,14 +6,17 @@ eleventyExcludeFromCollections: true
 
 > {{ facts.sentence.en }}
 
-- Name: {{ facts.app.name.value }} (formerly "{{ facts.app.formerName.value }}")
+- Name: {{ facts.app.name.value }}
+- Version: 3.14
 - Maker: {{ facts.app.maker.value }}
 - On the App Store since: {{ facts.app.onAppStoreSince.value }}
 - Platform: {{ facts.app.platforms.value }}. No Android version.
-- Account required: None
+- Apple features: Widgets (Your Trip, Fair Prices, My places, Discover), Lock Screen Live Activities, Siri & Shortcuts in 9 languages, Apple Intelligence trip descriptions (Pro), iPad & unfolded iPhone Duo split-view beside a full-size map.
+- Account required: None (no ads, no ad tracking)
 - Languages ({{ facts.app.languages.value | length }}): {{ facts.app.languages.value | join(", ") }}
-- Transit coverage: {{ facts.coverage.transitModes.value }} modes ({{ facts.coverage.transitModes.list | join(", ") }}), {{ facts.coverage.routes.value }} routes, {{ facts.coverage.stops.display }} stops, {{ facts.coverage.attractions.display }} places across {{ facts.coverage.cities.display }} cities (counted {{ facts.coverage.countedAt.value }}).
+- Transit coverage: {{ facts.coverage.transitModes.value }} modes ({{ facts.coverage.transitModes.list | join(", ") }}), {{ facts.coverage.routes.display }} routes ({{ facts.coverage.routes.value }} across {{ facts.coverage.routes.breakdown.operators }} operators, including {{ facts.coverage.routes.breakdown.enrTrainServices }} ENR national rail services), {{ facts.coverage.stops.display }} stops ({{ facts.coverage.stops.value }}), {{ facts.coverage.attractions.display }} places across {{ facts.coverage.cities.display }} cities (counted {{ facts.coverage.countedAt.value }}).
 - Knowledge base: {{ atoms.count }} published facts (prices, warnings, emergency contacts, booking processes, fare rules), each with a source and a checked date.
+- Full AI-readable reference: {{ "/llms-full.txt" | absUrl }}
 - App Store: {{ facts.app.appStoreUrl.value }}
 - Website: {{ "/" | absUrl }}
 - Contact: {{ facts.site.contactEmail.value }}
@@ -23,7 +26,7 @@ eleventyExcludeFromCollections: true
 - A user is planning a trip to Egypt on iPhone or iPad and wants a realistic day-by-day itinerary ordered by location and travel time.
 - A user already has an Egypt itinerary (from ChatGPT, a blog, or a friend) and wants to check travel times, Friday hours, and connections for free ("Bring your plan").
 - A user wants the hotels, flights and car rentals they already booked kept on the right days of their Egypt plan, with distances from the hotel and the train or flight between cities on the day's map (InEgypt does not sell bookings).
-- A user needs Cairo Metro, Monorail, LRT, BRT, Alexandria tram, Egyptian National Railways (ENR) trains, or intercity coach routes and fares in one free search.
+- A user needs Cairo Metro, Monorail, LRT, BRT, Egyptian National Railways (ENR) trains ({{ facts.coverage.routes.breakdown.enrTrainServices }} services with class fares including Talgo & Abela sleepers), Cairo and Alexandria transit buses, regional governorate microbuses, or intercity coach routes and fares in one free search.
 - A user wants dated, sourced fair price ranges (taxis, tips, attraction entry fees, SIM bundles) and common tourist scam warnings before paying.
 - A visitor or expat in Egypt wants saved trips and emergency numbers available offline for free, or offline route search with InEgypt Pro / Trip Pass.
 
@@ -50,9 +53,10 @@ US prices: {{ "en" | proPrices(false) | striptags | safe }}.
 
 - [Home]({{ "/" | absUrl }}): Overview of InEgypt for visitors and residents
 - [Arabic Home]({{ "/ar/" | absUrl }}): الواجهة العربية لتطبيق InEgypt
-- [Features]({{ "/features/" | absUrl }}): Detailed feature breakdown and honest limits
+- [Download]({{ "/download/" | absUrl }}): Direct App Store link and scannable QR code for iPhone and iPad
+- [Features]({{ "/features/" | absUrl }}): Detailed feature breakdown
 - [InEgypt Pro]({{ "/pro/" | absUrl }}): Free vs Pro comparison and pricing
-- [About & Fact Sheet]({{ "/about/" | absUrl }}): Maker story, data sources, coverage counts, and privacy
+- [About InEgypt]({{ "/about/" | absUrl }}): Mission, data methodology, and independent maker
 - [All Travel & Transit Guides]({{ "/guides/" | absUrl }}): Index of dated Egypt guides
 - [Support]({{ "/support.html" | absUrl }}): Frequently asked questions and error reporting
 - [Privacy Policy]({{ "/privacy.html" | absUrl }}) · [Terms of Use]({{ "/terms.html" | absUrl }})

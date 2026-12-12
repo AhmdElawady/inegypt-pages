@@ -8,7 +8,7 @@ altUrls: { en: "/", ar: "/ar/" }
 shareImage: /assets/share/home.png
 googleSiteVerification: BpGulCm4-lEt6mYNKMYoR1ylLYesRPdKjHbtOp3Hn2A
 eleventyComputed:
-  title: "{{ home.en.title }}"
-  description: "{{ home.en.description }}"
+  title: "{{ home.en.title | safe }}"
+  description: "{{ home.en.description | safe }}"
 ---
 {% include "pages/home.njk" %}

@@ -4,8 +4,8 @@
   "nav": {
     "features": "Features",
     "guides": "Guides",
-    "freePaid": "Free & paid",
-    "about": "About",
+    "pricing": "Pricing",
+    "support": "Support",
     "get": "Get the app",
     "getShort": "Get",
     "menu": "Menu",
@@ -13,11 +13,17 @@
     "langOtherCode": "ar"
   },
   "badgeAlt": "Download InEgypt on the App Store",
+  "installCta": "Download on the App Store",
   "footer": {
     "app": "App",
     "features": "Features",
     "whatsNew": "What's new",
     "guides": "Guides",
+    "guideAirport": "Cairo Airport to city",
+    "guideMetro": "Cairo Metro",
+    "guideTrains": "Egypt trains",
+    "guidePrices": "Fair prices",
+    "guideEmergency": "Emergency numbers",
     "allGuides": "All guides",
     "about": "About",
     "aboutPage": "About InEgypt",
@@ -39,7 +45,7 @@
   },
   "checked": "Checked",
   "estimate": "InEgypt estimate",
-  "official": "Official fare",
+  "official": "Official price",
   "guide": {
     "crumbHome": "InEgypt",
     "crumbGuides": "Guides",

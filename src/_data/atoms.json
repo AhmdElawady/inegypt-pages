@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-07",
+  "syncedAt": "2026-12-11",
   "contentRevision": 7,
   "count": 119,
   "atoms": {
@@ -377,11 +377,11 @@
       "rank": 4,
       "en": {
         "note": "Applies to one foreign adult for Giza Plateau area entry only; separately listed pyramid interiors, tombs, and other ticketed spaces are not included.",
-        "title": "Giza Plateau area entry — foreign adult"
+        "title": "Giza Plateau area entry (foreign adult)"
       },
       "ar": {
         "note": "ينطبق على بالغ أجنبي واحد لدخول منطقة هضبة الجيزة فقط؛ لا يشمل دخول الأهرامات من الداخل ولا المقابر ولا الأماكن الأخرى التي لها تذاكر منفصلة.",
-        "title": "دخول منطقة هضبة الجيزة — أجنبي بالغ"
+        "title": "دخول منطقة هضبة الجيزة (أجنبي بالغ)"
       },
       "min": 700,
       "max": 700,
@@ -579,7 +579,7 @@
       "topic": "food",
       "rank": 10,
       "en": {
-        "detail": "If a menu has no prices — or you're quoted verbally — confirm prices before ordering, especially for fish \"by weight\". Surprises arrive with the bill, when it's hardest to argue.",
+        "detail": "If a menu has no prices, or you're quoted verbally, confirm prices before ordering, especially for fish \"by weight\". Surprises arrive with the bill, when it's hardest to argue.",
         "title": "Menus without prices"
       },
       "ar": {
@@ -601,11 +601,11 @@
       "topic": "food",
       "rank": 20,
       "en": {
-        "detail": "Ask for the itemized bill and check it before paying. Any additional tip is your choice, based on the service — do not let anyone present a second tip as a mandatory fee.",
+        "detail": "Ask for the itemized bill and check it before paying. Any additional tip is your choice, based on the service. Do not let anyone present a second tip as a mandatory fee.",
         "title": "Check the bill before tipping"
       },
       "ar": {
-        "detail": "اطلب الفاتورة المفصّلة وراجعها قبل الدفع. أي إكرامية إضافية هي اختيارك وحسب مستوى الخدمة — ولا تدع أحدًا يقدّم إكرامية ثانية على أنها رسم إلزامي.",
+        "detail": "اطلب الفاتورة المفصّلة وراجعها قبل الدفع. أي إكرامية إضافية هي اختيارك وحسب مستوى الخدمة، ولا تدع أحدًا يقدّم إكرامية ثانية على أنها رسم إلزامي.",
         "title": "راجع الفاتورة قبل البقشيش"
       },
       "lastVerifiedAt": "2026-08-21",
@@ -825,11 +825,11 @@
       "topic": "money",
       "rank": 10,
       "en": {
-        "note": "Official e& Egypt prices — use this checker only for an e& Traveler quote; confirm any SIM or activation fee at the counter",
+        "note": "Official e& Egypt prices. Use this checker only for an e& Traveler quote; confirm any SIM or activation fee at the counter",
         "title": "e& Traveler bundle (7–40 GB)"
       },
       "ar": {
-        "note": "أسعار e& مصر الرسمية — استخدم المقارنة فقط لعرض باقة Traveler من e&، وتأكد من رسوم الشريحة أو التفعيل في المنفذ",
+        "note": "أسعار e& مصر الرسمية. استخدم المقارنة فقط لعرض باقة Traveler من e&، وتأكد من رسوم الشريحة أو التفعيل في المنفذ",
         "title": "باقة e& Traveler ‏(7–40 جيجابايت)"
       },
       "min": 200,
@@ -1077,7 +1077,7 @@
       "topic": "attractions",
       "rank": 12,
       "en": {
-        "detail": "Drones are strictly banned without prior Ministry of Defense clearance and will be confiscated at customs. Keep prescription medicines in original labeled packs with a signed doctor's letter—certain painkillers and sedatives (such as tramadol) are tightly controlled.",
+        "detail": "Drones are strictly banned without prior Ministry of Defense clearance and will be confiscated at customs. Keep prescription medicines in original labeled packs with a signed doctor's letter, as certain painkillers and sedatives (such as tramadol) are tightly controlled.",
         "title": "Customs, drones & prescription meds"
       },
       "ar": {
@@ -1209,7 +1209,7 @@
       "topic": "shopping",
       "rank": 11,
       "en": {
-        "detail": "Egypt's official weekend is Friday and Saturday—banks and government offices close then, while shops stay open late and quiet down briefly around Friday noon prayers. During Ramadan, sights and malls adjust hours and traffic peaks just before sunset iftar.",
+        "detail": "Egypt's official weekend is Friday and Saturday. Banks and government offices close then, while shops stay open late and quiet down briefly around Friday noon prayers. During Ramadan, sights and malls adjust hours and traffic peaks just before sunset iftar.",
         "title": "Weekends, opening hours & Ramadan"
       },
       "ar": {
@@ -1319,7 +1319,7 @@
       "topic": "shopping",
       "rank": 12,
       "en": {
-        "detail": "Many apartments use prepaid smart cards for electricity, gas, and water—top them up at Fawry kiosks or via NFC phone apps before inserting the card into the meter. For home DSL or fiber, visit a WE, Vodafone, Orange, or e& store with your passport and lease.",
+        "detail": "Many apartments use prepaid smart cards for electricity, gas, and water. Top them up at Fawry kiosks or via NFC phone apps before inserting the card into the meter. For home DSL or fiber, visit a WE, Vodafone, Orange, or e& store with your passport and lease.",
         "title": "Prepaid utility meters & home internet"
       },
       "ar": {
@@ -1385,7 +1385,7 @@
       "topic": "attractions",
       "rank": 16,
       "en": {
-        "detail": "Never photograph military sites, police checkpoints, bridges, or government buildings. Inside certain tombs and museums, flash or professional tripods are prohibited—always check signage.",
+        "detail": "Never photograph military sites, police checkpoints, bridges, or government buildings. Inside certain tombs and museums, flash or professional tripods are prohibited, so always check signage.",
         "title": "Restricted photography zones"
       },
       "ar": {
@@ -1703,7 +1703,7 @@
       "topic": "transport",
       "rank": 70,
       "en": {
-        "detail": "The fare depends on how many stations you travel. Tell the booth your destination or count the stations first, then keep the ticket until you exit — you need it at the final gate.",
+        "detail": "The fare depends on how many stations you travel. Tell the booth your destination or count the stations first, then keep the ticket until you exit, as you need it at the final gate.",
         "title": "Buy the right metro ticket"
       },
       "ar": {
@@ -1882,7 +1882,7 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": false,
-      "lastVerifiedAt": "2026-11-26",
+      "lastVerifiedAt": "2026-12-10",
       "siteUsable": false,
       "evidence": "corroborated_market_range",
       "estimate": false,
@@ -2164,11 +2164,11 @@
       "topic": "money",
       "rank": 10,
       "en": {
-        "detail": "Count your change before you leave. Egyptian coins and small notes look alike in a hurry, and a note handed back quickly is easy to misread — check the figure on each one.",
+        "detail": "Count your change before you leave. Egyptian coins and small notes look alike in a hurry, and a note handed back quickly is easy to misread, so check the figure on each one.",
         "title": "Currency Mix-up"
       },
       "ar": {
-        "detail": "عُدّ الباقي قبل أن تغادر. العملات المعدنية والأوراق الصغيرة في مصر تتشابه عند الاستعجال، ومن السهل أن تخطئ في قراءة ورقة تُعاد إليك بسرعة — تحقق من الرقم على كل واحدة.",
+        "detail": "عُدّ الباقي قبل أن تغادر. العملات المعدنية والأوراق الصغيرة في مصر تتشابه عند الاستعجال، ومن السهل أن تخطئ في قراءة ورقة تُعاد إليك بسرعة؛ تحقق من الرقم على كل واحدة.",
         "title": "خلط العملات"
       },
       "lastVerifiedAt": "2026-08-21",
@@ -2371,11 +2371,11 @@
       "topic": "transport",
       "rank": 30,
       "en": {
-        "detail": "Around the Pyramids, people may stop your taxi and say the road is closed so you must take a horse or camel. Do not take a stranger's word for it — carry on to the official gate and check with staff there.",
+        "detail": "Around the Pyramids, people may stop your taxi and say the road is closed so you must take a horse or camel. Do not take a stranger's word for it. Carry on to the official gate and check with staff there.",
         "title": "The 'Closed Road' Scam"
       },
       "ar": {
-        "detail": "قرب الأهرامات قد يوقف أشخاص سيارتك ويقولون إن الطريق مغلق وعليك ركوب حصان أو جمل. لا تأخذ بكلام شخص غريب — تابع إلى البوابة الرسمية واسأل الموظفين هناك.",
+        "detail": "قرب الأهرامات قد يوقف أشخاص سيارتك ويقولون إن الطريق مغلق وعليك ركوب حصان أو جمل. لا تأخذ بكلام شخص غريب؛ تابع إلى البوابة الرسمية واسأل الموظفين هناك.",
         "title": "عملية احتيال \"الطريق المغلق\""
       },
       "lastVerifiedAt": "2026-08-21",
@@ -2427,7 +2427,7 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-11-26",
+      "lastVerifiedAt": "2026-12-10",
       "siteUsable": true,
       "evidence": "corroborated_market_range",
       "estimate": false,
@@ -2454,7 +2454,7 @@
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-11-26",
+      "lastVerifiedAt": "2026-12-10",
       "siteUsable": true,
       "evidence": "corroborated_market_range",
       "estimate": false,
@@ -2476,12 +2476,12 @@
         "note": "مواصلات داخل المدينة، يختلف حسب المسار",
         "title": "حافلة صغيرة (مشتركة)"
       },
-      "min": 5,
-      "max": 30,
+      "min": 6,
+      "max": 35,
       "currency": "EGP",
       "unit": "per_item",
       "negotiable": true,
-      "lastVerifiedAt": "2026-11-26",
+      "lastVerifiedAt": "2026-12-10",
       "siteUsable": true,
       "evidence": "corroborated_market_range",
       "estimate": false,

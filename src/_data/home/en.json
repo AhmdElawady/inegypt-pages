@@ -6,89 +6,97 @@
       "Plan your Egypt trip.",
       "Get around with confidence."
     ],
-    "lead": "Plan each day, find your way by metro, train or bus, and check local prices before you pay.",
-    "underBadge": "Free on iPhone and iPad · No account needed",
+    "lead": "Instant itineraries, Egypt discovery, metro, train and bus routes, expense tracking and Scam Shield.",
+    "free": "Free to download on iPhone, iPad & iPhone Duo",
+    "underBadge": "Free on iPhone, iPad & iPhone Duo · No account needed",
     "photoAlt": "The Giza pyramids under a red evening sky."
   },
   "tripDay": {
     "title": "Your trip, all in one place.",
     "body": "Every day’s visits with times and costs, the train or flight between cities on the day’s map, the hotels, flights and car rentals you booked, and your budget as you go.",
-    "screenAlt": "A Luxor itinerary in InEgypt: the Valley of the Kings, a taxi ride, dinner, then the next day’s temples, each with its time and entry price.",
-    "proNote": "Trip budget and expenses are part of InEgypt Pro.",
-    "cards": [
-      {
-        "slot": "trip",
-        "key": "trip-upcoming",
-        "alt": "Trip card: Through the Ages, Luxor and Aswan, Nov 30 – Dec 4, starts in 14 days."
-      },
-      {
-        "slot": "budget",
-        "key": "trip-budget",
-        "alt": "Trip budget of 50,000 EGP, with 43,500 EGP remaining."
-      },
-      {
-        "slot": "route",
-        "key": "train-1902",
-        "alt": "Route from Giza to Luxor: 7 h 57 min on train 1902."
-      },
-      {
-        "slot": "expenses",
-        "key": "expense-sites",
-        "alt": "Spending at archaeological sites: Luxor Temple 1,200 EGP, Temple of Ramesses III 1,000 EGP, Temple of Khnum 800 EGP, Valley of the Kings 400 EGP."
-      }
-    ],
-    "bookings": {
-      "label": "Bookings you can add to a trip",
-      "items": [
-        {
-          "glyph": "bed-fill",
-          "text": "Stays"
-        },
-        {
-          "glyph": "airplane-tilt-fill",
-          "text": "Flights"
-        },
-        {
-          "glyph": "car-fill",
-          "text": "Car rentals"
-        }
+    "screenAlt": "The Hello, Cairo trip page in InEgypt: Dec 10 – 19, shortcuts for places, stays and flights, the day’s itinerary from the Istanbul flight to dinner on a Nile boat, and the trip’s expenses.",
+    "cardsLabel": "What one trip holds in InEgypt",
+    "cards": {
+      "start": [
+        { "key": "trip-itinerary", "alt": "Itinerary section in InEgypt, Saturday, Dec 12: FCO to CAI at 9:00 AM, Grand lotus hotel downtown at 3:00 PM, National Museum of Egyptian Civilization at 4:30 PM, Al Khan Restaurant & Cafe at 7:30 PM." },
+        { "key": "trip-good-to-know", "alt": "Good to know section in InEgypt: Stay hydrated, Airport arrival, The ‘Different Destination’ Trick." }
+      ],
+      "end": [
+        { "key": "trip-weather", "alt": "Weather section in InEgypt: Cairo, 8° to 21°, partly cloudy, wind 7 km/h, humidity 36%, UV 4, and the forecast from Saturday to Tuesday." },
+        { "key": "trip-expenses", "alt": "Expenses section in InEgypt: 86,240 EGP spent. Accommodation 78,000, Transport 5,600, Entrance 1,750, Food 890 EGP." }
       ]
     }
   },
   "price": {
-    "title": "What should an airport taxi cost?",
-    "body": "Check the fare range from Cairo airport to the city centre before you agree on a price.",
-    "link": "Read the airport arrival guide",
+    "title": "Fair prices, dated and sourced.",
+    "body": "Check what taxis, metro rides, tickets and tips actually cost before you agree on a price.",
+    "link": "Cairo Airport arrival guide",
     "href": "/guides/cairo-airport-to-city/",
     "fullList": {
-      "text": "The full price list",
+      "text": "See all fair prices",
       "href": "/guides/egypt-prices/",
       "guide": "egypt-prices"
-    }
+    },
+    "tabsLabel": "Price categories",
+    "tabs": [
+      {
+        "id": "arrival",
+        "label": "Arrival & Taxis",
+        "atoms": ["price_airport_taxi", "price_city_taxi_metered", "price_sim_card_tourist"]
+      },
+      {
+        "id": "transit",
+        "label": "Transit",
+        "atoms": ["price_metro_single_journey", "price_microbus", "price_station_porter"]
+      },
+      {
+        "id": "sights",
+        "label": "Sights & Rides",
+        "atoms": ["price_giza_plateau_area_entry_foreign_adult", "price_camel_ride_short", "price_felucca_hour"]
+      },
+      {
+        "id": "food",
+        "label": "Food & Tips",
+        "atoms": ["price_street_food", "price_coffee_tea", "price_restaurant_tip"]
+      }
+    ]
   },
   "train": {
     "title": "How do I get from Cairo to Luxor?",
-    "body": "Compare trains, flights and intercity coaches side by side, with journey times and departures from the published timetables. Searching late? You still see tomorrow’s first trains.",
+    "body": "Compare trains, flights and intercity coaches side by side, with journey times, train fares by class and departures from the published timetables, overnight sleepers included.",
     "link": "Explore transport in InEgypt",
     "href": "/features/#route",
     "cardsLabel": "Route results from Cairo to Luxor in InEgypt",
     "cards": [
       {
-        "key": "train-926",
-        "alt": "Train 926 from Giza to Luxor: 7 h 57 min, 2:10 AM to 10:07 AM."
+        "key": "train-2030",
+        "alt": "Talgo train 2030 from Cairo to Luxor: 7:00 PM to 3:40 AM, 8 h 40 min, fare varies."
       },
       {
-        "key": "train-930",
-        "alt": "Train 930 from Giza to Luxor: 8 h 1 min, 2:10 AM to 10:11 AM."
+        "key": "train-1092",
+        "alt": "Sleeper train 1092 from Cairo to Luxor: 10:40 PM to 7:55 AM, 9 h 15 min, from about 580 EGP."
+      },
+      {
+        "key": "train-2008",
+        "alt": "VIP train 2008 from Cairo to Luxor: 11:00 PM to 8:20 AM, 9 h 20 min, from about 290 EGP."
+      },
+      {
+        "key": "train-1008",
+        "alt": "Russian-class train 1008 from Cairo to Luxor: 11:15 PM to 9:05 AM, 9 h 50 min, from about 120 EGP."
+      },
+      {
+        "key": "train-988",
+        "alt": "AC Russian train 988 from Cairo to Luxor: 7:10 PM to 4:35 AM, 9 h 25 min, from about 230 EGP."
       }
     ],
-    "modesLabel": "Ways to travel in InEgypt"
+    "modesLabel": "Ways to travel in InEgypt",
+    "stats": ["{routes} routes", "{enrTrains} ENR trains"]
   },
   "maker": {
-    "title": "Made in Egypt, with love.",
-    "note": "I started InEgypt as a guide to places. Metro and train routes came next. Today, it brings those routes into the plan for your day. I still answer the support mail myself.",
-    "signature": "Ahmed Elawady",
-    "link": "The story behind InEgypt",
+    "title": "For everyone who falls for Egypt.",
+    "note": "Egypt wins hearts fast. Finding your way takes longer. I started InEgypt as a guide to its places, then added metro and train routes. Today it weaves them into the plan for your day. I still answer the support mail myself.",
+    "signature": "Ahmed Elawady · Independent developer in Egypt",
+    "link": "About InEgypt & our data",
     "reviewsLink": "Read the App Store reviews",
     "review": {
       "text": "It's very helpful and full of information about what to visit in each city, saved me time to plan for my next trip.",
@@ -110,8 +118,8 @@
         "store": "Egypt"
       }
     ],
-    "href": "/about/#story",
-    "moreLabel": "More traveller reviews"
+    "href": "/about/",
+    "moreLabel": "What travelers say"
   },
   "install": {
     "title": "Take InEgypt with you.",
@@ -121,28 +129,40 @@
     "h2": "Questions, answered.",
     "items": [
       {
+        "q": "Does InEgypt work offline in Egypt?",
+        "a": "Yes. Your saved trip, place pages and emergency numbers open offline. Route search and Discover can work offline too."
+      },
+      {
+        "q": "Can I paste an itinerary from ChatGPT or a blog?",
+        "a": "Yes. Paste any plan into Bring your plan: InEgypt matches the places, puts them on the map and flags backtracking, packed days and Friday hours.",
+        "link": {
+          "href": "/guides/check-your-egypt-itinerary/",
+          "text": "See how itinerary check works"
+        }
+      },
+      {
+        "q": "Which transit systems and cities are covered?",
+        "a": "{routes} routes and {stops} stops across Cairo Metro, Monorail, LRT, BRT, {enrTrains} national train services, intercity coaches, Cairo and Alexandria transit buses, regional governorate microbuses, Nile ferries and domestic flights, across {cities} cities from published timetables."
+      },
+      {
+        "q": "Can I keep my hotel and flight bookings in my trip?",
+        "a": "Yes. Add the stays, flights and car rentals you booked elsewhere, and they show on the right days of your plan. InEgypt does not sell tickets or bookings."
+      },
+      {
+        "q": "Is InEgypt free, or do I need Pro?",
+        "a": "Most of InEgypt is free, including unlimited online routes, Bring your plan, fair prices and emergency numbers. Pro is optional ({monthly}/mo, {yearly}/yr, {pass} 14-day Trip Pass, or {lifetime} Lifetime).",
+        "link": {
+          "href": "/pro/",
+          "text": "Compare Free and Pro"
+        }
+      },
+      {
         "q": "Is there an Android version?",
-        "a": "No. InEgypt is for iPhone and iPad.",
+        "a": "No. InEgypt is built natively for iPhone, iPad and iPhone Duo.",
         "link": {
           "href": "/android/",
           "text": "Join the Android waitlist"
         }
-      },
-      {
-        "q": "Are local buses included?",
-        "a": "Yes, in Cairo and Alexandria, as a fallback: useful, but not as complete or current as the rail lines."
-      },
-      {
-        "q": "Can I keep my hotel and flight bookings in my trip?",
-        "a": "Yes. Add the stays, flights and car rentals you booked elsewhere, and they show on the right days of your plan. InEgypt does not sell hotels or flights."
-      },
-      {
-        "q": "Can I buy train or attraction tickets in the app?",
-        "a": "No. InEgypt links to the official sellers."
-      },
-      {
-        "q": "Does it show live arrival times?",
-        "a": "No. Times come from published timetables."
       }
     ]
   },
@@ -153,23 +173,35 @@
     "stops": "stops and stations",
     "attractions": "places to visit",
     "cities": "cities",
-    "nearly": "nearly",
+    "nearly": "",
     "order": [
       "attractions",
       "cities",
-      "routes"
+      "routes",
+      "stops"
     ]
   },
   "plan": {
     "title": "Your whole trip, planned day by day.",
     "body": "Pick your cities and InEgypt suggests how long to stay and lays out each day. Already have a plan? Paste it in.",
+    "highlights": [
+      "Stops ordered by location & real travel time",
+      "Entry fees, meals & intercity legs on one map",
+      "Paste any ChatGPT or blog itinerary"
+    ],
     "link": "See how trip planning works",
     "href": "/features/#plan",
     "photoAlt": "Rows of carved columns at Karnak in Luxor.",
-    "screenAlt": "An InEgypt itinerary with stops in Luxor and Esna on the map and the day’s visits listed below."
+    "screenAlt": "A day in Giza in InEgypt: the Pyramids, the Sphinx, lunch and the Grand Egyptian Museum, each with its time and entry price, and the taxi or bus between stops."
   },
   "discover": {
     "body": "Check visiting notes and opening information, then add a place to your trip.",
+    "moreLabel": "Also across Egypt",
+    "galleryLabel": "Places in Egypt in InEgypt",
+    "pauseLabel": "Pause the moving city photos",
+    "moreCities": ["Cairo", "Giza", "Hurghada", "Sharm El Sheikh", "Dahab", "Siwa", "Faiyum", "Saint Catherine"],
+    "link": "Explore Discover in InEgypt",
+    "href": "/features/#nile",
     "ribbon": [
       {
         "key": "photos/P04",
@@ -205,105 +237,150 @@
     "title": "Where next?"
   },
   "safety": {
-    "title": "What if I need help?",
-    "body": "Emergency numbers that open offline, and tips for taxi touts and other common tricks.",
-    "emergencyAlt": "The emergency page in InEgypt: general emergency, police, ambulance, fire, tourist police and more, each with a call button.",
-    "tipsAlt": "Safety tips in InEgypt, from airport taxi touts to uninvited porters.",
-    "link": "Prices and safety in InEgypt",
-    "href": "/features/#price"
+    "title": "Emergency numbers that open offline.",
+    "body": "Police, ambulance, tourist police and the tourism hotline in one list.",
+    "atoms": [
+      "emergency_unified",
+      "emergency_police",
+      "emergency_ambulance",
+      "emergency_tourist_police",
+      "contact_tourism_hotline"
+    ],
+    "link": "All emergency numbers & complaints",
+    "href": "/guides/egypt-emergency-numbers/"
   },
   "plans": {
     "title": "Most of InEgypt is free.",
     "free": "Free",
-    "proLead": "Everything in Free, plus",
-    "proLine": "From {monthly} a month, or one payment from {pass}.",
-    "currency": "Your App Store shows the price in your currency.",
-    "features": "See plans and prices",
+    "freeLead": "Everything you need to explore & get around",
+    "freePrice": "$0",
+    "freeNote": "Free to start · No account needed",
+    "freeCta": "Download free",
+    "proLead": "Offline search, automatic planning & trip tools",
+    "proLine": "From {monthly}/month · {yearly}/year · {pass} 14-day Trip Pass · {lifetime} Lifetime.",
+    "currency": "Family Sharing included on Yearly and Lifetime. Your App Store shows your currency.",
+    "features": "Compare plans and prices",
     "featuresHref": "/pro/",
     "freeItems": [
       "Build, edit or paste a day-by-day plan, with your bookings",
-      "Find routes online with no daily limit",
-      "Check local prices, safety tips and emergency contacts",
-      "Open your saved trip offline"
+      "Find routes online across 2,400+ lines with no daily limit",
+      "Check fair prices, Scam Shield alerts and emergency numbers",
+      "Open your saved trip, places and emergency page offline"
     ],
     "proItems": [
-      "Search for routes and explore cities offline",
-      "Generate automatic trip plans",
-      "Get a 10-day weather forecast",
-      "Keep track of trip expenses"
+      "Offline route search, schedules and Discover city pages",
+      "Automatic trip plans from your dates or Apple Intelligence",
+      "10-day trip weather forecast & multi-currency expenses",
+      "Unlimited saved places & routes, plus Family Sharing (Yearly & Lifetime)"
     ]
   },
-  "areas": {
-    "plan": "Your trip",
-    "planDays": "Plan your Egypt trip",
-    "route": "Find a route",
-    "discover": "Discover",
-    "essentials": "Egypt essentials",
-    "privacy": "Privacy"
-  },
   "essentials": {
-    "title": "Prices, emergencies and how things work.",
-    "body": "The same three doors as in the app. Their notes also show up on the place or route where they matter.",
-    "doors": {
-      "price": {
-        "title": "What things cost",
-        "sub": "Taxis, food, tips and tickets",
-        "href": "/features/#f11"
+    "title": "Prices, scams and emergencies in one place.",
+    "body": "Built to keep you sharp from airport arrivals to temple gates. These notes also appear right on the place or route where they matter.",
+    "shieldTopicsLabel": "Scam Shield & Situations",
+    "shieldTitleA": "Skip the",
+    "shieldTitleB": "tourist traps.",
+    "shieldBody": "20+ reviewed warnings for airport taxis, rigged meters, fake road closures, station touts, menus without prices and ATM currency tricks.",
+    "shieldTopics": ["Airport touts", "Rigged meters", "Fake tickets", "Station porters", "ATM currency tricks", "Bazaars & tips"],
+    "shieldAlt": "Situations & tips in InEgypt: airport arrival, metro rides, visiting attractions, taxis, train stations, bazaars, dining and tipping.",
+    "shieldLink": "Read the 20+ scam warnings",
+    "shieldHref": "/guides/egypt-scams/",
+    "featuresLink": "All Essentials features",
+    "featuresHref": "/features/#price",
+    "visitorCardTitle": "Guides for visitors and expats.",
+    "visitorCardBody": "Practical rules for your first week and long-term living in Egypt.",
+    "visitorGroups": [
+      {
+        "label": "For visitors",
+        "items": ["Visa on arrival", "GEM timed entry", "Friday & Ramadan hours", "Women-only Metro"]
       },
-      "tips": {
-        "title": "Situations & tips",
-        "sub": "Airport, taxis, metro, bazaars and more",
-        "href": "/features/#f12"
-      },
-      "safe": {
-        "title": "Emergency",
-        "sub": "Verified numbers that open offline",
-        "href": "/features/#f13"
+      {
+        "label": "Living in Egypt",
+        "items": ["Residency & leases", "Morour driving", "InstaPay & banking", "Phone registration"]
       }
-    }
+    ],
+    "visitorLink": "GEM & Pyramids guide",
+    "visitorHref": "/guides/gem-and-pyramids/",
+    "expatLink": "Living in Cairo guide",
+    "expatHref": "/guides/living-in-cairo-transit/"
+  },
+  "ecosystem": {
+    "title": "Designed for iPhone, iPad & iPhone Duo.",
+    "body": "Every Apple platform feature that makes a trip through Egypt feel effortless, without cluttering your screen.",
+    "ipadTitle": "Side-by-side on iPad & iPhone Duo.",
+    "ipadBody": "Open your trip on iPad or an unfolded iPhone Duo and every screen sits in a clean panel beside a full-size map of Egypt.",
+    "ipadPoints": [
+      "Full-size interactive Egypt map stays visible while you edit stops",
+      "Jump between trip days, routes and bookings without losing your place",
+      "Built for iPad split screen and unfolded iPhone Duo"
+    ],
+    "ipadAlt": "InEgypt on iPad: the Hello, Cairo itinerary in a left side panel next to a full-screen interactive map of Cairo and Giza.",
+    "tiles": [
+      {
+        "glyph": "squares-four-fill",
+        "area": "plan",
+        "title": "Widgets & Live Activities",
+        "body": "Keep Your Trip, Fair Prices and Discover on your Home Screen, and follow today’s itinerary stops from your Lock Screen.",
+        "chips": ["Your Trip widget", "Fair Prices widget", "Lock Screen Live Activity"]
+      },
+      {
+        "glyph": "microphone-fill",
+        "area": "tips",
+        "title": "Siri, Shortcuts & Apple Intelligence",
+        "body": "Ask Siri for directions or your next stop hands-free, or describe your trip in your own words on Apple Intelligence devices.",
+        "chips": ["“Ask InEgypt for directions”", "“What’s my next stop in InEgypt”"]
+      },
+      {
+        "glyph": "sparkle-fill",
+        "area": "route",
+        "title": "Bring your plan from ChatGPT",
+        "body": "Paste an itinerary from any AI chat or blog. InEgypt matches places on the map and flags backtracking or Friday hours.",
+        "chips": ["Paste any text", "Auto-mapped", "Hours checked"],
+        "link": "How itinerary check works",
+        "href": "/guides/check-your-egypt-itinerary/"
+      },
+      {
+        "glyph": "translate-fill",
+        "area": "price",
+        "title": "9 languages & Arabic audio",
+        "body": "Full interface in EN, AR, DE, FR, ES, IT, RU, TR & 中文, plus offline Arabic pronunciation for drivers and stations.",
+        "chips": ["EN", "العربية", "DE", "FR", "ES", "IT", "RU", "TR", "中文"]
+      }
+    ]
+  },
+  "guidesPreview": {
+    "title": "Practical guides, fact-checked.",
+    "body": "Each guide answers one traveler question with dated prices and official sources.",
+    "allLink": "Browse all {count} guides",
+    "allHref": "/guides/",
+    "items": [
+      { "slug": "cairo-airport-to-city", "photo": "photos/P20", "alt": "A traveler pulling a suitcase along an airport moving walkway" },
+      { "slug": "cairo-metro", "photo": "photos/P15", "alt": "Cairo Metro train at a station platform" },
+      { "slug": "egypt-trains", "photo": "photos/P18", "alt": "An Egyptian National Railways train under the roof of Misr Station, Alexandria" },
+      { "slug": "egypt-prices", "photo": "photos/P21", "alt": "Egyptian 200 and 100 pound notes in a wallet" }
+    ]
   },
   "privacy": {
     "title": "Your trip stays on your phone.",
-    "body": "No account, no ads, and nothing to sign up for. Here is exactly what InEgypt keeps on your phone and what it sends.",
-    "rows": [
+    "body": "No account, no ads, and no ad tracking. Everything you plan stays in your hands.",
+    "pillars": [
       {
         "glyph": "user-circle-fill",
-        "title": "No account",
-        "sub": "No sign-up. InEgypt never asks for your name or email."
-      },
-      {
-        "glyph": "device-mobile-fill",
-        "title": "Stored on your device",
-        "sub": "Trips, notes, expenses, bookings and saved places stay on your phone. They are not uploaded to any server we run."
+        "title": "No account, ever",
+        "sub": "Open the app and start. InEgypt never asks for your name, email, or phone number."
       },
       {
         "glyph": "eye-slash-fill",
-        "title": "No ads, no tracking",
-        "sub": "No advertising SDK, no ads, and no tracking across other companies’ apps or websites."
+        "title": "Zero ads & zero ad tracking",
+        "sub": "No advertising SDK. Your location and searched places stay out of analytics and never cross other apps."
       },
       {
-        "glyph": "navigation-arrow-fill",
-        "title": "Your location stays out of analytics",
-        "sub": "Used only while the app is open, to find nearby stops and routes. Your location and the places you search are never sent to analytics."
-      },
-      {
-        "glyph": "wifi-slash-fill",
-        "title": "Opens with no signal",
-        "sub": "Your saved trip, place pages and emergency numbers open offline, for free."
-      },
-      {
-        "glyph": "chart-bar-fill",
-        "title": "You decide on usage stats",
-        "sub": "Pseudonymous usage stats and crash reports help fix problems. Turn them off in Settings → Help improve InEgypt; anything not yet sent is deleted."
-      },
-      {
-        "glyph": "credit-card-fill",
-        "title": "Payments by Apple",
-        "sub": "Purchases go through the App Store. We never see your payment details."
+        "glyph": "device-mobile-fill",
+        "title": "On your device & offline-first",
+        "sub": "Trips, bookings, notes, expenses and emergency numbers stay local on your iPhone or iPad, never on our servers."
       }
     ],
-    "policyLink": "Read the privacy policy",
-    "aboutLink": "Privacy in short",
-    "aboutHref": "/about/#privacy"
+    "transparency": "Optional, pseudonymous usage and crash stats can be turned off anytime in Settings → Help improve InEgypt. Purchases are handled by Apple. Zero cookies on this site.",
+    "policyLink": "Read the privacy policy"
   }
 }

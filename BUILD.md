@@ -10,6 +10,7 @@ npm run sync           # copy privacy/terms + published knowledge atoms from the
 npm run images         # grade photos and size screens from materials/ → src/assets/img/ (slow: ~1.5 min)
 npm run share          # rebuild the home and guide link-preview images (src/assets/share/)
 npm run share -- --guides  # rebuild only the guide link previews
+npm run press          # rebuild the press kit zip (src/assets/press/) from the App Store exports + materials/screens/framed
 npm run build          # icons + fonts + Eleventy → _site/
 npm run check          # contrast, banned claims, legal byte-equality, logical CSS, links/anchors/hreflang
 npm run serve          # preview at http://localhost:8080/inegypt-pages/
@@ -25,14 +26,14 @@ npm run serve          # preview at http://localhost:8080/inegypt-pages/
 | `src/_data/home/`, `features/`, `support.json`, `strings/` | Page copy, one file per language (`en`, `ar`) or an `ar` block inside |
 | `src/_data/images.json` | Sizes of the built images (`npm run images`) |
 | `src/_data/qr.js` | QR codes for every `web_…_qr` campaign found in the templates |
-| `src/_includes/css/` | `tokens.css` (colours, type, space; every text pair is contrast-checked), `base.css`, `components.css`, `home.css`. Bundled and minified into `/assets/css/site.css` |
-| `src/_includes/components/` | Nunjucks macros: `picture`/`device`/`ribbon`, `ticket`/`appbox`/`related`, `sign`, calls (badge, QR, share), guide helpers |
+| `src/_includes/css/` | `tokens.css` (colors, type, space, radii; every text pair is contrast-checked), `base.css` (layout, nav, footer, buttons), `components.css` (parts used across pages: FAQ, arrow link, guide card, ticket, app box, tables), `inner.css` (the one hero, band, card and dark panel of every inner page), then what is special to a page: `home.css`, `pro.css`, `android.css`, `pages.css`, `features.css`. Bundled and minified into `/assets/css/site.css` |
+| `src/_includes/components/` | Nunjucks macros: `picture`/`device`, `ticket`/`appbox`/`guideCard`/`related`, `tile`/`modeBadges`, calls (`installBtn`, `arrowLink`, badge, QR, share), guide helpers |
 | `src/_includes/pages/` | Templates shared by the English and Arabic page (home, features, support, what's new) |
 | `src/ar/` | The Arabic pages. Prose pages (about, press, guides) are separate files; keep them in step with the English one |
 | `src/legal-pages.11ty.js` | `/privacy.html`, `/terms.html` = the app's bundled files byte for byte + footer (English only, on purpose) |
 | `src/sitemap.njk`, `src/robots.njk` | `sitemap.xml` with hreflang alternates, `robots.txt` |
 | `scripts/` | sync, icons, fonts, images, share cards and the five checks |
-| `.github/workflows/pages.yml` | Build + check + publish, manual only until the relaunch |
+| `.github/workflows/pages.yml` | Build + check + publish. **Every push to `main` publishes the site** (or run it by hand); it needs Settings → Pages → Source = GitHub Actions |
 
 ## Two languages
 
@@ -43,8 +44,25 @@ Never hand-write `"/ar/…" if lang == "ar"` in shared templates. `npm run check
 
 ## Images
 
+Screens come from the App Store capture set (`InEgyptUI/Marketing/AppStore/Screenshots/inputs/iphone-{en,ar}`, framed
+1470 × 3000, 9:41, light), copied to `materials/screens/framed/<name>[-ar]-light-framed.png`. Pages pick the Arabic capture
+on Arabic pages (`sx` in `pages/home.njk`, `-ar` keys in `features/ar.json`). Unused older captures sit in
+`materials/screens/unused/` so `npm run images` does not publish them again.
+
+The logo files in `src/assets/logo/` (icon PNGs, apple-touch-icon, favicon, marks) are written by the app repo's
+`Marketing/AppStore/Identity/export_brand_assets.swift`; `npm run images` no longer touches them. The home link previews
+(`share/home*.png`) are the App Store product-page header (`Marketing/AppStore/HeaderAssets/exports/header-3840x1646.png`).
+
 `picture(key, alt, sizes, load)`: `load` is `"lazy"` (default, below the fold), `"eager"` (above the fold) or `"high"`
 (the one LCP image per page, normally the hero photo).
+
+## Design rules
+
+- One orange button per page, in the hero (`.btn--plan`); every repeated call further down is black, or white on a dark panel.
+- White card on a soft band, soft card on a white band (`.card` does this by itself). Dark panel (`.vault`) closes a page.
+- Radii: panel 28, card 22, box inside a card 18 (`--r-panel`, `--r-card`, `--r-inner`). Headings in a narrow column use `--fs-h2-narrow`.
+- A new inner page starts from `inner.css`; do not copy a hero, band or card under a new prefix.
+- English is US spelling (traveler, color, center), like the App Store text.
 
 ## Rules the checks enforce
 

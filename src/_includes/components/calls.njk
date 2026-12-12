@@ -1,9 +1,13 @@
 {#- Install calls (§8.5, P1 M1/M2, §9.6). Every App Store link goes through the appLink filter. -#}
-{% macro badgeLink(ct, lang="en", small=false) -%}
-{#- Apple's official black badges, unaltered (§7.4): English and Arabic artwork, picked by page language. -#}
-<a class="badge{% if small %} badge--small{% endif %}" href="{{ ct | appLink }}">
+{% macro badgeLink(ct, lang="en") -%}
+{#- Apple's official black badges, unaltered (§7.4): English and Arabic artwork, used once on the homepage hero. -#}
+<a class="badge" href="{{ ct | appLink }}">
   <img src="{{ ('/assets/badges/app-store-' + ('ar' if lang == 'ar' else 'en') + '.svg') | url }}" alt="{{ strings[lang].badgeAlt }}" width="120" height="40">
 </a>
+{%- endmacro %}
+
+{% macro installBtn(ct, lang="en", variant="") -%}
+<a class="btn{% if variant %} btn--{{ variant }}{% endif %}" href="{{ ct | appLink }}" data-app-link>{% icon "arrow-circle-down-fill" %}<span>{{ strings[lang].installCta }}</span></a>
 {%- endmacro %}
 
 {% macro qrBlock(ct, lang="en") -%}
@@ -12,17 +16,9 @@
 {%- endif -%}
 {%- endmacro %}
 
-{#- Badge + optional QR + the line under it, e.g. "Free · No account · 9 languages · iPhone and iPad" -#}
-{% macro cta(ct, note="", lang="en", qrCt="") -%}
-<div class="cta">
-  {{ badgeLink(ct, lang) }}
-  {%- if qrCt %}{{ qrBlock(qrCt, lang) }}{% endif %}
-</div>
-{%- if note %}<p class="cta__note">{{ note }}</p>{% endif %}
-{%- endmacro %}
-
-{% macro inlineCall(ct, text, lang="en") -%}
-<div class="inline-call"><p>{{ text }}</p>{{ badgeLink(ct, lang, true) }}</div>
+{#- Text link with an arrow, the same on every page. enOnly marks an English page linked from Arabic. -#}
+{% macro arrowLink(href, label, enOnly=false) -%}
+<a class="arrow-link" href="{{ href }}"{% if enOnly %} hreflang="en"{% endif %}>{{ label }} <span aria-hidden="true">→</span></a>
 {%- endmacro %}
 
 {#- Share row (P1 M7): a real link that works without JS; the script adds Web Share / clipboard. -#}

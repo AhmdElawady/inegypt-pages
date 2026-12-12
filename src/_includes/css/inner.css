@@ -1,0 +1,76 @@
+/* Shared parts of every inner page (Features, About, Support, Press, What's new, Android, Download, Guides hub).
+   One hero, one band, one card, one dark panel. A page file holds only what is special to that page.
+   Colour rule for calls: the hero has one orange button (.btn--plan); every repeated call further down is black.
+   Surface rule: a white card on a soft band, a soft card on a white band. */
+
+/* ---------- Page hero ---------- */
+.page-hero { padding-block: var(--page-hero-top) clamp(36px, 5vw, 60px); }
+.page-hero__head { display: grid; gap: var(--s4); max-inline-size: 780px; }
+.page-hero__head .lead { max-inline-size: 60ch; }
+.page-hero--center .page-hero__head { margin-inline: auto; justify-items: center; text-align: center; }
+/* A page that is one section: hero spacing above, band spacing below */
+.page-body { padding-block: var(--page-hero-top) var(--band-y); }
+
+/* The small line above a page title */
+.page-label { display: inline-flex; align-items: center; inline-size: fit-content; margin: 0; padding: 6px 14px; border-radius: 999px;
+  background: var(--warm); color: var(--plan); font: 600 13px/1.3 var(--font-head); }
+.page-label--subtle { background: var(--soft); color: var(--ink-2); }
+
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-start: var(--s1); }
+
+/* Short facts in pills */
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chips li { padding: 5px 12px; border-radius: 999px; background: var(--surface); color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--hairline); font: 600 13px/1.3 var(--font-head); }
+
+/* ---------- Bands ---------- */
+.band { padding-block: var(--band-y); }
+.band--soft { background: var(--soft); }
+.band--join { padding-block-start: 0; } /* a white band after a white band: one gap, not two */
+.band__head { display: grid; gap: var(--s3); max-inline-size: 740px; margin-block-end: clamp(28px, 4vw, 44px); }
+.band__head p { color: var(--ink-2); font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.band__head--center { margin-inline: auto; justify-items: center; text-align: center; }
+
+.grid-2, .grid-3 { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Cards ---------- */
+.card { display: grid; align-content: start; gap: var(--s3); min-inline-size: 0; padding: clamp(22px, 2.4vw, 28px);
+  border-radius: var(--r-card); background: var(--soft); box-shadow: inset 0 0 0 1px var(--hairline); }
+.band--soft .card, .card .card { background: var(--surface); box-shadow: var(--e1), 0 0 0 1px var(--hairline); }
+.card h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: var(--lh-body); }
+.card .card__strong { color: var(--ink); font: 600 16px/1.45 var(--font-head); }
+.card:has(> .arrow-link) { display: flex; flex-direction: column; } /* the link sits on the bottom edge, level with its neighbors */
+.card:has(> .arrow-link) > .tile { align-self: start; }
+.card > .arrow-link { margin-block: auto -8px; }
+/* Tile beside the text instead of above it */
+.card--row { grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); }
+.card--row > div { display: grid; gap: var(--s1); }
+
+/* Numbers under a hero */
+.stats { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; gap: var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stats .card { gap: 6px; padding: clamp(18px, 2vw, 24px); }
+.stats .num { font-size: clamp(28px, 2.2vw + 16px, 38px); line-height: 1.05; }
+.stats span:last-child { color: var(--ink-2); font-size: var(--fs-small); line-height: var(--lh-small); }
+
+/* ---------- Dark panel: the closing call of a page, with an optional quieter box on the end side ---------- */
+.vault { display: grid; gap: clamp(24px, 4vw, 48px); grid-template-columns: minmax(0, 1fr); align-items: center; padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--r-panel); background: var(--vault-bg); color: var(--deep-ink); box-shadow: var(--e2); }
+@media (min-width: 900px) {
+  .vault { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .vault--action { grid-template-columns: minmax(0, 1.2fr) auto; }
+}
+.vault__main, .vault__side { display: grid; justify-items: start; gap: var(--s3); min-inline-size: 0; }
+.vault h2, .vault h3 { color: var(--paper); }
+.vault h2 { font-size: var(--fs-h2-narrow); }
+.vault p { margin: 0; max-inline-size: 52ch; color: var(--deep-soft-ink); font-size: 16px; line-height: var(--lh-body); }
+.vault__main .btn { margin-block-start: var(--s2); }
+.vault__side { padding: clamp(20px, 3vw, 28px); border-radius: var(--r-inner); background: var(--vault-card); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.vault__side p { font-size: 15px; }
+.vault__side ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.vault .arrow-link { color: var(--deep-accent); }

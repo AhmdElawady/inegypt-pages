@@ -1,24 +1,81 @@
 {#- What's new, English and Arabic. Notes: _data/releases.json, word for word from App Store Connect.
-    An item may carry "notesAr" (the Arabic App Store text); without it the Arabic page shows the English notes, marked as English. -#}
+    Studio changelog layout: hero header, release cards with version pill + categorized icon-tile sub-cards, and App CTA. -#}
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/identity.njk" import tile with context -%}
 {%- set ar = lang == "ar" -%}
-<section class="section">
-  <div class="container guide__body">
-    <header class="stack">
-      <h1 style="font-size: var(--fs-h2)">{{ "الجديد" if ar else "What's new" }}</h1>
+{%- set ct = "web_ar_whatsnew" if ar else "web_whatsnew" -%}
+{%- set latest = releases.items[0] -%}
+{%- set secStyle = [
+  { area: "plan", glyph: "sparkle-fill" },
+  { area: "route", glyph: "airplane-tilt-fill" },
+  { area: "price", glyph: "check-circle-fill" }
+] -%}
+
+<section class="page-body" aria-labelledby="wn-title">
+  <div class="container">
+    <header class="page-hero__head">
+      <p class="page-label">
+        {%- if latest -%}
+          {{ ("سجل التحديثات · الإصدار " + latest.version) if ar else ("Release notes · Version " + latest.version) }}
+        {%- else -%}
+          {{ "سجل التحديثات" if ar else "Release notes" }}
+        {%- endif -%}
+      </p>
+      <h1 id="wn-title">{{ "الجديد في InEgypt" if ar else "What’s new in InEgypt" }}</h1>
       <p class="lead">{{ "ملاحظات الإصدارات، الأحدث أولًا، بالكلمات نفسها المنشورة على App Store." if ar else "Release notes, newest first, in the same words as the App Store." }}</p>
+      <div class="page-actions">
+        <a class="btn btn--plan" href="{{ ct | appLink }}">{% icon "arrow-circle-down-fill" %}<span>{{ "حمّل من App Store" if ar else "Get InEgypt" }}</span></a>
+        <a class="btn btn--quiet" href="{{ ('/features/' | localUrl(lang)) | url }}">{{ "استكشف المزايا" if ar else "Explore features" }}</a>
+      </div>
     </header>
+
     {%- if releases.items.length %}
-    {%- for r in releases.items %}
-    {%- set notes = r.notesAr if (ar and r.notesAr) else r.notes %}
-    <article class="stack" id="v{{ r.version }}">
-      <h2>{{ "الإصدار" if ar else "Version" }} <bdi>{{ r.version }}</bdi> <span class="small muted" style="font-family: var(--font-body); font-weight: 400">· <time datetime="{{ r.date }}">{{ r.date | monthYear(lang) }}</time></span></h2>
-      <div class="stack"{% if ar and not r.notesAr %} lang="en" dir="ltr"{% endif %}>{% for p in notes %}<p>{{ p }}</p>{% endfor %}</div>
-    </article>
-    {%- endfor %}
+    <div class="wn-list">
+      {%- for r in releases.items %}
+      {%- set useAr = ar and (r.notesAr or r.introAr) %}
+      {%- set notes = r.notesAr if useAr else r.notes %}
+      {%- set intro = r.introAr if useAr else r.intro %}
+      {%- set sections = r.sectionsAr if useAr else r.sections %}
+      <article class="card wn-release" id="v{{ r.version }}"{% if ar and not useAr %} lang="en" dir="ltr"{% endif %}>
+        <div class="wn-release__head">
+          <span class="page-label" dir="ltr" lang="en">v{{ r.version }}</span>
+          <time class="wn-date" datetime="{{ r.date }}">{{ r.date | monthYear(lang) }}</time>
+        </div>
+
+        <h2>{{ "الإصدار" if ar else "Version" }} <bdi dir="ltr">{{ r.version }}</bdi></h2>
+
+        {%- if intro %}<p class="wn-release__intro">{{ intro }}</p>{% endif %}
+        {%- for p in notes %}<p class="wn-release__intro">{{ p }}</p>{% endfor %}
+
+        {%- if sections and sections.length %}
+        <div class="grid-2 wn-sections">
+          {%- for sec in sections %}
+          {%- set st = secStyle[loop.index0] or secStyle[0] -%}
+          <div class="card area-{{ st.area }}">
+            <div class="wn-sec__head">
+              {{ tile(st.area, "", true, st.glyph) }}
+              <h3>{{ sec.title }}</h3>
+            </div>
+            <ul>
+              {%- for pt in sec.points %}<li>{{ pt }}</li>{% endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
     {%- else %}
-    {#- No notes yet: paste them from App Store Connect, word for word, into src/_data/releases.json. -#}
     <p class="muted">{{ "تظهر ملاحظات كل إصدار هنا قريبًا. حتى ذلك الحين، تجدها في صفحة InEgypt على App Store." if ar else "The notes for each release will appear here soon. Until then, you can read them on InEgypt's App Store page." }}</p>
     {%- endif %}
-    <p><a href="{{ ('web_ar_whatsnew' if ar else 'web_whatsnew') | appLink }}">{{ "InEgypt على App Store" if ar else "InEgypt on the App Store" }} <span class="flip-rtl">→</span></a></p>
+
+    <div class="page-close">
+      {%- if ar %}
+      {{ appbox("جرّب الإصدار 3.14 على iPhone وiPad", ["خطط رحلات تلقائية أو الصق خطة من ChatGPT", "أسعار القطارات حسب الدرجة ومسارات النقل عبر مصر", "دون إعلانات ودون أدوات تتبّع إعلاني"], ct, false, "ar") }}
+      {%- else %}
+      {{ appbox("Try version 3.14 on iPhone & iPad", ["Automatic trip plans or Bring your plan from ChatGPT", "ENR train fares by class & nationwide transit routes", "Zero ads and zero ad tracking"], ct, false, "en") }}
+      {%- endif %}
+    </div>
   </div>
 </section>

@@ -1,10 +1,9 @@
-{%- from "components/calls.njk" import badgeLink -%}
 {#- Links go to the page in the reader's language when it exists (localUrl reads each page's altUrls). -#}
-{%- set links = [["/features/", t.nav.features], ["/guides/", t.nav.guides], ["/pro/", t.nav.freePaid], ["/about/", t.nav.about]] -%}
+{%- set links = [["/features/", t.nav.features], ["/guides/", t.nav.guides], ["/pro/", t.nav.pricing], ["/support.html", t.nav.support]] -%}
 {%- set otherUrl = langSwitchUrl or (altUrls[t.nav.langOtherCode] if altUrls else ("/" if lang == "ar" else "/ar/")) -%}
 <header class="nav" data-nav>
   <div class="container container--wide nav__bar">
-    <a class="nav__logo" href="{{ '/' | localUrl(lang) | url }}" aria-label="InEgypt{{ ' — الرئيسية' if lang == 'ar' else ', home' }}">
+    <a class="nav__logo" href="{{ '/' | localUrl(lang) | url }}" aria-label="InEgypt{{ '، الرئيسية' if lang == 'ar' else ', home' }}">
       <img src="{{ '/assets/logo/mark-orange.svg' | url }}" alt="" width="32" height="32">
       <span>InEgypt</span>
     </a>

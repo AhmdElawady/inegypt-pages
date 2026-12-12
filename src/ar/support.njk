@@ -1,10 +1,14 @@
 ---
 layout: layouts/base.njk
+footerQr: true
+navCt: web_ar_support
+qrCt: web_ar_support_qr
+shareImage: /assets/share/home-ar.png
 permalink: /ar/support/index.html
 lang: ar
 altUrls: { en: "/support.html", ar: "/ar/support/" }
 eleventyComputed:
-  title: "{{ support.ar.title }}"
-  description: "{{ support.ar.description }}"
+  title: "{{ support.ar.title | safe }}"
+  description: "{{ support.ar.description | safe }}"
 ---
 {% include "pages/support.njk" %}

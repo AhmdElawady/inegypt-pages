@@ -1,0 +1,113 @@
+{
+  "title": "About InEgypt · Independent Egypt Travel & Transit App",
+  "description": "How InEgypt is built and maintained in Egypt, where its transit timetables and dated prices come from, its privacy principles, and the independent developer behind it.",
+  "hero": {
+    "eyebrow": "About InEgypt · Independent since September 2020",
+    "h1": "One app to plan, explore, and navigate Egypt.",
+    "lead": "InEgypt brings customizable day-by-day trip planning, curated places across 34 cities, full public transit routes with fares and schedules, expense tracking, and dated local guidance into one native Apple app."
+  },
+  "statsLabel": "InEgypt by the numbers",
+  "stats": {
+    "sinceLabel": "On the App Store since Sep 2020",
+    "routesLabel": "Routes across {operators} operators",
+    "placesLabel": "Places across {cities} cities",
+    "factsLabel": "Dated local facts · {langs} languages"
+  },
+  "sources": {
+    "h2": "How our data is built and checked",
+    "lead": "Every schedule, price, and safety note in InEgypt states its source and shows the date it was last checked.",
+    "cards": [
+      {
+        "area": "route",
+        "glyph": "train-fill",
+        "title": "Published timetables",
+        "body": "Lines, stops, and schedules across Cairo Metro, Monorail, LRT, BRT, {enrTrains} ENR train services, intercity coaches, Cairo and Alexandria transit, regional microbuses, and Nile ferries come directly from published timetables and route networks."
+      },
+      {
+        "area": "price",
+        "glyph": "tag-fill",
+        "title": "Dated prices & warnings",
+        "body": "Every fare, ticket price, scam warning, and emergency number carries a source and a last-checked date. Official prices link to the operator or ministry; other prices are typical ranges."
+      },
+      {
+        "area": "tips",
+        "glyph": "shield-check-fill",
+        "title": "Independent by design",
+        "body": "InEgypt is independent and not affiliated with any transport operator, tour agency, or ministry."
+      }
+    ]
+  },
+  "principles": {
+    "h2": "Built around clarity, speed, and privacy.",
+    "lead": "A focused native travel companion built specifically for Egypt.",
+    "pillarsTitle": "Core principles",
+    "pillars": [
+      {
+        "area": "plan",
+        "glyph": "devices-fill",
+        "title": "Native Apple craft",
+        "body": "Built specifically for iPhone, iPad, and iPhone Duo, with Home Screen widgets, Lock Screen Live Activities, Siri Shortcuts, and full right-to-left Arabic."
+      },
+      {
+        "area": "price",
+        "glyph": "lock-simple-fill",
+        "title": "Private by default",
+        "body": "No account required, no ads, and no advertising SDK. Your trips, bookings, notes, and expenses stay on your device."
+      },
+      {
+        "area": "route",
+        "glyph": "wifi-slash-fill",
+        "title": "Ready for low signal",
+        "body": "Your saved trip, place pages, and emergency numbers open offline for free. Offline route search and Discover are included with InEgypt Pro."
+      }
+    ],
+    "limitsTitle": "How InEgypt works",
+    "limitsLead": "Designed to give you direct answers without ads, markups, or clutter.",
+    "limits": [
+      {
+        "title": "Nationwide Egypt transit",
+        "body": "Covers Cairo Metro, Monorail, LRT, BRT, Cairo and Alexandria transit buses, regional governorate microbuses, {enrTrains} ENR trains, intercity coaches, ferries, and domestic flights from published timetables."
+      },
+      {
+        "title": "Direct official portals",
+        "body": "Connects you straight to official ticket and booking channels (GEM, Ministry of Tourism, Abela Trains, ENR) with zero middleman markups, while organizing your own flights, hotels, and car rentals in one plan."
+      }
+    ]
+  },
+  "studio": {
+    "eyebrow": "Behind the app",
+    "h2": "Built and maintained in Egypt.",
+    "paragraphs": [
+      "InEgypt is designed, engineered, and maintained in Egypt by Ahmed Elawady, an independent developer. What started in 2020 as a place guide grew into a unified planner and transit tool covering the metro, trains, coaches, and everyday prices that connect Egypt’s cities.",
+      "Building the app from Egypt means new transit lines, fare revisions, and seasonal opening changes are tracked firsthand. Support emails go straight to the developer. If a route, fare, or opening note looks off, write in and it gets checked."
+    ],
+    "signature": "Ahmed Elawady · Founder & independent developer",
+    "actions": {
+      "emailLabel": "Contact support",
+      "whatsNewLabel": "What’s new in 3.14",
+      "whatsNewHref": "/whats-new/",
+      "pressLabel": "Press kit & brand assets",
+      "pressHref": "/press/",
+      "privacyLabel": "Privacy policy",
+      "privacyHref": "/privacy.html"
+    }
+  },
+  "appbox": {
+    "title": "Get InEgypt",
+    "items": [
+      "A day-by-day plan for your Egypt trip",
+      "Metro, train and bus routes in one search",
+      "Fair prices and common scams, with dates"
+    ]
+  },
+  "credits": {
+    "h2": "Photography & open-license credits",
+    "lead": "Photography from Unsplash and Wikimedia Commons, plus one open-license illustration. Credits and licenses are listed below.",
+    "androidText": "Android robot",
+    "androidPageText": "InEgypt for Android",
+    "androidRest": " page): reproduced from work created and shared by Google and used according to terms described in the",
+    "androidLicense": "Creative Commons 3.0 Attribution License",
+    "androidSuffix": "(recolored).",
+    "ccAdjusted": "cropped and color-adjusted"
+  }
+}

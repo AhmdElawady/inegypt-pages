@@ -1,0 +1,52 @@
+---
+footerQr: true
+qrCt: web_ar_guide_scams_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-scams.png
+permalink: /ar/guides/egypt-scams/index.html
+title: ما أشهر حيل السائحين في مصر، وكيف تتجنبها؟
+description: دليل عملي وهادئ لتجنب حيل التاكسي والمطار والأهرامات والتذاكر وماكينات الصرف والتسوق في مصر، مع قواعد واضحة للتصرف.
+lang: ar
+navCt: web_ar_guide_scams
+altUrls: { en: "/guides/egypt-scams/", ar: "/ar/guides/egypt-scams/" }
+atomIds: [scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination, scam_closed_road, scam_unofficial_guides, scam_museum_helpers, scam_fake_tickets, scam_ride_pricing, scam_metro_ticket, scam_metro_helper, scam_station_tout, scam_porter_grab, scam_atm_dcc, scam_currency_mixup, scam_sim_markup, scam_menu_no_prices, scam_service_vs_tip, scam_free_gift, scam_no_price_anchor]
+related: [cairo-airport-to-city, gem-and-pyramids, egypt-prices]
+faq:
+  - q: "كيف أتجنب حيل التاكسي في مطار القاهرة؟"
+    a: "تجاوز أي شخص يعرض عليك توصيلة داخل صالة الوصول، واستخدم موقف التاكسي الرسمي أو تطبيقات التوصيل، وتأكد من تشغيل العداد أو ظهور الأجرة في التطبيق قبل تحرك السيارة."
+  - q: "هل يوجد مرشد رسمي أو بائع تذاكر رسمي خارج بوابات الأهرامات؟"
+    a: "لا. اشترِ تذاكر المزارات فقط من شبابيك التذاكر الرسمية أو المواقع الحكومية الرسمية، وتجاهل من يدّعي أن الطريق أو المعلم مغلق."
+  - q: "هل أختار الجنيه المصري أم عملتي عند ماكينات الصرف والدفع بالبطاقة؟"
+    a: "اختر الجنيه المصري (العملة المحلية) دائمًا عند السحب أو الدفع بالبطاقة. اختيار عملتك الأصلية يفعّل تحويل العملة الديناميكي بنسبة عمولة إضافية."
+---
+{#- Arabic of src/guides/egypt-scams.njk: same atoms, grouped sections. -#}
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import watch with context -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">تحدث معظم حيل السائحين في مصر في أربعة مواقف متكررة: الوصول للمطار والتاكسي، وشراء التذاكر والمرشدين عند المزارات الكبرى، ومحطات القطار، وصرف العملة أو التسوق. معرفة السعر العادل أولًا، والشراء من المنافذ الرسمية فقط، وقول <b>«لا، شكرًا»</b> بهدوء يجنّبك أغلبها.</p>
+</div>
+<p>{{ facts.sentence.ar }}</p>
+
+<h2>المطار والتاكسي</h2>
+{{ watch(["scam_airport_taxi", "warning_airport_taxi_meter", "scam_ridehail_pickup", "scam_different_destination", "scam_closed_road"]) }}
+
+{{ appbox("يعرض InEgypt الأسعار العادلة وتنبيهات الحيل مباشرة داخل صفحة كل مكان ومسار.", [], "web_ar_guide_scams", compact=true, lang="ar") }}
+
+<h2>الأهرامات والمعابد والمتاحف</h2>
+{{ watch(["scam_fake_tickets", "scam_unofficial_guides", "scam_museum_helpers", "scam_ride_pricing"]) }}
+
+<h2>المترو ومحطات القطار</h2>
+{{ watch(["scam_metro_ticket", "scam_metro_helper", "scam_station_tout", "scam_porter_grab"]) }}
+
+<h2>المال وشرائح الاتصال والطعام والتسوق</h2>
+{{ watch(["scam_atm_dcc", "scam_currency_mixup", "scam_sim_markup", "scam_menu_no_prices", "scam_service_vs_tip", "scam_free_gift", "scam_no_price_anchor"]) }}
+
+<h2>ما يفعله التطبيق وما لا يفعله</h2>
+<p>لا يغني InEgypt عن الشرطة أو خدمات الطوارئ. تتوفر تنبيهات الحيل والأسعار العادلة وأرقام الطوارئ داخل التطبيق، وتفتح صفحة الطوارئ دون اتصال.</p>
+
+<h2>المصادر</h2>
+<ul class="sources">
+  <li>كل تنبيه أعلاه مأخوذ من قائمة الأمان المراجعة في InEgypt مع رابط مصدره وتاريخ مراجعته بجوار كل بند.</li>
+</ul>
+
+{{ appbox("احفظ الأسعار العادلة وتنبيهات الحيل في جيبك", ["أكثر من 20 تنبيهًا مراجَعًا مصنّفًا حسب الموقف", "نطاقات أسعار عادلة بالجنيه مع تاريخ المراجعة", "أرقام الطوارئ متاحة دون اتصال بالإنترنت"], "web_ar_guide_scams", lang="ar") }}

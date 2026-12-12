@@ -1,21 +1,51 @@
-{#- InEgypt for Android: the honest status, what works on any phone today
-    (the free guides), and a waitlist. The site is static, so joining is one pre-filled email. Copy: _data/android/<lang>.json. -#}
+{#- InEgypt for Android: status, instant mobile web guides, partner iPhone share CTA, and dark waitlist card. -#}
+{%- from "components/content.njk" import guideCard with context -%}
+{%- from "components/calls.njk" import arrowLink with context -%}
 {%- set a = android[lang] -%}
-<section class="android-hero" aria-labelledby="android-title">
-  <div class="android-hero__icons" aria-hidden="true">
-    <img class="android-hero__app" src="{{ '/assets/logo/icon-512.png' | url }}" width="512" height="512" alt="">
-    <span class="android-hero__droid">{{ art.androidRobot | safe }}</span>
+{%- set ar = lang == "ar" -%}
+
+<section class="page-hero page-hero--center" aria-labelledby="android-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <div class="android-icons" aria-hidden="true">
+        <img class="android-icons__app" src="{{ '/assets/logo/icon-512.png' | url }}" width="512" height="512" alt="">
+        <span class="android-icons__droid">{{ art.androidRobot | safe }}</span>
+      </div>
+      <p class="page-label">{{ a.eyebrow }}</p>
+      <h1 id="android-title">{{ a.h1 }}</h1>
+      <p class="lead">{{ a.lead }}</p>
+      <div class="page-actions"><a class="btn btn--plan" href="{{ a.ctaHref | url }}">{{ a.cta }} <span aria-hidden="true" class="flip-rtl">→</span></a></div>
+      <p class="small muted">{{ a.ctaNote }}</p>
+    </div>
   </div>
-  <p class="android-hero__eyebrow">{{ a.eyebrow }}</p>
-  <h1 id="android-title">{{ a.h1 }}</h1>
-  <p class="android-hero__lead">{{ a.lead }}</p>
-  <a class="btn android-hero__cta" href="{{ a.ctaHref | localUrl(lang) | url }}">{{ a.cta }} <span aria-hidden="true" class="flip-rtl">→</span></a>
-  <p class="android-hero__note">{{ a.ctaNote }}</p>
 </section>
 
-<section class="android-wait" aria-labelledby="wait-title">
-  <h2 id="wait-title">{{ a.waitTitle }}</h2>
-  <p>{{ a.waitText }}</p>
-  <a class="btn android-wait__btn" href="mailto:{{ facts.site.contactEmail.value }}?subject={{ a.mailSubject | urlencode }}&amp;body={{ a.mailBody | urlencode }}">{% icon "envelope-simple" %}{{ a.waitButton }}</a>
-  <p class="android-wait__note">{{ a.waitNote }}</p>
+<section class="band band--soft" aria-labelledby="android-guides-title">
+  <div class="container">
+    <header class="band__head band__head--center"><h2 id="android-guides-title">{{ a.featuredTitle }}</h2></header>
+    <div class="guides-strip">
+      {%- for slug in a.featuredSlugs %}
+      {{ guideCard(slug, lang, "h3", "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 280px") }}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="wait-title">
+  <div class="container">
+    <div class="vault">
+      <div class="vault__main">
+        <h2 id="wait-title">{{ a.waitTitle }}</h2>
+        <p>{{ a.waitText }}</p>
+        <a class="btn btn--light" href="mailto:{{ facts.site.contactEmail.value }}?subject={{ a.mailSubject | urlencode }}&amp;body={{ a.mailBody | urlencode }}">{% icon "envelope-simple" %}<span>{{ a.waitButton }}</span></a>
+        <p class="android-note">{{ a.waitNote }}</p>
+      </div>
+
+      <aside class="vault__side">
+        <h3>{{ a.shareTitle }}</h3>
+        <p>{{ a.shareBody }}</p>
+        {{ arrowLink(a.shareHref | url, a.shareLink) }}
+      </aside>
+    </div>
+  </div>
 </section>

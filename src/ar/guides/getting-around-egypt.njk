@@ -1,0 +1,59 @@
+---
+footerQr: true
+qrCt: web_ar_guide_getting_around_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/getting-around-egypt.png
+permalink: /ar/guides/getting-around-egypt/index.html
+title: كيف تتنقل بين المدن في مصر؟
+description: مقارنة بين قطارات السكك الحديدية المصرية وقطارات النوم أبيلا وأتوبيسات السفر (GoBus وSuperJet) والطيران الداخلي والمواصلات داخل المدن.
+lang: ar
+navCt: web_ar_guide_getting_around
+altUrls: { en: "/guides/getting-around-egypt/", ar: "/ar/guides/getting-around-egypt/" }
+atomIds: [process_enr_official_booking, warning_train_keep_ticket, price_metro_single_journey, price_city_taxi_metered, warning_alexandria_tram_suspended, warning_accessible_travel_backup]
+related: [egypt-trains, cairo-metro, cairo-airport-to-city]
+faq:
+  - q: "ما أفضل طريقة للسفر بين القاهرة والإسكندرية؟"
+    a: "تعمل قطارات السكك الحديدية المصرية وأتوبيسات السفر بين المدن (مثل GoBus وSuperJet) بتكرار يومي كبير بين القاهرة والإسكندرية، وتستغرق الرحلة عادةً من ساعتين ونصف إلى 3 ساعات ونصف حسب الخدمة ونقطة القيام."
+  - q: "كيف يتنقل المسافرون بين القاهرة والأقصر وأسوان؟"
+    a: "للسفر بين القاهرة والأقصر أو أسوان يختار المسافرون عادةً بين قطار النوم الليلي أبيلا، أو القطارات المكيفة النهارية والليلية، أو الطيران الداخلي."
+  - q: "هل تصل القطارات إلى الغردقة أو شرم الشيخ؟"
+    a: "لا توجد خطوط قطارات ركاب مباشرة إلى الغردقة أو شرم الشيخ؛ ويصل المسافرون إليهما عبر أتوبيسات السفر (مثل GoBus أو SuperJet) أو الطيران الداخلي."
+---
+{#- Arabic of src/guides/getting-around-egypt.njk: same atoms, dynamic 3.14 ENR count. -#}
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set enr = atoms.atoms.process_enr_official_booking -%}
+{%- set tram = atoms.atoms.warning_alexandria_tram_suspended -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">بين المدن المصرية، تربط <b>القطارات</b> وادي النيل والدلتا (القاهرة، الإسكندرية، الأقصر، أسوان)، بينما تربط <b>أتوبيسات السفر</b> (ومنها GoBus وSuperJet) و<b>الطيران الداخلي</b> القاهرة بمدن البحر الأحمر مثل الغردقة وشرم الشيخ ودهب. يبحث InEgypt في {{ facts.coverage.routes.breakdown.enrTrainServices }} خدمة قطار سكة حديد و280 خط أتوبيس سفر في بحث واحد.</p>
+</div>
+<p>{{ facts.sentence.ar }}</p>
+
+<h2>خيارات السفر حسب المسار</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>أهم طرق التنقل بين المدن في مصر</caption>
+  <thead><tr><th scope="col">المسار</th><th scope="col">الخيارات الرئيسية</th><th scope="col">ما تحتاج معرفته</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">القاهرة ↔ الإسكندرية</th><td>قطارات السكة الحديد · أتوبيسات السفر</td><td>رحلات يومية متكررة من محطة رمسيس أو محطات الأتوبيس؛ ترام الرمل بالإسكندرية متوقف حاليًا ({{ source(tram) }}).</td></tr>
+    <tr><th scope="row">القاهرة ↔ الأقصر ↔ أسوان</th><td>قطارات نهارية · قطار النوم أبيلا · الطيران الداخلي</td><td>مسافة طويلة (نحو 650–900 كم)؛ قطار النوم أو الطيران يوفران يومًا كاملًا من السفر النهاري.</td></tr>
+    <tr><th scope="row">القاهرة ↔ الغردقة / شرم الشيخ / دهب</th><td>أتوبيسات السفر · الطيران الداخلي</td><td>لا توجد قطارات ركاب لساحل البحر الأحمر؛ تنطلق الأتوبيسات من وسط القاهرة وشرق القاهرة.</td></tr>
+    <tr><th scope="row">داخل القاهرة الكبرى</th><td>المترو · المونوريل · LRT · BRT · تاكسي / تطبيق توصيل</td><td>المسارات الحديدية المخصّصة تتجنب الزحام المروري بين وسط البلد والجيزة والمعادي ومصر الجديدة والقاهرة الجديدة.</td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("قارن القطار والأتوبيس ومواصلات المدينة في بحث واحد.", [], "web_ar_guide_getting_around", compact=true, lang="ar") }}
+
+<h2>انتبه من</h2>
+{{ watch(["process_enr_official_booking", "warning_train_keep_ticket", "warning_alexandria_tram_suspended", "warning_accessible_travel_backup"]) }}
+
+<h2>كيف يساعدك InEgypt في هذه الرحلة</h2>
+<p>يبحث InEgypt عبر 9 وسائل نقل (تشمل المترو والقطارات وأتوبيسات السفر ومواصلات القاهرة والإسكندرية وميكروباصات المحافظات الإقليمية) اعتمادًا على الجداول المنشورة، مع روابط مباشرة لبوابات التذاكر الرسمية حيث تتوفر.</p>
+
+<h2>المصادر</h2>
+<ul class="sources">
+  <li>قواعد حجز السكك الحديدية المصرية: <a href="{{ enr.source.url }}" rel="noopener">enr.gov.eg</a>، مراجعة {{ enr.lastVerifiedAt | monthYear("ar") }}.</li>
+  <li>توقف ترام الإسكندرية: <a href="{{ tram.source.url }}" rel="noopener">sis.gov.eg</a>، مراجعة {{ tram.lastVerifiedAt | monthYear("ar") }}.</li>
+  <li>تغطية الشبكة (<bdi>{{ facts.coverage.routes.breakdown.enrTrainServices }}</bdi> خدمة قطار و280 خط أتوبيس): بيانات الجداول في InEgypt، حصر {{ factsAr[facts.coverage.countedAt.value] or facts.coverage.countedAt.value }}.</li>
+</ul>
+
+{{ appbox("بحث واحد لكل مراحل رحلتك في مصر", [facts.coverage.routes.breakdown.enrTrainServices ~ " خدمة قطار + 280 خط أتوبيس بين المدن", "اتجاهات من الباب إلى الباب تشمل مترو القاهرة وLRT", "المدة ومرات التبديل والأجرة لكل خيار"], "web_ar_guide_getting_around", lang="ar") }}

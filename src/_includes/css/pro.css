@@ -1,34 +1,40 @@
 /* InEgypt Pro page (dark): wordmark, plans behind a Subscriptions / One-time switch, comparison table.
    The PRO badge itself is a shared component (components.css). */
 
-.page-pro { background: var(--deep-neutral); color: var(--deep-ink); }
-.page-pro .nav .nav__bar { background: var(--paper); }
+html:has(body.page-pro) { background: var(--deep-neutral); }
+.page-pro { background: radial-gradient(700px 360px at 50% 0, rgba(242, 92, 0, .14), transparent 70%), var(--deep-neutral); color: var(--deep-ink); }
+.page-pro .nav .nav__bar { background: color-mix(in srgb, var(--paper) 96%, transparent); }
 .page-pro .footer { border-block-start: 1px solid rgba(255, 255, 255, .1); }
-.pro-hero { inline-size: min(100% - 2 * var(--gutter), 820px); margin-inline: auto; padding-block: clamp(56px, 8vw, 104px) clamp(40px, 5vw, 64px);
+.pro-hero { inline-size: min(100% - 2 * var(--gutter), 820px); margin-inline: auto; padding-block: var(--page-hero-top) clamp(40px, 5vw, 64px);
   display: grid; justify-items: center; gap: 18px; text-align: center; }
 .pro-wordmark { margin: 0; display: inline-flex; align-items: center; gap: 10px; color: var(--paper); font: 700 30px/1 ui-rounded, "SF Pro Rounded", var(--font-head); }
 .pro-wordmark .pro-badge { padding: 5px 10px; border-radius: 8px; font-size: 16px; }
 /* On the Pro page itself the badge is a step bigger than in the footer */
 .pro-plan .pro-badge, .pro-table .pro-badge { padding: 4px 9px; border-radius: 7px; font-size: 13px; }
-.pro-hero h1 { margin: 0; color: var(--paper); font-size: clamp(36px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -.03em; max-inline-size: 16ch; }
-:lang(ar) .pro-hero h1 { letter-spacing: normal; line-height: 1.25; }
-.pro-hero__lead { margin: 0; color: var(--deep-muted); font-size: var(--fs-lead); line-height: 1.5; max-inline-size: 50ch; }
+.pro-hero h1 { color: var(--paper); max-inline-size: 18ch; }
+.pro-hero__lead { margin: 0; color: var(--deep-soft-ink); font-size: var(--fs-lead); line-height: 1.5; max-inline-size: 50ch; }
+.pro-trust { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+.pro-trust li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+  color: var(--deep-ink); font: 600 13px/1.3 var(--font-head); }
+.pro-trust .icon { inline-size: 14px; block-size: 14px; color: var(--deep-green); }
 
 .pro-section { inline-size: min(100% - 2 * var(--gutter), 760px); margin-inline: auto; padding-block-end: clamp(48px, 6vw, 80px); }
-.pro-section__title { margin: 0; color: var(--deep-muted); font-size: 22px; }
+.pro-section__title { color: var(--paper); font-size: var(--fs-h2-narrow); }
 .pro-plans__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 16px; }
-.pro-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: #1A1A1A; }
+.pro-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--deep-surface); }
 .pro-switch[hidden] { display: none; }
+.js .pro-switch[hidden] { display: inline-flex; }
 .pro-switch button { min-block-size: 40px; padding-inline: 18px; border: 0; border-radius: 999px; background: transparent; color: var(--deep-muted);
   font: 600 15px/1 var(--font-head); cursor: pointer; transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease); }
 .pro-switch button[aria-selected="true"] { background: #333436; color: var(--paper); }
 .pro-panel + .pro-panel { margin-block-start: 24px; }
 .pro-panel__label { margin-block: 0 12px; color: var(--deep-ink); font-size: 17px; }
-.has-tabs .pro-panel__label { display: none; }
-.has-tabs .pro-panel + .pro-panel { margin-block-start: 0; }
-.pro-panel[hidden] { display: none; }
+.js .pro-panel__label, .has-tabs .pro-panel__label { display: none; }
+.js .pro-panel + .pro-panel, .has-tabs .pro-panel + .pro-panel { margin-block-start: 0; }
+.pro-panel[hidden], .js .pro-panel[data-extra="true"]:not(.is-active) { display: none; }
 .pro-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.pro-plan { display: grid; align-content: start; gap: 6px; padding: clamp(22px, 3vw, 32px); border-radius: 28px; background: #1A1A1A; /* app SecondarySurface, dark */ }
+.pro-plan { display: grid; align-content: start; gap: 6px; padding: clamp(22px, 3vw, 32px); border-radius: var(--r-panel); background: var(--deep-surface); }
 .pro-plan--best { box-shadow: inset 0 0 0 1px rgba(242, 92, 0, .55); }
 .pro-plan__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pro-plan__name { margin: 0; color: var(--deep-accent); font-size: 22px; }
@@ -38,7 +44,8 @@
 .pro-plan__unit { color: var(--deep-muted); font-size: 16px; }
 .pro-plan__note { margin: 0; color: var(--deep-muted); font-size: 14px; }
 /* One button under the cards (both groups buy in the app) */
-.pro-cta { display: flex; inline-size: fit-content; margin: 24px auto 0; padding-inline: 18px 22px; background: var(--paper); color: var(--ink); }
+.pro-cta { display: flex; inline-size: fit-content; margin: 24px auto 0; padding-inline: 20px 24px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
 .pro-cta:hover { background: #E5E7EB; }
 .pro-note { margin-block-start: 16px; color: var(--deep-muted); font-size: 14px; line-height: 1.5; }
 
@@ -59,8 +66,24 @@
 .pro-tick--pro { color: var(--action); }
 .pro-cross { color: rgba(229, 231, 235, .3); }
 .pro-cross .icon { inline-size: 18px; block-size: 18px; }
+.pro-note a { color: var(--deep-accent); }
+
+/* Which plan fits you: three short cards, same surface as the plan cards */
+.pro-fit { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pro-fit li { display: grid; align-content: start; gap: 6px; padding: 22px; border-radius: var(--r-card); background: var(--deep-surface); }
+.pro-fit p { margin: 0; }
+.pro-fit__who { color: var(--deep-muted); font-size: 14px; }
+.pro-fit__plan { color: var(--deep-accent); font: 700 20px/1.2 var(--font-head); }
+
+/* Plans and payments: the shared FAQ rows on the dark surface of the plan cards */
+.page-pro .faq { margin-block-start: 16px; }
+.page-pro .faq details { background: var(--deep-surface); box-shadow: none; }
+.page-pro .faq summary h3 { color: var(--paper); }
+.page-pro .faq summary .icon { color: var(--deep-muted); }
+.page-pro .faq details > p { color: var(--deep-soft-ink); }
 
 @media (max-width: 639px) {
   .pro-plans { grid-template-columns: minmax(0, 1fr); }
+  .pro-fit { grid-template-columns: minmax(0, 1fr); }
   .pro-table tbody th { font-size: 15px; }
 }

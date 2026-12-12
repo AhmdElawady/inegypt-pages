@@ -1,0 +1,43 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# {{ facts.app.name.value | safe }}: Full Reference & Verified Egypt Travel Facts
+
+> {{ facts.sentence.en | safe }}
+
+- Version: 3.14 (released December 2026)
+- Website: {{ "/" | absUrl }}
+- About & data methodology: {{ "/about/" | absUrl }}
+- App Store: {{ facts.app.appStoreUrl.value }}
+- Platforms: {{ facts.app.platforms.value | safe }} (no Android version)
+- Privacy: No account required, no advertising SDK, no cross-app tracking. Trips, notes, bookings and emergency numbers stay on the device.
+- Coverage ({{ facts.coverage.countedAt.value }}): {{ facts.coverage.routes.display }} routes ({{ facts.coverage.routes.value }}) across {{ facts.coverage.routes.breakdown.operators }} operators, {{ facts.coverage.stops.display }} stops ({{ facts.coverage.stops.value }}), {{ facts.coverage.attractions.display }} places in {{ facts.coverage.cities.display }} cities, and {{ atoms.count }} dated, sourced knowledge facts.
+- Pricing (US App Store): Free download with unlimited online route search, Bring your plan, place pages, fair prices, Scam Shield warnings, emergency numbers and offline saved trips. Optional InEgypt Pro: Monthly {{ facts.prices.proMonthly.value }}, Yearly {{ facts.prices.proYearly.value }} (Family Sharing), 14-day Trip Pass {{ facts.prices.tripPass.value }} (one payment, no renewal), Lifetime {{ facts.prices.lifetime.value }} (one payment, Family Sharing).
+
+## Verified Fair Price Ranges (from bundled knowledge atoms)
+
+{% for id, a in atoms.atoms %}{% if a.kind == "price" and a.siteUsable -%}
+- **{{ a.en.title | safe }}**: {% if a.min == a.max %}{{ a.min }}{% else %}{{ a.min }}–{{ a.max }}{% endif %} {{ "%" if a.unit == "percent" else a.currency }}{% if a.en.note %}; {{ a.en.note | safe }}{% endif %} (checked {{ a.lastVerifiedAt }})
+{% endif %}{% endfor %}
+
+## Verified Emergency & Official Contacts (available offline in the app)
+
+{% for id, a in atoms.atoms %}{% if a.kind == "contact" and a.siteUsable -%}
+- **{{ a.en.title | safe }}**: {{ (a.number or a.channel) | safe }}{% if a.en.note %}; {{ a.en.note | safe }}{% endif %} (checked {{ a.lastVerifiedAt }})
+{% endif %}{% endfor %}
+
+## Top Scam Warnings & Practical Rules
+
+{% for id, a in atoms.atoms %}{% if a.kind == "warning" and a.siteUsable -%}
+- **{{ a.en.title | safe }}**: {{ (a.en.detail or a.en.note) | safe }} (checked {{ a.lastVerifiedAt }})
+{% endif %}{% endfor %}
+
+## Published Travel & Transit Guides
+
+{% for slug, g in guideIndex %}{% if slug != "_note" -%}
+- **{{ g.title | safe }}** ({{ ("/guides/" + slug + "/") | absUrl }}): {{ g.short | safe }}. {{ g.first | fillFacts | safe }}
+{% if g.ar -%}
+  - Arabic: **{{ g.ar.title | safe }}** ({{ ("/ar/guides/" + slug + "/") | absUrl }}): {{ g.ar.short | safe }}
+{% endif -%}
+{% endif %}{% endfor %}

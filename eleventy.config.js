@@ -28,8 +28,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
   eleventyConfig.addPassthroughCopy({ "src/assets/badges": "assets/badges" });
   eleventyConfig.addPassthroughCopy({ "src/assets/logo": "assets/logo" });
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
   eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
   eleventyConfig.addPassthroughCopy({ "src/assets/share": "assets/share" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/press": "assets/press" });
 
   // Bundled legal copies are data, not templates.
   eleventyConfig.ignores.add("src/legal/**");
@@ -76,6 +78,10 @@ export default function (eleventyConfig) {
     const range = a.min === a.max ? `${a.min}` : `${a.min}–${a.max}`;
     return a.unit === "percent" ? `${range} %` : `${range} ${a.currency || ""}`.trim();
   });
+  // "Official" only when the fact itself is official or published by the operator, and the link goes to them. A price range
+  // checked against Numbeo, Lonely Planet or Viator is labelled "Source", whatever kind of site the link is.
+  eleventyConfig.addFilter("isOfficial", (a) =>
+    ["official", "operator_published"].includes(a?.evidence) && ["national_authority", "operator_site"].includes(a?.source?.kind));
   eleventyConfig.addFilter("unitText", (u, lang = "en") => ({
     en: { per_hour: "per hour", per_day: "per day", percent: "of the bill" },
     ar: { per_hour: "في الساعة", per_day: "في اليوم", percent: "من الحساب" } }[lang] || {})[u] || "");
@@ -97,7 +103,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("priceIds", (groups) => groups.flatMap((g) => g.rows.map((r) => r.id)));
   eleventyConfig.addFilter("guideList", (index, lang = "en") => Object.entries(index).filter(([k]) => !k.startsWith("_"))
     .map(([s, g]) => guideCard(s, g, lang)).sort((a, b) => (a.lang ? 1 : 0) - (b.lang ? 1 : 0)));
-  eleventyConfig.addFilter("atomKinds", (atoms) => Object.values(atoms).reduce((c, a) => ((c[a.kind] = (c[a.kind] || 0) + 1), c), {}));
   eleventyConfig.addFilter("maxDate", (ids, atoms) => ids.map((id) => atoms[id]?.lastVerifiedAt).filter(Boolean).sort().pop());
   // "{cities}" / "{monthly}" style tokens and the Pro price phrase come from src/_lib/facts-text.js (facts.json).
   eleventyConfig.addFilter("fillFacts", fillFacts);

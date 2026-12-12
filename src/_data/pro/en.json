@@ -1,9 +1,15 @@
 {
-  "_source": "Rows mirror the app's What's Included screen (WhatsIncludedView.swift; titles from en/ar Localizable.strings), updated 2026-12-07. Kept off the site on purpose: widgets (facts.iphoneFeatures), microbus (untested), 'exact' fares (fares are estimates). Automatic plans are Pro-only (owner 2026-12-07): no 'first ones are free'. Family Sharing: Yearly and Lifetime only (facts.prices.familySharing).",
+  "_source": "Rows mirror the app's What's Included screen (WhatsIncludedView.swift; titles from en/ar Localizable.strings), updated 2026-12-07. Kept off the site on purpose: widgets (facts.iphoneFeatures), microbus (untested), 'exact' fares (fares are estimates). Automatic plans are Pro-only (owner 2026-12-07): no 'first ones are free'. Family Sharing: Yearly and Lifetime only (facts.prices.familySharing), row added 2026-12-11 as in the app. Trip Pass length and the FAQ follow the bundled Terms §3 (TripPassCoverage.swift: 14 days, or the saved trip's end + 2 days, at most 90 days after purchase).",
   "title": "InEgypt Pro: offline routes, trip plans, weather and expenses",
   "description": "What InEgypt Pro adds to the free app: offline route search, automatic trip plans, route options, a 10-day forecast and expense tracking. From {monthly} a month, or one payment from {pass} (US prices).",
   "h1": "Find your way in Egypt, even offline.",
   "lead": "Pro adds offline route search, automatic trip plans, route options, the weather for your trip and expense tracking. Most of InEgypt stays free.",
+  "trustChips": [
+    "No account required",
+    "Trip Pass never renews",
+    "Apple Family Sharing on Yearly & Lifetime"
+  ],
+  "featuresLink": "Explore all 3.14 features",
   "plansTitle": "Choose a plan",
   "priceNote": "Prices are for the US App Store; yours shows the price in your currency. Subscriptions renew until you cancel them in your Apple account settings.",
   "compareTitle": "What's Included",
@@ -14,7 +20,7 @@
   "shared": [
     [
       "Unlimited Route Planning",
-      "Metro, trains, coaches and buses, with fares and no daily limit"
+      "Metro, 822 ENR trains, coaches, Cairo & Alexandria buses, and regional microbuses, with fares and no daily limit"
     ],
     [
       "Full Trip Planner",
@@ -40,7 +46,7 @@
     ],
     [
       "Automatic Trip Plans",
-      "Day-by-day plans for your Egypt trip, built for you"
+      "Day-by-day plans from your dates, interests, or your own words"
     ],
     [
       "Route Options & Unlimited Saves",
@@ -53,6 +59,10 @@
     [
       "10-Day Weather Forecast",
       "Plan around the weather for every day of your trip"
+    ],
+    [
+      "Family Sharing",
+      "Share Yearly or Lifetime with up to 5 family members"
     ]
   ],
   "offlineNote": "A saved trip, place pages and the emergency page open offline in the free app too.",
@@ -67,14 +77,15 @@
           "name": "Trip Pass",
           "price": "{pass}",
           "unit": "one payment",
-          "note": "14 days, one payment, no renewal: offline access, automatic plans, and weather and expenses for your trip."
+          "note": "One payment, no renewal. Lasts 14 days, or until 2 days after your saved trip ends, up to 90 days. Every Pro feature for your trip.",
+          "flag": "Popular for trips"
         },
         {
           "id": "lifetime",
           "name": "Lifetime",
           "price": "{lifetime}",
           "unit": "one payment",
-          "note": "All Pro features forever. No subscription. Family Sharing included."
+          "note": "Pay once for every Pro feature. No subscription. Family Sharing included."
         }
       ]
     },
@@ -94,11 +105,60 @@
           "name": "Yearly",
           "price": "{yearly}",
           "unit": "a year",
-          "note": "Renews yearly · cancel anytime · Family Sharing included",
+          "note": "About {yearlyMonth} a month · renews yearly · cancel anytime · Family Sharing included",
           "flag": "Best value"
         }
       ]
     }
   ],
-  "cta": "Get InEgypt Pro in the app"
+  "cta": "Get InEgypt Pro in the app",
+  "legalLinks": {
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy"
+  },
+  "fitTitle": "Which plan fits you?",
+  "fit": [
+    {
+      "plan": "Trip Pass",
+      "who": "Visiting Egypt",
+      "why": "One payment covers your trip. Nothing renews and nothing needs cancelling."
+    },
+    {
+      "plan": "Yearly",
+      "who": "Living in Egypt or coming back often",
+      "why": "The lowest price per month, with Family Sharing. Try Monthly first if you prefer."
+    },
+    {
+      "plan": "Lifetime",
+      "who": "Never paying again",
+      "why": "One payment for every Pro feature, shared with your family."
+    }
+  ],
+  "faqTitle": "Plans and payments",
+  "faq": [
+    {
+      "q": "What happens when my Trip Pass ends?",
+      "a": "Nothing is charged and there is nothing to cancel. Pro features switch off; your trips, notes and saved places stay."
+    },
+    {
+      "q": "Can I change my trip dates after buying a Trip Pass?",
+      "a": "Yes. The pass end follows your saved trip, up to 90 days after the purchase. The app shows the end date before you buy."
+    },
+    {
+      "q": "How do I cancel a subscription?",
+      "a": "In iOS Settings → your name → Subscriptions, at least 24 hours before the period ends. Pro stays on until the end of the paid period."
+    },
+    {
+      "q": "I have a new iPhone. How do I get Pro back?",
+      "a": "Open the plans screen in InEgypt and tap Restore Purchases, signed in with the same Apple Account."
+    },
+    {
+      "q": "Which plans can I share with my family?",
+      "a": "Yearly and Lifetime, with up to 5 family members through Apple Family Sharing. Monthly and the Trip Pass are for one Apple Account."
+    },
+    {
+      "q": "How do refunds work?",
+      "a": "Apple handles every payment and refund. Ask for a refund at reportaproblem.apple.com."
+    }
+  ]
 }

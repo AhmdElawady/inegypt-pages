@@ -14,15 +14,20 @@
         <li><a href="{{ '/pro/' | localUrl(lang) | url }}"{% if page.url == ('/pro/' | localUrl(lang)) %} aria-current="page"{% endif %} dir="ltr">InEgypt <span class="pro-badge">PRO</span></a></li>
         <li><a href="{{ '/android/' | localUrl(lang) | url }}"{% if page.url == ('/android/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.android }}</a></li></ul></div>
       <div><h2>{{ t.footer.guides }}</h2><ul>
+        <li><a href="{{ '/guides/cairo-airport-to-city/' | localUrl(lang) | url }}">{{ t.footer.guideAirport }}</a></li>
+        <li><a href="{{ '/guides/cairo-metro/' | localUrl(lang) | url }}">{{ t.footer.guideMetro }}</a></li>
+        <li><a href="{{ '/guides/egypt-trains/' | localUrl(lang) | url }}">{{ t.footer.guideTrains }}</a></li>
+        <li><a href="{{ '/guides/egypt-prices/' | localUrl(lang) | url }}">{{ t.footer.guidePrices }}</a></li>
+        <li><a href="{{ '/guides/egypt-emergency-numbers/' | localUrl(lang) | url }}">{{ t.footer.guideEmergency }}</a></li>
         <li><a href="{{ '/guides/' | localUrl(lang) | url }}"{% if page.url == ('/guides/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.allGuides }}</a></li></ul></div>
       <div><h2>{{ t.footer.about }}</h2><ul>
         <li><a href="{{ '/about/' | localUrl(lang) | url }}"{% if page.url == ('/about/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.aboutPage }}</a></li>
         <li><a href="{{ '/press/' | localUrl(lang) | url }}"{% if page.url == ('/press/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.press }}</a></li>
+        <li><a href="{{ '/support.html' | localUrl(lang) | url }}"{% if page.url == ('/support.html' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.support }}</a></li>
         <li><a href="mailto:{{ facts.site.contactEmail.value }}">{{ t.footer.contact }}</a></li></ul></div>
       <div><h2>{{ t.footer.legal }}</h2><ul>
         <li><a href="{{ '/privacy.html' | url }}"{{ legalLang | safe }}>{{ t.footer.privacy }}</a></li>
-        <li><a href="{{ '/terms.html' | url }}"{{ legalLang | safe }}>{{ t.footer.terms }}</a></li>
-        <li><a href="{{ '/support.html' | localUrl(lang) | url }}"{% if page.url == ('/support.html' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.support }}</a></li></ul></div>
+        <li><a href="{{ '/terms.html' | url }}"{{ legalLang | safe }}>{{ t.footer.terms }}</a></li></ul></div>
       {%- if footerQr %}{#- the App Store QR, bottom corner; qrCt in front matter keeps a page's own campaign -#}
       <div class="footer__qr">{{ qrBlock(qrCt or ("web_ar_footer_qr" if lang == "ar" else "web_footer_qr"), lang) }}</div>
       {%- endif %}

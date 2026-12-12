@@ -1,8 +1,44 @@
 {
   "title": "Support · InEgypt",
   "description": "Help with InEgypt: contact, reporting a wrong fare or route, restoring a purchase, and answers to common questions.",
+  "eyebrow": "Direct developer support · Version 3.14",
   "h1": "Support",
   "lead": "Questions, a bug, or a wrong fare or route? Write to us; one person reads and answers every mail.",
+  "emailCta": "Email support",
+  "faqJump": "Common questions",
+  "cards": [
+    {
+      "area": "plan",
+      "glyph": "credit-card-fill",
+      "title": "Restore or manage Pro",
+      "body": "Switching iPhones or reinstalling? Open InEgypt → Settings → Your Plan → Restore Purchases using the same Apple Account. Manage or cancel subscriptions anytime in iOS Settings → Subscriptions.",
+      "linkHref": "/pro/",
+      "linkText": "Compare plans & billing FAQ"
+    },
+    {
+      "area": "route",
+      "glyph": "train-fill",
+      "title": "Report a fare, route, or stop",
+      "body": "Spot an outdated fare or schedule? Tell us the stop, line, or train number, the time you searched, and what looked wrong so we can verify it against the operator.",
+      "mailSubject": "InEgypt route or fare update",
+      "mailBody": "Stop / line / route:\nTime searched:\nWhat looked off:\n",
+      "linkText": "Report a route or fare"
+    },
+    {
+      "area": "tips",
+      "glyph": "device-mobile-fill",
+      "title": "Report an app issue",
+      "body": "Help us reproduce and fix issues fast by including your iPhone or iPad model, iOS version, what you tapped, and a screenshot if possible.",
+      "mailSubject": "InEgypt 3.14 issue report",
+      "mailBody": "iPhone / iPad model & iOS version:\nWhat happened:\n",
+      "linkText": "Send an issue report"
+    }
+  ],
+  "contactCard": {
+    "title": "Still need help?",
+    "body": "Write directly to the developer in Egypt. Every support message is read and answered personally.",
+    "whatsNew": "What’s new in 3.14"
+  },
   "report": {
     "h2": "Report a wrong fare, route or stop",
     "text": "Mail us the stop, line or route, the time you searched and what was wrong. We check it against the operator's information and fix the data in a later update.",
@@ -30,13 +66,49 @@
       "a": "In the app, go to Settings → Help improve InEgypt. Turning it off also deletes anything recorded but not yet sent."
     }
   ],
-  "questionsLabel": "Questions",
+  "questionsLabel": "Common questions",
   "bugLabel": "When you report a bug, please include:",
   "ar": {
     "title": "الدعم · InEgypt",
     "description": "المساعدة في InEgypt: التواصل، والإبلاغ عن أجرة أو مسار غير صحيح، واستعادة المشتريات، وإجابات الأسئلة الشائعة.",
+    "eyebrow": "دعم مباشر من المطوّر · الإصدار 3.14",
     "h1": "الدعم",
     "lead": "لديك سؤال، أو خطأ في التطبيق، أو أجرة أو مسار غير صحيح؟ راسلنا؛ شخص واحد يقرأ كل رسالة ويرد عليها.",
+    "emailCta": "راسل الدعم",
+    "faqJump": "الأسئلة الشائعة",
+    "cards": [
+      {
+        "area": "plan",
+        "glyph": "credit-card-fill",
+        "title": "استعادة Pro أو إدارته",
+        "body": "غيّرت هاتفك أو أعدت التثبيت؟ افتح InEgypt ← الإعدادات ← خطتك ← استعادة المشتريات بحساب Apple نفسه. ويمكنك إدارة أو إلغاء الاشتراك من إعدادات iOS ← الاشتراكات.",
+        "linkHref": "/ar/pro/",
+        "linkText": "قارن الخطط وأسئلة الدفع"
+      },
+      {
+        "area": "route",
+        "glyph": "train-fill",
+        "title": "أبلغ عن أجرة أو مسار أو محطة",
+        "body": "لاحظت أجرة أو موعدًا يحتاج إلى تحديث؟ أرسل لنا المحطة أو الخط أو رقم القطار ووقت البحث وما ظهر لك لنراجعه ونحدّثه.",
+        "mailSubject": "تحديث مسار أو أجرة في InEgypt",
+        "mailBody": "المحطة / الخط / المسار:\nوقت البحث:\nما الذي بدا غير صحيح:\n",
+        "linkText": "أبلغ عن مسار أو أجرة"
+      },
+      {
+        "area": "tips",
+        "glyph": "device-mobile-fill",
+        "title": "أبلغ عن مشكلة في التطبيق",
+        "body": "ساعدنا على حل المشكلة سريعًا بإرسال طراز iPhone أو iPad وإصدار iOS وما قمت به، مع لقطة شاشة إن أمكن.",
+        "mailSubject": "بلاغ مشكلة في InEgypt 3.14",
+        "mailBody": "طراز الجهاز وإصدار iOS:\nما حدث:\n",
+        "linkText": "أرسل بلاغ مشكلة"
+      }
+    ],
+    "contactCard": {
+      "title": "ما زلت تحتاج مساعدة؟",
+      "body": "راسل المطوّر مباشرة في مصر. تُقرأ كل رسالة دعم ويُردّ عليها شخصيًا.",
+      "whatsNew": "الجديد في 3.14"
+    },
     "report": {
       "h2": "أبلغ عن أجرة أو مسار أو محطة غير صحيحة",
       "text": "أرسل لنا المحطة أو الخط أو المسار، ووقت البحث، وما الخطأ. نراجعه مع معلومات المشغّل ونصحح البيانات في تحديث لاحق.",
@@ -46,7 +118,7 @@
         "لقطة شاشة إن أمكن"
       ]
     },
-    "questionsLabel": "أسئلة",
+    "questionsLabel": "الأسئلة الشائعة",
     "bugLabel": "عند الإبلاغ عن خطأ في التطبيق، أرسل لنا:",
     "extra": [
       {

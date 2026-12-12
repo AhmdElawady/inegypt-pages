@@ -4,10 +4,14 @@ import fs from "node:fs";
 const facts = JSON.parse(fs.readFileSync(new URL("../_data/facts.json", import.meta.url), "utf8"));
 const C = facts.coverage, P = facts.prices;
 
+/** The yearly price per month, rounded down to the cent like the app's "≈ $2.08/month" line: "$24.99" → "$2.08". */
+const perMonth = (price) => String(price).replace(/\d+(?:\.\d+)?/, (n) => (Math.floor((Number(n) / 12) * 100) / 100).toFixed(2));
+
 /** Tokens usable in any copy string: "{cities}", "{monthly}", … Unknown tokens are left as they are. */
 const TOKENS = {
-  cities: C.cities.display, attractions: C.attractions.display, routes: C.routes.value, stops: C.stops.display, modes: C.transitModes.value,
+  cities: C.cities.display, attractions: C.attractions.display, routes: C.routes.display || C.routes.value, stops: C.stops.display, modes: C.transitModes.value,
   monthly: P.proMonthly.value, yearly: P.proYearly.value, pass: P.tripPass.value, lifetime: P.lifetime.value,
+  yearlyMonth: perMonth(P.proYearly.value), enrTrains: C.routes.breakdown.enrTrainServices,
 };
 export const fillFacts = (text) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in TOKENS ? String(TOKENS[k]) : m));
 

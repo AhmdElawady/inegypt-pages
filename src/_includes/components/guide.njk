@@ -1,7 +1,7 @@
 {#- Guide helpers: a fact's source line and a "watch out for" item, both from an atom. Imported "with context": they read lang. -#}
 {% macro source(a) -%}
 {%- set g = strings[lang or "en"].guide -%}
-{%- if a.source and a.source.url -%}<a href="{{ a.source.url }}" rel="noopener">{{ g.officialSource if a.source.kind in ["national_authority", "operator_site"] else g.source }}</a>
+{%- if a.source and a.source.url -%}<a href="{{ a.source.url }}" rel="noopener">{{ g.officialSource if a | isOfficial else g.source }}</a>
 {%- elif a.estimate -%}{{ g.estimate }}
 {%- else -%}{{ g.guidance }}{%- endif %}{{ "، " if lang == "ar" else ", " }}{{ g.checked }} <time datetime="{{ a.lastVerifiedAt }}">{{ a.lastVerifiedAt | monthYear(lang or "en") }}</time>
 {%- endmacro %}

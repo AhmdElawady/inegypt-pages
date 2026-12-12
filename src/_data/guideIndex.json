@@ -4,8 +4,8 @@
     "title": "How do I get from Cairo Airport to the city?",
     "short": "Taxi, ride-hailing or bus and metro, and what to pay",
     "ct": "web_guide_airport",
-    "thumb": "photos/P10",
-    "publishedOn": null,
+    "thumb": "photos/P20",
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Cairo Airport", "to the city"],
     "shareSubtitle": ["Taxi, ride-hailing or public transport.", "See your options and what to pay."],
     "thumbAlt": "",
@@ -16,7 +16,7 @@
       "scam_ridehail_pickup",
       "scam_different_destination"
     ],
-    "first": "A taxi or ride-hailing car from Cairo International Airport to the city centre should cost about {price_airport_taxi}.",
+    "first": "A taxi or ride-hailing car from Cairo International Airport to the city center should cost about {price_airport_taxi}.",
     "ar": {
       "title": "كيف أصل من مطار القاهرة إلى المدينة؟",
       "short": "التاكسي أو تطبيقات التوصيل أو الأتوبيس والمترو، وكم تدفع",
@@ -28,8 +28,8 @@
     "title": "How does the Cairo Metro work, and what does a ticket cost?",
     "short": "Lines, fares by stations, and how to ride",
     "ct": "web_guide_metro",
-    "thumb": "photos/P03",
-    "publishedOn": null,
+    "thumb": "photos/P15",
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Cairo Metro", "fares and routes"],
     "shareSubtitle": ["Ticket prices by station count,", "where to change and how to ride."],
     "thumbAlt": "",
@@ -52,8 +52,8 @@
     "title": "What do things cost in Egypt?",
     "short": "Fair price ranges for transport, food, tips and sights",
     "ct": "web_guide_prices",
-    "thumb": "photos/P11",
-    "publishedOn": null,
+    "thumb": "photos/P21",
+    "publishedOn": "2026-12-11",
     "shareTitle": ["What things", "cost in Egypt"],
     "shareSubtitle": ["Price ranges for transport, food,", "tips and sights, with sources and dates."],
     "thumbAlt": "",
@@ -70,8 +70,8 @@
     "title": "How do trains in Egypt work, and how can visitors book tickets?",
     "short": "ENR trains, sleeper bookings, passport rules and station tips",
     "ct": "web_guide_trains",
-    "thumb": "photos/P13",
-    "publishedOn": null,
+    "thumb": "photos/P18",
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Trains in Egypt", "and how to book"],
     "shareSubtitle": ["Cairo to Alexandria, Luxor & Aswan,", "official booking channels and station tips."],
     "thumbAlt": "",
@@ -95,9 +95,9 @@
     "short": "Airport taxis, Pyramids, train stations, ATMs and shopping rules",
     "ct": "web_guide_scams",
     "thumb": "photos/P07",
-    "publishedOn": null,
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Common scams", "in Egypt"],
-    "shareSubtitle": ["Taxis, sights, stations and money —", "practical rules to avoid overpaying."],
+    "shareSubtitle": ["Taxis, sights, stations and money:", "practical rules to avoid overpaying."],
     "thumbAlt": "",
     "atoms": [
       "scam_airport_taxi",
@@ -106,14 +106,20 @@
       "scam_atm_dcc",
       "scam_station_tout"
     ],
-    "first": "20+ reviewed safety warnings grouped by arrival, sights, transit and money."
+    "first": "20+ reviewed safety warnings grouped by arrival, sights, transit and money.",
+    "ar": {
+      "title": "ما أشهر حيل السائحين في مصر، وكيف تتجنبها؟",
+      "short": "تاكسي المطار والأهرامات ومحطات القطار وماكينات الصرف وقواعد التسوق",
+      "shareTitle": ["أشهر حيل السائحين", "في مصر"],
+      "shareSubtitle": ["التاكسي والمزارات والمحطات والمال:", "قواعد عملية لتتجنب دفع أكثر من اللازم."]
+    }
   },
   "egypt-emergency-numbers": {
     "title": "What are the emergency numbers in Egypt?",
     "short": "112, Police 122, Ambulance 123, Tourist Police 126 & Hotline 19654",
     "ct": "web_guide_emergency",
-    "thumb": "photos/P12",
-    "publishedOn": null,
+    "thumb": "photos/P22",
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Emergency numbers", "in Egypt"],
     "shareSubtitle": ["112, Police, Ambulance, Tourist Police", "and official hotlines, with sources."],
     "thumbAlt": "",
@@ -136,8 +142,8 @@
     "title": "How do you visit the Grand Egyptian Museum and Giza Pyramids?",
     "short": "Cashless timed tickets, 700 EGP entry, getting there & camel prices",
     "ct": "web_guide_gem",
-    "thumb": "photos/P01",
-    "publishedOn": null,
+    "thumb": "photos/P23",
+    "publishedOn": "2026-12-11",
     "shareTitle": ["GEM & Giza", "Pyramids guide"],
     "shareSubtitle": ["Cashless timed entry, official prices,", "routes and scams to avoid."],
     "thumbAlt": "",
@@ -147,14 +153,20 @@
       "process_giza_ticket_scope",
       "price_camel_ride_short"
     ],
-    "first": "Giza Plateau foreign adult entry is {price_giza_plateau_area_entry_foreign_adult} (card/online only); GEM requires timed entry."
+    "first": "Giza Plateau foreign adult entry is {price_giza_plateau_area_entry_foreign_adult} (card/online only); GEM requires timed entry.",
+    "ar": {
+      "title": "كيف تزور المتحف المصري الكبير وأهرامات الجيزة؟",
+      "short": "التذاكر غير النقدية بموعد محدد، ودخول الجيزة 700 جنيه، والوصول وأسعار الجمال",
+      "shareTitle": ["المتحف الكبير", "وأهرامات الجيزة"],
+      "shareSubtitle": ["الحجز المسبق غير النقدي، والأسعار الرسمية،", "وطرق الوصول والحيل التي تتجنبها."]
+    }
   },
   "check-your-egypt-itinerary": {
     "title": "Made an Egypt itinerary with ChatGPT? How to check if it actually works",
-    "short": "5 common AI mistakes and how to verify your plan for free",
+    "short": "5 common AI mistakes and how to verify your plan",
     "ct": "web_guide_itinerary",
     "thumb": "photos/P02",
-    "publishedOn": null,
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Check your", "Egypt itinerary"],
     "shareSubtitle": ["Spot impossible day trips, Friday hours", "and traffic traps before you fly."],
     "thumbAlt": "",
@@ -163,14 +175,14 @@
       "process_enr_official_booking",
       "warning_alexandria_tram_suspended"
     ],
-    "first": "Paste any ChatGPT or blog itinerary into InEgypt's Bring your plan to check travel times and dates for free."
+    "first": "Paste any ChatGPT or blog itinerary into InEgypt's Bring your plan to check travel times and dates."
   },
   "getting-around-egypt": {
     "title": "How do you travel between cities in Egypt?",
     "short": "Trains, sleeper, intercity coaches & flights across Egypt",
     "ct": "web_guide_getting_around",
     "thumb": "photos/P04",
-    "publishedOn": null,
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Getting around", "between cities"],
     "shareSubtitle": ["Trains, intercity coaches and flights", "for Cairo, Luxor, Aswan & the coast."],
     "thumbAlt": "",
@@ -179,14 +191,20 @@
       "warning_train_keep_ticket",
       "warning_alexandria_tram_suspended"
     ],
-    "first": "Compare 681 ENR train services, Abela sleeper trains, and 280 coach routes in one free search."
+    "first": "Compare {enrTrains} ENR train services, Abela sleeper trains, and 280 coach routes in one search.",
+    "ar": {
+      "title": "كيف تتنقل بين المدن في مصر؟",
+      "short": "القطارات وقطارات النوم وأتوبيسات السفر والطيران الداخلي عبر مصر",
+      "shareTitle": ["التنقل بين المدن", "في مصر"],
+      "shareSubtitle": ["القطارات وأتوبيسات السفر والطيران", "بين القاهرة والأقصر وأسوان والسواحل."]
+    }
   },
   "living-in-cairo-transit": {
     "title": "Living in Cairo without a car: Metro, Monorail, LRT, BRT and fair fares",
     "short": "Expat & resident guide to fixed rail, metered taxis and fare rules",
     "ct": "web_guide_expat_cairo",
     "thumb": "photos/P15",
-    "publishedOn": null,
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Cairo transit", "for residents"],
     "shareSubtitle": ["Metro, Monorail, LRT, BRT, metered taxis", "and official fare rules."],
     "thumbAlt": "",
@@ -203,9 +221,9 @@
     "short": "Honest guide to ride-hailing, maps, tickets, translation & planning",
     "ct": "web_guide_apps",
     "thumb": "photos/P05",
-    "publishedOn": null,
+    "publishedOn": "2026-12-11",
     "shareTitle": ["Apps for", "visiting Egypt"],
-    "shareSubtitle": ["Uber, Google Maps, official ticket sites", "and InEgypt — what each app does."],
+    "shareSubtitle": ["Uber, Google Maps, official ticket sites", "and InEgypt: what each app does."],
     "thumbAlt": "",
     "atoms": [
       "price_airport_taxi",

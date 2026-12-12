@@ -1,8 +1,8 @@
 {
-  "cards/expense-sites": {
-    "src": "framed/x-expenses-light-framed.png",
-    "width": 1200,
-    "height": 1056,
+  "cards/route-metro": {
+    "src": "framed/route-result-light-framed.png",
+    "width": 1180,
+    "height": 494,
     "widths": [
       400,
       640,
@@ -13,13 +13,183 @@
       "webp"
     ],
     "dir": "cards",
-    "base": "expense-sites",
+    "base": "route-metro",
+    "radius": 56
+  },
+  "cards/route-metro-ar": {
+    "src": "framed/route-result-ar-light-framed.png",
+    "width": 1180,
+    "height": 494,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "route-metro-ar",
+    "radius": 56
+  },
+  "cards/train-1008": {
+    "src": "framed/trains-light-framed.png",
+    "width": 1224,
+    "height": 552,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-1008",
+    "radius": 50
+  },
+  "cards/train-1008-ar": {
+    "src": "framed/trains-ar-light-framed.png",
+    "width": 1224,
+    "height": 552,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-1008-ar",
+    "radius": 50
+  },
+  "cards/train-1092": {
+    "src": "framed/trains-light-framed.png",
+    "width": 1224,
+    "height": 552,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-1092",
+    "radius": 50
+  },
+  "cards/train-1092-ar": {
+    "src": "framed/trains-ar-light-framed.png",
+    "width": 1224,
+    "height": 552,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-1092-ar",
+    "radius": 50
+  },
+  "cards/train-2008": {
+    "src": "framed/trains-light-framed.png",
+    "width": 1224,
+    "height": 553,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-2008",
+    "radius": 50
+  },
+  "cards/train-2008-ar": {
+    "src": "framed/trains-ar-light-framed.png",
+    "width": 1224,
+    "height": 552,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-2008-ar",
+    "radius": 50
+  },
+  "cards/train-2030": {
+    "src": "extra/trains-scrolled-light.png",
+    "width": 1224,
+    "height": 522,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-2030",
+    "radius": 50
+  },
+  "cards/train-988": {
+    "src": "extra/trains-scrolled-light.png",
+    "width": 1224,
+    "height": 522,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "train-988",
+    "radius": 50
+  },
+  "cards/trip-expenses": {
+    "src": "extra/trip-scrolled-1.png",
+    "width": 1224,
+    "height": 971,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "trip-expenses",
     "radius": 73
   },
-  "cards/train-1902": {
-    "src": "framed/s06-route-options-light-framed.png",
+  "cards/trip-good-to-know": {
+    "src": "extra/trip-scrolled-2.png",
     "width": 1224,
-    "height": 501,
+    "height": 579,
     "widths": [
       400,
       640,
@@ -30,64 +200,13 @@
       "webp"
     ],
     "dir": "cards",
-    "base": "train-1902",
-    "radius": 50
-  },
-  "cards/train-926": {
-    "src": "framed/s06-route-options-light-framed.png",
-    "width": 1224,
-    "height": 501,
-    "widths": [
-      400,
-      640,
-      900
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "cards",
-    "base": "train-926",
-    "radius": 50
-  },
-  "cards/train-930": {
-    "src": "framed/s06-route-options-light-framed.png",
-    "width": 1224,
-    "height": 501,
-    "widths": [
-      400,
-      640,
-      900
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "cards",
-    "base": "train-930",
-    "radius": 50
-  },
-  "cards/trip-budget": {
-    "src": "framed/x-expenses-light-framed.png",
-    "width": 1200,
-    "height": 540,
-    "widths": [
-      400,
-      640,
-      900
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "cards",
-    "base": "trip-budget",
+    "base": "trip-good-to-know",
     "radius": 73
   },
-  "cards/trip-upcoming": {
-    "src": "framed/s01-home-light-framed.png",
+  "cards/trip-itinerary": {
+    "src": "extra/trip-scrolled-1.png",
     "width": 1224,
-    "height": 823,
+    "height": 857,
     "widths": [
       400,
       640,
@@ -98,8 +217,25 @@
       "webp"
     ],
     "dir": "cards",
-    "base": "trip-upcoming",
-    "radius": 50
+    "base": "trip-itinerary",
+    "radius": 73
+  },
+  "cards/trip-weather": {
+    "src": "extra/trip-scrolled-2.png",
+    "width": 1224,
+    "height": 553,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "cards",
+    "base": "trip-weather",
+    "radius": 73
   },
   "photos/P01": {
     "src": "P01-9VwA0ZwYYho.jpg",
@@ -136,24 +272,6 @@
     ],
     "dir": "photos",
     "base": "P02"
-  },
-  "photos/P03": {
-    "src": "P03-hXgz-Onq_p4.jpg",
-    "width": 2562,
-    "height": 4555,
-    "widths": [
-      640,
-      1024,
-      1600,
-      2400
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ],
-    "dir": "photos",
-    "base": "P03"
   },
   "photos/P04": {
     "src": "P04-uVftFKxJjh8.jpg",
@@ -245,42 +363,6 @@
     "dir": "photos",
     "base": "P09"
   },
-  "photos/P10": {
-    "src": "P10-ibVv-7G9RFs.jpg",
-    "width": 6016,
-    "height": 4016,
-    "widths": [
-      640,
-      1024,
-      1600,
-      2400
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ],
-    "dir": "photos",
-    "base": "P10"
-  },
-  "photos/P11": {
-    "src": "P11-MXVSR17BiOA.jpg",
-    "width": 5141,
-    "height": 3744,
-    "widths": [
-      640,
-      1024,
-      1600,
-      2400
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ],
-    "dir": "photos",
-    "base": "P11"
-  },
   "photos/P12": {
     "src": "P12-1-9YBUOhxYg.jpg",
     "width": 4562,
@@ -298,24 +380,6 @@
     ],
     "dir": "photos",
     "base": "P12"
-  },
-  "photos/P13": {
-    "src": "P13-quXdpYhf-qg.jpg",
-    "width": 6240,
-    "height": 2662,
-    "widths": [
-      640,
-      1024,
-      1600,
-      2400
-    ],
-    "formats": [
-      "avif",
-      "webp",
-      "jpg"
-    ],
-    "dir": "photos",
-    "base": "P13"
   },
   "photos/P14": {
     "src": "P14-commons-Ramses-Station.jpg",
@@ -422,8 +486,80 @@
     "dir": "photos",
     "base": "P19"
   },
-  "screens/s01-home-light-framed": {
-    "src": "framed/s01-home-light-framed.png",
+  "photos/P20": {
+    "src": "P20-3ot5ppgOhew.jpg",
+    "width": 5472,
+    "height": 3648,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P20"
+  },
+  "photos/P21": {
+    "src": "P21--uY9yo6gP-g.jpg",
+    "width": 5184,
+    "height": 3888,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P21"
+  },
+  "photos/P22": {
+    "src": "P22-C3OgC5tS5zc.jpg",
+    "width": 2697,
+    "height": 3371,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P22"
+  },
+  "photos/P23": {
+    "src": "P23-2oce__BZBqA.jpg",
+    "width": 4640,
+    "height": 6960,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P23"
+  },
+  "screens/day-itinerary-ar-light-framed": {
+    "src": "framed/day-itinerary-ar-light-framed.png",
     "width": 1470,
     "height": 3000,
     "widths": [
@@ -436,12 +572,12 @@
       "webp"
     ],
     "dir": "screens",
-    "base": "s01-home-light-framed",
+    "base": "day-itinerary-ar-light-framed",
     "framed": true,
     "demo": false
   },
-  "screens/s01-home-trip-upcoming-framed-demo": {
-    "src": "framed/s01-home-trip-upcoming-framed.demo.png",
+  "screens/day-itinerary-light-framed": {
+    "src": "framed/day-itinerary-light-framed.png",
     "width": 1470,
     "height": 3000,
     "widths": [
@@ -454,12 +590,12 @@
       "webp"
     ],
     "dir": "screens",
-    "base": "s01-home-trip-upcoming-framed-demo",
+    "base": "day-itinerary-light-framed",
     "framed": true,
-    "demo": true
+    "demo": false
   },
-  "screens/s02-planner-input-framed-demo": {
-    "src": "framed/s02-planner-input-framed.demo.png",
+  "screens/discover-ar-light-framed": {
+    "src": "framed/discover-ar-light-framed.png",
     "width": 1470,
     "height": 3000,
     "widths": [
@@ -472,9 +608,99 @@
       "webp"
     ],
     "dir": "screens",
-    "base": "s02-planner-input-framed-demo",
+    "base": "discover-ar-light-framed",
     "framed": true,
-    "demo": true
+    "demo": false
+  },
+  "screens/discover-light-framed": {
+    "src": "framed/discover-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "discover-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/ipad-plan-ar-light-framed": {
+    "src": "framed/ipad-plan-ar-light-framed.png",
+    "width": 2300,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "ipad-plan-ar-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/ipad-plan-light-framed": {
+    "src": "framed/ipad-plan-light-framed.png",
+    "width": 2300,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "ipad-plan-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/route-result-ar-light-framed": {
+    "src": "framed/route-result-ar-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "route-result-ar-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/route-result-light-framed": {
+    "src": "framed/route-result-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "route-result-light-framed",
+    "framed": true,
+    "demo": false
   },
   "screens/s02-planner-input-light-framed": {
     "src": "framed/s02-planner-input-light-framed.png",
@@ -491,204 +717,6 @@
     ],
     "dir": "screens",
     "base": "s02-planner-input-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s03-trip-day-demo": {
-    "src": "raw/s03-trip-day.demo.png",
-    "width": 1320,
-    "height": 2868,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s03-trip-day-demo",
-    "framed": false,
-    "demo": true
-  },
-  "screens/s03-trip-day-framed-demo": {
-    "src": "framed/s03-trip-day-framed.demo.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s03-trip-day-framed-demo",
-    "framed": true,
-    "demo": true
-  },
-  "screens/s03-trip-day-light-framed": {
-    "src": "framed/s03-trip-day-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s03-trip-day-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s03b-itinerary-light-framed": {
-    "src": "framed/s03b-itinerary-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s03b-itinerary-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s03c-trip-map-light-framed": {
-    "src": "framed/s03c-trip-map-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s03c-trip-map-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s04-about-plan-demo": {
-    "src": "raw/s04-about-plan.demo.png",
-    "width": 1320,
-    "height": 2868,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s04-about-plan-demo",
-    "framed": false,
-    "demo": true
-  },
-  "screens/s04-trip-overview-light-framed": {
-    "src": "framed/s04-trip-overview-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s04-trip-overview-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s06-route-options-light-framed": {
-    "src": "framed/s06-route-options-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s06-route-options-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s06-route-result-demo": {
-    "src": "raw/s06-route-result.demo.png",
-    "width": 1320,
-    "height": 2868,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s06-route-result-demo",
-    "framed": false,
-    "demo": true
-  },
-  "screens/s06b-route-intercity-framed-demo": {
-    "src": "framed/s06b-route-intercity-framed.demo.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s06b-route-intercity-framed-demo",
-    "framed": true,
-    "demo": true
-  },
-  "screens/s06b-route-intercity-light-framed": {
-    "src": "framed/s06b-route-intercity-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s06b-route-intercity-light-framed",
     "framed": true,
     "demo": false
   },
@@ -710,42 +738,6 @@
     "framed": true,
     "demo": false
   },
-  "screens/s07-route-steps-framed-demo": {
-    "src": "framed/s07-route-steps-framed.demo.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s07-route-steps-framed-demo",
-    "framed": true,
-    "demo": true
-  },
-  "screens/s08-search-demo": {
-    "src": "raw/s08-search.demo.png",
-    "width": 1320,
-    "height": 2868,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s08-search-demo",
-    "framed": false,
-    "demo": true
-  },
   "screens/s08-search-light-framed": {
     "src": "framed/s08-search-light-framed.png",
     "width": 1470,
@@ -764,24 +756,6 @@
     "framed": true,
     "demo": false
   },
-  "screens/s09-prices-framed-demo": {
-    "src": "framed/s09-prices-framed.demo.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s09-prices-framed-demo",
-    "framed": true,
-    "demo": true
-  },
   "screens/s09-prices-light-framed": {
     "src": "framed/s09-prices-light-framed.png",
     "width": 1470,
@@ -797,60 +771,6 @@
     ],
     "dir": "screens",
     "base": "s09-prices-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/s10-tips-demo": {
-    "src": "raw/s10-tips.demo.png",
-    "width": 1320,
-    "height": 2868,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s10-tips-demo",
-    "framed": false,
-    "demo": true
-  },
-  "screens/s10-tips-framed-demo": {
-    "src": "framed/s10-tips-framed.demo.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s10-tips-framed-demo",
-    "framed": true,
-    "demo": true
-  },
-  "screens/s10-tips-light-framed": {
-    "src": "framed/s10-tips-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "s10-tips-light-framed",
     "framed": true,
     "demo": false
   },
@@ -872,8 +792,8 @@
     "framed": true,
     "demo": false
   },
-  "screens/s12-categories-light-framed": {
-    "src": "framed/s12-categories-light-framed.png",
+  "screens/situations-ar-light-framed": {
+    "src": "framed/situations-ar-light-framed.png",
     "width": 1470,
     "height": 3000,
     "widths": [
@@ -886,12 +806,12 @@
       "webp"
     ],
     "dir": "screens",
-    "base": "s12-categories-light-framed",
+    "base": "situations-ar-light-framed",
     "framed": true,
     "demo": false
   },
-  "screens/s12-discover-framed-demo": {
-    "src": "framed/s12-discover-framed.demo.png",
+  "screens/situations-light-framed": {
+    "src": "framed/situations-light-framed.png",
     "width": 1470,
     "height": 3000,
     "widths": [
@@ -904,12 +824,12 @@
       "webp"
     ],
     "dir": "screens",
-    "base": "s12-discover-framed-demo",
+    "base": "situations-light-framed",
     "framed": true,
-    "demo": true
+    "demo": false
   },
-  "screens/x-expenses-framed": {
-    "src": "framed/x-expenses-framed.png",
+  "screens/trains-ar-light-framed": {
+    "src": "framed/trains-ar-light-framed.png",
     "width": 1470,
     "height": 3000,
     "widths": [
@@ -922,7 +842,61 @@
       "webp"
     ],
     "dir": "screens",
-    "base": "x-expenses-framed",
+    "base": "trains-ar-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/trains-light-framed": {
+    "src": "framed/trains-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "trains-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/trip-dashboard-ar-light-framed": {
+    "src": "framed/trip-dashboard-ar-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "trip-dashboard-ar-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/trip-dashboard-light-framed": {
+    "src": "framed/trip-dashboard-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "trip-dashboard-light-framed",
     "framed": true,
     "demo": false
   },
@@ -959,60 +933,6 @@
     ],
     "dir": "screens",
     "base": "x-siri-shortcuts-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/x-transit-lines-framed": {
-    "src": "framed/x-transit-lines-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "x-transit-lines-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/x-transit-lines-light-framed": {
-    "src": "framed/x-transit-lines-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "x-transit-lines-light-framed",
-    "framed": true,
-    "demo": false
-  },
-  "screens/x-your-trips-light-framed": {
-    "src": "framed/x-your-trips-light-framed.png",
-    "width": 1470,
-    "height": 3000,
-    "widths": [
-      360,
-      540,
-      720
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "dir": "screens",
-    "base": "x-your-trips-light-framed",
     "framed": true,
     "demo": false
   }

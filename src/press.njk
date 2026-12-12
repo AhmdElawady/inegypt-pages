@@ -1,58 +1,144 @@
 ---
 layout: layouts/base.njk
+footerQr: true
+qrCt: web_press_qr
+shareImage: /assets/share/home.png
 permalink: /press/index.html
-title: InEgypt press kit · descriptions, facts, logo
-description: Ready-to-use descriptions of InEgypt in one sentence, 100 and 300 words, the fact table, logo files and contact for press and bloggers.
+title: InEgypt Press Kit · Descriptions, Facts, Logo & Screenshots
+description: Ready-to-use descriptions of InEgypt in one sentence, 100 and 300 words, live 3.14 facts, vector logos, framed screenshots, and direct press contact.
 lang: en
 navCt: web_press
 altUrls: { en: "/press/", ar: "/ar/press/" }
 ---
+{%- from "components/media.njk" import picture with context -%}
 {%- set f = facts -%}
-<section class="section">
-  <div class="container guide__body">
-    <header class="stack">
-      <h1 style="font-size: var(--fs-h2)">Press kit</h1>
-      <p class="lead">Use any of the text below as it is. Every number comes from the app's own data ({{ f.coverage.countedAt.value }}). For anything else, write to <a href="mailto:{{ f.site.contactEmail.value }}">{{ f.site.contactEmail.value }}</a>.</p>
-    </header>
+{%- set langCount = f.app.languages.value | length -%}
 
-    <h2>In one sentence</h2>
-    <p class="copyblock">{{ f.sentence.en }}</p>
-
-    <h2>In 100 words</h2>
-    <div class="copyblock stack">
-      <p>InEgypt is a free iPhone and iPad app for visiting and getting around Egypt, made by Ahmed Elawady, an independent developer in Egypt. It plans a trip day by day, or checks a plan you paste from ChatGPT or a blog, with real travel time between stops. It finds routes on the Cairo Metro, monorail, LRT, BRT, Alexandria tram, national trains and intercity coaches, with fares, free and with no daily limit. It shows fair prices and common scams with the date each was checked. It works in {{ f.app.languages.value | length }} languages and needs no account.</p>
+<section class="page-hero" aria-labelledby="pr-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <p class="page-label">Press &amp; Media Kit · Version 3.14</p>
+      <h1 id="pr-title">InEgypt Press Kit</h1>
+      <p class="lead">Use any of the copy, logos, and screenshots below as published. Every number comes directly from the app’s data ({{ f.coverage.countedAt.value }}).</p>
+      <div class="page-actions">
+        <a class="btn btn--plan" href="{{ '/assets/press/InEgypt-press-kit.zip' | url }}" download>{% icon "arrow-circle-down-fill" %}<span>Download Press Kit (ZIP, 8 MB)</span></a>
+        <a class="btn btn--quiet" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span>{{ f.site.contactEmail.value }}</span></a>
+      </div>
     </div>
 
-    <h2>In 300 words</h2>
-    <div class="copyblock stack">
-      <p>InEgypt is a free iPhone and iPad app for visiting and getting around Egypt. It is made by Ahmed Elawady, an independent developer in Egypt, and has been on the App Store since {{ f.app.onAppStoreSince.value }}, first as “{{ f.app.formerName.value }}”.</p>
-      <p>For visitors, InEgypt plans the trip. Choose when you travel, how long and what you like, and it builds each day in a sensible order with real travel time between stops, and says when a day does not fit. Visitors who already have a plan, from ChatGPT, a blog or their own notes, can paste it: InEgypt finds the places, orders the days and keeps anything it does not know as written.</p>
-      <p>For getting around, InEgypt searches Egypt's public transport in one place: Cairo Metro, monorail, LRT, BRT, the Alexandria tram, national trains, intercity coaches and domestic flights, with local buses in Cairo and Alexandria as a less complete fallback. Each route shows time, changes and fare. Route search is free and has no daily limit. It covers {{ f.coverage.routes.value }} lines and services and {{ f.coverage.stops.display }} stops.</p>
-      <p>To avoid paying too much, InEgypt lists fair price ranges for taxis, food, tips and tickets and the common scams at airports, stations and sights, each with its source and the date it was checked. An emergency page opens offline.</p>
-      <p>Discover covers {{ f.coverage.attractions.display }} places to visit in {{ f.coverage.cities.display }} cities. The app is in {{ f.app.languages.value | length }} languages, including full right-to-left Arabic, and needs no account.</p>
-      <p>InEgypt is free. InEgypt Pro adds offline route search, offline Discover, automatic trip plans, route options, a 10-day weather forecast and expenses, for {{ 'en' | proPrices | safe }} (US prices). InEgypt does not sell tickets, has no live tracking and has no Android version.</p>
-    </div>
-
-    <h2>Facts</h2>
-    <ul>
-      <li>Maker: {{ f.app.maker.value }}</li>
-      <li>On the App Store since {{ f.app.onAppStoreSince.value }}; {{ f.app.platforms.value }}</li>
-      <li>App Store: <a href="{{ 'web_press' | appLink }}">{{ f.app.appStoreUrl.value }}</a></li>
-      <li>The full fact table: <a href="{{ '/about/#facts' | url }}">About InEgypt</a></li>
+    <ul class="stats" aria-label="InEgypt facts at a glance">
+      <li class="card">
+        <span class="num"><bdi dir="ltr">2020</bdi></span>
+        <span>On the App Store since {{ f.app.onAppStoreSince.value }}</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.routes.display }}</bdi></span>
+        <span>Routes across {{ f.coverage.routes.breakdown.operators }} operators</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.attractions.display }}</bdi></span>
+        <span>Places in {{ f.coverage.cities.display }} cities</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ langCount }}</bdi></span>
+        <span>Languages · iPhone &amp; iPad</span>
+      </li>
     </ul>
+  </div>
+</section>
 
-    <h2>Logo</h2>
-    <p class="small muted">The orange two-triangle mark. Please do not recolour or redraw it.</p>
-    <div class="logo-row">
-      <a href="{{ '/assets/logo/mark-orange.svg' | url }}" download><img src="{{ '/assets/logo/mark-orange.svg' | url }}" alt="">On light (SVG)</a>
-      <a class="on-dark" href="{{ '/assets/logo/mark-white.svg' | url }}" download><img src="{{ '/assets/logo/mark-white.svg' | url }}" alt="">On dark (SVG)</a>
-      <a href="{{ '/assets/logo/icon-1024.png' | url }}" download><img src="{{ '/assets/logo/icon-1024.png' | url }}" alt="">App icon (PNG, 1024 px)</a>
+<section class="band band--soft" aria-labelledby="pr-copy-title">
+  <div class="container pr-stack">
+    <header class="band__head"><h2 id="pr-copy-title">Ready-to-use descriptions</h2></header>
+
+    <article class="card pr-copy">
+      <h3>In one sentence</h3>
+      <p>{{ f.sentence.en }}</p>
+    </article>
+
+    <div class="grid-2 pr-copy-cols">
+      <article class="card pr-copy">
+        <h3>In 100 words</h3>
+        <p>InEgypt is a free iPhone and iPad app for visiting and getting around Egypt, made by Ahmed Elawady, an independent developer in Egypt. It plans a trip day by day, or checks a plan you paste from ChatGPT or a blog, with real travel time between stops. It finds routes on the Cairo Metro, monorail, LRT, BRT, national trains, intercity coaches and Nile ferries, with fares. It shows fair prices and common scams with the date each was checked. It works in {{ langCount }} languages and needs no account.</p>
+      </article>
+
+      <article class="card pr-copy">
+        <h3>In 300 words</h3>
+        <p>InEgypt is a free iPhone and iPad app for visiting and getting around Egypt. It is made by Ahmed Elawady, an independent developer in Egypt, and has been on the App Store since {{ f.app.onAppStoreSince.value }}.</p>
+        <p>For visitors, InEgypt plans the trip. Choose when you travel, how long and what you like, and it builds each day in a sensible order with real travel time between stops, and organizes your days clearly. Visitors who already have a plan, from ChatGPT, a blog or their own notes, can paste it: InEgypt finds the places, orders the days and keeps anything you added as written.</p>
+        <p>For getting around, InEgypt searches Egypt’s public transport in one place: Cairo Metro, monorail, LRT, BRT, national trains, intercity coaches, Cairo and Alexandria transit buses, regional governorate microbuses, Nile ferries and domestic flights. Each route shows time, changes and fare. It covers {{ f.coverage.routes.display }} lines and services and {{ f.coverage.stops.display }} stops.</p>
+        <p>To avoid paying too much, InEgypt lists fair price ranges for taxis, food, tips and tickets and the common scams at airports, stations and sights, each with its source and the date it was checked. An emergency page opens offline.</p>
+        <p>Discover covers {{ f.coverage.attractions.display }} places to visit in {{ f.coverage.cities.display }} cities. The app is in {{ langCount }} languages, including full right-to-left Arabic, and needs no account.</p>
+        <p>InEgypt is free. InEgypt Pro adds offline route search, offline Discover, automatic trip plans, route options, a 10-day weather forecast and expenses, for {{ 'en' | proPrices | safe }} (US prices).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pr-assets-title">
+  <div class="container pr-stack">
+    <header class="band__head"><h2 id="pr-assets-title">Brand assets, colors &amp; 3.14 screenshots</h2></header>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Logo &amp; app icon</h3>
+        <p>The orange two-triangle mark. Please keep original colors and proportions with clear space of at least half its height.</p>
+        <div class="logo-row">
+          <a href="{{ '/assets/logo/mark-orange.svg' | url }}" download><img src="{{ '/assets/logo/mark-orange.svg' | url }}" width="72" height="72" alt="">On light (SVG)</a>
+          <a class="on-dark" href="{{ '/assets/logo/mark-white.svg' | url }}" download><img src="{{ '/assets/logo/mark-white.svg' | url }}" width="72" height="72" alt="">On dark (SVG)</a>
+          <a href="{{ '/assets/logo/icon-1024.png' | url }}" download><img src="{{ '/assets/logo/icon-1024.png' | url }}" width="72" height="72" alt="">App icon (1024 px)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Name &amp; colors</h3>
+        <p>Write the name as one word with two capitals: <strong>InEgypt</strong>. Use the orange mark on light surfaces and white mark on dark surfaces or photos.</p>
+        <ul class="press-swatches">
+          <li><span class="press-swatch__chip" style="background: #F25C00"></span><span>Orange</span><code dir="ltr">#F25C00</code></li>
+          <li><span class="press-swatch__chip" style="background: #FF7A29"></span><span>Orange on dark</span><code dir="ltr">#FF7A29</code></li>
+          <li><span class="press-swatch__chip" style="background: #28425D"></span><span>Route navy</span><code dir="ltr">#28425D</code></li>
+          <li><span class="press-swatch__chip" style="background: #101C23"></span><span>Midnight</span><code dir="ltr">#101C23</code></li>
+          <li><span class="press-swatch__chip" style="background: #F5F5F7"></span><span>Light surface</span><code dir="ltr">#F5F5F7</code></li>
+        </ul>
+      </article>
     </div>
 
-    <h2>Screenshots</h2>
-    <p>A zip of six screenshots (trip day, Bring your plan, route result, route steps, prices and a place page) comes with the final captures. Until then, write and we will send them.</p>
+    <article class="card">
+      <div class="pr-shots__head">
+        <div>
+          <h3>Screenshots (version 3.14)</h3>
+          <p>All 8 App Store screenshots plus uncaptioned English and Arabic app screens and vector logos are included inside the ZIP package.</p>
+        </div>
+        <a class="btn" href="{{ '/assets/press/InEgypt-press-kit.zip' | url }}" download>{% icon "arrow-circle-down-fill" %}<span>Download Press Kit (ZIP, 8 MB)</span></a>
+      </div>
+      <div class="press-shots">
+        <figure>{{ picture("screens/trip-dashboard-light-framed", "The trip page: itinerary, stays, flights and expenses", "(max-width: 639px) 44vw, 240px") }}<figcaption>Trip page: itinerary, stays, flights and expenses</figcaption></figure>
+        <figure>{{ picture("screens/route-result-light-framed", "A metro route with lines, changes and the fare", "(max-width: 639px) 44vw, 240px") }}<figcaption>Metro route with lines, changes and fare</figcaption></figure>
+        <figure>{{ picture("screens/trains-light-framed", "Cairo to Luxor trains with times and fares by class", "(max-width: 639px) 44vw, 240px") }}<figcaption>Cairo–Luxor trains with times and fares by class</figcaption></figure>
+        <figure>{{ picture("screens/situations-light-framed", "Situations and tips for visitors", "(max-width: 639px) 44vw, 240px") }}<figcaption>Situations and tips for visitors</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
 
-    <h2>Contact</h2>
-    <p><a href="mailto:{{ f.site.contactEmail.value }}">{{ f.site.contactEmail.value }}</a>. Ahmed answers press mail himself.</p>
+<section class="band band--join" aria-labelledby="pr-facts-title">
+  <div class="container">
+    <div class="vault">
+      <div class="vault__main">
+        <h2 id="pr-facts-title">Facts &amp; links</h2>
+        <ul class="pr-facts">
+          <li><strong>Maker:</strong> {{ f.app.maker.value }}</li>
+          <li><strong>Launched:</strong> {{ f.app.onAppStoreSince.value }} · {{ f.app.platforms.value }}</li>
+          <li><strong>Methodology:</strong> <a href="{{ '/about/' | url }}">About InEgypt &amp; data sources</a></li>
+          <li><strong>App Store:</strong> <a href="{{ 'web_press' | appLink }}">{{ f.app.appStoreUrl.value }}</a></li>
+        </ul>
+      </div>
+
+      <aside class="vault__side">
+        <h3>Press contact</h3>
+        <p>For interviews, promo codes for review, or custom screenshots, write directly. Ahmed answers every press email himself.</p>
+        <a class="btn btn--light" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span>{{ f.site.contactEmail.value }}</span></a>
+      </aside>
+    </div>
   </div>
 </section>

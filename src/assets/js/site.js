@@ -3,33 +3,63 @@
   const doc = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Reveal on scroll: content is visible by default; only hide it once this script runs.
+  // Reveal on scroll: content already in view stays immediately visible; below-the-fold items animate once on enter.
   const items = document.querySelectorAll("[data-reveal]");
   if (!reduce && "IntersectionObserver" in window && items.length) {
-    doc.classList.add("js-reveal");
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach((el) => io.observe(el));
+    const cutoff = innerHeight * 0.96;
+    const pending = [];
+    items.forEach((el) => {
+      if (el.getBoundingClientRect().top < cutoff) el.classList.add("is-in");
+      else pending.push(el);
+    });
+    if (pending.length) {
+      doc.classList.add("js-reveal");
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      }, { rootMargin: "0px 0px 140px 0px", threshold: 0.01 });
+      pending.forEach((el) => io.observe(el));
+    }
   }
 
-  // Floating nav: tighten while scrolling down, open again on the way up (CSS animates; reduced motion has no transitions).
+  // Floating nav (Tripsy style): tighten while scrolling down, open again on the way up, with clamped overscroll + travel threshold + cooldown so it never vibrates.
   const nav = document.querySelector("[data-nav]");
   if (nav) {
-    let lastY = scrollY, ticking = false;
-    addEventListener("scroll", () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = scrollY, d = y - lastY;
-        if (y < 80) nav.classList.remove("is-compact");
-        else if (d > 6) nav.classList.add("is-compact");
-        else if (d < -6) nav.classList.remove("is-compact");
-        if (Math.abs(d) > 6 || y < 80) lastY = y;
-        ticking = false;
-      });
-    }, { passive: true });
+    let compact = false, lastY = scrollY, anchorY = scrollY, dir = 0, lastFlip = 0, ticking = false;
+    const syncNav = () => {
+      const maxY = Math.max(0, doc.scrollHeight - innerHeight);
+      const y = Math.min(Math.max(scrollY, 0), maxY);
+      const d = y - lastY;
+      const now = performance.now();
+      if (y <= 48) {
+        if (compact) { compact = false; nav.classList.remove("is-compact"); lastFlip = now; }
+        anchorY = y; dir = 0;
+      } else if (d !== 0) {
+        const nextDir = d > 0 ? 1 : -1;
+        if (nextDir !== dir) { dir = nextDir; anchorY = lastY; }
+        if (now - lastFlip >= 280) {
+          if (!compact && dir > 0 && y > 96 && y - anchorY >= 36) {
+            compact = true; nav.classList.add("is-compact"); anchorY = y; lastFlip = now;
+          } else if (compact && dir < 0 && anchorY - y >= 36) {
+            compact = false; nav.classList.remove("is-compact"); anchorY = y; lastFlip = now;
+          }
+        }
+      }
+      lastY = y;
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(syncNav); } }, { passive: true });
   }
+
+  // City row: the pause button appears only when this runs (WCAG 2.2.2); reduced motion has no animation and no button.
+  document.querySelectorAll("[data-marquee]").forEach((row) => {
+    const btn = row.querySelector("[data-marquee-toggle]");
+    if (!btn || reduce) return;
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const paused = row.classList.toggle("is-paused");
+      btn.setAttribute("aria-pressed", String(paused));
+    });
+  });
 
   // Tabs (Pro page plan switch): shown only when this runs; panels stay visible without it.
   document.querySelectorAll("[data-tabs]").forEach((list) => {
@@ -37,7 +67,8 @@
     const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
     const select = (i, focus) => tabs.forEach((t, j) => {
       const on = i === j;
-      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle("is-active", on); panels[j].hidden = !on;
       if (on && focus) t.focus();
     });
     tabs.forEach((t, i) => {
@@ -51,18 +82,6 @@
       });
     });
     list.hidden = false; list.closest("section").classList.add("has-tabs"); select(0);
-  });
-
-  // Ribbon arrows: scroll by one card, honouring RTL.
-  document.querySelectorAll("[data-ribbon]").forEach((r) => {
-    const track = r.querySelector(".ribbon__track");
-    r.querySelectorAll("button[data-dir]").forEach((b) => b.addEventListener("click", () => {
-      const card = track.firstElementChild;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      const step = card ? card.getBoundingClientRect().width + gap : 300;
-      const rtl = getComputedStyle(track).direction === "rtl";
-      track.scrollBy({ left: Number(b.dataset.dir) * step * (rtl ? -1 : 1), behavior: reduce ? "auto" : "smooth" });
-    }));
   });
 
   // Share row: Web Share where present, else copy the link.
@@ -81,9 +100,6 @@
     });
   });
 
-  // FAQ: always open on desktop (§4 section 18); native <details> on phones.
-  if (matchMedia("(min-width: 1024px)").matches) document.querySelectorAll(".faq--cols details").forEach((d) => { d.open = true; });
-
   // Mobile menu: close with Escape or a click outside.
   const menu = document.querySelector(".nav__menu");
   if (menu) {
@@ -91,5 +107,45 @@
       if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
     });
     document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+
+  // Homepage Fair Prices Quick-Check tabs: progressive enhancement + accessible keyboard arrow support.
+  document.querySelectorAll("[data-price-widget]").forEach((box) => {
+    const tabs = [...box.querySelectorAll("[data-price-tab]")];
+    const panels = [...box.querySelectorAll("[data-price-panel]")];
+    if (!tabs.length || !panels.length) return;
+    box.classList.add("js-price-tabs");
+    const show = (idx, focus) => {
+      const id = tabs[idx].dataset.priceTab;
+      tabs.forEach((t, j) => {
+        const on = j === idx;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => p.classList.toggle("is-active", p.dataset.pricePanel === id));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(i));
+      t.addEventListener("keydown", (e) => {
+        const rtl = getComputedStyle(box).direction === "rtl";
+        const k = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+        if (k) { e.preventDefault(); show((i + k + tabs.length) % tabs.length, true); }
+        if (e.key === "Home") { e.preventDefault(); show(0, true); }
+        if (e.key === "End") { e.preventDefault(); show(tabs.length - 1, true); }
+      });
+    });
+    show(0);
+  });
+
+  // Download page: preserve a ?ct=<campaign> query param onto App Store install links.
+  const dlPage = document.querySelector("[data-download-page]");
+  const dlCt = dlPage ? (new URLSearchParams(location.search).get("ct") || "") : "";
+  if (dlPage && dlCt && /^[a-zA-Z0-9_-]{2,40}$/.test(dlCt)) {
+    dlPage.querySelectorAll('a[data-app-link], .badge[href*="apps.apple.com"]').forEach((a) => {
+      const u = new URL(a.href);
+      u.searchParams.set("ct", dlCt);
+      a.href = u.href;
+    });
   }
 })();

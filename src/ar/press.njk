@@ -1,61 +1,146 @@
 ---
 layout: layouts/base.njk
+footerQr: true
+qrCt: web_ar_press_qr
+shareImage: /assets/share/home-ar.png
 permalink: /ar/press/index.html
-title: الملف الصحفي لـ InEgypt · أوصاف وحقائق وشعار
-description: أوصاف جاهزة لـ InEgypt في جملة واحدة وفي 100 و300 كلمة، وجدول الحقائق، وملفات الشعار، وطريقة التواصل للصحفيين والمدوّنين.
+title: الملف الصحفي لـ InEgypt · أوصاف وحقائق وشعار ولقطات شاشة
+description: أوصاف جاهزة لـ InEgypt في جملة واحدة وفي 100 و300 كلمة، وحقائق الإصدار 3.14، وملفات الشعار، ولقطات الشاشة، وطريقة التواصل للصحفيين والمدوّنين.
 lang: ar
 navCt: web_ar_press
 altUrls: { en: "/press/", ar: "/ar/press/" }
 ---
-{#- Arabic of src/press.njk: same facts, same files. Values from facts.json are shown through factsAr. -#}
+{%- from "components/media.njk" import picture with context -%}
+{#- Arabic mirror of src/press.njk: same sections, facts from facts.json + factsAr.json. -#}
 {%- set f = facts -%}
 {%- set A = factsAr -%}
 {%- set langCount = f.app.languages.value | length -%}
-<section class="section">
-  <div class="container guide__body">
-    <header class="stack">
-      <h1 style="font-size: var(--fs-h2)">الملف الصحفي</h1>
-      <p class="lead">استخدم أي نص أدناه كما هو. كل رقم مأخوذ من بيانات التطبيق نفسه ({{ A[f.coverage.countedAt.value] or f.coverage.countedAt.value }}). ولأي شيء آخر، راسلنا على <a href="mailto:{{ f.site.contactEmail.value }}">{{ f.site.contactEmail.value }}</a>.</p>
-    </header>
 
-    <h2>في جملة واحدة</h2>
-    <p class="copyblock">{{ f.sentence.ar }}</p>
-
-    <h2>في 100 كلمة</h2>
-    <div class="copyblock stack">
-      <p>InEgypt تطبيق مجاني على iPhone وiPad لزيارة مصر والتنقل فيها، يطوّره أحمد العوضي، وهو مطوّر مستقل في مصر. يخطط الرحلة يومًا بيوم، أو يراجع خطة تلصقها من ChatGPT أو من مدونة، مع وقت الانتقال الفعلي بين الأماكن. ويجد المسارات في مترو القاهرة والمونوريل والقطار الكهربائي الخفيف والأتوبيس الترددي وترام الإسكندرية والقطارات بين المحافظات وأتوبيسات السفر، مع الأجرة، مجانًا وبلا حد يومي. ويعرض الأسعار المناسبة والحيل الشائعة مع تاريخ مراجعة كل منها. يعمل بـ<bdi>{{ langCount }}</bdi> لغات، ولا يحتاج إلى حساب.</p>
+<section class="page-hero" aria-labelledby="pr-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <p class="page-label">الملف الصحفي · الإصدار 3.14</p>
+      <h1 id="pr-title">الملف الصحفي لـ InEgypt</h1>
+      <p class="lead">استخدم أي نص أو شعار أو لقطة شاشة أدناه كما هي. كل رقم مأخوذ من بيانات التطبيق نفسه ({{ A[f.coverage.countedAt.value] or f.coverage.countedAt.value }}).</p>
+      <div class="page-actions">
+        <a class="btn btn--plan" href="{{ '/assets/press/InEgypt-press-kit.zip' | url }}" download>{% icon "arrow-circle-down-fill" %}<span>نزّل ملف الصحافة (ZIP، ‏8 ميجابايت)</span></a>
+        <a class="btn btn--quiet" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span dir="ltr">{{ f.site.contactEmail.value }}</span></a>
+      </div>
     </div>
 
-    <h2>في 300 كلمة</h2>
-    <div class="copyblock stack">
-      <p>InEgypt تطبيق مجاني على iPhone وiPad لزيارة مصر والتنقل فيها. يطوّره أحمد العوضي، وهو مطوّر مستقل في مصر، وهو متاح على App Store منذ {{ A[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }}، وكان اسمه في البداية «<bdi>{{ f.app.formerName.value }}</bdi>».</p>
-      <p>للزوّار، يخطط InEgypt الرحلة. اختر موعد سفرك ومدته وما تحب أن تفعله، فيبني كل يوم بترتيب منطقي مع وقت الانتقال الفعلي بين الأماكن، وينبّهك إذا لم يتّسع اليوم. ومن لديه خطة بالفعل، من ChatGPT أو مدونة أو ملاحظاته الخاصة، يمكنه لصقها: يجد InEgypt الأماكن، ويرتّب الأيام، ويحتفظ بما لا يعرفه كما كُتب.</p>
-      <p>وللتنقل، يبحث InEgypt في المواصلات العامة في مصر من مكان واحد: مترو القاهرة والمونوريل والقطار الكهربائي الخفيف والأتوبيس الترددي وترام الإسكندرية والقطارات بين المحافظات وأتوبيسات السفر والطيران الداخلي، مع الأتوبيسات المحلية في القاهرة والإسكندرية كخيار بديل أقل اكتمالًا. ويعرض كل مسار المدة وعدد مرات التبديل والأجرة. البحث عن المسارات مجاني وبلا حد يومي، ويغطي <bdi>{{ f.coverage.routes.value }}</bdi> خطًا وخدمة وقرابة <bdi>{{ f.coverage.stops.display | replace("nearly ", "") }}</bdi> محطة وموقف.</p>
-      <p>ولكي لا تدفع أكثر من اللازم، يعرض InEgypt نطاقات أسعار مناسبة للتاكسي والطعام والبقشيش والتذاكر، والحيل الشائعة في المطارات والمحطات والمزارات، ولكل منها مصدره وتاريخ مراجعته. وصفحة الطوارئ تفتح دون اتصال.</p>
-      <p>ويغطي قسم «اكتشف» <bdi dir="ltr">{{ f.coverage.attractions.display }}</bdi> مكانًا للزيارة في <bdi>{{ f.coverage.cities.display }}</bdi> مدينة. التطبيق متاح بـ<bdi>{{ langCount }}</bdi> لغات، منها العربية من اليمين إلى اليسار بالكامل، ولا يحتاج إلى حساب.</p>
-      <p>InEgypt مجاني. ويضيف InEgypt Pro البحث عن المسارات دون اتصال، و«اكتشف» دون اتصال، ومزيدًا من الخطط التلقائية، وتوقعات الطقس لـ10 أيام، والمصروفات، مقابل {{ 'ar' | proPrices | safe }} (أسعار المتجر الأمريكي). لا يبيع InEgypt التذاكر، ولا يعرض مواقع المركبات لحظة بلحظة، ولا توجد نسخة Android.</p>
-    </div>
-
-    <h2>حقائق</h2>
-    <ul>
-      <li>من صنع: {{ A[f.app.maker.value] or f.app.maker.value }}</li>
-      <li>على App Store منذ {{ A[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }}؛ {{ A[f.app.platforms.value] or f.app.platforms.value }}</li>
-      <li>App Store: <a href="{{ 'web_ar_press' | appLink }}" dir="ltr">{{ f.app.appStoreUrl.value }}</a></li>
-      <li>جدول الحقائق الكامل: <a href="{{ '/ar/about/#facts' | url }}">عن InEgypt</a></li>
+    <ul class="stats" aria-label="حقائق InEgypt في لمحة">
+      <li class="card">
+        <span class="num"><bdi dir="ltr">2020</bdi></span>
+        <span>على App Store منذ {{ A[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }}</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.routes.display }}</bdi></span>
+        <span>خطًا عبر {{ f.coverage.routes.breakdown.operators }} مشغّل نقل</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.attractions.display }}</bdi></span>
+        <span>معلمًا في {{ f.coverage.cities.display }} مدينة</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ langCount }}</bdi></span>
+        <span>لغات · iPhone وiPad</span>
+      </li>
     </ul>
+  </div>
+</section>
 
-    <h2>الشعار</h2>
-    <p class="small muted">العلامة البرتقالية ذات المثلثين. يُرجى عدم تغيير ألوانها أو إعادة رسمها.</p>
-    <div class="logo-row">
-      <a href="{{ '/assets/logo/mark-orange.svg' | url }}" download><img src="{{ '/assets/logo/mark-orange.svg' | url }}" alt="">على خلفية فاتحة (SVG)</a>
-      <a class="on-dark" href="{{ '/assets/logo/mark-white.svg' | url }}" download><img src="{{ '/assets/logo/mark-white.svg' | url }}" alt="">على خلفية داكنة (SVG)</a>
-      <a href="{{ '/assets/logo/icon-1024.png' | url }}" download><img src="{{ '/assets/logo/icon-1024.png' | url }}" alt="">أيقونة التطبيق (PNG، ‏1024 بكسل)</a>
+<section class="band band--soft" aria-labelledby="pr-copy-title">
+  <div class="container pr-stack">
+    <header class="band__head"><h2 id="pr-copy-title">أوصاف جاهزة للنشر</h2></header>
+
+    <article class="card pr-copy">
+      <h3>في جملة واحدة</h3>
+      <p>{{ f.sentence.ar }}</p>
+    </article>
+
+    <div class="grid-2 pr-copy-cols">
+      <article class="card pr-copy">
+        <h3>في 100 كلمة</h3>
+        <p>InEgypt تطبيق مجاني على iPhone وiPad لزيارة مصر والتنقل فيها، يطوّره أحمد العوضي، وهو مطوّر مستقل في مصر. يخطط الرحلة يومًا بيوم، أو يراجع خطة تلصقها من ChatGPT أو من مدونة، مع وقت الانتقال الفعلي بين الأماكن. ويجد المسارات في مترو القاهرة والمونوريل والقطار الكهربائي الخفيف والأتوبيس الترددي والقطارات بين المحافظات وأتوبيسات السفر ومعدّيات النيل، مع الأجرة. ويعرض الأسعار المناسبة والحيل الشائعة مع تاريخ مراجعة كل منها. يعمل بـ<bdi>{{ langCount }}</bdi> لغات، ولا يحتاج إلى حساب.</p>
+      </article>
+
+      <article class="card pr-copy">
+        <h3>في 300 كلمة</h3>
+        <p>InEgypt تطبيق مجاني على iPhone وiPad لزيارة مصر والتنقل فيها. يطوّره أحمد العوضي، وهو مطوّر مستقل في مصر، وهو متاح على App Store منذ {{ A[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }}.</p>
+        <p>للزوّار، يخطط InEgypt الرحلة. اختر موعد سفرك ومدته وما تحب أن تفعله، فيبني كل يوم بترتيب منطقي مع وقت الانتقال الفعلي بين الأماكن، وينظّم أيامك بوضوح. ومن لديه خطة بالفعل، من ChatGPT أو مدونة أو ملاحظاته الخاصة، يمكنه لصقها: يجد InEgypt الأماكن، ويرتّب الأيام، ويحتفظ بما أضفته كما كُتب.</p>
+        <p>وللتنقل، يبحث InEgypt في المواصلات العامة في مصر من مكان واحد: مترو القاهرة والمونوريل والقطار الكهربائي الخفيف والأتوبيس الترددي والقطارات بين المحافظات وأتوبيسات السفر وأتوبيسات النقل في القاهرة والإسكندرية وميكروباصات المحافظات الإقليمية ومعدّيات النيل والطيران الداخلي. ويعرض كل مسار المدة وعدد مرات التبديل والأجرة. ويغطي <bdi dir="ltr">{{ f.coverage.routes.display }}</bdi> خط وخدمة و<bdi dir="ltr">{{ f.coverage.stops.display }}</bdi> محطة وموقف.</p>
+        <p>ولكي لا تدفع أكثر من اللازم، يعرض InEgypt نطاقات أسعار مناسبة للتاكسي والطعام والبقشيش والتذاكر، والحيل الشائعة في المطارات والمحطات والمزارات، ولكل منها مصدره وتاريخ مراجعته. وصفحة الطوارئ تفتح دون اتصال.</p>
+        <p>ويغطي قسم «اكتشف» <bdi dir="ltr">{{ f.coverage.attractions.display }}</bdi> مكانًا للزيارة في <bdi>{{ f.coverage.cities.display }}</bdi> مدينة. التطبيق متاح بـ<bdi>{{ langCount }}</bdi> لغات، منها العربية من اليمين إلى اليسار بالكامل، ولا يحتاج إلى حساب.</p>
+        <p>InEgypt مجاني. ويضيف InEgypt Pro البحث عن المسارات دون اتصال، و«اكتشف» دون اتصال، والخطط التلقائية للرحلات، وخيارات المسار، وتوقعات الطقس لـ10 أيام، والمصروفات، مقابل {{ 'ar' | proPrices | safe }} (أسعار المتجر الأمريكي).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pr-assets-title">
+  <div class="container pr-stack">
+    <header class="band__head"><h2 id="pr-assets-title">الهوية البصرية والألوان ولقطات الإصدار 3.14</h2></header>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>الشعار وأيقونة التطبيق</h3>
+        <p>العلامة البرتقالية ذات المثلثين. يُرجى الحفاظ على ألوانها وأبعادها مع مسافة حولها لا تقل عن نصف ارتفاعها.</p>
+        <div class="logo-row">
+          <a href="{{ '/assets/logo/mark-orange.svg' | url }}" download><img src="{{ '/assets/logo/mark-orange.svg' | url }}" width="72" height="72" alt="">على خلفية فاتحة (SVG)</a>
+          <a class="on-dark" href="{{ '/assets/logo/mark-white.svg' | url }}" download><img src="{{ '/assets/logo/mark-white.svg' | url }}" width="72" height="72" alt="">على خلفية داكنة (SVG)</a>
+          <a href="{{ '/assets/logo/icon-1024.png' | url }}" download><img src="{{ '/assets/logo/icon-1024.png' | url }}" width="72" height="72" alt="">أيقونة التطبيق (1024 بكسل)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>الاسم والألوان</h3>
+        <p>اكتب الاسم كلمة واحدة بحرفين كبيرين: <strong dir="ltr">InEgypt</strong>. استخدم العلامة البرتقالية على الخلفيات الفاتحة والبيضاء على الداكنة أو الصور.</p>
+        <ul class="press-swatches">
+          <li><span class="press-swatch__chip" style="background: #F25C00"></span><span>البرتقالي</span><code dir="ltr">#F25C00</code></li>
+          <li><span class="press-swatch__chip" style="background: #FF7A29"></span><span>البرتقالي على الداكن</span><code dir="ltr">#FF7A29</code></li>
+          <li><span class="press-swatch__chip" style="background: #28425D"></span><span>كحلي المسارات</span><code dir="ltr">#28425D</code></li>
+          <li><span class="press-swatch__chip" style="background: #101C23"></span><span>ليلي</span><code dir="ltr">#101C23</code></li>
+          <li><span class="press-swatch__chip" style="background: #F5F5F7"></span><span>خلفية فاتحة</span><code dir="ltr">#F5F5F7</code></li>
+        </ul>
+      </article>
     </div>
 
-    <h2>لقطات الشاشة</h2>
-    <p>ملف مضغوط فيه ست لقطات شاشة (يوم الرحلة، والصق خطتك، ونتيجة مسار، وخطوات المسار، والأسعار، وصفحة مكان) سيتوفر مع اللقطات النهائية. وحتى ذلك الحين، راسلنا وسنرسلها لك.</p>
+    <article class="card">
+      <div class="pr-shots__head">
+        <div>
+          <h3>لقطات الشاشة (الإصدار 3.14)</h3>
+          <p>يحتوي ملف ZIP على لقطات App Store الثماني وشاشات التطبيق بدون تعليقات بالعربية والإنجليزية مع الشعارات.</p>
+        </div>
+        <a class="btn" href="{{ '/assets/press/InEgypt-press-kit.zip' | url }}" download>{% icon "arrow-circle-down-fill" %}<span>نزّل ملف الصحافة (ZIP، ‏8 ميجابايت)</span></a>
+      </div>
+      <div class="press-shots">
+        <figure>{{ picture("screens/trip-dashboard-ar-light-framed", "صفحة الرحلة: البرنامج والإقامة والطيران والمصروفات", "(max-width: 639px) 44vw, 240px") }}<figcaption>صفحة الرحلة: البرنامج والإقامة والطيران والمصروفات</figcaption></figure>
+        <figure>{{ picture("screens/route-result-ar-light-framed", "طريق بالمترو مع الخطوط والتغييرات والسعر", "(max-width: 639px) 44vw, 240px") }}<figcaption>طريق بالمترو مع الخطوط والتغييرات والسعر</figcaption></figure>
+        <figure>{{ picture("screens/trains-ar-light-framed", "قطارات القاهرة إلى الأقصر بالمواعيد والأسعار حسب الدرجة", "(max-width: 639px) 44vw, 240px") }}<figcaption>قطارات القاهرة إلى الأقصر بالمواعيد والأسعار حسب الدرجة</figcaption></figure>
+        <figure>{{ picture("screens/situations-ar-light-framed", "مواقف ونصائح للزائر", "(max-width: 639px) 44vw, 240px") }}<figcaption>مواقف ونصائح للزائر</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
 
-    <h2>التواصل</h2>
-    <p><a href="mailto:{{ f.site.contactEmail.value }}">{{ f.site.contactEmail.value }}</a>. يرد أحمد على رسائل الصحافة بنفسه.</p>
+<section class="band band--join" aria-labelledby="pr-facts-title">
+  <div class="container">
+    <div class="vault">
+      <div class="vault__main">
+        <h2 id="pr-facts-title">حقائق وروابط</h2>
+        <ul class="pr-facts">
+          <li><strong>المطوّر:</strong> {{ A[f.app.maker.value] or f.app.maker.value }}</li>
+          <li><strong>على App Store منذ:</strong> {{ A[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }} · {{ A[f.app.platforms.value] or f.app.platforms.value }}</li>
+          <li><strong>عن التطبيق:</strong> <a href="{{ '/ar/about/' | url }}">عن InEgypt ومصادر البيانات</a></li>
+          <li><strong>App Store:</strong> <a href="{{ 'web_ar_press' | appLink }}" dir="ltr">{{ f.app.appStoreUrl.value }}</a></li>
+        </ul>
+      </div>
+
+      <aside class="vault__side">
+        <h3>التواصل الصحفي</h3>
+        <p>للمقابلات أو أكواد المراجعة الصحفية أو لقطات شاشة مخصّصة، راسلنا مباشرة. يرد أحمد على رسائل الصحافة بنفسه.</p>
+        <a class="btn btn--light" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span dir="ltr">{{ f.site.contactEmail.value }}</span></a>
+      </aside>
+    </div>
   </div>
 </section>

@@ -1,4 +1,71 @@
 {
-  "_note": "What's new (Plan 47 §3 page 4): the App Store 'What's New' text for each release, pasted word for word by the owner, newest first. The agent could only read a summary from the public App Store page, so nothing is filled in. Older notes (3.6/3.7) mention 'real-time transit updates' and 'live activity tracking'; do not paste those here, they contradict the fact sheet.",
-  "items": []
+  "_note": "What's new (Plan 47 §3 page 4): the App Store 'What's New' text for each release, newest first, word for word from the submitted copy in InEgyptUI/Marketing/AppStore/whats-new-<version>-all-locales.md (en-US and ar). Store headings in capitals become section titles; bullets become list items. 'date' is the submission date until the release goes live; set it to the App Store release date then. Older notes (3.6/3.7) mention 'real-time transit updates' and 'live activity tracking'; do not paste those here, they contradict the fact sheet.",
+  "items": [
+    {
+      "version": "3.14",
+      "date": "2026-12-11",
+      "intro": "A big release: automatic itineraries, or paste a plan from ChatGPT or any AI chat and see your days on the map. Plus train fares by class, new visitor and expat guides, and no more ads.",
+      "sections": [
+        {
+          "title": "New",
+          "points": [
+            "Automatic itineraries: pick your dates and interests, or describe your trip in your own words on Apple Intelligence devices.",
+            "Paste your plan: copy an itinerary from ChatGPT, any AI chat, a blog or a tour operator. InEgypt matches the places, lays out your days on the map and flags backtracking, packed days and Friday hours.",
+            "Egyptian National Railways fares by class, including Talgo and Abela sleeper trains (single or double cabin), with departures through the night.",
+            "Visitor and expat guides: visas, dress code, Ramadan hours, women-only Metro cars, desert safety, residency, leases, driving licenses and InstaPay.",
+            "More transport: new lines in New Capital, Madinaty, Shorouk and Badr, plus Red Sea, Siwa and Mwasalat Misr buses.",
+            "Rail network map for Metro, Monorail, LRT and BRT.",
+            "No ads and no ad trackers."
+          ]
+        },
+        {
+          "title": "Flights, hotels and car rentals",
+          "points": [
+            "Add the flights, hotels and car rentals you've already booked to your trip plan.",
+            "Train, coach and flight legs show on the day map with the time to leave."
+          ]
+        },
+        {
+          "title": "Improved",
+          "points": [
+            "Faster launch and one search for routes, train numbers, places and prices.",
+            "New layout for iPad and iPhone Duo: unfold it and the map sits beside your plan. Better Arabic right-to-left layout.",
+            "Siri and Shortcuts in all 9 languages.",
+            "Many fixes to routes, fares and stops."
+          ]
+        }
+      ],
+      "introAr": "إصدار كبير: أسعار القطارات حسب الدرجة وخطوط مواصلات جديدة، وخطط رحلات تلقائية، أو الصق برنامجًا من ChatGPT أو أي شات ذكاء اصطناعي وشاهد أيامك على الخريطة. وأيضًا أدلة جديدة للزائر والمقيم، وبدون إعلانات.",
+      "sectionsAr": [
+        {
+          "title": "الجديد",
+          "points": [
+            "أسعار السكة الحديد حسب الدرجة، ومنها التالجو وقطارات النوم أبيلا (كابينة فردية أو مزدوجة)، مع مواعيد القطارات طوال الليل.",
+            "مواصلات أكثر: خطوط جديدة في العاصمة الإدارية ومدينتي والشروق وبدر، وأتوبيسات البحر الأحمر وسيوة ومواصلات مصر.",
+            "الخطط التلقائية: اختر التواريخ واهتماماتك، أو صف رحلتك بكلماتك على أجهزة Apple Intelligence.",
+            "الصق خطتك: انسخ برنامجًا من ChatGPT أو أي شات ذكاء اصطناعي أو مدونة أو شركة سياحة. يتعرف InEgypt على الأماكن، يرتب أيامك على الخريطة، وينبهك للمشاوير الزائدة والأيام المزدحمة ومواعيد الجمعة.",
+            "خريطة شبكة المترو والمونوريل والقطار الخفيف LRT والأتوبيس الترددي BRT.",
+            "أدلة الزائر والمقيم: التأشيرة، الملابس المناسبة، مواعيد رمضان، عربات السيدات في المترو، أمان الصحراء، الإقامة، العقود، رخص المرور، وإنستاباي.",
+            "بدون إعلانات وبدون أدوات تتبع إعلاني."
+          ]
+        },
+        {
+          "title": "الطيران والفنادق وتأجير السيارات",
+          "points": [
+            "أضف الطيران والفنادق والسيارات التي حجزتها بالفعل إلى خطة رحلتك.",
+            "رحلات القطار والأتوبيس والطيران تظهر على خريطة اليوم مع وقت التحرك."
+          ]
+        },
+        {
+          "title": "تحسينات",
+          "points": [
+            "فتح أسرع وبحث واحد عن الطرق وأرقام القطارات والأماكن والأسعار.",
+            "تصميم جديد للآيباد و iPhone Duo: افتحه لتظهر الخريطة بجانب خطتك. وعرض عربي أفضل من اليمين لليسار.",
+            "Siri والاختصارات بكل اللغات التسع.",
+            "إصلاحات كثيرة في الخطوط والأسعار والمحطات."
+          ]
+        }
+      ]
+    }
+  ]
 }

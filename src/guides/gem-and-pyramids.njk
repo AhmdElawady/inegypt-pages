@@ -8,11 +8,12 @@ title: How do you visit the Grand Egyptian Museum and Giza Pyramids?
 description: Official cashless ticket rules for the Grand Egyptian Museum and Giza Plateau, foreign adult entry fees, getting there from Cairo, camel ride fair prices, and scams to avoid.
 lang: en
 navCt: web_guide_gem
+altUrls: { en: "/guides/gem-and-pyramids/", ar: "/ar/guides/gem-and-pyramids/" }
 atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
 related: [egypt-scams, cairo-metro, check-your-egypt-itinerary]
 faq:
   - q: "Can I pay cash at the Grand Egyptian Museum or Giza Pyramids ticket windows?"
-    a: "No. Both the Grand Egyptian Museum and the Giza Plateau ticket windows require bank cards or official online booking — cash is not accepted."
+    a: "No. Both the Grand Egyptian Museum and the Giza Plateau ticket windows require bank cards or official online booking. Cash is not accepted."
   - q: "How much is Giza Plateau entry for a foreign adult?"
     a: "Giza Plateau area entry for a foreign adult is 700 EGP (official Ministry of Tourism and Antiquities price), excluding separately ticketed pyramid interiors and tombs."
   - q: "Can I visit the Grand Egyptian Museum and Giza Pyramids on the same day?"
@@ -26,7 +27,7 @@ faq:
 {%- set camelShort = atoms.atoms.price_camel_ride_short -%}
 {%- set camelTour = atoms.atoms.price_camel_tour -%}
 <div class="answer">
-  <p class="lead" style="color: var(--ink)">Both the <b>Grand Egyptian Museum (GEM)</b> and the <b>Giza Pyramids Plateau</b> require bank cards or official online booking — cash is not accepted at the ticket gates. Giza Plateau area entry for a foreign adult is <bdi>{{ gizaPrice | priceText }}</bdi> ({{ source(gizaPrice) }}), while the Grand Egyptian Museum requires a timed-entry slot booked via <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> ({{ source(gem) }}).</p>
+  <p class="lead" style="color: var(--ink)">Both the <b>Grand Egyptian Museum (GEM)</b> and the <b>Giza Pyramids Plateau</b> require bank cards or official online booking. Cash is not accepted at the ticket gates. Giza Plateau area entry for a foreign adult is <bdi>{{ gizaPrice | priceText }}</bdi> ({{ source(gizaPrice) }}), while the Grand Egyptian Museum requires a timed-entry slot booked via <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> ({{ source(gem) }}).</p>
 </div>
 <p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, links to official attraction ticket portals, and shows routes and fair prices before you pay.</p>
 

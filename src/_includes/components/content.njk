@@ -1,19 +1,20 @@
-{#- Content components: price ticket, app box, related links. -#}
-{% from "components/calls.njk" import badgeLink with context %}
+{#- Content components: price ticket, app box, guide card, related links. -#}
+{% from "components/media.njk" import picture with context %}
+{% from "components/calls.njk" import installBtn with context %}
 
 
-{#- Price ticket from a knowledge atom (Plan 46 §4.4): value, unit, checked date, estimate/official. -#}
+{#- Price ticket from a knowledge atom (Plan 46 §4.4): value, unit, checked date, then "Official price", "Source" or "InEgypt estimate". -#}
 {% macro ticket(id, lang="en") -%}
 {%- set a = atoms.atoms[id] -%}
 {%- set t = strings[lang] -%}
 {%- if a and a.siteUsable -%}
 <article class="ticket">
   <div class="ticket__label">{{ a[lang].title }}</div>
-  <div class="ticket__value num" dir="ltr"><bdi>{{ a.min }}–{{ a.max }}</bdi> <span class="ticket__unit">{{ a.currency }}</span></div>
+  <div class="ticket__value num" dir="ltr"><bdi>{% if a.min == a.max %}{{ a.min }}{% else %}{{ a.min }}–{{ a.max }}{% endif %}</bdi> <span class="ticket__unit">{{ "%" if a.unit == "percent" else a.currency }}</span></div>
   <div class="ticket__tear" aria-hidden="true"></div>
   <div class="ticket__meta">
     <span>{{ t.checked }} <bdi>{{ a.lastVerifiedAt | monthYear(lang) }}</bdi></span>
-    <span>{% if a.estimate %}{{ t.estimate }}{% else %}{% if a.source and a.source.url %}<a href="{{ a.source.url }}" rel="noopener">{{ t.official }}</a>{% else %}{{ t.official }}{% endif %}{% endif %}</span>
+    <span>{% if a.source and a.source.url %}<a href="{{ a.source.url }}" rel="noopener">{{ t.official if a | isOfficial else t.guide.source }}</a>{% else %}{{ t.estimate }}{% endif %}</span>
   </div>
 </article>
 {%- else -%}<!-- ticket {{ id }} not usable on the site (unpublished, no checked date or no number) -->{%- endif -%}
@@ -24,8 +25,25 @@
 {% macro appbox(title, points, ct, compact=false, lang="en") -%}
 <aside class="appbox{% if compact %} appbox--compact{% endif %}">
   <div class="stack"><h3>{{ title }}</h3>{% if points.length %}<ul>{% for p in points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}</div>
-  <div class="cta">{{ badgeLink(ct, lang, compact) }}</div>
+  <div class="cta">{{ installBtn(ct, lang) }}</div>
 </aside>
+{%- endmacro %}
+
+{#- One guide as a photo card (Home, Guides hub, Android). On an Arabic page a guide that has no Arabic version links to the
+    English one and says so. level: the heading level that fits the page. -#}
+{% macro guideCard(slug, lang="en", level="h3", sizes="(max-width: 639px) 92vw, (max-width: 1023px) 44vw, 340px", attrs="") -%}
+{%- set g = guideIndex[slug] -%}
+{%- set inAr = lang == "ar" and g.ar -%}
+{%- set enOnly = lang == "ar" and not g.ar -%}
+{%- set text = g.ar if inAr else g -%}
+<a class="guide-card" href="{{ (("/ar/guides/" if inAr else "/guides/") + slug + "/") | url }}"{% if enOnly %} hreflang="en"{% endif %}{{ attrs | safe }}>
+  <div class="guide-card__media">{{ picture(g.thumb, "", sizes) }}</div>
+  <div class="guide-card__body">
+    {%- if enOnly %}<span class="guide-card__lang">بالإنجليزية · <bdi lang="en">English</bdi></span>{% endif %}
+    <{{ level }}{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ text.title }}</{{ level }}>
+    <p{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ text.short }}</p>
+  </div>
+</a>
 {%- endmacro %}
 
 {#- items: [{ href, title, meta }] -#}

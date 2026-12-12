@@ -1,9 +1,17 @@
 {
-  "_note": "Live guide pages (phase 7). Home section 17 and the guide links on home stay hidden until a guide is listed here.",
+  "_note": "Live guide pages (phase 7). All 11 guides published for 3.14 relaunch.",
   "live": [
     "cairo-airport-to-city",
     "cairo-metro",
-    "egypt-prices"
+    "egypt-prices",
+    "egypt-trains",
+    "egypt-scams",
+    "egypt-emergency-numbers",
+    "gem-and-pyramids",
+    "check-your-egypt-itinerary",
+    "getting-around-egypt",
+    "living-in-cairo-transit",
+    "apps-for-egypt"
   ],
-  "_approved": "Owner approved batch 1 on 2026-11-16 (\"approved go next\")."
+  "_approved": "Owner approved batch 1 on 2026-11-16; remaining guides activated 2026-12-11."
 }

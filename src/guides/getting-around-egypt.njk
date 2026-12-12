@@ -8,13 +8,14 @@ title: How do you travel between cities in Egypt?
 description: Comparing Egyptian National Railways trains, Abela sleeper trains, intercity coaches (GoBus, SuperJet), domestic flights, and local urban transit.
 lang: en
 navCt: web_guide_getting_around
+altUrls: { en: "/guides/getting-around-egypt/", ar: "/ar/guides/getting-around-egypt/" }
 atomIds: [process_enr_official_booking, warning_train_keep_ticket, price_metro_single_journey, price_city_taxi_metered, warning_alexandria_tram_suspended, warning_accessible_travel_backup]
 related: [egypt-trains, cairo-metro, cairo-airport-to-city]
 faq:
   - q: "What is the best way to travel between Cairo and Alexandria?"
     a: "Egyptian National Railways trains and intercity coaches (such as GoBus and SuperJet) both run frequently between Cairo and Alexandria, typically taking around 2.5 to 3.5 hours depending on the service and departure point."
   - q: "How do visitors travel between Cairo, Luxor and Aswan?"
-    a: "For Cairo to Luxor or Aswan, travellers typically choose between an overnight Abela sleeper train, daytime ENR express trains, or a short domestic flight."
+    a: "For Cairo to Luxor or Aswan, travelers typically choose between an overnight Abela sleeper train, daytime ENR express trains, or a short domestic flight."
   - q: "Are there trains to Hurghada or Sharm El-Sheikh?"
     a: "No direct passenger rail reaches Hurghada or Sharm El-Sheikh; visitors travel there by intercity coach (such as GoBus or SuperJet) or domestic flight."
 ---
@@ -23,7 +24,7 @@ faq:
 {%- set enr = atoms.atoms.process_enr_official_booking -%}
 {%- set tram = atoms.atoms.warning_alexandria_tram_suspended -%}
 <div class="answer">
-  <p class="lead" style="color: var(--ink)">Between Egyptian cities, <b>trains</b> connect the Nile Valley and Delta (Cairo, Alexandria, Luxor, Aswan), while <b>intercity coaches</b> (including GoBus and SuperJet) and <b>domestic flights</b> connect Cairo with Red Sea resorts like Hurghada, Sharm El-Sheikh and Dahab. InEgypt searches 681 ENR train services and 280 coach routes together in one free search.</p>
+  <p class="lead" style="color: var(--ink)">Between Egyptian cities, <b>trains</b> connect the Nile Valley and Delta (Cairo, Alexandria, Luxor, Aswan), while <b>intercity coaches</b> (including GoBus and SuperJet) and <b>domestic flights</b> connect Cairo with Red Sea resorts like Hurghada, Sharm El-Sheikh and Dahab. InEgypt searches {{ facts.coverage.routes.breakdown.enrTrainServices }} ENR train services and 280 coach routes together in one search.</p>
 </div>
 <p>InEgypt is a free iPhone app for visiting and getting around Egypt. It compares trains, intercity coaches, domestic flights, and local metro/bus connections in one place.</p>
 
@@ -39,19 +40,19 @@ faq:
   </tbody>
 </table></div>
 
-{{ appbox("Compare train, coach and city transit routes in one free search.", [], "web_guide_getting_around", compact=true) }}
+{{ appbox("Compare train, coach and city transit routes in one search.", [], "web_guide_getting_around", compact=true) }}
 
 <h2>Watch out for</h2>
 {{ watch(["process_enr_official_booking", "warning_train_keep_ticket", "warning_alexandria_tram_suspended", "warning_accessible_travel_backup"]) }}
 
-<h2>What InEgypt does and does not do here</h2>
-<p>InEgypt routes across 9 transport modes using published schedules and links to official ticket channels where available. It does not sell tickets and does not show live vehicle tracking; local microbuses in cities are less complete than metro, rail and intercity coaches.</p>
+<h2>How InEgypt helps on this route</h2>
+<p>InEgypt routes across 9 transport modes (including metro, national rail, intercity coaches, Cairo and Alexandria transit, and regional governorate microbuses) using published schedules and direct links to official ticket portals.</p>
 
 <h2>Sources</h2>
 <ul class="sources">
   <li>Egyptian National Railways booking rules: <a href="{{ enr.source.url }}" rel="noopener">enr.gov.eg</a>, checked {{ enr.lastVerifiedAt | monthYear }}.</li>
   <li>Alexandria tram suspension: <a href="{{ tram.source.url }}" rel="noopener">sis.gov.eg</a>, checked {{ tram.lastVerifiedAt | monthYear }}.</li>
-  <li>Network counts (681 train services, 280 coach routes): InEgypt timetable pack, counted {{ facts.coverage.countedAt.value }}.</li>
+  <li>Network counts ({{ facts.coverage.routes.breakdown.enrTrainServices }} train services, 280 coach routes): InEgypt timetable pack, counted {{ facts.coverage.countedAt.value }}.</li>
 </ul>
 
-{{ appbox("One search for every leg of your Egypt trip", ["681 train services + 280 intercity coach routes", "Door-to-door directions including Cairo Metro & LRT", "Free online route planning with no daily limit"], "web_guide_getting_around") }}
+{{ appbox("One search for every leg of your Egypt trip", [facts.coverage.routes.breakdown.enrTrainServices ~ " train services + 280 intercity coach routes", "Door-to-door directions including Cairo Metro & LRT", "Times, changes and fares for each option"], "web_guide_getting_around") }}

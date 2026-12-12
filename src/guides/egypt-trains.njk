@@ -40,7 +40,7 @@ faq:
   </tbody>
 </table></div>
 
-{{ appbox("InEgypt includes 681 ENR train services and shows how to reach the station by metro.", [], "web_guide_trains", compact=true) }}
+{{ appbox("InEgypt includes " ~ facts.coverage.routes.breakdown.enrTrainServices ~ " ENR train services and shows how to reach the station by metro.", [], "web_guide_trains", compact=true) }}
 
 <h2>Step by step at the station</h2>
 <ol>
@@ -64,4 +64,4 @@ faq:
   <li>Station porter estimate: InEgypt price list, checked {{ porter.lastVerifiedAt | monthYear }}.</li>
 </ul>
 
-{{ appbox("Plan train journeys with confidence", ["681 ENR train services and 280 coach routes in one search", "Metro and bus connections straight to the station", "Official booking links and station scam warnings"], "web_guide_trains") }}
+{{ appbox("Plan train journeys with confidence", [facts.coverage.routes.breakdown.enrTrainServices ~ " ENR train services and 280 coach routes in one search", "Metro and bus connections straight to the station", "Official booking links and station scam warnings"], "web_guide_trains") }}

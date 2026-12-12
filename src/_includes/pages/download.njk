@@ -1,0 +1,55 @@
+{#- Smart Download & QR landing page (English and Arabic). Supports ?ct=<campaign> query forwarding via site.js. -#}
+{%- set d = download[lang] -%}
+{%- set ct = "web_ar_download" if lang == "ar" else "web_download" -%}
+{%- set qrKey = qrCt or ("web_ar_download_qr" if lang == "ar" else "web_download_qr") -%}
+
+<section class="page-body" data-download-page aria-labelledby="dl-title">
+  <div class="container">
+    <div class="dl-stage">
+      <div class="page-hero__head">
+        <div class="dl-brand">
+          <img class="dl-icon" src="{{ '/assets/logo/icon-512.png' | url }}" width="84" height="84" alt="">
+          <p class="page-label">{{ d.eyebrow }}</p>
+        </div>
+        <h1 id="dl-title">{{ d.h1 }}</h1>
+        <p class="lead">{{ d.lead | fillFacts }}</p>
+        <div class="page-actions">
+          <a class="btn btn--plan" href="{{ ct | appLink }}" data-app-link>{% icon "arrow-circle-down-fill" %}<span>{{ d.ctaButton }}</span></a>
+        </div>
+        <ul class="chips" aria-label="{{ d.highlightsTitle }}">
+          {%- for chip in d.chips %}<li>{{ chip }}</li>{% endfor %}
+        </ul>
+      </div>
+
+      <aside class="card dl-qr-card" aria-label="{{ d.qrHeading }}">
+        {%- if qr[qrKey] %}
+        {{ qr[qrKey] | safe }}
+        {%- endif %}
+        <h2>{{ d.qrHeading }}</h2>
+        <p>{{ d.qrSub }}</p>
+        <p class="dl-compat">{{ d.compat }}</p>
+      </aside>
+    </div>
+
+    <div class="dl-included">
+      <h2>{{ d.highlightsTitle }}</h2>
+      <ul class="grid-3 dl-highlights">
+        {%- for item in d.highlights %}
+        <li class="card">{% icon "check-circle-fill" %}<span>{{ item | fillFacts }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="dl-footer-links">
+      <p class="dl-android">
+        <span>{{ d.androidNote }}</span>
+        <a href="{{ ('/android/' | localUrl(lang)) | url }}">{{ d.androidLink }}</a>
+      </p>
+      <nav class="dl-quick-nav" aria-label="{{ 'روابط ذات صلة' if lang == 'ar' else 'Related' }}">
+        <a href="{{ ('/features/' | localUrl(lang)) | url }}">{{ d.exploreLink }}</a>
+        <a href="{{ ('/about/' | localUrl(lang)) | url }}">{{ d.aboutLink }}</a>
+        <a href="{{ ('/guides/' | localUrl(lang)) | url }}">{{ d.guidesLink }}</a>
+      </nav>
+    </div>
+  </div>
+</section>

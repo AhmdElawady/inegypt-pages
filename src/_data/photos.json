@@ -18,14 +18,6 @@
       "licence": "Unsplash Licence"
     },
     {
-      "slot": "P03",
-      "use": "Door \"Living in Egypt?\", Cairo metro platform",
-      "file": "P03-hXgz-Onq_p4.jpg",
-      "page": "https://unsplash.com/photos/hXgz-Onq_p4",
-      "photographer": "Fady Ashraf",
-      "licence": "Unsplash Licence"
-    },
-    {
       "slot": "P04",
       "use": "Ribbon, Luxor",
       "file": "P04-uVftFKxJjh8.jpg",
@@ -66,35 +58,11 @@
       "licence": "Unsplash Licence"
     },
     {
-      "slot": "P10",
-      "use": "Guide thumb, airport to the city",
-      "file": "P10-ibVv-7G9RFs.jpg",
-      "page": "https://unsplash.com/photos/ibVv-7G9RFs",
-      "photographer": "waa towaw",
-      "licence": "Unsplash Licence"
-    },
-    {
-      "slot": "P11",
-      "use": "Guide thumb, prices",
-      "file": "P11-MXVSR17BiOA.jpg",
-      "page": "https://unsplash.com/photos/MXVSR17BiOA",
-      "photographer": "Mohamed Marey",
-      "licence": "Unsplash Licence"
-    },
-    {
       "slot": "P12",
       "use": "Final call, the Nile in Cairo at dusk",
       "file": "P12-1-9YBUOhxYg.jpg",
       "page": "https://unsplash.com/photos/1-9YBUOhxYg",
       "photographer": "Own Enezat",
-      "licence": "Unsplash Licence"
-    },
-    {
-      "slot": "P13",
-      "use": "Routes inset, ENR train",
-      "file": "P13-quXdpYhf-qg.jpg",
-      "page": "https://unsplash.com/photos/quXdpYhf-qg",
-      "photographer": "Abdelrahman Ismail",
       "licence": "Unsplash Licence"
     },
     {
@@ -143,6 +111,38 @@
       "file": "P19-EAVwlrs7Rr8.jpg",
       "page": "https://unsplash.com/photos/EAVwlrs7Rr8",
       "photographer": "Andreea Munteanu",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "slot": "P20",
+      "use": "Guide thumb, airport to the city",
+      "file": "P20-3ot5ppgOhew.jpg",
+      "page": "https://unsplash.com/photos/3ot5ppgOhew",
+      "photographer": "Josh Sorenson",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "slot": "P21",
+      "use": "Guide thumb, what things cost",
+      "file": "P21--uY9yo6gP-g.jpg",
+      "page": "https://unsplash.com/photos/-uY9yo6gP-g",
+      "photographer": "Mohamed Marey",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "slot": "P22",
+      "use": "Guide thumb, emergency numbers",
+      "file": "P22-C3OgC5tS5zc.jpg",
+      "page": "https://unsplash.com/photos/C3OgC5tS5zc",
+      "photographer": "Maaz Khan",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "slot": "P23",
+      "use": "Guide thumb, Grand Egyptian Museum & Pyramids",
+      "file": "P23-2oce__BZBqA.jpg",
+      "page": "https://unsplash.com/photos/2oce__BZBqA",
+      "photographer": "Ludovic Delot",
       "licence": "Unsplash Licence"
     }
   ]

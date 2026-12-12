@@ -1,0 +1,143 @@
+{#- About InEgypt page (English and Arabic). Product-first mission, data methodology, honest boundaries, independent studio, and credits. -#}
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/identity.njk" import tile with context -%}
+{%- set ab = about[lang] -%}
+{%- set f = facts -%}
+{%- set ct = "web_ar_about" if lang == "ar" else "web_about" -%}
+{%- set operatorsCount = f.coverage.routes.breakdown.operators -%}
+{%- set langsCount = f.app.languages.value | length -%}
+{%- set routesLabel = ab.stats.routesLabel | replace("{operators}", operatorsCount) -%}
+{%- set placesLabel = ab.stats.placesLabel | fillFacts -%}
+{%- set factsLabel = ab.stats.factsLabel | replace("{langs}", langsCount) -%}
+
+<section class="page-hero" aria-labelledby="about-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <p class="page-label">{{ ab.hero.eyebrow }}</p>
+      <h1 id="about-title">{{ ab.hero.h1 }}</h1>
+      <p class="lead">{{ ab.hero.lead }}</p>
+    </div>
+
+    <ul class="stats" aria-label="{{ ab.statsLabel }}">
+      <li class="card">
+        <span class="num"><bdi dir="ltr">2020</bdi></span>
+        <span>{{ ab.stats.sinceLabel }}</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.routes.display }}</bdi></span>
+        <span>{{ routesLabel }}</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.attractions.display }}</bdi></span>
+        <span>{{ placesLabel }}</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.knowledge.atoms.published }}</bdi></span>
+        <span>{{ factsLabel }}</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--soft" id="sources" aria-labelledby="sources-title">
+  <div class="container">
+    <header class="band__head" data-reveal>
+      <h2 id="sources-title">{{ ab.sources.h2 }}</h2>
+      <p>{{ ab.sources.lead }}</p>
+    </header>
+    <div class="grid-3">
+      {%- for card in ab.sources.cards %}
+      <article class="card" data-reveal style="--i: {{ loop.index0 }}">
+        {{ tile(card.area, "lg", true, card.glyph) }}
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.body | fillFacts }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="principles" aria-labelledby="principles-title">
+  <div class="container">
+    <header class="band__head" data-reveal>
+      <h2 id="principles-title">{{ ab.principles.h2 }}</h2>
+      <p>{{ ab.principles.lead }}</p>
+    </header>
+    <div class="grid-2 about-split">
+      <div class="about-pillars" aria-label="{{ ab.principles.pillarsTitle }}">
+        {%- for p in ab.principles.pillars %}
+        <article class="card card--row" data-reveal style="--i: {{ loop.index0 }}">
+          {{ tile(p.area, "lg", true, p.glyph) }}
+          <div>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.body }}</p>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+
+      <aside class="vault about-facts" data-reveal aria-labelledby="limits-title">
+        <div class="about-facts__head">
+          <h3 id="limits-title">{{ ab.principles.limitsTitle }}</h3>
+          <p>{{ ab.principles.limitsLead }}</p>
+        </div>
+        <ul>
+          {%- for lim in ab.principles.limits %}
+          <li>
+            {% icon "check-circle-fill" %}
+            <div>
+              <strong>{{ lim.title }}</strong>
+              <p>{{ lim.body | fillFacts }}{% if lim.link %} <a href="{{ lim.link.href | url }}">{{ lim.link.text }}</a>.{% endif %}</p>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band band--soft" id="story" aria-labelledby="maker">
+  <div class="container">
+    <article class="card about-studio" data-reveal>
+      <div class="about-studio__mark" aria-hidden="true">
+        <img src="{{ '/assets/logo/mark-orange.svg' | url }}" alt="" width="44" height="44">
+      </div>
+      <div class="about-studio__content">
+        <p class="page-label page-label--subtle">{{ ab.studio.eyebrow }}</p>
+        <h2 id="maker">{{ ab.studio.h2 }}</h2>
+        {%- for p in ab.studio.paragraphs %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+        <p class="about-studio__sig">{{ ab.studio.signature }}</p>
+        <div class="page-actions">
+          <a class="btn" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span>{{ ab.studio.actions.emailLabel }}</span></a>
+          <a class="btn btn--quiet" href="{{ ab.studio.actions.whatsNewHref | url }}">{{ ab.studio.actions.whatsNewLabel }}</a>
+          <a class="btn btn--quiet" href="{{ ab.studio.actions.pressHref | url }}">{{ ab.studio.actions.pressLabel }}</a>
+          <a class="btn btn--quiet" href="{{ ab.studio.actions.privacyHref | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ ab.studio.actions.privacyLabel }}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="get-the-app" aria-label="{{ ab.appbox.title }}">
+  <div class="container">
+    {{ appbox(ab.appbox.title, ab.appbox.items, ct, false, lang) }}
+  </div>
+</section>
+
+<section class="band band--join" id="credits" aria-labelledby="credits-title">
+  <div class="container">
+    <div class="card about-credits">
+      <h2 id="credits-title">{{ ab.credits.h2 }}</h2>
+      <p>{{ ab.credits.lead }}</p>
+      <ul class="about-credits__list">
+        {%- for p in photos.photos %}
+        <li>{% if lang == "ar" %}تصوير <a href="{{ p.page }}" rel="noopener"><bdi>{{ p.photographer }}</bdi></a>{% if p.licence == "CC BY-SA 4.0" %} (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>، {{ ab.credits.ccAdjusted }}){% else %} · <bdi>{{ p.licence }}</bdi>{% endif %}{% else %}{{ p.use }}: <a href="{{ p.page }}" rel="noopener">{{ p.photographer }}</a>{% if p.licence == "CC BY-SA 4.0" %} (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, {{ ab.credits.ccAdjusted }}){% endif %}{% endif %}</li>
+        {%- endfor %}
+        <li>{{ ab.credits.androidText }} ({% if lang == "ar" %}صفحة {% endif %}<a href="{{ ('/android/' | localUrl(lang)) | url }}">{{ ab.credits.androidPageText }}</a>{{ ab.credits.androidRest }} <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ ab.credits.androidLicense }}</a> {{ ab.credits.androidSuffix }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -36,9 +36,9 @@ const FOOTER = (doc) => {
   <div class="sf__grid">
     <div><a class="sf__logo" href="./"><img src="assets/logo/mark-orange.svg" alt="" width="32" height="32"><span>InEgypt</span></a><p class="sf__tag">${T.tagline}</p></div>
     <div><h2>${T.app}</h2><ul>${link("features/", T.features)}${link("whats-new/", T.whatsNew)}${link("pro/", 'InEgypt <span class="sf__pro">PRO</span>', ' dir="ltr"')}${link("android/", T.android)}</ul></div>
-    <div><h2>${T.guides}</h2><ul>${link("guides/", T.allGuides)}</ul></div>
-    <div><h2>${T.about}</h2><ul>${link("about/", T.aboutPage)}${link("press/", T.press)}${link(`mailto:${MAIL}`, T.contact)}</ul></div>
-    <div><h2>${T.legal}</h2><ul>${link("privacy.html", T.privacy)}${link("terms.html", T.terms)}${link("support.html", T.support)}</ul></div>
+    <div><h2>${T.guides}</h2><ul>${link("guides/cairo-airport-to-city/", T.guideAirport)}${link("guides/cairo-metro/", T.guideMetro)}${link("guides/egypt-trains/", T.guideTrains)}${link("guides/egypt-prices/", T.guidePrices)}${link("guides/egypt-emergency-numbers/", T.guideEmergency)}${link("guides/", T.allGuides)}</ul></div>
+    <div><h2>${T.about}</h2><ul>${link("about/", T.aboutPage)}${link("press/", T.press)}${link("support.html", T.support)}${link(`mailto:${MAIL}`, T.contact)}</ul></div>
+    <div><h2>${T.legal}</h2><ul>${link("privacy.html", T.privacy)}${link("terms.html", T.terms)}</ul></div>
   </div>
   <div class="sf__base"><span>&copy; ${new Date().getUTCFullYear()} InEgypt</span><span class="sf__social">${[["instagram", "instagram-logo"], ["facebook", "facebook-logo"]].map(([k, icon]) =>
     `<a href="${SOCIAL[k].value}" rel="noopener" aria-label="${T[k]}"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-${icon}"></use></svg></a>`).join("")}</span></div>
