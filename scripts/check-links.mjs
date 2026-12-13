@@ -5,8 +5,8 @@ import path from "node:path";
 
 const facts = JSON.parse(fs.readFileSync("src/_data/facts.json", "utf8"));
 const SITE = "_site";
-const PREFIX = facts.site.pathPrefix.value;                      // /inegypt-pages/
-const ORIGIN = facts.site.url.value + PREFIX.replace(/\/$/, ""); // https://…/inegypt-pages
+const PREFIX = facts.site.pathPrefix.value;                      // /
+const ORIGIN = facts.site.url.value + PREFIX.replace(/\/$/, ""); // https://inegypt.app
 
 const pages = new Map(); // site-relative URL ("/ar/about/") → html
 for (const rel of fs.readdirSync(SITE, { recursive: true })) {

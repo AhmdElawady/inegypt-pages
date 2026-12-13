@@ -5,7 +5,7 @@ metro, train and coach routes with fares, and fair prices and scams to know befo
 Made by Ahmed Elawady, an independent developer in Egypt.
 
 App Store: https://apps.apple.com/app/id1533234023
-Website and press texts: https://ahmdelawady.github.io/inegypt-pages/press/
+Website and press texts: https://inegypt.app/press/
 Contact: inegyptapp@gmail.com
 
 WHAT IS INSIDE

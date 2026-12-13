@@ -5,8 +5,8 @@ import fs from "node:fs";
 import { fillFacts, proPrices } from "./src/_lib/facts-text.js";
 
 const facts = JSON.parse(fs.readFileSync("src/_data/facts.json", "utf8"));
-const SITE_URL = facts.site.url.value;            // https://ahmdelawady.github.io
-const PATH_PREFIX = facts.site.pathPrefix.value;  // /inegypt-pages/
+const SITE_URL = facts.site.url.value;            // https://inegypt.app
+const PATH_PREFIX = facts.site.pathPrefix.value;  // /
 
 /** Use the App Store Connect campaign URL format once the provider token is configured. */
 export function appLink(ct) {
@@ -29,6 +29,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/badges": "assets/badges" });
   eleventyConfig.addPassthroughCopy({ "src/assets/logo": "assets/logo" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
+  eleventyConfig.addPassthroughCopy({ "src/app-ads.txt": "app-ads.txt" }); // for app versions before 3.14, which still show ads
   eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
   eleventyConfig.addPassthroughCopy({ "src/assets/share": "assets/share" });
   eleventyConfig.addPassthroughCopy({ "src/assets/press": "assets/press" });

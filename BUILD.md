@@ -13,7 +13,7 @@ npm run share -- --guides  # rebuild only the guide link previews
 npm run press          # rebuild the press kit zip (src/assets/press/) from the App Store exports + materials/screens/framed
 npm run build          # icons + fonts + Eleventy → _site/
 npm run check          # contrast, banned claims, legal byte-equality, logical CSS, links/anchors/hreflang
-npm run serve          # preview at http://localhost:8080/inegypt-pages/
+npm run serve          # preview at http://localhost:8080/
 ```
 
 ## Where things are
@@ -72,10 +72,12 @@ The logo files in `src/assets/logo/` (icon PNGs, apple-touch-icon, favicon, mark
 - **Logical CSS** (`check-css-logical`): no left/right properties, so the Arabic page mirrors by itself.
 - **Links** (`check-links`): every internal link and `#anchor` resolves, every hreflang pair is reciprocal, and no Arabic link is marked "(بالإنجليزية)" while pointing to an Arabic page.
 
-The address lives in `facts.json` (`site.url` + `site.pathPrefix`); a domain later is a two-value change (§9.5).
+The address is `https://inegypt.app/`, set in `facts.json` (`site.url` + `site.pathPrefix`). The domain itself is connected in GitHub
+(Settings → Pages → Custom domain) and in Cloudflare DNS; a `CNAME` file is ignored for sites published by a workflow.
+`src/app-ads.txt` is served at the root for app versions before 3.14. The scripts/press-kit README names the site address too.
 App Store badges and QR codes use the `appLink` filter, the App Store Connect provider token in `app.campaignProviderId_pt`, and a campaign label for each source.
 CSS and JS URLs carry `?v=<hash>` of their sources, so browsers can cache them for long.
 
 When the guides go live, set `publishedOn` for each guide in `src/_data/guideIndex.json`. Set `updatedOn` after a substantial editorial update. The visible fact-check date still comes from the underlying sources.
 
-The new homepage includes the Google Search Console verification tag for the current GitHub Pages URL. After deploying, verify that URL-prefix property and submit the new `sitemap.xml`.
+The new homepage includes the Google Search Console verification tag from the old GitHub Pages address. For `inegypt.app`, add a Domain property (verified with a TXT record in Cloudflare) and submit `https://inegypt.app/sitemap.xml`.

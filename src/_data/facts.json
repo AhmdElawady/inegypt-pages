@@ -24,11 +24,11 @@
   },
   "site": {
     "url": {
-      "value": "https://ahmdelawady.github.io",
+      "value": "https://inegypt.app",
       "state": "plan"
     },
     "pathPrefix": {
-      "value": "/inegypt-pages/",
+      "value": "/",
       "state": "plan"
     },
     "contactEmail": {
