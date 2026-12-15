@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "P8U6W42Z6D.com.awadystore.InEgypt"
+        ],
+        "components": [
+          { "/": "/open/attraction/*" },
+          { "/": "/open/city/*" },
+          { "/": "/open/route" },
+          { "/": "/open/app" }
+        ]
+      }
+    ]
+  }
+}

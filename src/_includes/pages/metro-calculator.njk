@@ -1,0 +1,93 @@
+{%- from "components/content.njk" import appbox with context -%}
+{%- set fare = atoms.atoms.price_metro_single_journey -%}
+{%- set bands = fare.en.note | fareBands -%}
+{%- set guide = strings[lang].guide -%}
+{%- set questions = [] -%}
+{%- for item in faq -%}
+  {%- set _ = questions.push({ "@type": "Question", "name": item.q, "acceptedAnswer": { "@type": "Answer", "text": item.a } }) -%}
+{%- endfor -%}
+{%- set graph = [
+  { "@type": "WebApplication", "name": title, "description": description, "url": page.url | absUrl,
+    "inLanguage": lang, "applicationCategory": "TravelApplication", "operatingSystem": "Any",
+    "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": 0, "priceCurrency": fare.currency } },
+  { "@type": "FAQPage", "inLanguage": lang, "mainEntity": questions }
+] -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graph } | json | safe }}</script>
+<div class="page-body container guide__body metro-tool">
+  <header class="page-hero__head">
+    <span class="page-label">{{ copy.label }}</span>
+    <h1>{{ title }}</h1>
+    <p class="lead" hidden id="metro-lead">{{ copy.lead }}</p>
+    <p class="answer__checked">{% icon "check-circle" %}<span>{{ guide.lastChecked }} <time datetime="{{ fare.lastVerifiedAt }}"><bdi>{{ fare.lastVerifiedAt }}</bdi></time> · <a href="{{ fare.source.url }}">{{ guide.officialSource }}</a></span></p>
+  </header>
+
+  {% macro station(field, label, clear, example) %}
+    <div class="metro-station">
+      <label for="metro-{{ field }}" id="{{ field }}-label">{{ label }} <span data-lines></span></label>
+      <input id="metro-{{ field }}" name="{{ field }}" data-example="{{ example }}" placeholder="{{ copy.search }}"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ field }}-list"
+        autocomplete="off" spellcheck="false" enterkeyhint="done">
+      <button type="button" data-clear aria-label="{{ clear }}" title="{{ clear }}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+      <div class="metro-popup" hidden>
+        <div id="{{ field }}-list" role="listbox" aria-labelledby="{{ field }}-label"></div>
+        <p role="status" hidden>{{ copy.noMatch }}</p>
+      </div>
+    </div>
+  {% endmacro %}
+  <form class="card" id="metro-journey" aria-label="{{ title }}" hidden>
+    <div class="metro-fields">
+      {{ station("from", copy.from, copy.clearFrom, "Maadi") }}
+      <button type="button" data-swap aria-label="{{ copy.swap }}" title="{{ copy.swap }}">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>
+      </button>
+      {{ station("to", copy.to, copy.clearTo, "Attaba") }}
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <p data-notice></p>
+      <div class="metro-ticket" data-result hidden>
+        <div class="metro-ticket__head">
+          <strong class="num" data-fare dir="ltr"></strong>
+          <span class="metro-swatch" data-ticket></span>
+        </div>
+        <div class="metro-ticket__facts">
+          <span>{{ copy.count }} <strong data-count></strong></span>
+          <span>{{ copy.changes }} <strong data-changes></strong></span>
+        </div>
+        <ol></ol>
+      </div>
+    </div>
+  </form>
+  <script id="metro-data" type="application/json">{{ { "metro": metro, "bands": bands, "currency": fare.currency, "copy": copy } | json | safe }}</script>
+  <script type="module" src="{{ '/assets/js/metro-fare.js' | url }}?v={{ assetVersion.metro }}"></script>
+
+  <section class="stack">
+    <h2 id="fares">{{ copy.table }}</h2>
+    <p>{{ copy.fallback }}</p>
+    <div class="table-wrap">
+      <table class="facts-table" aria-labelledby="fares">
+        <thead><tr><th scope="col">{{ copy.count }}</th><th scope="col">{{ copy.ticket }}</th><th scope="col">{{ copy.fare }}</th></tr></thead>
+        <tbody>
+        {%- for band in bands %}
+          {%- set color = metro.tierColors[loop.index0] %}
+          <tr data-tier data-color="{{ color }}">
+            <th scope="row"><bdi dir="ltr">{{ band.from }}{% if loop.last %}+{% else %}–{{ band.to }}{% endif %}</bdi></th>
+            <td><span class="metro-swatch">{{ copy[color] }}</span></td>
+            <td class="num-cell"><bdi dir="ltr">{{ band.fare }} {{ fare.currency }}</bdi></td>
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">{{ copy.sources }} · <a href="{{ metro.networkSources.lines12 }}">{{ copy.lines12 }}</a> · <a href="{{ metro.networkSources.line3 }}">{{ copy.line3 }}</a> · <a href="{{ metro.networkSources.tierColors }}">{{ copy.colors }}</a></p>
+    <p><a href="{{ '/guides/cairo-metro/' | localUrl(lang) | url }}">{{ copy.guide }}</a></p>
+  </section>
+  <section class="stack">
+    <h2>{{ copy.faq }}</h2>
+    <div class="faq">
+      {% for item in faq %}<details><summary><h3>{{ item.q }}</h3>{% icon "caret-down" %}</summary><p>{{ item.a }}</p></details>{% endfor %}
+    </div>
+  </section>
+  {{ appbox(copy.app, [], navCt, compact=true, lang=lang) }}
+</div>

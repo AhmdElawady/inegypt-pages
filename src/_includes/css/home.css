@@ -71,10 +71,11 @@
 .platform:lang(ar) h1 { font-size: clamp(44px, 4vw, 60px); line-height: 1.24; letter-spacing: normal; }
 .platform__lead { max-inline-size: 56ch; text-wrap: balance; margin-block-start: 18px; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--deep-ink); }
 .platform__cta { margin-block-start: 22px; }
-.platform__free { margin-block-start: 14px; color: var(--deep-ink); font-size: 15px; }
+.platform__free { margin-block-start: 12px; color: var(--deep-ink); font-size: 15px; text-wrap: balance; }
 
 /* Floating studio proof card bridging the hero into the page. */
-.proof { position: relative; z-index: 4; margin-block-start: -44px; padding-inline: var(--gutter); }
+.proof { position: relative; z-index: 4; margin-block-start: -44px; padding-inline: var(--gutter); text-align: center; }
+.proof .arrow-link { margin-block-start: var(--s3); }
 .proof__list {
   inline-size: min(100%, 960px); margin: 0 auto; padding-block: 24px;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -89,7 +90,7 @@
 /* Trip day: the phone in the middle with two of the trip page's sections on each side, open on the page. The short ones
    (Weather at the top, Good to know at the bottom) lap over the phone on opposite corners. The phone fades out before its
    own Expenses, which the section beside it shows in full. */
-.trip-stage { padding-block-start: var(--section-gap); }
+.trip-stage { padding-block-start: calc(var(--section-gap) - 56px); }
 .trip-stage__scene {
   --phone: clamp(270px, 25.5vw, 340px);
   inline-size: var(--home-width); margin-inline: auto;
@@ -319,7 +320,7 @@
 .price-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .price-panel[hidden] { display: none; }
 .js .price-panel:not(.is-active), .js-price-tabs .price-panel:not(.is-active) { display: none; }
-.price-panel .ticket { inline-size: 100%; padding: 22px; grid-template-rows: 1fr auto auto auto; align-items: end; }
+.price-panel .ticket { inline-size: 100%; min-inline-size: 0; padding: 22px; grid-template-rows: 1fr auto auto auto; align-items: end; }
 .price-panel .ticket__label { align-self: start; }
 .price-panel .ticket__value { font-size: clamp(28px, 2.5vw, 34px); }
 :dir(rtl) .price-panel .ticket__value { text-align: end; }
@@ -472,12 +473,14 @@
 .plan-card li { display: flex; align-items: baseline; gap: 10px; }
 .plan-card li .icon { align-self: flex-start; margin-block-start: .28em; inline-size: 1em; block-size: 1em; color: var(--success); }
 .plan-card--pro li .icon { color: var(--deep-accent); }
-.plan-card__cta { margin-block-start: auto; padding-block-start: 14px; }
+.plan-card__cta { margin-block-start: auto; padding-block-start: 14px; inline-size: 100%; }
 .plan-card__lead, .plan-card__cta .journey-note { color: var(--ink-2); font-size: 15px; margin-block: 0; }
 .plan-card--pro .plan-card__lead, .plan-card--pro .plan-card__cta .journey-note { color: var(--deep-soft-ink); }
 .plan-card__price { font-weight: 600; color: var(--ink); }
-.plan-card--pro .plan-card__price { color: var(--paper); }
-.plan-card__cta .btn { margin-block-start: 16px; }
+.plan-card__rates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin: 0 0 var(--s3); }
+.plan-card__rates dt { font-size: var(--fs-small); color: var(--deep-soft-ink); }
+.plan-card__rates dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan-card__cta .btn { margin-block-start: 16px; inline-size: 100%; text-align: center; line-height: 1.3; }
 
 /* ---------- FAQ (2-col Bento cards on desktop via .faq--cols) ---------- */
 .journey-faq { padding-block-end: var(--section-gap); }
@@ -490,6 +493,8 @@
 .install-close__cta { margin-block-start: 22px; } /* more room above the badge; the band grows, the bottom padding stays */
 
 @media (max-width: 960px) {
+  .price-panel .ticket { padding: 18px; }
+  .price-panel .ticket__value { font-size: 25px; }
   /* No room beside the phone: the same sections become one row to swipe, edge to edge, stacked in pairs */
   .trip-stage__scene { display: block; inline-size: 100%; }
   .trip-stage__phone { inline-size: 270px; margin-inline: auto; }
@@ -509,12 +514,13 @@
   .bento-shield__phone { max-inline-size: 240px; max-block-size: 300px; }
   .price-tabs { border-radius: var(--r-inner); }
   .price-panel { grid-template-columns: minmax(0, 1fr); }
-  .platform__inner { min-block-size: clamp(500px, 146vw, 640px); }
+  .platform__inner { min-block-size: clamp(450px, 126vw, 560px); }
   .platform__scene img { object-position: 62% 70%; }
   .platform__copy { --proof-over: 24px; }
   .platform h1 { font-size: clamp(35px, 8.8vw, 48px); }
   .platform:lang(ar) h1 { font-size: clamp(35px, 8.7vw, 46px); }
   .platform__lead { margin-block-start: 14px; }
+  .platform__free { font-size: var(--fs-small); }
   .proof { margin-block-start: -24px; }
   .day-photo { block-size: auto; min-block-size: 0; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; }
   .day-photo::after { background: linear-gradient(180deg, rgba(16, 20, 26, .68), rgba(16, 20, 26, .36)); }
@@ -528,6 +534,9 @@
   .route-band__cards:not(:has(> :nth-child(4))) { -webkit-mask-image: none; mask-image: none; }
 }
 @media (max-width: 600px) {
+  .price-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); inline-size: 100%; }
+  .price-tab { min-block-size: 44px; padding-inline: 6px; border-radius: var(--r-btn); }
+  .price-tab:focus-visible { outline: 2px solid var(--focus-ring); }
   .guides-strip { grid-template-columns: minmax(0, 1fr); }
   .proof__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; padding-block: 22px; }
   .proof__list > div { padding-inline: 8px; gap: 3px; }

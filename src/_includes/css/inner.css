@@ -74,3 +74,60 @@
 .vault__side p { font-size: 15px; }
 .vault__side ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .vault .arrow-link { color: var(--deep-accent); }
+
+/* Metro fare tool. The table stays available when scripting is disabled. */
+.metro-tool { grid-template-columns: minmax(0, 1fr); }
+.metro-tool [hidden], .metro-tool [data-notice]:empty { display: none; }
+.metro-tool .page-hero__head p { margin: 0; opacity: 1; }
+.metro-tool .card { gap: var(--s5); }
+.metro-fields { display: grid; align-items: end; gap: var(--s3); grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.metro-station { position: relative; min-inline-size: 0; }
+.metro-fields label, .metro-fields [data-lines] { display: flex; align-items: center; gap: var(--s2); }
+.metro-fields label { min-block-size: 24px; margin-block-end: var(--s2); font: 600 var(--fs-small)/var(--lh-small) var(--font-head); }
+.metro-fields input, .metro-fields [data-swap] { border: 1px solid var(--ink-2); border-radius: var(--r-btn); color: var(--ink);
+  background: var(--paper); block-size: 50px; }
+.metro-fields input { display: block; inline-size: 100%; padding-inline: var(--s3) 48px; font: 500 16px/1.5 var(--font-body); }
+.metro-fields input::placeholder { color: var(--ink-2); opacity: 1; }
+.metro-fields button { display: grid; place-items: center; padding: 0; cursor: pointer; }
+.metro-fields [data-swap] { inline-size: 50px; border-radius: 50%; }
+.metro-fields [data-clear] { position: absolute; inset-inline-end: 3px; inset-block-end: 3px; border: 0;
+  background: transparent; color: var(--ink-2); border-radius: var(--r-btn); inline-size: 44px; block-size: 44px; }
+.metro-fields button:hover { color: var(--link); border-color: currentColor; }
+.metro-fields [data-clear]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; box-shadow: none; }
+.metro-popup { position: absolute; z-index: 2; inset-inline: 0; inset-block-start: calc(100% + 6px);
+  max-block-size: min(240px, 35dvh); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--r-btn);
+  background: var(--paper); border: 1px solid var(--ink-2); box-shadow: var(--e2); }
+.metro-popup [role="option"], .metro-popup p { padding: var(--s2) var(--s3); }
+.metro-popup [role="option"]:not([hidden]) { display: flex; align-items: center; gap: var(--s1); cursor: pointer; min-block-size: 46px; font-size: 16px; }
+.metro-popup [role="option"] > span { margin-inline-end: auto; }
+.metro-popup [role="option"]:hover { background: var(--soft); }
+.metro-popup [aria-selected="true"] { background: var(--warm); outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.metro-tool [data-color="yellow"] { --ticket: var(--ticket-yellow); }
+.metro-tool [data-color="green"] { --ticket: var(--ticket-green); }
+.metro-tool [data-color="red"] { --ticket: var(--ticket-red); }
+.metro-tool [data-color="blue"] { --ticket: var(--ticket-blue); }
+.metro-swatch { display: inline-flex; gap: var(--s2); align-items: center; }
+.metro-swatch::before { content: ""; inline-size: 1em; block-size: 1em; border-radius: 50%; background: var(--ticket); border: 1px solid var(--ink); }
+.metro-ticket { display: grid; gap: var(--s3); padding: var(--s5); border-radius: var(--r-inner); background: var(--paper);
+  border-inline-start: 8px solid var(--ticket); box-shadow: var(--e1); }
+.metro-ticket__head, .metro-ticket__facts { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.metro-ticket__head { justify-content: space-between; font-weight: 600; }
+.metro-ticket__head .num { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.metro-ticket__facts { color: var(--ink-2); }
+.metro-ticket__facts strong { margin-inline-start: var(--s1); color: var(--ink); }
+.metro-tool .metro-ticket ol { border-block-start: 1px dashed var(--ink-2); padding-block-start: var(--s4); padding-inline-start: 0; list-style: none; }
+.metro-ticket li { display: flex; align-items: baseline; gap: var(--s2); line-height: 1.5; }
+.metro-tool .is-selected { background: var(--warm); }
+.metro-tool .is-selected th { box-shadow: inset 0 -3px var(--ticket); }
+@media (max-width: 680px) {
+  .metro-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .metro-tool { padding-block-start: var(--s5); gap: var(--s5); }
+  .metro-tool .page-hero__head { gap: var(--s3); }
+  .metro-tool .card { gap: var(--s4); }
+  .metro-fields [data-swap] { justify-self: end; margin-block: var(--s2) -24px; z-index: 1; }
+  .metro-fields [data-swap] svg { transform: rotate(90deg); }
+  .metro-fields [data-swap] + .metro-station label { margin-inline-end: 56px; }
+  .metro-ticket__facts, .metro-ticket li { font-size: 16px; }
+  .metro-tool .card, .metro-ticket { padding: var(--s4); }
+  .metro-tool .facts-table :is(td, th) { padding-inline: var(--s2); }
+}

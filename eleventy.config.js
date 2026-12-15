@@ -8,17 +8,23 @@ const facts = JSON.parse(fs.readFileSync("src/_data/facts.json", "utf8"));
 const SITE_URL = facts.site.url.value;            // https://inegypt.app
 const PATH_PREFIX = facts.site.pathPrefix.value;  // /
 
-/** Use the App Store Connect campaign URL format once the provider token is configured. */
+/** Use the App Store Connect campaign URL format once the provider token is configured.
+ *  Apple hides campaigns under 5 first-time downloads, so granular tags are grouped into 4 buckets;
+ *  remove the bucket map to restore per-page tags later. */
 export function appLink(ct) {
   const base = facts.app.appStoreUrl.value;
   if (!ct) return base;
+  const bucket = ct.endsWith("_qr") ? "web_qr"
+    : ct.includes("guide") ? "web_guides"
+    : ct.includes("pro") ? "web_pro"
+    : "web_site";
   const pt = facts.app.campaignProviderId_pt.value;
   const link = pt ? new URL(`/app/apple-store/id${facts.app.appStoreId.value}`, base) : new URL(base);
   if (pt) {
     link.searchParams.set("pt", String(pt));
     link.searchParams.set("mt", "8");
   }
-  link.searchParams.set("ct", ct);
+  link.searchParams.set("ct", bucket);
   return link.href;
 }
 
@@ -33,6 +39,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
   eleventyConfig.addPassthroughCopy({ "src/assets/share": "assets/share" });
   eleventyConfig.addPassthroughCopy({ "src/assets/press": "assets/press" });
+  eleventyConfig.addPassthroughCopy({ "src/.well-known": ".well-known" });
 
   // Bundled legal copies are data, not templates.
   eleventyConfig.ignores.add("src/legal/**");
@@ -47,6 +54,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("assetVersion", () => ({
     css: hashOf(fs.readdirSync(CSS_DIR).filter((f) => f.endsWith(".css")).sort().map((f) => CSS_DIR + f)),
     js: hashOf(["src/assets/js/site.js"]),
+    metro: hashOf(["src/assets/js/metro-fare.js"]),
   }));
 
   // Minify the one stylesheet: drop comments and collapse whitespace. Conservative on purpose: spaces around ":" are kept,
@@ -87,7 +95,15 @@ export default function (eleventyConfig) {
     en: { per_hour: "per hour", per_day: "per day", percent: "of the bill" },
     ar: { per_hour: "في الساعة", per_day: "في اليوم", percent: "من الحساب" } }[lang] || {})[u] || "");
   // Metro fare bands parsed from the published atom's own note ("1–9 stations: 10 · 10–16: 12 · …").
-  eleventyConfig.addFilter("fareBands", (note) => [...String(note).matchAll(/(\d+)–(\d+)(?: stations)?: (\d+)/g)].map((m) => ({ from: m[1], to: m[2], fare: m[3] })));
+  eleventyConfig.addFilter("fareBands", (note) => {
+    const bands = [...String(note).matchAll(/(\d+)(?:–(\d+)|\+)(?: stations)?: (\d+)/g)]
+      .map(([, from, to, fare]) => ({ from: Number(from), to: to ? Number(to) : null, fare: Number(fare) }));
+    if (bands.length !== 4 || bands.some((b, i) => b.from !== (i ? bands[i - 1].to + 1 : 1)
+        || (b.to == null ? i !== bands.length - 1 : b.to < b.from) || b.fare <= 0)) {
+      throw new Error("Review the published metro fare bands before building");
+    }
+    return bands;
+  });
   // Price atoms for the price guide, grouped by topic, without the ones kept off the site (facts.knowledge.notForTheSite).
   eleventyConfig.addFilter("priceGroups", (atoms, groups, exclude = []) => {
     const off = new Set(exclude);

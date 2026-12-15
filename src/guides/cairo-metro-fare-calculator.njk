@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+lang: en
+permalink: /guides/cairo-metro-fare-calculator/index.html
+altUrls: { en: "/guides/cairo-metro-fare-calculator/", ar: "/ar/guides/cairo-metro-fare-calculator/" }
+title: Cairo Metro fare calculator
+description: Choose two Cairo Metro stations to see your ticket price in Egyptian pounds, the number of stops and where to change trains on Lines 1, 2 and 3.
+shareImage: /assets/share/cairo-metro.png
+navCt: web_guide_metro_calculator
+atomIds: [price_metro_single_journey]
+updatedOn: "2026-12-15"
+copy:
+  label: Free travel tool
+  lead: Search in English or Arabic. Pick two stations to see your fare and route.
+  from: From
+  to: To
+  search: Search stations
+  clearFrom: Clear departure station
+  clearTo: Clear arrival station
+  empty: Choose both stations to see your fare.
+  noMatch: No matching station. Try another name.
+  swap: Swap stations
+  count: Stops
+  changes: Transfers
+  ticket: Ticket
+  direct: Direct
+  toward: toward
+  change: Change at
+  same: Choose two different stations to see a fare.
+  unavailable: No route found. Check the fare table below.
+  yellow: Yellow
+  green: Green
+  red: Red
+  blue: Blue
+  table: Single-journey fares
+  fare: Fare
+  fallback: Count each stop after you board, including your destination. Count a transfer station only once.
+  guide: How to buy a ticket and ride the Cairo Metro
+  faq: Common questions
+  app: Find your way to the station and plan the rest of your trip with InEgypt.
+  sources: Station lists and maps
+  lines12: Lines 1 and 2
+  line3: Line 3
+  colors: Ticket colors
+faq:
+  - q: Do I need another ticket to change lines?
+    a: One ticket covers the whole ride if you stay inside the gates. Keep it until you leave your destination station.
+  - q: Where do I change between the two branches of Line 3?
+    a: Change at Kit Kat to travel between the Rod El Farag Corridor and Cairo University branches. From the shared section, check the train’s destination before you board.
+  - q: How does the calculator choose a route?
+    a: It counts the stops on each possible route and picks the shortest. When the counts match, it prefers fewer changes. Waiting and walking times can vary.
+---
+{% include "pages/metro-calculator.njk" %}

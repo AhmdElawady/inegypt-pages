@@ -48,6 +48,10 @@
   --nav-h: 84px;            /* floating nav: 12 px + 60 px pill + 12 px */
   --page-hero-top: clamp(44px, 5.5vw, 76px);
   /* mode dots: decoration only, never text */
+  --ticket-yellow: #F8CE36;
+  --ticket-green: #2F994B;
+  --ticket-red: #D73337;
+  --ticket-blue: #1563C3;
   --mode-metro: #2E4A78;
   --mode-monorail: #8BC34A;
   --mode-lrt: #C62828;

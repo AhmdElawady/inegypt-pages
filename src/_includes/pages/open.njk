@@ -1,0 +1,22 @@
+{%- from "components/calls.njk" import installBtn, arrowLink with context -%}
+{%- set d = download[lang] -%}
+<section class="page-body container open-link" aria-labelledby="open-title">
+  <div class="dl-stage">
+    <div class="page-hero__head">
+      <img class="dl-icon" src="{{ '/assets/logo/icon-512.png' | url }}" width="68" height="68" alt="">
+      <h1 id="open-title">{{ heading }}</h1>
+      <p class="lead">{{ instructions }}</p>
+      <p class="small muted">{{ availability }}<br>{{ d.compat }}</p>
+      <div class="page-actions">
+        {{ installBtn("web_site", lang, "plan") }}
+        {{ arrowLink('/guides/' | localUrl(lang) | url, d.guidesLink) }}
+      </div>
+      <p class="small muted dl-android">{{ d.androidNote }} <a href="{{ '/android/' | localUrl(lang) | url }}">{{ d.androidLink }}</a></p>
+    </div>
+    <aside class="card dl-qr-card">
+      {{ qr.web_open_qr | safe }}
+      <h2>{{ d.qrHeading }}</h2>
+      <p>{{ d.qrSub }}</p>
+    </aside>
+  </div>
+</section>

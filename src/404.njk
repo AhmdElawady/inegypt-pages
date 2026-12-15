@@ -6,6 +6,11 @@ description: This page does not exist. Go to the InEgypt home page.
 noindex: true
 lang: en
 ---
+<script>
+  if (location.pathname.startsWith("/open/")) {
+    location.replace("/download/" + location.search);
+  }
+</script>
 <section class="section">
   <div class="container stack-lg" style="max-inline-size: 720px">
     {%- from "components/signs.njk" import sign -%}

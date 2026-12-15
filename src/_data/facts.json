@@ -32,8 +32,8 @@
       "state": "plan"
     },
     "contactEmail": {
-      "value": "inegyptapp@gmail.com",
-      "state": "plan"
+      "value": "hello@inegypt.app",
+      "state": "owner"
     },
     "social": {
       "instagram": {
@@ -42,9 +42,9 @@
         "note": "Owner 2026-11-17"
       },
       "facebook": {
-        "value": "https://www.facebook.com/share/1Fm3o8nXmH/",
+        "value": "https://www.facebook.com/inegyptapp",
         "state": "owner",
-        "note": "Owner 2026-11-17 (share link; the ?mibextid tracking parameter dropped)"
+        "note": "Owner confirmed canonical Facebook Page URL 2026-12-15"
       }
     }
   },

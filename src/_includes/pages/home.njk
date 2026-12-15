@@ -1,7 +1,7 @@
 {# Home copy is localized in _data/home. Coverage, fares and subscription prices come from the signed data. #}
 {%- from "components/media.njk" import picture with context -%}
 {%- from "components/content.njk" import ticket, guideCard with context -%}
-{%- from "components/calls.njk" import installBtn, badgeLink, arrowLink with context -%}
+{%- from "components/calls.njk" import installBtn, arrowLink with context -%}
 {%- from "components/identity.njk" import tile, modeBadges with context -%}
 {%- set h = home[lang] -%}
 {%- set arabic = lang == "ar" -%}
@@ -23,8 +23,8 @@
     <div class="platform__copy">
       <h1 id="home-title">{% for phrase in h.hero.h1 %}<span>{{ phrase }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
       <p class="platform__lead">{{ h.hero.lead }}</p>
-      <div class="platform__cta">{{ badgeLink(ct + "hero", lang) }}</div>
-      <p class="platform__free">{{ h.hero.free }}</p>
+      <div class="platform__cta">{{ installBtn(ct + "hero", lang, "plan") }}</div>
+      <p class="platform__free">{{ h.hero.free }} · {{ h.hero.trust }}</p>
     </div>
   </div>
 </section>
@@ -36,6 +36,7 @@
     <div><dt>{{ h.proof[k] }}</dt><dd class="num">{{ proofValues[k] | safe }}</dd></div>
     {%- endfor %}
   </dl>
+  {{ arrowLink('/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url, h.proof.calculator) }}
 </section>
 
 {#- Trip day: the phone with four of the trip page's own sections around it, cut whole from the owner's captures. Only their
@@ -387,7 +388,7 @@
       </div>
       <ul>{% for item in h.plans.freeItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
       <div class="plan-card__cta">
-        <p class="plan-card__price">{{ h.plans.freePrice }}</p>
+        <p class="plan-card__price"><bdi dir="ltr">{{ h.plans.freePrice }}</bdi></p>
         <p class="journey-note">{{ h.plans.freeNote }}</p>
         <a class="btn" href="{{ (ct + 'plans_free') | appLink }}">{{ h.plans.freeCta }}</a>
       </div>
@@ -399,7 +400,13 @@
       </div>
       <ul>{% for item in h.plans.proItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
       <div class="plan-card__cta">
-        <p class="plan-card__price">{{ h.plans.proLine | fillFacts }}</p>
+        <dl class="plan-card__rates">
+          {%- for price, label in h.plans.proLabels %}
+          {%- if (price != "tripPass" or facts.prices.passesOnSale.value) and (price != "lifetime" or facts.prices.lifetimeProduct.value) %}
+          <div><dt>{{ label }}</dt><dd><bdi dir="ltr">{{ facts.prices[price].value }}</bdi></dd></div>
+          {%- endif %}
+          {%- endfor %}
+        </dl>
         <p class="journey-note">{{ h.plans.currency }}</p>
         <a class="btn btn--light" href="{{ h.plans.featuresHref | url }}">{{ h.plans.features }}</a>
       </div>

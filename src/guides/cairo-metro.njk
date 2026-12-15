@@ -20,6 +20,7 @@ related: [living-in-cairo-transit, gem-and-pyramids, egypt-trains]
 <div class="answer">
   <p class="lead" style="color: var(--ink)">A single Cairo Metro ticket costs <bdi>{{ fare | priceText }}</bdi>, depending on how many stations you ride (official fares, checked {{ fare.lastVerifiedAt | monthYear }}). There are {{ metro.lines | length }} lines with {{ metro.stations }} stations and {{ metro.interchanges | length }} interchange stations. Buy the ticket for your number of stations and keep it until you exit: you need it at the final gate.</p>
 </div>
+<p><a class="arrow-link" href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">Calculate your Cairo Metro fare <span aria-hidden="true">→</span></a></p>
 <p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, finds routes by metro, train, bus and other public transport, and shows fair prices and common scams before you pay.</p>
 
 <h2>Ticket prices</h2>
@@ -27,7 +28,7 @@ related: [living-in-cairo-transit, gem-and-pyramids, egypt-trains]
 <div class="table-wrap"><table class="facts-table">
   <caption>Cairo Metro single-journey fares ({{ source(fare) }})</caption>
   <thead><tr><th scope="col">Stations traveled</th><th scope="col">Fare</th></tr></thead>
-  <tbody>{% for b in bands %}<tr><td><bdi>{{ b.from }}–{{ b.to }}</bdi></td><td class="num-cell"><bdi>{{ b.fare }} {{ fare.currency }}</bdi></td></tr>{% endfor %}</tbody>
+  <tbody>{% for b in bands %}<tr><td><bdi>{{ b.from }}{% if b.to %}–{{ b.to }}{% else %}+{% endif %}</bdi></td><td class="num-cell"><bdi>{{ b.fare }} {{ fare.currency }}</bdi></td></tr>{% endfor %}</tbody>
 </table></div>
 <p>Reduced fares and subscriptions exist for some groups. {{ access.en.detail or access.en.note }} <span class="meta">({{ source(access) }})</span></p>
 

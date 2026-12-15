@@ -1,14 +1,14 @@
 {
   "title": "InEgypt: Egypt Trip Planner, Metro & Train Routes for iPhone",
-  "description": "Free iPhone app for visiting Egypt: a day-by-day trip plan, routes by metro, train and bus, and fair prices and scams to know before you pay.",
+  "description": "Plan each day of your Egypt trip, find metro, train and bus routes, and check fair prices with InEgypt. Free to download on iPhone and iPad.",
   "hero": {
     "h1": [
       "Plan your Egypt trip.",
       "Get around with confidence."
     ],
-    "lead": "Instant itineraries, Egypt discovery, metro, train and bus routes, expense tracking and Scam Shield.",
-    "free": "Free to download on iPhone, iPad & iPhone Duo",
-    "underBadge": "Free on iPhone, iPad & iPhone Duo · No account needed",
+    "lead": "Find metro, train and bus routes, check fair prices and map out each day of your trip.",
+    "free": "Free on iPhone and iPad",
+    "trust": "No account needed",
     "photoAlt": "The Giza pyramids under a red evening sky."
   },
   "tripDay": {
@@ -130,7 +130,7 @@
     "items": [
       {
         "q": "Does InEgypt work offline in Egypt?",
-        "a": "Yes. Your saved trip, place pages and emergency numbers open offline. Route search and Discover can work offline too."
+        "a": "Your saved trip, place pages and emergency numbers open offline for free. Pro adds offline route search and offline browsing in Discover."
       },
       {
         "q": "Can I paste an itinerary from ChatGPT or a blog?",
@@ -150,7 +150,7 @@
       },
       {
         "q": "Is InEgypt free, or do I need Pro?",
-        "a": "Most of InEgypt is free, including unlimited online routes, Bring your plan, fair prices and emergency numbers. Pro is optional ({monthly}/mo, {yearly}/yr, {pass} 14-day Trip Pass, or {lifetime} Lifetime).",
+        "a": "Planning by hand, pasting an itinerary and finding routes online are free. To view and save a full automatic or ready-made trip, choose Pro or a 14-day Trip Pass.",
         "link": {
           "href": "/pro/",
           "text": "Compare Free and Pro"
@@ -173,7 +173,7 @@
     "stops": "stops and stations",
     "attractions": "places to visit",
     "cities": "cities",
-    "nearly": "",
+    "calculator": "Calculate your Cairo Metro fare",
     "order": [
       "attractions",
       "cities",
@@ -183,7 +183,7 @@
   },
   "plan": {
     "title": "Your whole trip, planned day by day.",
-    "body": "Pick your cities and InEgypt suggests how long to stay and lays out each day. Already have a plan? Paste it in.",
+    "body": "Plan each day yourself or paste an itinerary for free. Pro or a 14-day Trip Pass lets you see every day of an automatic or ready-made trip and save it.",
     "highlights": [
       "Stops ordered by location & real travel time",
       "Entry fees, meals & intercity legs on one map",
@@ -257,21 +257,22 @@
     "freeNote": "Free to start · No account needed",
     "freeCta": "Download free",
     "proLead": "Offline search, automatic planning & trip tools",
-    "proLine": "From {monthly}/month · {yearly}/year · {pass} 14-day Trip Pass · {lifetime} Lifetime.",
+    "proLabels": { "proMonthly": "Monthly", "proYearly": "Yearly", "tripPass": "14-day Trip Pass", "lifetime": "Lifetime" },
     "currency": "Family Sharing included on Yearly and Lifetime. Your App Store shows your currency.",
     "features": "Compare plans and prices",
     "featuresHref": "/pro/",
     "freeItems": [
-      "Build, edit or paste a day-by-day plan, with your bookings",
-      "Find routes online across 2,400+ lines with no daily limit",
+      "Plan each day by hand or paste your own itinerary",
+      "Search online routes with no daily limit",
       "Check fair prices, Scam Shield alerts and emergency numbers",
-      "Open your saved trip, places and emergency page offline"
+      "Open your saved trip, places and emergency page offline",
+      "Save two places and two routes"
     ],
     "proItems": [
       "Offline route search, schedules and Discover city pages",
-      "Automatic trip plans from your dates or Apple Intelligence",
+      "View and save full automatic and ready-made trips",
       "10-day trip weather forecast & multi-currency expenses",
-      "Unlimited saved places & routes, plus Family Sharing (Yearly & Lifetime)"
+      "Save unlimited places and routes"
     ]
   },
   "essentials": {

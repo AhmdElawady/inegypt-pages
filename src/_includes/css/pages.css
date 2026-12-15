@@ -99,3 +99,22 @@
 .about-credits__list { margin: var(--s2) 0 0; padding-inline-start: 1.25em; display: grid; gap: var(--s2) var(--s6); grid-template-columns: minmax(0, 1fr);
   font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 @media (min-width: 768px) { .about-credits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Direct App Store calls on the photo and the shared-link page. */
+.platform__cta .btn--plan, .open-link .btn--plan {
+  min-block-size: 50px; padding-inline: var(--s5); line-height: 1.3; text-align: center;
+  color: var(--ink); background: var(--deep-accent);
+}
+.platform__cta .btn--plan:hover, .open-link .btn--plan:hover { background: var(--action); filter: none; }
+.open-link h1 { font-size: var(--fs-h2); }
+.open-link p { margin: 0; }
+.open-link .page-actions { gap: var(--s2) var(--s5); }
+@media (max-width: 899px) {
+  .open-link .dl-qr-card { display: none; }
+  .open-link { max-inline-size: 640px; }
+}
+@media (max-width: 600px) {
+  .open-link .page-actions { flex-direction: column; }
+  .open-link .dl-android { justify-content: center; row-gap: var(--s1); }
+  .open-link .btn { inline-size: 100%; }
+}
