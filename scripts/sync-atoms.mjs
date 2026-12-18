@@ -2,9 +2,9 @@
 // Every number on the site comes from here. Run locally; the output is committed so CI needs no app repo.
 import fs from "node:fs";
 import path from "node:path";
-import os from "node:os";
+import { fileURLToPath } from "node:url";
 
-const APP = process.env.INEGYPT_APP_REPO || path.join(os.homedir(), "Desktop/InEgyptUI");
+const APP = process.env.INEGYPT_APP_REPO || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../InEgyptUI");
 const K = path.join(APP, "InEgypt/Resources/Knowledge");
 
 // Fares that the app computes from FareCalculator tables instead of storing a static value.

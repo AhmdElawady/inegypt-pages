@@ -11,16 +11,34 @@ lang: en
     location.replace("/download/" + location.search);
   }
 </script>
-<section class="section">
-  <div class="container stack-lg" style="max-inline-size: 720px">
-    {%- from "components/signs.njk" import sign -%}
-    {{ sign("End of the line", "نهاية الخط", "route") }}
-    <h1 style="font-size: var(--fs-h2)">This page is not on the map.</h1>
-    <p class="lead">The address may be old or mistyped.</p>
-    <p class="cta"><a class="btn" href="{{ '/' | url }}">InEgypt home</a> <a class="btn btn--quiet" href="{{ '/download/' | url }}">Download app</a> <a class="btn btn--quiet" href="{{ '/guides/' | url }}">Travel guides</a> <a class="btn btn--quiet" href="{{ '/privacy.html' | url }}">Privacy</a> <a class="btn btn--quiet" href="{{ '/terms.html' | url }}">Terms</a></p>
-    <div lang="ar" dir="rtl" class="stack" style="border-block-start: 1px solid var(--hairline); padding-block-start: var(--s6)">
-      <h2 style="font-size: var(--fs-h3)">الصفحة دي مش موجودة.</h2>
-      <p class="cta"><a href="{{ '/ar/' | url }}">الصفحة الرئيسية بالعربي</a> <a href="{{ '/ar/download/' | url }}">تحميل التطبيق</a> <a href="{{ '/ar/guides/' | url }}">أدلة السفر</a></p>
+<section class="page-hero" aria-labelledby="nf-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <p class="page-label">404 · Page not found</p>
+      <h1 id="nf-title">This page is not on the map.</h1>
+      <p class="lead">The link may have moved or the address was mistyped.</p>
+      <div class="page-actions">
+        <a class="btn" href="{{ '/' | url }}">InEgypt home</a>
+        <a class="btn btn--quiet" href="{{ '/features/' | url }}">Features</a>
+        <a class="btn btn--quiet" href="{{ '/guides/' | url }}">Travel guides</a>
+        <a class="btn btn--quiet" href="{{ '/download/' | url }}">Download app</a>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="band band--soft" aria-labelledby="nf-ar-title">
+  <div class="container">
+    <article class="card not-found-ar" lang="ar" dir="rtl">
+      <p class="page-label">404 · الصفحة غير موجودة</p>
+      <h2 id="nf-ar-title">هذه الصفحة غير موجودة على الخريطة.</h2>
+      <p>ربما تغيّر الرابط أو كُتب العنوان بشكل غير صحيح.</p>
+      <div class="page-actions">
+        <a class="btn" href="{{ '/ar/' | url }}">الصفحة الرئيسية</a>
+        <a class="btn btn--quiet" href="{{ '/ar/features/' | url }}">المزايا</a>
+        <a class="btn btn--quiet" href="{{ '/ar/guides/' | url }}">أدلة السفر</a>
+        <a class="btn btn--quiet" href="{{ '/ar/download/' | url }}">تحميل التطبيق</a>
+      </div>
+    </article>
   </div>
 </section>

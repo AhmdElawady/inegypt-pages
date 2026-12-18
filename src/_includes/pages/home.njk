@@ -1,12 +1,10 @@
-{# Home copy is localized in _data/home. Coverage, fares and subscription prices come from the signed data. #}
+{#- InEgypt Flagship Homepage (English & Arabic). Coverage, dated prices and plan rates come from signed data. -#}
 {%- from "components/media.njk" import picture with context -%}
-{%- from "components/content.njk" import ticket, guideCard with context -%}
-{%- from "components/calls.njk" import installBtn, arrowLink with context -%}
-{%- from "components/identity.njk" import tile, modeBadges with context -%}
+{%- from "components/content.njk" import guideCard with context -%}
+{%- from "components/calls.njk" import badgeLink, installBtn, arrowLink with context -%}
 {%- set h = home[lang] -%}
 {%- set arabic = lang == "ar" -%}
 {%- set ct = "web_ar_home_" if arabic else "web_home_" -%}
-{#- 3.14 captures exist in both languages: the Arabic page shows the Arabic app. -#}
 {%- set sx = "-ar" if arabic else "" -%}
 {%- set cov = facts.coverage -%}
 {%- set proofValues = {
@@ -17,418 +15,440 @@
   modes: '<bdi>' + cov.transitModes.value + '</bdi>'
 } -%}
 
-<section class="platform" aria-labelledby="home-title">
-  <div class="platform__scene">{{ picture("photos/P19", h.hero.photoAlt, "(max-width: 760px) 230vw, 100vw", "high") }}</div>
-  <div class="platform__inner">
-    <div class="platform__copy">
+{#- CHAPTER 1: Product-First Obsidian Hero Stage + 3-iPhone Hardware Showcase + Spec Strip -#}
+<section class="hero" data-hero aria-labelledby="home-title">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow"><bdi dir="ltr">{{ h.hero.eyebrow }}</bdi></p>
       <h1 id="home-title">{% for phrase in h.hero.h1 %}<span>{{ phrase }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
-      <p class="platform__lead">{{ h.hero.lead }}</p>
-      <div class="platform__cta">{{ installBtn(ct + "hero", lang, "plan") }}</div>
-      <p class="platform__free">{{ h.hero.free }} · {{ h.hero.trust }}</p>
+      <p class="hero__lead">{{ h.hero.lead }}</p>
+      <div class="hero__actions">
+        {{ badgeLink(ct + "hero", lang) }}
+        <a class="btn hero__more" href="{{ h.hero.exploreHref | url }}">{{ h.hero.exploreCta }}</a>
+      </div>
+      <p class="hero__trust">{{ h.hero.trust }}</p>
+    </div>
+
+    <div class="hero-trio">
+      <div class="hero-phone hero-phone--side hero-phone--start">
+        {{ picture("screens/route-result" + sx + "-light-framed", h.hero.screens.startAlt, "(max-width: 760px) 186px, 268px", "eager") }}
+      </div>
+      <div class="hero-phone hero-phone--main">
+        {{ picture("screens/trip-dashboard" + sx + "-light-framed", h.hero.screens.mainAlt, "(max-width: 760px) 246px, 324px", "high") }}
+      </div>
+      <div class="hero-phone hero-phone--side hero-phone--end">
+        {{ picture("screens/day-itinerary" + sx + "-light-framed", h.hero.screens.endAlt, "(max-width: 760px) 186px, 268px", "eager") }}
+      </div>
     </div>
   </div>
-</section>
 
-{#- Proof bar: floating studio card bridging hero into the page, counted from 3.14 data. -#}
-<section class="proof" aria-label="{{ h.proof.label }}">
-  <dl class="proof__list">
-    {%- for k in h.proof.order %}
-    <div><dt>{{ h.proof[k] }}</dt><dd class="num">{{ proofValues[k] | safe }}</dd></div>
-    {%- endfor %}
-  </dl>
-  {{ arrowLink('/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url, h.proof.calculator) }}
-</section>
-
-{#- Trip day: the phone with four of the trip page's own sections around it, cut whole from the owner's captures. Only their
-    grey background is turned white (build-images.mjs, white: true); the content is the app's, never redrawn. -#}
-{%- set td = h.tripDay -%}
-<section class="trip-stage" id="trip" aria-labelledby="trip-title">
-  <div class="home-intro" data-reveal>
-    <h2 id="trip-title">{{ td.title }}</h2>
-    <p>{{ td.body }}</p>
-  </div>
-  <div class="trip-stage__scene">
-    <div class="trip-stage__phone" data-reveal>{{ picture("screens/trip-dashboard" + sx + "-light-framed", td.screenAlt, "(max-width: 960px) 270px, 340px") }}</div>
-    <div class="trip-stage__cards" role="group" aria-label="{{ td.cardsLabel }}" tabindex="0">
-      {%- for side in ["start", "end"] %}
-      <div class="trip-side trip-side--{{ side }}" data-reveal style="--i: {{ loop.index }}">
-        {%- for c in td.cards[side] %}
-        <div class="trip-card">{{ picture("cards/" + c.key, c.alt, "(max-width: 960px) 340px, 360px") }}</div>
-        {%- endfor %}
+  <div class="hero-specs" role="region" aria-label="{{ h.proof.label }}">
+    <dl class="hero-specs__list">
+      {%- for k in h.proof.order %}
+      <div class="hero-specs__item">
+        <dt>{{ h.proof[k] }}</dt>
+        <dd class="num">{{ proofValues[k] | safe }}</dd>
       </div>
       {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+{#- CHAPTER 2: Interactive Apple-Style Trip Planner Showcase (#trip, #plan) -#}
+{%- set td = h.tripDay -%}
+<section class="chapter" id="trip" aria-labelledby="trip-title">
+  <div class="home-shell">
+    <header class="chapter-head" data-reveal>
+      <p class="eyebrow">{{ td.eyebrow }}</p>
+      <h2 id="trip-title">{{ td.title }}</h2>
+      <p class="chapter-lead"><strong>{{ td.leadStrong }}</strong> {{ td.leadRest }}</p>
+    </header>
+
+    <div class="showcase" data-showcase data-reveal style="--i: 1">
+      <div class="showcase__steps" role="tablist" aria-orientation="vertical" aria-label="{{ td.tabsLabel }}">
+        {%- for st in td.steps %}
+        <div class="showcase-step{% if loop.first %} is-active{% endif %}" data-step="{{ st.id }}" data-tone="{{ st.tone }}"{% if st.anchorId %} id="{{ st.anchorId }}"{% endif %}>
+          <button type="button" class="showcase-step__trigger" role="tab" id="trip-tab-{{ st.id }}" aria-controls="trip-screen-{{ st.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-step-btn="{{ st.id }}">
+            <span class="showcase-step__icon" aria-hidden="true">{% icon st.glyph %}</span>
+            <span class="showcase-step__titles">
+              <span class="showcase-step__eyebrow">{{ st.label }}</span>
+              <span class="showcase-step__h3">{{ st.title }}</span>
+            </span>
+          </button>
+          <div class="showcase-step__drawer">
+            <div class="showcase-step__inner">
+              <p>{{ st.body }}</p>
+              {%- if st.link %}
+              {{ arrowLink(st.href | url, st.link, arabic and st.enOnly) }}
+              {%- endif %}
+            </div>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+
+      <div class="showcase__stage" data-stage-tone="amber">
+        <div class="showcase__glow" aria-hidden="true"></div>
+        <div class="showcase__viewport">
+          {%- for st in td.steps %}
+          <div class="showcase-screen{% if loop.first %} is-active{% endif %}" role="tabpanel" id="trip-screen-{{ st.id }}" aria-labelledby="trip-tab-{{ st.id }}" data-screen="{{ st.id }}">
+            {{ picture("screens/" + st.screen + sx + "-light-framed", st.alt, "(max-width: 760px) 68vw, 296px", "eager" if loop.first else "lazy") }}
+          </div>
+          {%- endfor %}
+        </div>
+        <div class="showcase__dots" aria-hidden="true">
+          {%- for st in td.steps %}
+          <button type="button" class="showcase__dot{% if loop.first %} is-active{% endif %}" tabindex="-1" data-step-dot="{{ st.id }}"></button>
+          {%- endfor %}
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-{#- Plan day by day: Karnak photo with frosted glass highlights card on start side + floating phone on end side. -#}
-<section class="journey-plan" id="plan" aria-labelledby="plan-title">
-  <div class="home-intro" data-reveal>
-    <h2 id="plan-title">{{ h.plan.title }}</h2>
-    <p>{{ h.plan.body }}</p>
-  </div>
-  <figure class="day-photo" data-reveal style="--i: 1">
-    {{ picture("photos/P02", h.plan.photoAlt, "(max-width: 760px) 95vw, 1100px") }}
-    <div class="day-photo__card">
-      <ul>
-        {%- for pt in h.plan.highlights %}<li>{% icon "check" %}<span>{{ pt }}</span></li>{% endfor %}
-      </ul>
-      {{ arrowLink(h.plan.href | url, h.plan.link) }}
-    </div>
-    <div class="day-photo__screen">
-      {{ picture("screens/day-itinerary" + sx + "-light-framed", h.plan.screenAlt, "(max-width: 760px) 52vw, 290px") }}
-    </div>
-  </figure>
-</section>
+{#- CHAPTER 3: Urban Transit & Intercity Rail (#routes) -#}
+{%- set tr = h.train -%}
+<section class="chapter chapter--soft" id="routes" aria-labelledby="rail-title">
+  <div class="home-shell">
+    <header class="chapter-head" data-reveal>
+      <p class="eyebrow">{{ tr.eyebrow }}</p>
+      <h2 id="rail-title">{{ tr.title }}</h2>
+      <p class="chapter-lead">
+        <strong>{{ tr.leadStrong | replace("{modes}", cov.transitModes.value) | fillFacts | escape | replace(cov.routes.display, '<bdi dir="ltr">' + cov.routes.display + '</bdi>') | safe }}</strong>
+        {{ tr.leadRest | fillFacts }}
+      </p>
+    </header>
 
-<section class="journey-discover" id="discover" aria-labelledby="discover-title">
-  <div class="home-intro" data-reveal>
-    <h2 id="discover-title">{{ h.discover.title }}</h2>
-    <p>{{ h.discover.body }}</p>
-  </div>
-  {#- One row of cities that drifts sideways forever. The track holds the list twice so the loop is seamless; the copy is
-      hidden from assistive tech. The pause button meets WCAG 2.2.2; reduced motion gets a plain scrollable row. -#}
-  <div class="city-marquee" data-marquee data-reveal>
-    <ul class="city-track" aria-label="{{ h.discover.galleryLabel }}">
-      {%- for pass in [0, 1] %}{% for city in h.discover.ribbon %}
-      <li{% if pass %} aria-hidden="true" class="city-copy"{% endif %}><figure>
-        {{ picture(city.key, "" if pass else city.alt, "(max-width: 600px) 220px, 21vw") }}
-        <figcaption class="city-label">{{ city.ar if arabic else city.en }}</figcaption>
-      </figure></li>
-      {%- endfor %}{% endfor %}
-    </ul>
-    <button class="city-marquee__toggle" type="button" data-marquee-toggle aria-pressed="false" aria-label="{{ h.discover.pauseLabel }}" hidden>
-      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
-      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7z"/></svg>
-    </button>
-  </div>
-  <div class="journey-wide discover-more" data-reveal>
-    <div class="discover-more__row">
-      <span class="discover-more__label">{{ h.discover.moreLabel }}</span>
-      <ul class="discover-more__list" aria-label="{{ h.discover.moreLabel }}">
-        {%- for c in h.discover.moreCities %}<li>{{ c }}</li>{% endfor %}
-      </ul>
+    <div class="routes-showcase">
+      <article class="studio-panel studio-panel--white route-showcase-card" data-reveal style="--i: 1">
+        <div class="route-showcase-card__copy">
+          <p class="eyebrow eyebrow--muted">{{ tr.cityEyebrow }}</p>
+          <h3>{{ tr.cityTitle }}</h3>
+          <p>{{ tr.cityBody }}</p>
+          {{ arrowLink(tr.cityHref | url, tr.cityLink) }}
+        </div>
+        <div class="route-showcase-card__stage">
+          <div class="shelf-phone">
+            {{ picture("screens/route-result" + sx + "-light-framed", tr.cityScreenAlt, "(max-width: 760px) 72vw, 296px") }}
+          </div>
+        </div>
+      </article>
+
+      <article class="studio-panel studio-panel--white route-showcase-card" data-reveal style="--i: 2">
+        <div class="route-showcase-card__copy">
+          <p class="eyebrow eyebrow--muted">{{ tr.railEyebrow }}</p>
+          <h3>{{ tr.railTitle }}</h3>
+          <p>{{ tr.railBody }}</p>
+          {{ arrowLink(tr.railHref | url, tr.railLink) }}
+        </div>
+        <div class="route-showcase-card__stage">
+          <div class="shelf-phone">
+            {{ picture("screens/trains" + sx + "-light-framed", tr.railScreenAlt, "(max-width: 760px) 72vw, 296px") }}
+          </div>
+        </div>
+      </article>
     </div>
-    {{ arrowLink(h.discover.href | url, h.discover.link) }}
   </div>
 </section>
 
-{#- Cairo to Luxor: Ramses Station across the whole width, the question on the shaded side, and the app's own route
-    results floating over the hall. -#}
-<section class="route-band" id="routes" aria-labelledby="rail-title">
-  <div class="route-band__scene">{{ picture("photos/P14", "", "(max-width: 760px) 300vw, 100vw") }}</div>
-  <div class="route-band__inner">
-    <div class="journey-text route-band__text" data-reveal>
-      <h2 id="rail-title">{{ h.train.title }}</h2>
-      <p>{{ h.train.body }}</p>
-      <ul class="route-stats" aria-label="{{ h.train.modesLabel }}">
-        {#- Counts like "2,400+" sit in an LTR bdi so the plus stays after the number on the Arabic page. -#}
-        {%- for st in h.train.stats %}<li>{{ st | fillFacts | escape | replace(cov.routes.display, '<bdi dir="ltr">' + cov.routes.display + '</bdi>') | safe }}</li>{% endfor %}
-      </ul>
-      {{ modeBadges(lang, h.train.modesLabel) }}
-      {{ arrowLink(h.train.href | url, h.train.link) }}
-    </div>
-    <ul class="route-band__cards" aria-label="{{ h.train.cardsLabel }}">
-      {%- for c in h.train.cards %}{% if images["cards/" + c.key] %}
-      <li class="route-card" data-reveal style="--i: {{ loop.index }}">{{ picture("cards/" + c.key, c.alt, "(max-width: 760px) 86vw, 380px") }}</li>
-      {%- endif %}{% endfor %}
-    </ul>
-  </div>
-</section>
-
-{#- On-the-ground confidence: Scam Shield hero bento (inspired by App Store 07), Fair Prices quick-check,
-    Offline Emergency numbers, and Visitor/Expat guides. Preserves #essentials, #prices, #safety anchors. -#}
+{#- CHAPTER 4: On-the-Ground Confidence: Verified Prices, Scam Shield & Offline Safety (#essentials, #prices, #safety) -#}
 {%- set es = h.essentials -%}
-<section class="home-essentials" id="essentials" aria-labelledby="essentials-title">
-  <div class="home-intro" data-reveal>
-    <h2 id="essentials-title">{{ es.title }}</h2>
-    <p>{{ es.body }}</p>
-  </div>
+<section class="chapter" id="essentials" aria-labelledby="essentials-title">
+  <div class="home-shell">
+    <header class="chapter-head" data-reveal>
+      <p class="eyebrow">{{ es.eyebrow }}</p>
+      <h2 id="essentials-title">{{ es.title }}</h2>
+      <p class="chapter-lead"><strong>{{ es.leadStrong }}</strong> {{ es.leadRest }}</p>
+    </header>
 
-  <div class="journey-wide essentials-bento">
-    {#- Card 1: Scam Shield & Situations hero card (dark charcoal-indigo Apple material + shield watermark + 3.14 phone) -#}
-    <article class="bento-shield" data-reveal style="--i: 1">
-      <svg class="bento-shield__watermark" viewBox="0 0 256 256" aria-hidden="true">
-        <defs>
-          <linearGradient id="shieldGlow" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FF7A29" stop-opacity="0.30"/>
-            <stop offset="55%" stop-color="#5856D6" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#151722" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M128 20L36 56v68c0 58 39 102 92 116 53-14 92-58 92-116V56L128 20z" fill="url(#shieldGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-        <path d="M128 32v94H46V64l82-32z" fill="rgba(255,255,255,0.045)"/>
-        <path d="M128 126h82c-2 46-33 84-82 100V126z" fill="rgba(255,122,41,0.07)"/>
-        <path d="M128 36v186M48 126h160" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
-      </svg>
-      <div class="bento-shield__copy">
-        <h3>{{ es.shieldTitleA }} <span>{{ es.shieldTitleB }}</span></h3>
-        <p>{{ es.shieldBody }}</p>
-        <ul class="bento-chips" aria-label="{{ es.shieldTopicsLabel }}">
-          {%- for topic in es.shieldTopics %}<li>{{ topic }}</li>{% endfor %}
-        </ul>
-        <div class="bento-shield__actions">
-          {{ arrowLink(es.shieldHref | url, es.shieldLink) }}
-          {{ arrowLink(es.featuresHref | url, es.featuresLink) }}
+    <div class="confidence-bento">
+      {#- Interactive Fair Prices Benchmark Panel (#prices) -#}
+      <article class="studio-panel prices-stage" id="prices" data-reveal style="--i: 1" data-price-widget>
+        <div class="prices-stage__head">
+          <div class="prices-stage__title">
+            <h3>{{ h.price.title }}</h3>
+            <p>{{ h.price.body }}</p>
+          </div>
+          <div class="price-tabs" role="tablist" aria-label="{{ h.price.tabsLabel }}">
+            {%- for tab in h.price.tabs %}
+            <button type="button" role="tab" class="price-tab" id="price-tab-{{ tab.id }}" aria-controls="price-panel-{{ tab.id }}" data-price-tab="{{ tab.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ tab.label }}</button>
+            {%- endfor %}
+          </div>
         </div>
-      </div>
-      <div class="bento-shield__phone">
-        {{ picture("screens/situations" + sx + "-light-framed", es.shieldAlt, "(max-width: 760px) 62vw, 268px") }}
-      </div>
-    </article>
 
-    {#- Card 2 (#prices): Fair Prices Quick-Check with accessible category tabs + real dated tickets from atoms.json -#}
-    <article class="bento-card bento-prices" id="prices" data-reveal style="--i: 2" data-price-widget>
-      <div class="bento-prices__head">
-        <div class="bento-prices__title">
-          <h3>{{ h.price.title }}</h3>
-          <p>{{ h.price.body }}</p>
-        </div>
-        <div class="price-tabs" role="tablist" aria-label="{{ h.price.tabsLabel }}">
+        <div class="price-grid">
           {%- for tab in h.price.tabs %}
-          <button type="button" role="tab" class="price-tab" id="price-tab-{{ tab.id }}" aria-controls="price-panel-{{ tab.id }}" data-price-tab="{{ tab.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ tab.label }}</button>
+          <div class="price-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="price-panel-{{ tab.id }}" aria-labelledby="price-tab-{{ tab.id }}" data-price-panel="{{ tab.id }}"{% if not loop.first %} data-extra="true"{% endif %}>
+            {%- for atomId in tab.atoms %}
+            {%- set a = atoms.atoms[atomId] -%}
+            {%- set st = strings[lang] -%}
+            {%- if a and a.siteUsable %}
+            <article class="price-spec">
+              <div class="price-spec__label">{{ a[lang].title }}</div>
+              <div class="price-spec__value num" dir="ltr">
+                <bdi>{% if a.min == a.max %}{{ a.min }}{% else %}{{ a.min }}–{{ a.max }}{% endif %}</bdi>
+                <span class="price-spec__unit">{{ "%" if a.unit == "percent" else a.currency }}</span>
+              </div>
+              <div class="price-spec__meta">
+                <span>{{ st.checked }} <bdi>{{ a.lastVerifiedAt | monthYear(lang) }}</bdi></span>
+                <span>{% if a.source and a.source.url %}<a href="{{ a.source.url }}" rel="noopener">{{ st.official if a | isOfficial else st.guide.source }}</a>{% else %}{{ st.estimate }}{% endif %}</span>
+              </div>
+            </article>
+            {%- endif %}
+            {%- endfor %}
+          </div>
           {%- endfor %}
         </div>
-      </div>
-      <div class="price-grid">
-        {%- for tab in h.price.tabs %}
-        <div class="price-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="price-panel-{{ tab.id }}" aria-labelledby="price-tab-{{ tab.id }}" data-price-panel="{{ tab.id }}"{% if not loop.first %} data-extra="true"{% endif %}>
-          {%- for atomId in tab.atoms %}
-          {{ ticket(atomId, lang) }}
-          {%- endfor %}
-        </div>
-        {%- endfor %}
-      </div>
-      <div class="bento-card__links">
-        {{ arrowLink(h.price.href | url, h.price.link) }}
-        {% if h.price.fullList.guide in guides.live %}{{ arrowLink(h.price.fullList.href | url, h.price.fullList.text) }}{% endif %}
-      </div>
-    </article>
 
-    {#- Card 3 (#safety): Offline Emergency Contacts dial strip from atoms.json -#}
-    <article class="bento-card bento-emergency" id="safety" data-reveal style="--i: 3">
-      <h3>{{ h.safety.title }}</h3>
-      <p>{{ h.safety.body }}</p>
-      <ul class="emergency-list">
-        {%- for aid in h.safety.atoms %}{% set em = atoms.atoms[aid] %}{% if em and em.siteUsable %}
-        <li>
-          <span class="emergency-list__name">{{ em[lang].title }}</span>
-          <bdi class="emergency-list__num num" dir="ltr">{{ em.number }}</bdi>
-        </li>
-        {%- endif %}{% endfor %}
-      </ul>
-      {{ arrowLink(h.safety.href | url, h.safety.link) }}
-    </article>
-
-    {#- Card 4: Visitor & Expat Guides highlight -#}
-    <article class="bento-card bento-guides-card" data-reveal style="--i: 4">
-      <h3>{{ es.visitorCardTitle }}</h3>
-      <p>{{ es.visitorCardBody }}</p>
-      <div class="visitor-groups">
-        {%- for grp in es.visitorGroups %}
-        <div class="visitor-group">
-          <h4>{{ grp.label }}</h4>
-          <ul>
-            {%- for item in grp.items %}<li>{{ item }}</li>{% endfor %}
-          </ul>
+        <div class="panel-links">
+          {% if h.price.fullList.guide in guides.live %}{{ arrowLink(h.price.fullList.href | url, h.price.fullList.text) }}{% endif %}
+          {{ arrowLink(h.price.href | url, h.price.link) }}
         </div>
-        {%- endfor %}
-      </div>
-      <div class="bento-card__links">
-        {{ arrowLink(es.visitorHref | url, es.visitorLink) }}
-        {{ arrowLink(es.expatHref | url, es.expatLink) }}
-      </div>
-    </article>
+      </article>
+
+      {#- Scam Shield & Situations Clean Studio Panel -#}
+      <article class="studio-panel shield-stage" data-reveal style="--i: 2">
+        <div class="shield-stage__copy">
+          <p class="eyebrow eyebrow--muted">{{ es.shieldEyebrow }}</p>
+          <h3>{{ es.shieldTitle }}</h3>
+          <p>{{ es.shieldBody }}</p>
+          <div class="panel-links">
+            {{ arrowLink(es.shieldHref | url, es.shieldLink) }}
+            {{ arrowLink(es.featuresHref | url, es.featuresLink) }}
+          </div>
+        </div>
+        <div class="shield-stage__phone">
+          <div class="shelf-phone shelf-phone--compact">
+            {{ picture("screens/situations" + sx + "-light-framed", es.shieldAlt, "(max-width: 760px) 66vw, 248px") }}
+          </div>
+        </div>
+      </article>
+
+      {#- Offline Emergency Numbers Panel (#safety) -#}
+      <article class="studio-panel safety-stage" id="safety" data-reveal style="--i: 3">
+        <p class="eyebrow eyebrow--muted">{{ h.safety.eyebrow }}</p>
+        <h3>{{ h.safety.title }}</h3>
+        <p>{{ h.safety.body }}</p>
+        <ul class="emergency-list">
+          {%- for aid in h.safety.atoms %}{% set em = atoms.atoms[aid] %}{% if em and em.siteUsable %}
+          <li>
+            <span class="emergency-list__name">{{ em[lang].title }}</span>
+            <bdi class="emergency-list__num num" dir="ltr">{{ em.number }}</bdi>
+          </li>
+          {%- endif %}{% endfor %}
+        </ul>
+        <div class="panel-links">
+          {{ arrowLink(h.safety.href | url, h.safety.link) }}
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-{#- Apple Ecosystem & 3.14 Capabilities Bento (Tripsy-style soft studio band) -#}
-{%- set eco = h.ecosystem -%}
-<section class="home-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
-  <div class="home-intro" data-reveal>
-    <h2 id="ecosystem-title">{{ eco.title }}</h2>
-    <p>{{ eco.body }}</p>
-  </div>
+{#- CHAPTER 5: Editorial Photography & Fact-Checked Guides (#discover, #guides-preview) -#}
+{%- set gp = h.guidesPreview -%}
+<section class="chapter chapter--soft" id="discover" aria-labelledby="discover-title">
+  <div class="home-shell">
+    <header class="chapter-head" data-reveal>
+      <p class="eyebrow">{{ h.discover.eyebrow }}</p>
+      <h2 id="discover-title">{{ h.discover.title }}</h2>
+      <p class="chapter-lead"><strong>{{ h.discover.leadStrong }}</strong> {{ h.discover.leadRest }}</p>
+    </header>
 
-  <div class="journey-wide eco-bento">
-    <article class="eco-ipad" data-reveal style="--i: 1">
+    <ul class="city-gallery" aria-label="{{ h.discover.galleryLabel }}" data-reveal>
+      {%- for city in h.discover.ribbon %}
+      <li class="city-card" style="--i: {{ loop.index0 }}">
+        <figure>
+          {{ picture(city.key, city.alt, "(max-width: 640px) 72vw, (max-width: 1024px) 32vw, 240px") }}
+          <figcaption>
+            <span class="city-card__name">{{ city.ar if arabic else city.en }}</span>
+            <span class="city-card__sub">{{ city.subAr if arabic else city.subEn }}</span>
+          </figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <div class="discover-foot" data-reveal>
+      <p>{{ h.discover.moreNote }}</p>
+      {{ arrowLink(h.discover.href | url, h.discover.link) }}
+    </div>
+
+    <div class="guides-block" id="guides-preview" aria-labelledby="guides-preview-title">
+      <div class="guides-block__head" data-reveal>
+        <div>
+          <h3 id="guides-preview-title">{{ gp.title }}</h3>
+          <p>{{ gp.body }}</p>
+        </div>
+        {{ arrowLink(gp.allHref | url, gp.allLink | replace("{count}", guides.live | length)) }}
+      </div>
+      <div class="guides-strip">
+        {%- for item in gp.items %}{% if guideIndex[item.slug] %}
+        {{ guideCard(item.slug, lang, "h4", "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 270px", ' data-reveal style="--i: ' + loop.index + '"') }}
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- CHAPTER 6: Apple Platform Craft, Pricing, Maker Provenance & FAQ (#ecosystem, #free-paid, #maker, #faq) -#}
+{%- set eco = h.ecosystem -%}
+<section class="chapter" id="ecosystem" aria-labelledby="ecosystem-title">
+  <div class="home-shell">
+    <header class="chapter-head" data-reveal>
+      <p class="eyebrow">{{ eco.eyebrow }}</p>
+      <h2 id="ecosystem-title">{{ eco.title }}</h2>
+      <p class="chapter-lead"><strong>{{ eco.leadStrong }}</strong> {{ eco.leadRest }}</p>
+    </header>
+
+    <article class="studio-panel eco-ipad" data-reveal style="--i: 1">
       <div class="eco-ipad__copy">
+        <p class="eyebrow eyebrow--muted">{{ eco.ipadEyebrow }}</p>
         <h3>{{ eco.ipadTitle }}</h3>
         <p>{{ eco.ipadBody }}</p>
-        <ul class="eco-ipad__points">
+        <ul class="clean-checks">
           {%- for pt in eco.ipadPoints %}<li>{% icon "check" %}<span>{{ pt }}</span></li>{% endfor %}
         </ul>
       </div>
       <div class="eco-ipad__screen">
-        {{ picture("screens/ipad-plan" + sx + "-light-framed", eco.ipadAlt, "(max-width: 760px) 84vw, 360px") }}
+        {{ picture("screens/ipad-plan" + sx + "-light-framed", eco.ipadAlt, "(max-width: 760px) 84vw, 390px") }}
       </div>
     </article>
 
-    <div class="eco-grid">
+    <div class="eco-specs">
       {%- for tileItem in eco.tiles %}
-      <article class="eco-tile" data-reveal style="--i: {{ loop.index }}">
-        {{ tile(tileItem.area, "lg", true, tileItem.glyph) }}
+      <article class="eco-spec" data-reveal style="--i: {{ loop.index }}">
+        <span class="eco-spec__icon" aria-hidden="true">{% icon tileItem.glyph %}</span>
         <h3>{{ tileItem.title }}</h3>
         <p>{{ tileItem.body }}</p>
-        <div class="eco-tile__foot">
-          {%- if tileItem.chips %}
-          <ul class="eco-langs" aria-label="{{ tileItem.title }}">
-            {%- for c in tileItem.chips %}<li>{{ c }}</li>{% endfor %}
-          </ul>
-          {%- endif %}
-          {%- if tileItem.href %}{{ arrowLink(tileItem.href | url, tileItem.link) }}{% endif %}
-        </div>
       </article>
       {%- endfor %}
     </div>
   </div>
 </section>
 
-{#- Privacy Vault: sculptural glass shield + lock centerpiece, 3 bold pillars, and an honest transparency strip. -#}
-{%- set pv = h.privacy -%}
-<section class="home-privacy" id="privacy" aria-labelledby="privacy-title">
-  <div class="journey-wide">
-    <div class="privacy-vault" data-reveal>
-      <div class="privacy-vault__head">
-        <div class="privacy-emblem" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none">
-            <defs>
-              <linearGradient id="vaultShieldGrad" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
-              </linearGradient>
-              <linearGradient id="vaultRim" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FF7A29" stop-opacity="0.85"/>
-                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.65"/>
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-            <path d="M60 12L20 28v30c0 27 17.2 48.2 40 54 22.8-5.8 40-27 40-54V28L60 12z" fill="url(#vaultShieldGrad)" stroke="url(#vaultRim)" stroke-width="2"/>
-            <rect x="46" y="54" width="28" height="22" rx="6" fill="#FF7A29"/>
-            <path d="M52 54v-6a8 8 0 0 1 16 0v6" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="60" cy="65" r="2.8" fill="#0F171E"/>
-          </svg>
+<section class="chapter chapter--soft" id="free-paid" aria-labelledby="plans-title">
+  <div class="home-shell">
+    <header class="chapter-head chapter-head--center" data-reveal>
+      <p class="eyebrow">{{ h.plans.eyebrow }}</p>
+      <h2 id="plans-title">{{ h.plans.title }}</h2>
+      <p class="chapter-sub">{{ h.plans.lead }}</p>
+    </header>
+
+    <div class="plan-cards">
+      <article class="plan-card" data-reveal style="--i: 1">
+        <div class="plan-card__head">
+          <h3>{{ h.plans.free }}</h3>
+          <p class="plan-card__lead">{{ h.plans.freeLead }}</p>
         </div>
-        <h2 id="privacy-title">{{ pv.title }}</h2>
-        <p>{{ pv.body }}</p>
+        <ul class="clean-checks">{% for item in h.plans.freeItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
+        <div class="plan-card__cta">
+          <p class="plan-card__price num"><bdi dir="ltr">{{ h.plans.freePrice }}</bdi></p>
+          <p class="journey-note">{{ h.plans.freeNote }}</p>
+          <a class="btn" href="{{ (ct + 'plans_free') | appLink }}">{{ h.plans.freeCta }}</a>
+        </div>
+      </article>
+
+      <article class="plan-card plan-card--pro" data-reveal style="--i: 2">
+        <div class="plan-card__head">
+          <h3><bdi dir="ltr" lang="en">InEgypt <span class="pro-badge">PRO</span></bdi></h3>
+          <p class="plan-card__lead">{{ h.plans.proLead }}</p>
+        </div>
+        <ul class="clean-checks">{% for item in h.plans.proItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
+        <div class="plan-card__cta">
+          <dl class="plan-card__rates">
+            {%- for price, label in h.plans.proLabels %}
+            {%- if (price != "tripPass" or facts.prices.passesOnSale.value) and (price != "lifetime" or facts.prices.lifetimeProduct.value) %}
+            <div><dt>{{ label }}</dt><dd class="num"><bdi dir="ltr">{{ facts.prices[price].value }}</bdi></dd></div>
+            {%- endif %}
+            {%- endfor %}
+          </dl>
+          <p class="journey-note">{{ h.plans.currency }}</p>
+          <a class="btn btn--light" href="{{ h.plans.featuresHref | url }}">{{ h.plans.features }}</a>
+        </div>
+      </article>
+    </div>
+
+    {#- Maker Provenance & Verbatim App Store Quotes (#maker) -#}
+    <div class="provenance" id="maker" aria-labelledby="maker-title">
+      <div class="provenance__story" data-reveal>
+        <div class="provenance__brand">
+          <img src="{{ '/assets/logo/mark-orange.svg' | url }}" width="28" height="28" alt="" loading="lazy">
+          <span>{{ h.maker.eyebrow }}</span>
+        </div>
+        <h2 id="maker-title">{{ h.maker.title }}</h2>
+        <p>{{ h.maker.note }}</p>
+        <p class="provenance__sig">{{ h.maker.signature }}</p>
+        <div class="panel-links">
+          {{ arrowLink(h.maker.href | url, h.maker.link) }}
+          {{ arrowLink((ct + "reviews") | appLink, h.maker.reviewsLink) }}
+        </div>
       </div>
 
-      <div class="privacy-pillars">
+      <div class="provenance__quotes" aria-label="{{ h.maker.moreLabel }}">
+        {%- for q in h.maker.quotes %}
+        <figure class="quote-card" lang="en" dir="ltr" data-reveal style="--i: {{ loop.index }}">
+          <blockquote>“{{ q.text }}”</blockquote>
+          <figcaption><strong>{{ q.who }}</strong> · {{ q.meta }}</figcaption>
+        </figure>
+        {%- endfor %}
+        {%- if h.maker.reviewsNote %}<p class="journey-note">{{ h.maker.reviewsNote }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="faq" aria-labelledby="faq-title">
+  <div class="home-shell home-shell--narrow">
+    <header class="chapter-head chapter-head--center" data-reveal>
+      <h2 id="faq-title">{{ h.faq.h2 }}</h2>
+    </header>
+    <div class="apple-faq" data-reveal>
+      {%- for it in h.faq.items %}
+      <details>
+        <summary><h3>{{ it.q }}</h3>{% icon "caret-down" %}</summary>
+        <p>{{ it.a | fillFacts | escape | replace(cov.routes.display, '<bdi dir="ltr">' + cov.routes.display + '</bdi>') | replace(cov.stops.display, '<bdi dir="ltr">' + cov.stops.display + '</bdi>') | safe }}{% if it.link %} <a href="{{ it.link.href | url }}">{{ it.link.text }}</a>{% endif %}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- CHAPTER 7: Unified Obsidian Keynote Finale: Privacy Architecture (#privacy) + App Store Download (#get) -#}
+{%- set pv = h.privacy -%}
+<section class="finale" aria-labelledby="install-title">
+  <div class="home-shell">
+    <div class="finale-privacy" id="privacy" aria-labelledby="privacy-title" data-reveal>
+      <div class="finale-privacy__head">
+        <span class="finale-privacy__glyph" aria-hidden="true">{% icon "lock-simple-fill" %}</span>
+        <p class="finale-eyebrow">{{ pv.eyebrow }}</p>
+        <h2 id="privacy-title">{{ pv.title }}</h2>
+        <p class="finale-privacy__lead">{{ pv.body }}</p>
+      </div>
+
+      <div class="finale-pillars">
         {%- for pItem in pv.pillars %}
-        <article class="privacy-pillar" data-reveal style="--i: {{ loop.index }}">
-          <span class="privacy-pillar__icon" aria-hidden="true">{% icon pItem.glyph %}</span>
+        <article class="finale-pillar" data-reveal style="--i: {{ loop.index }}">
+          <span class="finale-pillar__icon" aria-hidden="true">{% icon pItem.glyph %}</span>
           <h3>{{ pItem.title }}</h3>
           <p>{{ pItem.sub }}</p>
         </article>
         {%- endfor %}
       </div>
 
-      <div class="privacy-vault__foot">
+      <div class="finale-privacy__foot">
         <p>{{ pv.transparency }}</p>
-        <div class="privacy-vault__links">
-          {{ arrowLink('/privacy.html' | url, pv.policyLink) }}
-        </div>
+        {{ arrowLink('/privacy.html' | url, pv.policyLink, arabic) }}
       </div>
     </div>
-  </div>
-</section>
 
-{#- Fact-checked Egypt guides strip: links directly to the top bilingual guides with real photos. -#}
-{%- set gp = h.guidesPreview -%}
-<section class="home-guides" id="guides-preview" aria-labelledby="guides-preview-title">
-  <div class="home-intro" data-reveal>
-    <h2 id="guides-preview-title">{{ gp.title }}</h2>
-    <p>{{ gp.body }}</p>
-    {{ arrowLink(gp.allHref | url, gp.allLink | replace("{count}", guides.live | length)) }}
-  </div>
-  <div class="journey-wide guides-strip">
-    {%- for item in gp.items %}{% if guideIndex[item.slug] %}
-    {{ guideCard(item.slug, lang, "h3", "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 280px", ' data-reveal style="--i: ' + loop.index + '"') }}
-    {%- endif %}{% endfor %}
-  </div>
-</section>
-
-{#- Maker story + visible 3-card traveller review strip -#}
-<section class="journey-maker" id="maker" aria-labelledby="maker-title">
-  <div class="journey-wide maker-grid">
-    <div class="maker-story" data-reveal>
-      <img class="maker-mark" src="{{ '/assets/logo/mark-orange.svg' | url }}" width="40" height="40" alt="" loading="lazy">
-      <h2 id="maker-title">{{ h.maker.title }}</h2>
-      <p>{{ h.maker.note }}</p>
-      <p class="maker-signature">{{ h.maker.signature }}</p>
-      <div class="maker-links">
-        {{ arrowLink(h.maker.href | url, h.maker.link) }}
-        {{ arrowLink((ct + "reviews") | appLink, h.maker.reviewsLink) }}
+    <div class="finale-install" id="get">
+      <img class="finale-install__icon" src="{{ '/assets/logo/icon-512.png' | url }}" width="512" height="512" loading="lazy" alt="" data-reveal>
+      <h2 id="install-title" data-reveal style="--i: 1">{{ h.install.title }}</h2>
+      <p class="finale-install__meta" data-reveal style="--i: 2">{{ factsAr[facts.app.platforms.value] if arabic else facts.app.platforms.value }} · {{ h.install.siri }}</p>
+      <div class="finale-install__cta" data-reveal style="--i: 3">
+        {{ badgeLink(ct + "final", lang) }}
       </div>
     </div>
-    <div class="maker-reviews" aria-label="{{ h.maker.moreLabel }}">
-      <figure class="review-card" lang="en" dir="ltr" data-reveal style="--i: 1">
-        <blockquote>“{{ h.maker.review.text }}”</blockquote>
-        <figcaption>{{ h.maker.review.who }} · {{ h.maker.review.store }} · {{ h.maker.review.date }}</figcaption>
-      </figure>
-      {%- for r in h.maker.more %}
-      <figure class="review-card" lang="en" dir="ltr" data-reveal style="--i: {{ loop.index + 1 }}">
-        <blockquote>“{{ r.text }}”</blockquote>
-        <figcaption>{{ r.who }} · {{ r.store }} · {{ r.date }}</figcaption>
-      </figure>
-      {%- endfor %}
-      {%- if h.maker.reviewsNote %}<p class="journey-note">{{ h.maker.reviewsNote }}</p>{% endif %}
-    </div>
-  </div>
-</section>
-
-<section class="journey-plans" id="free-paid" aria-labelledby="plans-title">
-  <div class="home-intro" data-reveal><h2 id="plans-title">{{ h.plans.title }}</h2></div>
-  <div class="journey-wide plan-cards">
-    <article class="plan-card" data-reveal style="--i: 1">
-      <div class="plan-card__head">
-        <h3>{{ h.plans.free }}</h3>
-        <p class="plan-card__lead">{{ h.plans.freeLead }}</p>
-      </div>
-      <ul>{% for item in h.plans.freeItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
-      <div class="plan-card__cta">
-        <p class="plan-card__price"><bdi dir="ltr">{{ h.plans.freePrice }}</bdi></p>
-        <p class="journey-note">{{ h.plans.freeNote }}</p>
-        <a class="btn" href="{{ (ct + 'plans_free') | appLink }}">{{ h.plans.freeCta }}</a>
-      </div>
-    </article>
-    <article class="plan-card plan-card--pro" data-reveal style="--i: 2">
-      <div class="plan-card__head">
-        <h3><bdi dir="ltr" lang="en">InEgypt <span class="pro-badge">PRO</span></bdi></h3>
-        <p class="plan-card__lead">{{ h.plans.proLead }}</p>
-      </div>
-      <ul>{% for item in h.plans.proItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
-      <div class="plan-card__cta">
-        <dl class="plan-card__rates">
-          {%- for price, label in h.plans.proLabels %}
-          {%- if (price != "tripPass" or facts.prices.passesOnSale.value) and (price != "lifetime" or facts.prices.lifetimeProduct.value) %}
-          <div><dt>{{ label }}</dt><dd><bdi dir="ltr">{{ facts.prices[price].value }}</bdi></dd></div>
-          {%- endif %}
-          {%- endfor %}
-        </dl>
-        <p class="journey-note">{{ h.plans.currency }}</p>
-        <a class="btn btn--light" href="{{ h.plans.featuresHref | url }}">{{ h.plans.features }}</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="journey-faq" id="faq" aria-labelledby="faq-title">
-  <div class="home-intro" data-reveal><h2 id="faq-title">{{ h.faq.h2 }}</h2></div>
-  <div class="faq faq--cols">
-    {%- for it in h.faq.items %}
-    <details><summary><h3>{{ it.q }}</h3>{% icon "caret-down" %}</summary><p>{{ it.a | fillFacts | escape | replace(cov.routes.display, '<bdi dir="ltr">' + cov.routes.display + '</bdi>') | replace(cov.stops.display, '<bdi dir="ltr">' + cov.stops.display + '</bdi>') | safe }}{% if it.link %} <a href="{{ it.link.href | url }}">{{ it.link.text }}</a>{% endif %}</p></details>
-    {%- endfor %}
-  </div>
-</section>
-
-{#- Closing band: one centred call on a dark block that runs into the dark footer. -#}
-<section class="journey-install" aria-labelledby="install-title">
-  <div class="install-close" id="get">
-    <img class="install-icon" src="{{ '/assets/logo/icon-512.png' | url }}" width="512" height="512" loading="lazy" alt="" data-reveal>
-    <h2 id="install-title" data-reveal style="--i: 1">{{ h.install.title }}</h2>
-    <p data-reveal style="--i: 2">{{ factsAr[facts.app.platforms.value] if arabic else facts.app.platforms.value }}<br>{{ h.install.siri }}</p>
-    <div class="install-close__cta" data-reveal style="--i: 3">{{ installBtn(ct + "final", lang, "light") }}</div>
   </div>
 </section>

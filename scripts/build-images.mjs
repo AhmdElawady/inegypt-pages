@@ -16,8 +16,8 @@ const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manife
 // Per-photo crops (fractions of the auto-rotated original), applied before resizing, e.g.
 // P13: { left: 0, top: 0.36, width: 1, height: 0.64 } (P13 retired 2026-12-11; none in use now).
 const CROPS = {};
-// Framed screens the site never shows: only the press kit reads their PNGs, so no web copies are built.
-const SCREENS_NOT_ON_SITE = ["places-map", "trip-arrive"];
+// Framed screens excluded from web copies (none currently: all 8 bilingual 3.14 screens are used).
+const SCREENS_NOT_ON_SITE = [];
 
 const fresh = (src, out) => fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs;
 

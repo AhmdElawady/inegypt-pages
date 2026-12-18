@@ -2,8 +2,8 @@
 // site footer (Plan 47 §10.1, §11 phase 1). Also warns if src/legal/ is behind the app repo.
 import fs from "node:fs";
 import path from "node:path";
-import os from "node:os";
-const APP = process.env.INEGYPT_APP_REPO || path.join(os.homedir(), "Desktop/InEgyptUI");
+import { fileURLToPath } from "node:url";
+const APP = process.env.INEGYPT_APP_REPO || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../InEgyptUI");
 let fail = 0;
 for (const doc of ["privacy", "terms"]) {
   const built = fs.readFileSync(`_site/${doc}.html`);

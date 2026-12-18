@@ -3,6 +3,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { fillFacts, proPrices } from "./src/_lib/facts-text.js";
+import { lastmod } from "./src/_lib/lastmod.js";
 
 const facts = JSON.parse(fs.readFileSync("src/_data/facts.json", "utf8"));
 const SITE_URL = facts.site.url.value;            // https://inegypt.app
@@ -64,22 +65,40 @@ export default function (eleventyConfig) {
     return content.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,>])\s*/g, "$1").replace(/;}/g, "}").trim();
   });
 
-  // Language pairs, read from each page's front matter (altUrls: { en, ar }), the same data that makes the hreflang links.
-  // localUrl("/features/", "ar") → "/ar/features/" when an Arabic copy exists, else the English URL unchanged.
-  const enToAr = new Map();
+  // Any localized URL can be the input. Keep queries and fragments intact.
+  const translations = new Map();
   eleventyConfig.addCollection("i18nPairs", (api) => {
-    enToAr.clear();
-    for (const item of api.getAll()) if (item.data.altUrls) enToAr.set(item.data.altUrls.en, item.data.altUrls.ar);
+    translations.clear();
+    for (const { data: { altUrls } } of api.getAll()) {
+      if (!altUrls) continue;
+      for (const path of Object.values(altUrls)) translations.set(path, altUrls);
+    }
     return [];
   });
   eleventyConfig.addFilter("localUrl", (path, lang) => {
-    if (lang !== "ar") return path;
-    const [base, hash] = String(path).split("#");
-    return enToAr.has(base) ? enToAr.get(base) + (hash ? "#" + hash : "") : path;
+    const base = String(path).split(/[?#]/, 1)[0];
+    const urls = translations.get(base);
+    return urls && Object.hasOwn(urls, lang) ? urls[lang] + path.slice(base.length) : path;
+  });
+  // Both outputs use the same default, even for a group without an English edition.
+  eleventyConfig.addFilter("alternates", (urls) => {
+    const fallback = urls.en || urls[Object.keys(urls).sort()[0]];
+    return { ...urls, "x-default": fallback };
+  });
+  eleventyConfig.addFilter("languageSwitch", (urls, lang, nav) => {
+    const preferred = nav.langOtherCode;
+    if (!urls || (preferred !== lang && urls[preferred])) return { code: preferred, label: nav.langOther };
+    const code = Object.keys(urls).find(key => key !== lang);
+    return code && { code, label: new Intl.DisplayNames([code], { type: "language" }).of(code) };
+  });
+  eleventyConfig.addFilter("ogLocale", (lang) => {
+    const locale = new Intl.Locale(lang).maximize();
+    return locale.language + "_" + locale.region;
   });
 
   eleventyConfig.addFilter("appLink", appLink);
   eleventyConfig.addFilter("absUrl", (path) => SITE_URL + PATH_PREFIX.replace(/\/$/, "") + path);
+  eleventyConfig.addFilter("lastmod", lastmod);
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   // Price text from an atom: "250–500 EGP", "700 EGP", "10–15 %" (never typed by hand, Plan 46 §4.1 rule 3).
   eleventyConfig.addFilter("priceText", (a) => {

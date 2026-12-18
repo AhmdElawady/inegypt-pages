@@ -1,4 +1,5 @@
 {#- Smart Download & QR landing page (English and Arabic). Supports ?ct=<campaign> query forwarding via site.js. -#}
+{%- from "components/calls.njk" import badgeLink, arrowLink with context -%}
 {%- set d = download[lang] -%}
 {%- set ct = "web_ar_download" if lang == "ar" else "web_download" -%}
 {%- set qrKey = qrCt or ("web_ar_download_qr" if lang == "ar" else "web_download_qr") -%}
@@ -14,7 +15,8 @@
         <h1 id="dl-title">{{ d.h1 }}</h1>
         <p class="lead">{{ d.lead | fillFacts }}</p>
         <div class="page-actions">
-          <a class="btn btn--plan" href="{{ ct | appLink }}" data-app-link>{% icon "arrow-circle-down-fill" %}<span>{{ d.ctaButton }}</span></a>
+          {{ badgeLink(ct, lang) }}
+          {{ arrowLink(('/features/' | localUrl(lang)) | url, d.exploreLink) }}
         </div>
         <ul class="chips" aria-label="{{ d.highlightsTitle }}">
           {%- for chip in d.chips %}<li>{{ chip }}</li>{% endfor %}

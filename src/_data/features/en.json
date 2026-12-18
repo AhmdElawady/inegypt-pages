@@ -63,9 +63,9 @@
           "id": "F4",
           "name": "Get ready & Cairo Airport arrival",
           "benefit": "Pre-flight essentials plus exact terminal-to-hotel options.",
-          "detail": "A concise pre-trip checklist alongside Cairo International Airport arrival notes: official taxi ranks, ride-hailing pick-up points, bus-to-metro links, and fair EGP price ranges.",
+          "detail": "See your arrival flight into Cairo alongside a concise pre-trip checklist and terminal notes: official taxi ranks, ride-hailing pick-up points, bus-to-metro links, and fair EGP price ranges.",
           "tier": "free",
-          "glyph": "airplane-tilt-fill",
+          "screen": "screens/trip-arrive-light-framed",
           "link": { "href": "/guides/cairo-airport-to-city/", "text": "Read Cairo Airport guide" }
         }
       ]
@@ -179,6 +179,14 @@
           "detail": "Browse curated attractions, museums, neighbourhoods, and day trips from Alexandria and Cairo to Luxor, Aswan, and the Red Sea, and add any place directly into your trip.",
           "tier": "free_offline_pro",
           "screen": "screens/discover-light-framed"
+        },
+        {
+          "id": "F17",
+          "name": "Places & hotel distance map",
+          "benefit": "See how close every sight and restaurant sits to your hotel.",
+          "detail": "Turn on hotel distance rings on the interactive map to view 1 km, 2 km, and 3 km circles around your stay, sorted by distance and linked directly to each trip day.",
+          "tier": "free",
+          "screen": "screens/places-map-light-framed"
         },
         {
           "id": "F10",

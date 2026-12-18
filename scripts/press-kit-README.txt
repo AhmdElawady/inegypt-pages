@@ -6,7 +6,7 @@ Made by Ahmed Elawady, an independent developer in Egypt.
 
 App Store: https://apps.apple.com/app/id1533234023
 Website and press texts: https://inegypt.app/press/
-Contact: inegyptapp@gmail.com
+Contact: hello@inegypt.app
 
 WHAT IS INSIDE
   logo/                      App icon (PNG 1024 px, SVG) and the two-triangle mark (orange for light

@@ -6,7 +6,7 @@ repo root until the relaunch (phase 8). `materials/` stays out of git (`.git/inf
 
 ```sh
 npm install            # once; exact versions are pinned in package.json
-npm run sync           # copy privacy/terms + published knowledge atoms from the app repo (~/Desktop/InEgyptUI)
+npm run sync           # copy privacy/terms + published knowledge atoms from the app repo (sibling ../InEgyptUI, or INEGYPT_APP_REPO)
 npm run images         # grade photos and size screens from materials/ → src/assets/img/ (slow: ~1.5 min)
 npm run share          # rebuild the home and guide link-preview images (src/assets/share/)
 npm run share -- --guides  # rebuild only the guide link previews
@@ -31,7 +31,9 @@ npm run serve          # preview at http://localhost:8080/
 | `src/_includes/pages/` | Templates shared by the English and Arabic page (home, features, support, what's new) |
 | `src/ar/` | The Arabic pages. Prose pages (about, press, guides) are separate files; keep them in step with the English one |
 | `src/legal-pages.11ty.js` | `/privacy.html`, `/terms.html` = the app's bundled files byte for byte + footer (English only, on purpose) |
-| `src/sitemap.njk`, `src/robots.njk` | `sitemap.xml` with hreflang alternates, `robots.txt` |
+| `src/sitemap.njk`, `src/robots.njk` | `sitemap.xml` with hreflang alternates and `<lastmod>`, `robots.txt` |
+| `src/_lib/lastmod.js` | The `<lastmod>` date: last commit of the files holding the page's text, the guide's `updatedOn`, or its newest fact check. Layout and CSS edits do not count. A page whose text moves to a new data file needs a line in `textFiles` |
+| `scripts/indexnow.mjs`, `src/indexnow-key.njk` | On publish, tells Bing and Yandex which pages changed (IndexNow). Google reads the sitemap instead. Runs only in `pages.yml` and never blocks a publish |
 | `scripts/` | sync, icons, fonts, images, share cards and the five checks |
 | `.github/workflows/pages.yml` | Build + check + publish. **Every push to `main` publishes the site** (or run it by hand); it needs Settings → Pages → Source = GitHub Actions |
 
@@ -75,7 +77,7 @@ The logo files in `src/assets/logo/` (icon PNGs, apple-touch-icon, favicon, mark
 The address is `https://inegypt.app/`, set in `facts.json` (`site.url` + `site.pathPrefix`). The domain itself is connected in GitHub
 (Settings → Pages → Custom domain) and in Cloudflare DNS; a `CNAME` file is ignored for sites published by a workflow.
 `src/app-ads.txt` is served at the root for app versions before 3.14. The scripts/press-kit README names the site address too.
-App Store badges and QR codes use the `appLink` filter, the App Store Connect provider token in `app.campaignProviderId_pt`, and a campaign label for each source.
+App Store badges and QR codes use the `appLink` filter, the App Store Connect provider token in `app.campaignProviderId_pt`, and consolidate campaign tags into 4 buckets (`web_site`, `web_guides`, `web_pro`, `web_qr`) so each clears Apple's 5-download reporting threshold. Universal Links use `src/.well-known/apple-app-site-association` (claiming `/open/*` only), backed by `src/open.njk` and `/open/` redirect handling in `src/404.njk`.
 CSS and JS URLs carry `?v=<hash>` of their sources, so browsers can cache them for long.
 
 When the guides go live, set `publishedOn` for each guide in `src/_data/guideIndex.json`. Set `updatedOn` after a substantial editorial update. The visible fact-check date still comes from the underlying sources.

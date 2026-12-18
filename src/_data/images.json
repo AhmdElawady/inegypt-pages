@@ -666,6 +666,42 @@
     "framed": true,
     "demo": false
   },
+  "screens/places-map-ar-light-framed": {
+    "src": "framed/places-map-ar-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "places-map-ar-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/places-map-light-framed": {
+    "src": "framed/places-map-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "places-map-light-framed",
+    "framed": true,
+    "demo": false
+  },
   "screens/route-result-ar-light-framed": {
     "src": "framed/route-result-ar-light-framed.png",
     "width": 1470,
@@ -861,6 +897,42 @@
     ],
     "dir": "screens",
     "base": "trains-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/trip-arrive-ar-light-framed": {
+    "src": "framed/trip-arrive-ar-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "trip-arrive-ar-light-framed",
+    "framed": true,
+    "demo": false
+  },
+  "screens/trip-arrive-light-framed": {
+    "src": "framed/trip-arrive-light-framed.png",
+    "width": 1470,
+    "height": 3000,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "dir": "screens",
+    "base": "trip-arrive-light-framed",
     "framed": true,
     "demo": false
   },

@@ -14,7 +14,7 @@ const FOOTER = (doc) => {
   const link = (href, label, extra = "") => `<li><a href="${href}"${href === `${doc}.html` ? ' aria-current="page"' : ""}${extra}>${label}</a></li>`;
   return `<!-- site-footer:start -->
 <style>
-  .sf { margin: 64px calc(50% - 50vw) 0; padding: 56px max(16px, calc(50vw - 560px)) 28px; border-top: 1px solid rgba(255, 255, 255, .1); background: #101010; color: #E5E7EB; font-size: 14px; line-height: 1.5; }
+  .sf { margin: 64px calc(50% - 50vw) 0; padding: 56px max(16px, calc(50vw - 560px)) 28px; border-top: 1px solid rgba(255, 255, 255, .08); background: #090B0F; color: #E5E7EB; font-size: 14px; line-height: 1.5; }
   .sf a { color: #A6A7AB; text-decoration: none; transition: color .15s; }
   .sf a:hover, .sf a:focus-visible, .sf a[aria-current="page"] { color: #FFFFFF; }
   .sf a[aria-current="page"] { font-weight: 500; }
@@ -22,10 +22,10 @@ const FOOTER = (doc) => {
   @media (min-width: 640px) { .sf__grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); } }
   .sf h2 { margin: 0 0 12px; font-size: 15px; color: #FFFFFF; }
   .sf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .sf__logo { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 6px; margin-inline-start: -6px; border-radius: 999px; transition: background-color .15s;
-    font: 700 20px/1 -apple-system, BlinkMacSystemFont, sans-serif; color: #FFFFFF !important; }
-  .sf__logo:hover, .sf__logo:focus-visible { background: rgba(255, 255, 255, .08); }
-  .sf__logo img { width: 32px; height: 32px; }
+  .sf__logo { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; margin-inline-start: -4px; border-radius: 999px; transition: background-color .15s;
+    font: 700 18px/1 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -.018em; color: #FFFFFF !important; }
+  .sf__logo:hover, .sf__logo:focus-visible { background: rgba(255, 255, 255, .10); }
+  .sf__logo img { width: 24px; height: 24px; }
   .sf__tag { margin: 12px 0 0; color: #828385; }
   .sf__pro { display: inline-block; padding: 3px 6px; border-radius: 6px; color: #101010; font: 700 11px/1.1 ui-rounded, -apple-system, sans-serif; letter-spacing: .03em; background: linear-gradient(to top left, #CC4600, #F25C00); }
   .sf__base { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; color: #828385; }

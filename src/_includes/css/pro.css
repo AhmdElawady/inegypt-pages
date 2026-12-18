@@ -1,89 +1,170 @@
-/* InEgypt Pro page (dark): wordmark, plans behind a Subscriptions / One-time switch, comparison table.
-   The PRO badge itself is a shared component (components.css). */
+/* InEgypt Pro page (Obsidian flagship pricing & comparison): gliding segmented switch, specular titanium cards, hairline FAQ. */
 
-html:has(body.page-pro) { background: var(--deep-neutral); }
-.page-pro { background: radial-gradient(700px 360px at 50% 0, rgba(242, 92, 0, .14), transparent 70%), var(--deep-neutral); color: var(--deep-ink); }
-.page-pro .nav .nav__bar { background: color-mix(in srgb, var(--paper) 96%, transparent); }
-.page-pro .footer { border-block-start: 1px solid rgba(255, 255, 255, .1); }
-.pro-hero { inline-size: min(100% - 2 * var(--gutter), 820px); margin-inline: auto; padding-block: var(--page-hero-top) clamp(40px, 5vw, 64px);
-  display: grid; justify-items: center; gap: 18px; text-align: center; }
-.pro-wordmark { margin: 0; display: inline-flex; align-items: center; gap: 10px; color: var(--paper); font: 700 30px/1 ui-rounded, "SF Pro Rounded", var(--font-head); }
-.pro-wordmark .pro-badge { padding: 5px 10px; border-radius: 8px; font-size: 16px; }
-/* On the Pro page itself the badge is a step bigger than in the footer */
-.pro-plan .pro-badge, .pro-table .pro-badge { padding: 4px 9px; border-radius: 7px; font-size: 13px; }
+html:has(body.page-pro) { background: var(--obsidian); }
+.page-pro {
+  background:
+    radial-gradient(64% 420px at 50% 0, rgba(242, 92, 0, .16), rgba(88, 86, 214, .05) 58%, transparent 78%),
+    var(--obsidian);
+  color: var(--deep-ink);
+}
+.page-pro .footer { border-block-start: 1px solid rgba(255, 255, 255, .08); }
+
+.pro-hero {
+  inline-size: min(100% - 2 * var(--gutter), 840px); margin-inline: auto;
+  padding-block: var(--page-hero-top) clamp(44px, 5.5vw, 68px);
+  display: grid; justify-items: center; gap: 18px; text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pro-hero > * { animation: inner-hero-in 680ms var(--spring) backwards; }
+  .pro-hero > :nth-child(2) { animation-delay: 65ms; }
+  .pro-hero > :nth-child(3) { animation-delay: 130ms; }
+  .pro-hero > :nth-child(4) { animation-delay: 195ms; }
+}
+.pro-wordmark {
+  margin: 0; display: inline-flex; align-items: center; gap: 10px;
+  color: var(--paper); font: 700 28px/1 var(--font-head); letter-spacing: -.02em;
+}
+.pro-wordmark .pro-badge { padding: 5px 10px; border-radius: 8px; font-size: 15px; }
+.pro-plan .pro-badge, .pro-table .pro-badge { padding: 4px 9px; border-radius: 7px; font-size: 12.5px; }
 .pro-hero h1 { color: var(--paper); max-inline-size: 18ch; }
-.pro-hero__lead { margin: 0; color: var(--deep-soft-ink); font-size: var(--fs-lead); line-height: 1.5; max-inline-size: 50ch; }
-.pro-trust { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
-.pro-trust li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
-  color: var(--deep-ink); font: 600 13px/1.3 var(--font-head); }
+.pro-hero__lead { margin: 0; color: rgba(255, 255, 255, .76); font-size: var(--fs-lead); line-height: 1.48; max-inline-size: 50ch; }
+.pro-trust { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pro-trust li {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, .06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  color: var(--deep-ink); font: 600 13px/1.3 var(--font-head);
+}
 .pro-trust .icon { inline-size: 14px; block-size: 14px; color: var(--deep-green); }
 
-.pro-section { inline-size: min(100% - 2 * var(--gutter), 760px); margin-inline: auto; padding-block-end: clamp(48px, 6vw, 80px); }
-.pro-section__title { color: var(--paper); font-size: var(--fs-h2-narrow); }
-.pro-plans__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 16px; }
-.pro-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--deep-surface); }
+.pro-section { inline-size: min(100% - 2 * var(--gutter), 820px); margin-inline: auto; padding-block-end: clamp(56px, 6.5vw, 88px); }
+.pro-section__title { color: var(--paper); font-size: var(--fs-h2-narrow); letter-spacing: -.022em; }
+:lang(ar) .pro-section__title { letter-spacing: 0; }
+.pro-plans__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-block-end: 20px; }
+
+/* Gliding Titanium Segmented Control */
+.pro-switch {
+  position: relative; isolation: isolate; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px;
+  background: var(--obsidian-card); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.pro-switch.has-thumb::before {
+  content: ""; position: absolute; z-index: -1; inset-block-start: 0; inset-inline-start: 0;
+  inline-size: var(--thumb-w, 0px); block-size: var(--thumb-h, 0px); border-radius: 999px;
+  background: rgba(255, 255, 255, .14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 2px 8px rgba(0, 0, 0, .28);
+  transform: translate3d(var(--thumb-offset, 0px), var(--thumb-y, 0px), 0);
+  transition: transform 320ms var(--spring), inline-size 320ms var(--spring), block-size 320ms var(--spring);
+  pointer-events: none;
+}
+:dir(rtl) .pro-switch.has-thumb::before {
+  transform: translate3d(calc(-1 * var(--thumb-offset, 0px)), var(--thumb-y, 0px), 0);
+}
 .pro-switch[hidden] { display: none; }
 .js .pro-switch[hidden] { display: inline-flex; }
-.pro-switch button { min-block-size: 40px; padding-inline: 18px; border: 0; border-radius: 999px; background: transparent; color: var(--deep-muted);
-  font: 600 15px/1 var(--font-head); cursor: pointer; transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease); }
-.pro-switch button[aria-selected="true"] { background: #333436; color: var(--paper); }
+.pro-switch button {
+  min-block-size: 38px; padding-inline: 18px; border: 0; border-radius: 999px; background: transparent; color: var(--deep-soft-ink);
+  font: 600 14.5px/1 var(--font-head); cursor: pointer; transition: color 200ms var(--ease), background-color 200ms var(--ease);
+}
+.pro-switch button:hover { color: var(--paper); }
+.pro-switch button[aria-selected="true"] { background: rgba(255, 255, 255, .14); color: var(--paper); }
+.pro-switch.has-thumb button[aria-selected="true"] { background: transparent; }
+
 .pro-panel + .pro-panel { margin-block-start: 24px; }
 .pro-panel__label { margin-block: 0 12px; color: var(--deep-ink); font-size: 17px; }
 .js .pro-panel__label, .has-tabs .pro-panel__label { display: none; }
 .js .pro-panel + .pro-panel, .has-tabs .pro-panel + .pro-panel { margin-block-start: 0; }
 .pro-panel[hidden], .js .pro-panel[data-extra="true"]:not(.is-active) { display: none; }
-.pro-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.pro-plan { display: grid; align-content: start; gap: 6px; padding: clamp(22px, 3vw, 32px); border-radius: var(--r-panel); background: var(--deep-surface); }
-.pro-plan--best { box-shadow: inset 0 0 0 1px rgba(242, 92, 0, .55); }
-.pro-plan__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pro-plan__name { margin: 0; color: var(--deep-accent); font-size: 22px; }
-.pro-plan__flag { margin: 0; color: var(--deep-accent); font-weight: 600; font-size: 15px; }
-.pro-plan__price { margin: 8px 0 0; color: var(--paper); }
-.pro-plan__price .num { font: 700 clamp(38px, 4vw, 48px)/1 var(--font-head); letter-spacing: -.02em; }
-.pro-plan__unit { color: var(--deep-muted); font-size: 16px; }
-.pro-plan__note { margin: 0; color: var(--deep-muted); font-size: 14px; }
-/* One button under the cards (both groups buy in the app) */
-.pro-cta { display: flex; inline-size: fit-content; margin: 24px auto 0; padding-inline: 20px 24px; background: var(--paper); color: var(--ink);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
-.pro-cta:hover { background: #E5E7EB; }
-.pro-note { margin-block-start: 16px; color: var(--deep-muted); font-size: 14px; line-height: 1.5; }
 
-.pro-table { inline-size: 100%; border-collapse: collapse; }
-.pro-table th, .pro-table td { padding-block: 15px; border-block-end: 1px solid rgba(255, 255, 255, .1); text-align: start; vertical-align: middle; font-weight: 400; }
-.pro-table thead th { padding-block: 10px 14px; border-block-end-color: rgba(255, 255, 255, .22); color: var(--paper); font: 600 18px/1.2 var(--font-head); }
-.pro-table__title { font-size: 15px; font-weight: 400; color: var(--deep-muted); } /* the app's "All you can do" */
-.pro-section__title--table { margin-block-end: 8px; }
-.pro-table th + th, .pro-table th + td, .pro-table td + td { inline-size: clamp(64px, 14vw, 120px); text-align: center; }
-.pro-table tbody th { color: var(--deep-ink); font-size: 16px; padding-inline-end: 12px; }
-.pro-table__pro th { color: var(--paper); font-weight: 600; }
-.pro-table__pro th, .pro-table__pro td { background: rgba(242, 92, 0, .07); }
-.pro-table__pro th { padding-inline-start: 12px; }
-.pro-table__sub { display: block; margin-block-start: 2px; color: var(--deep-muted); font-size: 13px; font-weight: 400; }
-.pro-tick, .pro-cross { display: flex; justify-content: center; align-items: center; }
-.pro-tick .icon, .pro-cross .icon { inline-size: 22px; block-size: 22px; }
-.pro-tick { color: #8E9196; }
-.pro-tick--pro { color: var(--action); }
-.pro-cross { color: rgba(229, 231, 235, .3); }
-.pro-cross .icon { inline-size: 18px; block-size: 18px; }
+@keyframes pro-card-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .has-tabs .pro-panel.is-active .pro-plan { animation: pro-card-in 340ms var(--spring) backwards; }
+  .has-tabs .pro-panel.is-active .pro-plan:nth-child(2) { animation-delay: 50ms; }
+}
+
+.pro-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pro-plan {
+  display: grid; align-content: start; gap: 8px; padding: clamp(24px, 3vw, 34px); border-radius: var(--r-panel);
+  background: var(--obsidian-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  transition: transform 280ms var(--spring), box-shadow 280ms var(--spring);
+}
+.pro-plan:hover { transform: translateY(-2px); }
+.pro-plan--best {
+  box-shadow: inset 0 1px 0 rgba(255, 165, 110, .42), inset 0 0 0 1px rgba(242, 92, 0, .52), 0 18px 38px rgba(0, 0, 0, .32);
+}
+.pro-plan__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pro-plan__name { margin: 0; color: var(--paper); font-size: 22px; }
+.pro-plan__flag { margin: 0; color: var(--deep-accent); font-weight: 600; font-size: 14px; }
+.pro-plan__price { margin: 8px 0 0; color: var(--paper); }
+.pro-plan__price .num { font: 700 clamp(38px, 4vw, 48px)/1 var(--font-head); letter-spacing: -.028em; }
+.pro-plan__unit { color: var(--deep-soft-ink); font-size: 15.5px; }
+.pro-plan__note { margin: 0; color: var(--deep-soft-ink); font-size: 14px; line-height: 1.5; }
+
+.pro-cta {
+  display: flex; inline-size: fit-content; margin: 28px auto 0; padding-inline: 22px 26px; min-block-size: 48px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+  transition: transform 220ms var(--spring), background-color var(--t-hover) var(--ease);
+}
+.pro-cta:hover { background: #E5E7EB; transform: translateY(-1px); }
+.pro-note { margin-block-start: 16px; color: var(--deep-soft-ink); font-size: 14px; line-height: 1.55; }
 .pro-note a { color: var(--deep-accent); }
 
-/* Which plan fits you: three short cards, same surface as the plan cards */
-.pro-fit { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.pro-fit li { display: grid; align-content: start; gap: 6px; padding: 22px; border-radius: var(--r-card); background: var(--deep-surface); }
+/* Which plan fits you */
+.pro-fit { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pro-fit li {
+  display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: var(--r-card);
+  background: var(--obsidian-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
 .pro-fit p { margin: 0; }
-.pro-fit__who { color: var(--deep-muted); font-size: 14px; }
+.pro-fit__who { color: var(--deep-soft-ink); font-size: 13.5px; font-weight: 500; }
 .pro-fit__plan { color: var(--deep-accent); font: 700 20px/1.2 var(--font-head); }
 
-/* Plans and payments: the shared FAQ rows on the dark surface of the plan cards */
-.page-pro .faq { margin-block-start: 16px; }
-.page-pro .faq details { background: var(--deep-surface); box-shadow: none; }
+/* Comparison Table in Obsidian Studio Container */
+.pro-table {
+  inline-size: 100%; border-collapse: separate; border-spacing: 0;
+  margin-block-start: 16px; border-radius: var(--r-card); overflow: hidden;
+  background: var(--obsidian-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.pro-table th, .pro-table td {
+  padding: 15px 18px; border-block-end: 1px solid rgba(255, 255, 255, .08);
+  text-align: start; vertical-align: middle; font-weight: 400;
+}
+.pro-table tr:last-child > * { border-block-end: 0; }
+.pro-table thead th {
+  padding-block: 14px; background: rgba(255, 255, 255, .03);
+  border-block-end-color: rgba(255, 255, 255, .14); color: var(--paper); font: 600 17px/1.2 var(--font-head);
+}
+.pro-table__title { font-size: 14.5px; font-weight: 500; color: var(--deep-soft-ink); }
+.pro-section__title--table { margin-block-end: 8px; }
+.pro-table th + th, .pro-table th + td, .pro-table td + td { inline-size: clamp(68px, 14vw, 118px); text-align: center; }
+.pro-table tbody th { color: var(--deep-ink); font-size: 15.5px; }
+.pro-table__pro th { color: var(--paper); font-weight: 600; }
+.pro-table__pro th, .pro-table__pro td { background: rgba(242, 92, 0, .06); }
+.pro-table__sub { display: block; margin-block-start: 3px; color: var(--deep-soft-ink); font-size: 13px; font-weight: 400; }
+.pro-tick, .pro-cross { display: flex; justify-content: center; align-items: center; }
+.pro-tick .icon, .pro-cross .icon { inline-size: 21px; block-size: 21px; }
+.pro-tick { color: var(--deep-soft-ink); }
+.pro-tick--pro { color: var(--deep-accent); }
+.pro-cross { color: rgba(229, 231, 235, .28); }
+.pro-cross .icon { inline-size: 17px; block-size: 17px; }
+
+/* Obsidian Hairline FAQ on Pro */
+.page-pro .faq { margin-block-start: 16px; border-block-start-color: rgba(255, 255, 255, .10); }
+.page-pro .faq details { border-block-end-color: rgba(255, 255, 255, .10); background: transparent; }
 .page-pro .faq summary h3 { color: var(--paper); }
-.page-pro .faq summary .icon { color: var(--deep-muted); }
+.page-pro .faq summary:hover h3 { color: var(--deep-accent); }
+.page-pro .faq summary .icon { color: var(--deep-soft-ink); }
 .page-pro .faq details > p { color: var(--deep-soft-ink); }
 
 @media (max-width: 639px) {
+  .pro-plans__head { flex-direction: column; align-items: stretch; }
+  .pro-switch, .js .pro-switch[hidden] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); inline-size: 100%; }
+  .pro-switch button { min-block-size: 42px; padding-inline: 12px; }
   .pro-plans { grid-template-columns: minmax(0, 1fr); }
   .pro-fit { grid-template-columns: minmax(0, 1fr); }
-  .pro-table tbody th { font-size: 15px; }
+  .pro-table th, .pro-table td { padding: 13px 12px; }
+  .pro-table tbody th { font-size: 14.5px; }
 }

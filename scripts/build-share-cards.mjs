@@ -2,16 +2,18 @@
 // the line motif in brand orange, SF Pro Display Bold like the app and the App Store screenshots.
 // Run npm run share for all cards or npm run share -- --guides for the guides.
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const guideIndex = JSON.parse(fs.readFileSync("src/_data/guideIndex.json", "utf8"));
 const cards = [];
 // Home (EN + AR): the App Store product-page header ("Nile Dusk", the name centred, owner's pick 2026-12-10), cropped to
 // 1200 × 630 around its centre, so a shared link matches the store page. The name is Latin in both languages.
-const HEADER = path.join(process.env.INEGYPT_APP_REPO || path.join(os.homedir(), "Desktop/InEgyptUI"),
-  "Marketing/AppStore/HeaderAssets/exports/header-3840x1646.png");
+const HEADER = path.join(
+  process.env.INEGYPT_APP_REPO || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../InEgyptUI"),
+  "Marketing/AppStore/HeaderAssets/exports/header-3840x1646.png"
+);
 if (!process.argv.includes("--guides") && fs.existsSync(HEADER)) {
   const { width, height } = await sharp(HEADER).metadata();
   const w = Math.round((height * 1200) / 630);
@@ -25,7 +27,7 @@ if (!process.argv.includes("--guides") && fs.existsSync(HEADER)) {
   const ar = JSON.parse(fs.readFileSync("src/_data/home/ar.json", "utf8"));
   cards.push(
     { name: "home", title: ["Plan your Egypt trip.", "Get around with", "confidence."], sub: ["Day-by-day trip plans, metro and train", "routes, fair prices. Free on iPhone."], photo: "photos/P19", position: "centre" },
-    { name: "home-ar", rtl: true, title: ar.hero.h1, sub: [ar.hero.underBadge], photo: "photos/P19", position: "centre" },
+    { name: "home-ar", rtl: true, title: ar.hero.h1, sub: [ar.hero.trust], photo: "photos/P19", position: "centre" },
   );
 }
 for (const [slug, guide] of Object.entries(guideIndex)) {

@@ -16,8 +16,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.body }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap's <lastmod> dates come from the git history
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -25,6 +29,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
+      # Compare with the live sitemap before it is replaced. Never blocks a publish.
+      - id: indexnow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -37,3 +45,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing and Yandex which pages changed, now that they are live. Never blocks a publish.
+      - name: Notify IndexNow
+        if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        env:
+          BODY: ${{ needs.build.outputs.indexnow }}
+        run: curl -sS --fail-with-body --max-time 20 --retry 2 -H "Content-Type: application/json; charset=utf-8" --data "$BODY" https://api.indexnow.org/indexnow

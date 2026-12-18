@@ -1,10 +1,10 @@
-/* Components, Plan 47 §8.5. Logical properties only. */
+/* Shared Components (unified Apple studio & obsidian design system). Logical CSS properties only. */
 
 /* ---------- Station sign ---------- */
 .sign { display: inline-flex; align-items: center; gap: var(--s3); --line: var(--action); }
 .sign__dot { inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--line); box-shadow: 0 0 0 3px var(--paper); flex: none; }
 .sign__label { display: grid; gap: 2px; font-family: var(--font-head); font-weight: 600; line-height: 1; }
-.sign__first { font-size: 17px; line-height: 1.1; } /* Arabic leads at full size (G8) */
+.sign__first { font-size: 17px; line-height: 1.1; }
 .sign__second { font-size: var(--fs-sign); color: var(--ink-2); }
 .sign__second:lang(en) { text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
 .line-route { --line: var(--route); }
@@ -12,59 +12,93 @@
 /* ---------- Device frame ---------- */
 .device { --w: 300px; inline-size: var(--w); max-inline-size: 100%; margin-inline: auto; position: relative; }
 .device img { inline-size: 100%; block-size: auto; }
-/* owner's framed exports: the frame is in the image; the site adds only a soft shadow */
-.device--framed img { filter: drop-shadow(0 24px 40px rgba(17, 19, 24, .18)); }
+.device--framed img { filter: drop-shadow(0 22px 38px rgba(17, 19, 24, .18)); transition: transform 420ms var(--spring); }
 @media (max-width: 639px) { .device { --w: min(78vw, 300px); } }
 
-/* ---------- Price ticket ---------- */
-.ticket { --notch: 14px; position: relative; background: var(--surface); border-radius: var(--r-inner); box-shadow: var(--e1), 0 0 0 1px var(--hairline);
-  padding: var(--s5); display: grid; gap: var(--s2); min-inline-size: 220px;
-  -webkit-mask: radial-gradient(circle var(--notch) at 0 62%, #0000 98%, #000) , radial-gradient(circle var(--notch) at 100% 62%, #0000 98%, #000);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-  mask: radial-gradient(circle var(--notch) at 0 62%, #0000 98%, #000), radial-gradient(circle var(--notch) at 100% 62%, #0000 98%, #000); }
-.ticket__label { font-weight: 600; }
-.ticket__value { font-size: 34px; line-height: 1; color: var(--ink); }
-.ticket__unit { font-size: 15px; font-weight: 600; color: var(--ink-2); }
-.ticket__tear { border-block-start: 2px dashed var(--hairline); margin-block: var(--s2); }
-.ticket__meta { font-size: 13px; color: var(--ink-2); display: grid; gap: 2px; }
+/* ---------- Price Specification Card (replaces coupon notches across all guides) ---------- */
+.ticket {
+  position: relative; background: var(--surface); border-radius: var(--r-inner);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06);
+  padding: 22px 24px; display: grid; gap: 10px; min-inline-size: 220px;
+  transition: transform 240ms var(--spring), box-shadow 240ms var(--spring);
+}
+.ticket:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17, 19, 24, .07), 0 0 0 1px rgba(17, 19, 24, .08); }
+.ticket__label { font: 600 16px/1.35 var(--font-head); color: var(--ink); }
+.ticket__value { font-size: 34px; line-height: 1.05; color: var(--ink); }
+:dir(rtl) .ticket__value { text-align: end; }
+.ticket__unit { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.ticket__tear { border-block-start: 1px solid var(--hairline); margin-block: 2px; }
+.ticket__meta { font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
 
-/* ---------- FAQ: the same soft rows on Home, Support and (dark) Pricing ---------- */
-.faq { display: grid; gap: var(--s3) var(--s5); }
-.faq details { border-radius: var(--r-inner); background: var(--soft); box-shadow: inset 0 0 0 1px var(--hairline); }
-.faq summary { list-style: none; cursor: pointer; padding: var(--s4) var(--s5); display: flex; justify-content: space-between; gap: var(--s4); align-items: center; min-block-size: 44px; }
+/* ---------- FAQ: clean Apple hairline accordion across Support, Guides, Metro & dark Pro ---------- */
+.faq { display: grid; gap: 0 var(--s6); border-block-start: 1px solid var(--hairline); }
+.faq details { border-block-end: 1px solid var(--hairline); background: transparent; overflow: hidden; }
+.faq summary {
+  list-style: none; cursor: pointer; padding-block: 18px;
+  display: flex; justify-content: space-between; gap: var(--s4); align-items: center; min-block-size: 48px;
+  transition: color var(--t-hover) var(--ease);
+}
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary:focus-visible { border-radius: var(--r-inner); }
-.faq summary h3 { font-size: 18px; }
-.faq summary .icon { transition: transform var(--t-hover) var(--ease); }
+.faq summary:hover h3 { color: var(--link); }
+.faq summary h3 { font-size: clamp(17px, 1.25vw, 18.5px); font-weight: 600; line-height: 1.35; transition: color var(--t-hover) var(--ease); }
+.faq summary .icon { color: var(--ink-2); transition: transform 280ms var(--spring), color var(--t-hover) var(--ease); }
 .faq details[open] summary .icon { transform: rotate(180deg); }
-.faq details > p { padding: 0 var(--s5) var(--s5); color: var(--ink-2); }
-@media (min-width: 1024px) { .faq--cols { grid-template-columns: 1fr 1fr; align-items: start; } }
+.faq details.is-closing summary .icon { transform: rotate(0deg); }
+.faq details > p { padding-block-end: 20px; color: var(--ink-2); font-size: 16px; line-height: 1.58; }
+@media (min-width: 1024px) {
+  .faq--cols { grid-template-columns: 1fr 1fr; align-items: start; border-block-start: 0; }
+  .faq--cols details:nth-child(-n+2) { border-block-start: 1px solid var(--hairline); }
+}
 
-/* ---------- Text link with an arrow. On a dark surface the surface sets the colour. ---------- */
+/* ---------- Text link with tactile gliding arrow ---------- */
 .arrow-link { display: inline-flex; align-items: center; gap: var(--s2); inline-size: fit-content; min-block-size: 44px;
   color: var(--link); font: 600 15px/1.4 var(--font-head); text-decoration: none; }
+.arrow-link > span[aria-hidden] { display: inline-block; transition: transform 220ms var(--spring); }
 .arrow-link:hover, .arrow-link:focus-visible { text-decoration: underline; }
+.arrow-link:hover > span[aria-hidden], .arrow-link:focus-visible > span[aria-hidden] { transform: translateX(4px); }
 :dir(rtl) .arrow-link > span[aria-hidden] { transform: scaleX(-1); }
+:dir(rtl) .arrow-link:hover > span[aria-hidden], :dir(rtl) .arrow-link:focus-visible > span[aria-hidden] { transform: scaleX(-1) translateX(4px); }
 :dir(rtl) .flip-rtl { display: inline-block; transform: scaleX(-1); }
 
 /* ---------- Guide card: photo, question, one line (Home, Guides hub, Android) ---------- */
-.guide-card { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-card); overflow: hidden; background: var(--surface); color: var(--ink); text-decoration: none;
-  box-shadow: var(--e1), 0 0 0 1px var(--hairline); transition: transform var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease); }
-.guide-card:hover, .guide-card:focus-visible { transform: translateY(-2px); box-shadow: var(--e2), 0 0 0 2px var(--action); border-radius: var(--r-card); }
+.guide-card {
+  display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-card); overflow: hidden;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06);
+  transition: transform 320ms var(--spring), box-shadow 320ms var(--spring);
+}
+.guide-card:hover, .guide-card:focus-visible {
+  transform: translateY(-4px); box-shadow: 0 16px 32px rgba(17, 19, 24, .10), 0 0 0 1px rgba(17, 19, 24, .09); border-radius: var(--r-card);
+}
 .guide-card__media { aspect-ratio: 16 / 10; background: var(--soft); overflow: hidden; }
-.guide-card__media picture, .guide-card__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-.guide-card__body { display: grid; align-content: start; gap: 6px; padding: 18px 20px 22px; }
-.guide-card__body :is(h2, h3) { font-size: 18px; line-height: 1.3; }
-.guide-card__body p { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.guide-card__media picture, .guide-card__media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 540ms var(--spring); }
+.guide-card:hover .guide-card__media img { transform: scale(1.04); }
+.guide-card__body { display: grid; align-content: start; gap: 6px; padding: 20px 22px 24px; }
+.guide-card__body :is(h2, h3, h4) { font-size: 18px; line-height: 1.32; letter-spacing: -.012em; }
+:lang(ar) .guide-card__body :is(h2, h3, h4) { letter-spacing: 0; }
+.guide-card__body p { color: var(--ink-2); font-size: 15px; line-height: 1.48; }
 .guide-card__lang { inline-size: fit-content; margin-block-end: 2px; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--ink-2); font: 600 12px/1.3 var(--font-head); }
 
-/* ---------- Answer box, app box, inline call, QR, share row, related guides ---------- */
-.answer { background: var(--surface); border-radius: var(--r-card); padding: var(--s5) var(--s6); box-shadow: 0 0 0 1px var(--hairline); display: grid; gap: var(--s3); border-inline-start: 4px solid var(--action); }
-.answer__checked { font-size: 13px; color: var(--ink-2); display: flex; gap: var(--s2); align-items: center; }
-.appbox { background: var(--soft); border-radius: var(--r-card); padding: var(--s6); display: grid; gap: var(--s5); align-items: center; }
-.appbox ul { margin-block-end: 0; padding-inline-start: 1.1em; display: grid; gap: var(--s2); color: var(--ink-2); }
-.appbox--compact { padding: var(--s5); }
+/* ---------- Answer box, app box (obsidian callout), QR, share row, related guides ---------- */
+.answer {
+  background: var(--soft); border-radius: var(--r-card); padding: 24px 28px;
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .06); display: grid; gap: var(--s3);
+  border-inline-start: 4px solid var(--action);
+}
+.answer__checked { font-size: 13.5px; color: var(--ink-2); display: flex; gap: var(--s2); align-items: center; }
+
+.appbox {
+  background: var(--obsidian); color: var(--paper); border-radius: var(--r-panel);
+  padding: clamp(26px, 3.6vw, 40px); display: grid; gap: var(--s5); align-items: center;
+  box-shadow: 0 20px 42px rgba(9, 11, 15, .16), inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.appbox h3 { color: var(--paper); font-size: clamp(21px, 2vw, 26px); line-height: 1.2; }
+.appbox ul { margin-block-end: 0; padding-inline-start: 1.15em; display: grid; gap: 8px; color: var(--deep-soft-ink); font-size: 15.5px; }
+.appbox .btn { background: var(--paper); color: var(--ink); }
+.appbox .btn:hover { background: #E5E7EB; }
+.appbox--compact { padding: clamp(22px, 2.8vw, 30px); }
 @media (min-width: 1024px) { .appbox { grid-template-columns: 1fr auto; } }
+
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); }
 .badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .badge img { block-size: var(--badge-h, 48px); inline-size: auto; }
@@ -74,53 +108,56 @@
 .share { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
 .share__status { font-size: 13px; color: var(--ink-2); }
 .related { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.related a { display: grid; gap: var(--s2); padding: var(--s5); border-radius: var(--r-card); background: var(--surface); box-shadow: 0 0 0 1px var(--hairline); color: var(--ink); text-decoration: none; }
-.related a:hover { box-shadow: 0 0 0 2px var(--action); }
-.related__title { font: 600 18px/1.3 var(--font-head); }
+.related a {
+  display: grid; gap: 6px; padding: 22px 24px; border-radius: var(--r-card); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .06); color: var(--ink); text-decoration: none;
+  transition: transform 260ms var(--spring), background-color 220ms var(--ease), box-shadow 260ms var(--spring);
+}
+.related a:hover { transform: translateY(-2px); background: var(--surface); box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .12); }
+.related__title { font: 600 17.5px/1.32 var(--font-head); }
 .related__meta { font-size: 13px; color: var(--ink-2); }
 
-/* ---------- Guides (Plan 46 §4.1, §4.4) ---------- */
+/* ---------- Guides Editorial Reading Layout ---------- */
 .guide__body { max-inline-size: 820px; display: grid; gap: var(--s6); }
-.guide__body h2 { font-size: var(--fs-h2-narrow); margin-block-start: var(--s5); }
+.guide__body h2 { font-size: var(--fs-h2-narrow); letter-spacing: -.022em; margin-block-start: var(--s5); }
+:lang(ar) .guide__body h2 { letter-spacing: 0; }
 .guide__body p, .guide__body li { max-inline-size: 70ch; }
 .guide__body ol, .guide__body ul { padding-inline-start: 1.3em; display: grid; gap: var(--s3); margin: 0; }
-.facts-table { inline-size: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 0 0 1px var(--hairline); font-size: 15px; }
-.facts-table caption { text-align: start; color: var(--ink-2); font-size: var(--fs-small); padding-block-end: var(--s3); }
-.facts-table th, .facts-table td { padding: 12px var(--s4); text-align: start; border-block-end: 1px solid var(--hairline); vertical-align: top; }
-.facts-table thead th { background: var(--soft); font-family: var(--font-head); font-size: 15px; }
+.facts-table {
+  inline-size: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
+  border-radius: var(--r-card); overflow: hidden; box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .07); font-size: 15px;
+}
+.facts-table caption { text-align: start; color: var(--ink-2); font-size: var(--fs-small); padding-block-end: var(--s3); padding-inline: 6px; }
+.facts-table th, .facts-table td { padding: 13px 16px; text-align: start; border-block-end: 1px solid var(--hairline); vertical-align: top; }
+.facts-table thead th { background: var(--soft); font-family: var(--font-head); font-size: 14.5px; font-weight: 600; }
 .facts-table tr:last-child > * { border-block-end: 0; }
 .facts-table .num-cell { white-space: nowrap; font-family: var(--font-head); font-weight: 600; font-variant-numeric: tabular-nums; }
 .facts-table .meta { color: var(--ink-2); font-size: 13px; }
-.table-wrap { overflow-x: auto; margin-inline: -1px; padding: 1px; } /* 1 px: the table's own hairline is a shadow and must not be clipped */
-/* On a phone a wide table keeps readable columns and swipes sideways; item and price stay in the first view. */
+.facts-table th .meta { font-weight: 400; }
+.table-wrap { overflow-x: auto; margin-inline: -1px; padding: 1px; }
 @media (max-width: 639px) {
   .facts-table th, .facts-table td { padding-inline: var(--s3); }
   .facts-table:has(thead th:nth-child(4)) { min-inline-size: 590px; }
   .facts-table:has(thead th:nth-child(4)) tbody th { inline-size: 190px; }
 }
 .guide__body .watch { display: grid; gap: var(--s3); list-style: none; padding: 0; }
-.guide__body .watch li { max-inline-size: none; background: var(--surface); border-radius: var(--r-inner); padding: var(--s4) var(--s5); box-shadow: 0 0 0 1px var(--hairline); border-inline-start: 4px solid var(--tips); } /* the app's Situations & tips colour */
-.watch b { display: block; font-family: var(--font-head); margin-block-end: 2px; }
+.guide__body .watch li {
+  max-inline-size: none; background: var(--soft); border-radius: var(--r-inner); padding: 18px 22px;
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .06); border-inline-start: 4px solid var(--tips);
+}
+.watch b { display: block; font-family: var(--font-head); margin-block-end: 3px; color: var(--ink); }
 .sources { font-size: 14px; color: var(--ink-2); }
 .line-chip { display: inline-block; padding: 1px 8px; border-radius: 6px; color: #fff; font: 600 13px/1.5 var(--font-head); background: var(--c); }
-.facts-table caption { padding-inline: 6px; } /* the rounded table clips overflow; keep the first glyph visible */
-.facts-table th .meta { font-weight: 400; }
-/* A price in running text stays on one line, so "10–20 EGP" never splits with the unit on the next line (matters most in Arabic). */
 .answer bdi, .guide__body p bdi { white-space: nowrap; }
 
-/* ---------- PRO badge (from the app's ProBrandMark / WhatsIncludedView: rounded "PRO" on the action gradient,
-   #CC4600 bottom-trailing → #F25C00 top-leading). The site uses black text (owner, 2026-11-17); the Pro page sizes it up. ---------- */
-.pro-badge { display: inline-block; padding: 3px 6px; border-radius: 6px; color: var(--ink); vertical-align: middle;
+/* ---------- PRO badge ---------- */
+.pro-badge {
+  display: inline-block; padding: 3px 7px; border-radius: 6px; color: var(--ink); vertical-align: middle;
   font: 700 11px/1.1 ui-rounded, "SF Pro Rounded", var(--font-head); letter-spacing: .03em;
-  background: linear-gradient(to top left, #CC4600, #F25C00); }
+  background: linear-gradient(to top left, #CC4600, #F25C00);
+}
 
-/* ---------- App identity (2026-12-04): the app's own parts, so each area of the site looks like its screen ----------
-   .area-*        one colour per part of the app (tokens.css): plan, route, price, tips, safe; discover and iphone stay ink
-   .tile          IconTile: a glyph on a 15 % wash of the area colour; .tile--filled = white glyph on the colour
-                  (the plan tile is the action gradient, as Home's planning button). 32 px like a row, 44 px like Home's
-                  route tile (.tile--lg)
-   .mode-badges   the transit modes in their line colours (LineBadge); light fills take dark text, as in the app
-   .btn--plan     the app's primary planning button (action gradient) */
+/* ---------- App identity tiles & buttons ---------- */
 .area-plan     { --tint: var(--plan);  --tile-bg: linear-gradient(to top left, var(--action-deep), var(--action)); }
 .area-route    { --tint: var(--route); --tile-bg: var(--route); }
 .area-price    { --tint: var(--price); --tile-bg: var(--price); }
@@ -128,17 +165,28 @@
 .area-safe     { --tint: var(--safe);  --tile-bg: var(--safe); }
 .area-discover, .area-iphone { --tint: var(--ink); --tile-bg: var(--ink); }
 
-.tile { --size: 32px; display: inline-grid; place-items: center; flex: none; inline-size: var(--size); block-size: var(--size);
-  border-radius: calc(var(--size) / 4); color: var(--tint, var(--ink)); background: color-mix(in srgb, var(--tint, var(--ink)) 15%, transparent); }
+.tile {
+  --size: 34px; display: inline-grid; place-items: center; flex: none; inline-size: var(--size); block-size: var(--size);
+  border-radius: 26%; color: var(--tint, var(--ink)); background: color-mix(in srgb, var(--tint, var(--ink)) 14%, transparent);
+}
 .tile .icon { inline-size: 56%; block-size: 56%; }
-.tile--filled { color: #fff; background: var(--tile-bg, var(--tint, var(--ink))); }
-.tile--lg { --size: 44px; border-radius: 12px; }
-
+.tile--filled { color: #fff; background: var(--tile-bg, var(--tint, var(--ink))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.tile--lg { --size: 42px; border-radius: 12px; }
 
 .mode-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .mode-badge { display: inline-flex; align-items: center; min-block-size: 28px; padding: 2px 10px; border-radius: 6px;
   color: #fff; background: var(--c); font: 600 14px/1.3 var(--font-head); }
 .mode-badge--light { color: var(--ink); }
 
-.btn--plan { background: linear-gradient(to top left, var(--action-deep), var(--action)); color: #fff; }
-.btn--plan:hover { background: linear-gradient(to top left, var(--action-deep), var(--action)); filter: brightness(.94); }
+.btn--plan {
+  background: linear-gradient(to top left, var(--action-deep), var(--action));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(223, 73, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform 220ms var(--spring), filter var(--t-hover) var(--ease), box-shadow 220ms var(--spring);
+}
+.btn--plan:hover {
+  background: linear-gradient(to top left, var(--action-deep), var(--action));
+  filter: brightness(.96);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(223, 73, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .26);
+}

@@ -27,10 +27,10 @@ layout: layouts/base.njk
 {%- endif -%}
 {%- set ld = { "@context": "https://schema.org", "@graph": graph } -%}
 <script type="application/ld+json">{{ ld | json | safe }}</script>
-<article class="section guide" style="padding-block-start: var(--s8)">
+<article class="section guide" style="padding-block-start: var(--page-hero-top)">
   <div class="container guide__body">
-    <nav class="small muted" aria-label="{{ 'مسار التنقل' if lang == 'ar' else 'Breadcrumb' }}"><a href="{{ '/' | localUrl(lang) | url }}">{{ g.crumbHome }}</a> {{ "‹" if lang == "ar" else "›" }} <a href="{{ '/guides/' | localUrl(lang) | url }}">{{ g.crumbGuides }}</a></nav>
-    <header class="stack">
+    <header class="page-hero__head">
+      <nav class="small muted" aria-label="{{ 'مسار التنقل' if lang == 'ar' else 'Breadcrumb' }}"><a href="{{ '/' | localUrl(lang) | url }}">{{ g.crumbHome }}</a> {{ "‹" if lang == "ar" else "›" }} <a href="{{ '/guides/' | localUrl(lang) | url }}">{{ g.crumbGuides }}</a></nav>
       <h1>{{ title }}</h1>
       <p class="answer__checked">{% icon "check-circle" %}<span>{{ g.lastChecked }} <time datetime="{{ checked }}">{{ checked | monthYear(lang) }}</time> · {{ g.everyFact }}</span></p>
     </header>

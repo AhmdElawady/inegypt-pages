@@ -34,6 +34,8 @@
   --deep-link: #A6A7AB;     /* footer links at rest; white on hover and for the page you are on */
   --deep-accent: #FF7A29;   /* orange that reads on dark (matches Dark ActionAccent) */
   /* studio bento & vault surfaces (Apple-material cards, no beige) */
+  --obsidian: #090B0F;
+  --obsidian-card: #13161D;
   --shield-bg: #151722;
   --shield-surface: #202434;
   --vault-bg: #0F171E;
@@ -45,8 +47,8 @@
   /* card fills on white */
   --soft: #F5F5F7;
   --warm: #FFF4EC;
-  --nav-h: 84px;            /* floating nav: 12 px + 60 px pill + 12 px */
-  --page-hero-top: clamp(44px, 5.5vw, 76px);
+  --nav-h: 56px;            /* slim edge-to-edge Apple frosted glass header */
+  --page-hero-top: clamp(48px, 6vw, 84px);
   /* mode dots: decoration only, never text */
   --ticket-yellow: #F8CE36;
   --ticket-green: #2F994B;
@@ -62,21 +64,21 @@
   --mode-bus: #9E9E9E;
 
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Rubik", "Rubik Fallback", var(--font-body); /* D20: Rubik, picked on the specimen 2026-11-16 */
+  --font-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body-ar: -apple-system, "SF Arabic", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --font-head-ar: -apple-system, "SF Arabic", "Rubik", "Rubik Fallback", var(--font-body-ar);
+  --font-head-ar: -apple-system, "SF Arabic", "IBM Plex Sans Arabic", "Rubik", "Rubik Fallback", var(--font-body-ar);
 
-  /* type scale §8.2 */
-  --fs-h1: clamp(34px, 3.2vw + 20px, 56px);
-  --fs-h2: clamp(26px, 2vw + 18px, 40px);
+  /* type scale §8.2 — Apple display & editorial proportions */
+  --fs-h1: clamp(36px, 3.8vw + 18px, 58px);
+  --fs-h2: clamp(28px, 2.4vw + 16px, 44px);
   --fs-h3: clamp(19px, .5vw + 17px, 22px);
-  --fs-lead: clamp(17px, .3vw + 16px, 19px);
+  --fs-lead: clamp(18px, .35vw + 16.5px, 20.5px);
   --fs-body: 17px;
   --fs-small: 14px;
   --fs-sign: 13px;
-  --fs-h2-narrow: clamp(24px, 1.6vw + 16px, 32px); /* headings in a narrow column: guides, Pro, dark panels */
-  --lh-h1: 1.05; --lh-h2: 1.1; --lh-h3: 1.2; --lh-lead: 1.5; --lh-body: 1.6; --lh-small: 1.45;
-  --track-head: -0.012em;
+  --fs-h2-narrow: clamp(24px, 1.8vw + 16px, 34px); /* headings in a narrow column: guides, Pro, dark panels */
+  --lh-h1: 1.05; --lh-h2: 1.09; --lh-h3: 1.22; --lh-lead: 1.48; --lh-body: 1.6; --lh-small: 1.45;
+  --track-head: -0.022em;
 
   /* space §8.3 */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
@@ -91,6 +93,7 @@
   --e1: 0 1px 2px rgba(17, 19, 24, .05);
   --e2: 0 12px 32px rgba(17, 19, 24, .08);
 
+  --spring: cubic-bezier(.16, 1, .3, 1);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --t-hover: 150ms;
   --focus: 0 0 0 2px var(--paper), 0 0 0 5px var(--focus-ring);
