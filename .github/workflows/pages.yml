@@ -51,4 +51,7 @@ jobs:
         continue-on-error: true
         env:
           BODY: ${{ needs.build.outputs.indexnow }}
-        run: curl -sS --fail-with-body --max-time 20 --retry 2 -H "Content-Type: application/json; charset=utf-8" --data "$BODY" https://api.indexnow.org/indexnow
+        run: |
+          curl -sS --fail-with-body --max-time 20 --retry 2 \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data "$BODY" https://api.indexnow.org/indexnow
