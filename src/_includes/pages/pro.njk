@@ -82,7 +82,7 @@
       {%- endfor %}
     </tbody>
   </table>
-  <p class="pro-note">{{ p.offlineNote }}{% if p.featuresLink %} <a href="{{ ('/features/' | localUrl(lang)) | url }}">{{ p.featuresLink }} <span aria-hidden="true" class="flip-rtl">→</span></a>{% endif %}</p>
+  <p class="pro-note">{{ p.offlineNote }}{% if p.featuresLink %} <a href="{{ ('/features/' | localUrl(lang)) | url }}">{{ p.featuresLink }} <span aria-hidden="true" class="flip-rtl">{% icon "arrow-right" %}</span></a>{% endif %}</p>
 </section>
 
 {#- Plans and payments: every answer comes from the bundled Terms of Use, section 3. -#}

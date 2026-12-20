@@ -1,6 +1,6 @@
 {#- Install calls (§8.5, P1 M1/M2, §9.6). Every App Store link goes through the appLink filter. -#}
 {% macro badgeLink(ct, lang="en") -%}
-{#- Apple's official black badges, unaltered (§7.4): English and Arabic artwork, used once on the homepage hero. -#}
+{#- Apple's official black badges, unaltered (§7.4): English and Arabic artwork, used once on the homepage finale. -#}
 <a class="badge" href="{{ ct | appLink }}">
   <img src="{{ ('/assets/badges/app-store-' + ('ar' if lang == 'ar' else 'en') + '.svg') | url }}" alt="{{ strings[lang].badgeAlt }}" width="120" height="40">
 </a>
@@ -18,7 +18,7 @@
 
 {#- Text link with an arrow, the same on every page. enOnly marks an English page linked from Arabic. -#}
 {% macro arrowLink(href, label, enOnly=false) -%}
-<a class="arrow-link" href="{{ href }}"{% if enOnly %} hreflang="en"{% endif %}>{{ label }} <span aria-hidden="true">→</span></a>
+<a class="arrow-link" href="{{ href }}"{% if enOnly %} hreflang="en"{% endif %}>{{ label }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
 {%- endmacro %}
 
 {#- Share row (P1 M7): a real link that works without JS; the script adds Web Share / clipboard. -#}

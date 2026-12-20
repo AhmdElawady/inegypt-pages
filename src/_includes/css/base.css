@@ -68,15 +68,22 @@ a:hover { text-decoration-thickness: 2px; }
 .nav {
   position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 50;
   block-size: var(--nav-h); display: grid; align-items: center;
-  background: rgba(255, 255, 255, .82);
-  backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px);
-  border-block-end: 1px solid rgba(17, 19, 24, .08);
-  transition: background-color 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease);
+  --nav-glass: rgba(255, 255, 255, .82);
+  --nav-line: rgba(17, 19, 24, .08);
 }
 .journey-home .nav:not(.is-light),
 .page-pro .nav {
-  background: rgba(9, 11, 15, .78);
-  border-block-end-color: rgba(255, 255, 255, .08);
+  --nav-glass: rgba(9, 11, 15, .78);
+  --nav-line: rgba(255, 255, 255, .08);
+}
+/* Separate glass surfaces let the sheet blur the page underneath the bar. */
+.nav::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.nav::before, .nav__panel {
+  background: var(--nav-glass);
+  backdrop-filter: saturate(1.8) blur(20px);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  border-block-end: 1px solid var(--nav-line);
+  transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
 }
 .nav .nav__bar {
   position: relative; color: var(--ink); display: flex; align-items: center; gap: var(--s5); block-size: 100%;
@@ -119,38 +126,63 @@ a:hover { text-decoration-thickness: 2px; }
 .page-pro .nav .nav__get { background: var(--paper); color: var(--ink); }
 .journey-home .nav:not(.is-light) .nav__get:hover,
 .page-pro .nav .nav__get:hover { background: #E5E7EB; }
-.nav__menu > summary { list-style: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px;
-  border-radius: 10px; cursor: pointer; color: inherit; transition: background-color var(--t-hover) var(--ease); }
-.nav__menu > summary::-webkit-details-marker { display: none; }
-.nav__menu[open] > summary { background: var(--soft); }
-.journey-home .nav:not(.is-light) .nav__menu[open] > summary,
-.page-pro .nav .nav__menu[open] > summary { background: rgba(255, 255, 255, .14); }
-@keyframes nav-sheet-in {
-  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(.985); }
+.nav__menu > summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-end: -10px;
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu summary span { display: grid; }
+.nav__menu summary span::before, .nav__menu summary span::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 20px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateY(-3px);
+  transition: transform 280ms var(--ease);
+}
+.nav__menu summary span::after { transform: translateY(3px); }
+.nav__menu[open]:not(.is-closing) summary span::before { transform: rotate(45deg); }
+.nav__menu[open]:not(.is-closing) summary span::after { transform: rotate(-45deg); }
+.nav__menu:not([open]) .nav__panel { display: none; }
 .nav__panel {
-  position: absolute; inset-inline: 0; inset-block-start: calc(var(--nav-h) + 8px); padding: 10px; gap: 2px;
-  background: var(--surface);
-  border-radius: var(--r-card); box-shadow: 0 20px 44px rgba(17, 19, 24, .14), 0 0 0 1px rgba(17, 19, 24, .08);
-  display: grid; animation: nav-sheet-in 240ms var(--spring) backwards;
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: var(--nav-h);
+  max-block-size: calc(100svh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  padding-block: 10px 18px;
+  padding-inline: var(--gutter);
+  box-shadow: 0 18px 28px rgba(0, 0, 0, .08);
 }
 .nav__panel a {
-  display: flex; align-items: center; min-block-size: 48px; padding: 12px 16px; border-radius: 12px;
-  color: var(--ink); text-decoration: none; font: 600 16px/1.3 var(--font-head);
-  transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+  display: flex;
+  align-items: center;
+  min-block-size: 50px;
+  color: inherit;
+  text-decoration: none;
+  font: 600 18px/1.3 var(--font-head);
 }
-.nav__panel a:hover { background: var(--soft); }
-.journey-home .nav:not(.is-light) .nav__panel,
-.page-pro .nav .nav__panel {
-  background: var(--obsidian-card);
-  box-shadow: 0 24px 52px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px rgba(255, 255, 255, .09);
-}
-.journey-home .nav:not(.is-light) .nav__panel a,
-.page-pro .nav .nav__panel a { color: var(--paper); }
-.journey-home .nav:not(.is-light) .nav__panel a:hover,
-.page-pro .nav .nav__panel a:hover { background: rgba(255, 255, 255, .08); }
+.nav__panel a + a { border-block-start: 1px solid var(--nav-line); }
 .journey-home .nav:not(.is-light) .nav__panel a[aria-current="page"],
-.page-pro .nav .nav__panel a[aria-current="page"] { color: var(--deep-accent); background: rgba(242, 92, 0, .12); }
+.page-pro .nav .nav__panel a[aria-current="page"] { color: var(--deep-accent); }
+@media (hover: hover) {
+  .nav__panel a:hover { opacity: .78; }
+}
+@media (max-width: 639px) {
+  .nav .nav__get { min-inline-size: 48px; padding-inline: 13px; }
+  .nav .nav__get .icon { display: none; }
+}
 .nav__get { white-space: nowrap; }
 .nav__get-long { display: none; }
 @media (min-width: 640px) { .nav__get-long { display: inline; } .nav__get-short { display: none; } }
@@ -179,7 +211,12 @@ a:hover { text-decoration-thickness: 2px; }
 .footer .footer__social { display: flex; gap: var(--s2); }
 .footer__social a { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 50%; }
 .footer__social .icon { inline-size: 22px; block-size: 22px; }
-@media (min-width: 640px) { .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  .footer__grid > .stack { grid-column: 1 / -1; }
+  .footer__grid .muted { margin-block-start: var(--s2); }
+  .footer__qr { display: none; }
+}
+@media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .footer__grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)) 88px; } } /* the QR column stays when a page has no QR, so the links never move */
 .footer__qr { justify-self: end; } /* the App Store QR, bottom right; .qr shows it from 1024 px */
 .footer .qr__code { inline-size: 88px; block-size: 88px; }

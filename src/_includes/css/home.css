@@ -1,8 +1,16 @@
 /* InEgypt Flagship Homepage (Apple-standard layout, interactive device showcase & motion). Logical CSS properties only. */
+/* Only the viewport owns page scrolling. Keep sticky sections on its scroll axis. */
+html:has(> .journey-home) {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
 .journey-home {
+  overflow-x: clip;
   padding-block-start: 0;
   --home-width: min(100% - 2 * var(--gutter), var(--content));
   --chapter-y: clamp(80px, 8.8vw, 132px);
+  --planner-gap: clamp(32px, 6vw, 76px);
+  --planner-phone: min(22.5vw, clamp(232px, 32svh, 276px));
   --display-h2: clamp(34px, 3.8vw, 52px);
   --spring: cubic-bezier(.16, 1, .3, 1);
 }
@@ -75,12 +83,6 @@
   color: var(--ink);
   font-weight: 600;
 }
-.chapter-sub {
-  max-inline-size: 54ch;
-  font-size: clamp(17px, 1.15vw, 19px);
-  line-height: 1.52;
-  color: var(--ink-2);
-}
 
 .studio-panel {
   border-radius: var(--r-panel);
@@ -141,26 +143,19 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(52% 46% at 50% 62%, rgba(242, 92, 0, .21), rgba(88, 86, 214, .06) 56%, transparent 80%);
+  background: radial-gradient(54% 46% at 50% 56%, rgba(88, 86, 214, .09), transparent 82%);
   pointer-events: none;
 }
 .hero__inner {
-  inline-size: var(--home-width);
-  margin-inline: auto;
   padding-block-start: calc(var(--nav-h) + clamp(36px, 4.2vw, 56px));
 }
 .hero__copy {
+  inline-size: var(--home-width);
   display: grid;
   justify-items: center;
   text-align: center;
   max-inline-size: 760px;
   margin-inline: auto;
-}
-.hero__eyebrow {
-  margin: 0 0 12px;
-  font: 600 13.5px/1.3 var(--font-head);
-  letter-spacing: .04em;
-  color: var(--deep-accent);
 }
 .hero h1 {
   font-size: clamp(42px, 5vw, 68px);
@@ -190,30 +185,16 @@
 }
 .hero__actions {
   margin-block-start: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
 }
-.hero__actions .badge {
-  --badge-h: 48px;
-  transition: transform 220ms var(--spring), opacity var(--t-hover) var(--ease);
-}
-.hero__actions .badge:hover {
-  transform: translateY(-2px);
-  opacity: .95;
-}
-.hero__more {
-  min-block-size: 48px;
-  padding-inline: 22px;
+.hero__actions .btn {
+  min-block-size: 52px;
+  padding-inline: 24px;
   background: rgba(255, 255, 255, .09);
   color: var(--paper);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
-  font-size: 15px;
   transition: background-color 200ms var(--ease), transform 220ms var(--spring), box-shadow 200ms var(--ease);
 }
-.hero__more:hover {
+.hero__actions .btn:hover {
   background: rgba(255, 255, 255, .16);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
   transform: translateY(-1px);
@@ -221,18 +202,68 @@
 .hero__trust {
   margin-block-start: 14px;
   font-size: 13.5px;
-  color: rgba(255, 255, 255, .58);
+  color: rgba(255, 255, 255, .72);
+}
+
+.hero-devices {
+  position: relative;
+  margin-block-start: clamp(32px, 3.8vw, 48px);
+}
+.hero-horizon {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: -1;
+  block-size: clamp(550px, 65vw, 1000px);
+  transform: translateY(-66%);
+  pointer-events: none;
+  overflow: clip;
+  /* Leave a quiet area behind the text, with daylight at the edges. */
+  mask-image: linear-gradient(transparent, #000 30%, #000 69%, transparent);
+}
+.hero-horizon picture,
+.hero-horizon img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.hero-horizon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 47% 62% at 50% 36%, rgba(7, 8, 11, .96) 12%, rgba(7, 8, 11, .82) 50%, transparent 100%),
+    linear-gradient(180deg, var(--obsidian) 4%, rgba(9, 11, 15, .24) 45%, rgba(9, 11, 15, .18) 65%, var(--obsidian));
+}
+@media (max-width: 900px) {
+  .hero-horizon { block-size: clamp(390px, 78vw, 560px); }
+}
+@media (max-width: 640px) {
+  .hero-horizon { transform: translateY(-61%); }
+  .hero-horizon img { object-position: 75% 50%; }
+  .hero-horizon::after {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 20%, rgba(7, 8, 11, .86) 10%, transparent 100%),
+      linear-gradient(180deg, var(--obsidian), rgba(9, 11, 15, .62) 35%, rgba(9, 11, 15, .14) 64%, var(--obsidian));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-horizon picture {
+    animation: hero-photo-in 1200ms var(--spring) backwards;
+    transform: translateY(calc(var(--hero-p) * 18px));
+  }
 }
 
 /* 3-iPhone Hardware Showcase */
 .hero-trio {
   position: relative;
-  margin-block-start: clamp(32px, 3.8vw, 48px);
+  inline-size: var(--home-width);
   margin-inline: auto;
   max-inline-size: 940px;
   max-block-size: clamp(360px, 37vw, 510px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: clamp(14px, 2.2vw, 28px);
   padding-inline: clamp(8px, 2vw, 24px);
@@ -246,38 +277,23 @@
   inline-size: 100%;
   block-size: auto;
 }
-.hero-phone--main {
-  position: relative;
-  z-index: 2;
-  will-change: transform;
-  filter: drop-shadow(0 28px 56px rgba(0, 0, 0, .68));
-}
-.hero-phone--side {
-  margin-block-start: clamp(38px, 4.5vw, 60px);
-  opacity: .92;
-  will-change: transform;
+.hero-phone {
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .55));
 }
+.hero-phone--end { z-index: 1; }
+.hero-phone--itinerary { order: 1; }
 
 /* Spring Entrance + Live Scroll-Depth Parallax (only when motion is allowed) */
 @keyframes hero-copy-in {
   from { opacity: 0; transform: translate3d(0, 20px, 0); }
 }
-@keyframes hero-glow-in {
-  from { opacity: 0; transform: scale(.86); }
+@keyframes hero-photo-in {
+  from { opacity: 0; }
 }
-@keyframes hero-main-in {
+@keyframes hero-phone-in {
   from { opacity: 0; transform: translate3d(0, 42px, 0) scale(.965); }
 }
-@keyframes hero-side-in {
-  from { opacity: 0; transform: translate3d(var(--fan, 0px), 56px, 0) scale(.94); }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .hero::before {
-    animation: hero-glow-in 1200ms var(--spring) backwards;
-    transform: translate3d(0, calc(var(--hero-p) * 20px), 0) scale(calc(1 + var(--hero-p) * .05));
-  }
-  .hero__eyebrow { animation: hero-copy-in 680ms var(--spring) 20ms backwards; }
   .hero h1 { animation: hero-copy-in 760ms var(--spring) 80ms backwards; }
   .hero__lead { animation: hero-copy-in 760ms var(--spring) 150ms backwards; }
   .hero__actions { animation: hero-copy-in 760ms var(--spring) 220ms backwards; }
@@ -285,23 +301,10 @@
 
   .hero__copy {
     transform: translate3d(0, calc(var(--hero-p) * 16px), 0);
-    opacity: calc(1 - var(--hero-p) * .28);
+    opacity: calc(1 - var(--hero-p) * .14);
   }
-  .hero-phone--main picture {
-    animation: hero-main-in 960ms var(--spring) 180ms backwards;
-  }
-  .hero-phone--start { --fan: 28px; }
-  .hero-phone--end { --fan: -28px; }
-  :dir(rtl) .hero-phone--start { --fan: -28px; }
-  :dir(rtl) .hero-phone--end { --fan: 28px; }
-  .hero-phone--side picture {
-    animation: hero-side-in 1040ms var(--spring) 270ms backwards;
-  }
-  .hero-phone--main {
-    transform: translate3d(0, calc(var(--hero-p) * -22px), 0);
-  }
-  .hero-phone--side {
-    transform: translate3d(0, calc(var(--hero-p) * 18px), 0) scale(calc(1 - var(--hero-p) * .025));
+  .hero-phone picture {
+    animation: hero-phone-in 960ms var(--spring) 180ms backwards;
   }
 }
 
@@ -353,21 +356,78 @@
   color: rgba(255, 255, 255, .64);
 }
 
-/* ---------- CHAPTER 2: Interactive Apple-Style Trip Planner Showcase (#trip, #plan) ---------- */
-.showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-  gap: clamp(20px, 3vw, 36px);
-  align-items: stretch;
-  padding: clamp(16px, 2.2vw, 24px);
-  border-radius: calc(var(--r-panel) + 6px);
-  background: var(--soft);
-  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .06);
+/* Compact screens keep the centred, feathered trio. On desktop the outer
+   phones share the planner columns. The end phone stays on its axis in RTL too. */
+.hero-phone--start { --inward: 1; }
+.hero-phone--itinerary { --inward: -1; }
+:dir(rtl) .hero-phone--start { --inward: -1; }
+:dir(rtl) .hero-phone--itinerary { --inward: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-specs { opacity: var(--phone-fade, 0); }
+  .hero-phone--side {
+    transform: translateX(calc(var(--phone-fade, 0) * var(--inward) * 112%)) scale(calc(1 - var(--phone-fade, 0) * .13));
+    opacity: calc(1 - var(--phone-fade, 0));
+  }
 }
+@media (min-width: 901px) and (min-height: 640px) {
+  .hero-trio {
+    max-inline-size: none;
+    padding-inline: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--planner-gap);
+    justify-items: center;
+  }
+  .hero-phone { grid-row: 1; inline-size: var(--planner-phone); }
+  .hero-phone--itinerary { grid-column: 1 / -1; order: 0; }
+  .hero-phone--start { grid-column: 1; }
+  .hero-phone--end { grid-column: 2; }
+  .hero-phone--side { transform: none; opacity: 1; }
+}
+.hero.is-linked {
+  overflow: clip visible;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero.is-linked .hero__copy,
+.hero.is-linked .hero-specs { pointer-events: auto; }
+.hero.is-linked .hero-trio {
+  overflow: visible;
+  -webkit-mask-image: none;
+  max-block-size: none;
+  mask-image: none;
+}
+.hero.is-linked .hero-phone--side {
+  opacity: calc(1 - var(--phone-fade, 0));
+}
+/* The picture sticks on its own axis until the matching planner screen arrives. */
+.hero.is-linked .hero-phone--end {
+  position: absolute;
+  inset-block-start: 0;
+  block-size: calc(100% + var(--handoff-distance, 0px));
+  filter: none;
+}
+.hero.is-linked .hero-phone--end picture {
+  position: sticky;
+  inset-block-start: var(--handoff-top);
+  filter: drop-shadow(0 24px 44px rgba(17, 19, 24, .18));
+}
+.hero.is-linked .hero-specs {
+  padding-block-end: 16px;
+  background: none;
+  border: 0;
+}
+.hero.is-linked .hero-specs::before { display: none; }
+.hero.is-linked .hero-specs__list {
+  padding-inline-end: calc((var(--home-width) + var(--planner-gap)) / 2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 32px;
+}
+.hero.is-linked .hero-specs__item:nth-child(odd) { border: 0; }
+
+/* ---------- CHAPTER 2: Interactive Apple-Style Trip Planner Showcase (#trip, #plan) ---------- */
 .showcase__steps {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 8px;
 }
 .showcase-step {
@@ -387,7 +447,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 18px 22px;
+  padding: 12px 16px;
   border: 0;
   border-radius: var(--r-card);
   background: transparent;
@@ -444,6 +504,24 @@
   color: var(--ink);
 }
 
+/* Reserve the taller caption so the phone and link stay put during the swap. */
+.trip-caption { display: grid; }
+.trip-caption > span {
+  grid-area: 1 / 1;
+  transition: opacity 160ms var(--ease) 100ms, visibility 0s linear 100ms;
+}
+.trip-caption > :last-child,
+.is-pinned .is-schedule .showcase-step.is-active .trip-caption > :first-child {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 100ms var(--ease), visibility 0s linear 100ms;
+}
+.is-pinned .is-schedule .showcase-step.is-active .trip-caption > :last-child {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 160ms var(--ease) 100ms, visibility 0s linear 100ms;
+}
+
 /* Smooth CSS Grid Accordion Drawer */
 .showcase-step__drawer {
   display: grid;
@@ -451,18 +529,23 @@
   opacity: 1;
   transition: grid-template-rows 380ms var(--spring), opacity 260ms var(--ease);
 }
-.js .showcase-step:not(.is-active) .showcase-step__drawer {
-  grid-template-rows: 0fr;
-  opacity: 0;
+.js .showcase-step:not(.is-active) .showcase-step__drawer { opacity: 0; }
+/* Compact captions share one grid cell, reserving the tallest caption. */
+@media (min-width: 901px) {
+  .js .showcase-step:not(.is-active) .showcase-step__drawer { grid-template-rows: 0fr; }
 }
 .showcase-step__inner {
   overflow: hidden;
-  padding-inline: 74px 24px;
+  padding-inline: 68px 18px;
 }
-.showcase-step.is-active .showcase-step__inner,
-html:not(.js) .showcase-step__inner {
-  padding-block-end: 20px;
+@media (min-width: 901px) {
+  .showcase-step__inner {
+    display: grid;
+    grid-template-rows: var(--drawer-size, auto);
+    align-items: start;
+  }
 }
+.showcase-step__copy { padding-block-end: 16px; }
 .showcase-step__inner p {
   font-size: 15.5px;
   line-height: 1.54;
@@ -471,7 +554,7 @@ html:not(.js) .showcase-step__inner {
 }
 .showcase-step__inner .arrow-link {
   margin-block-start: 4px;
-  min-block-size: 38px;
+  min-block-size: 44px;
 }
 
 /* Full-Height Uncropped Titanium Stage with Shifting Ambient Light */
@@ -483,13 +566,10 @@ html:not(.js) .showcase-step__inner {
   border-radius: var(--r-panel);
   background: var(--paper);
   box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06);
-  padding: clamp(28px, 3.6vw, 44px) clamp(20px, 3vw, 36px) 24px;
+  padding: 26px;
   display: grid;
-  grid-template-rows: 1fr auto;
   justify-items: center;
   align-items: center;
-  gap: 20px;
-  overflow: hidden;
 }
 .showcase__stage[data-stage-tone="nile"] {
   --glow-a: rgba(14, 107, 102, .15);
@@ -515,62 +595,244 @@ html:not(.js) .showcase-step__inner {
 .showcase__viewport {
   display: grid;
   place-items: center;
-  inline-size: 100%;
+  inline-size: min(100%, var(--planner-phone));
 }
 .showcase-screen {
+  position: relative;
   grid-area: 1 / 1;
-  inline-size: min(100%, 284px);
-  transition: opacity 400ms var(--spring), transform 480ms var(--spring), visibility 0s linear 0s;
+  inline-size: 100%;
+  transition: opacity 320ms var(--ease);
 }
 .js .showcase-screen:not(.is-active) {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(0, 16px, 0) scale(.975);
-  transition: opacity 260ms var(--ease), transform 360ms var(--spring), visibility 0s linear 260ms;
+  transition: opacity 320ms var(--ease), visibility 0s linear 320ms;
 }
-.showcase-screen img {
+.showcase-screen > picture img {
   inline-size: 100%;
   block-size: auto;
   filter: drop-shadow(0 24px 44px rgba(17, 19, 24, .18));
 }
 
-/* Stretching Pill Indicator Dots */
-.showcase__dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--soft);
-  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .06);
+/* Lift a complete section out of the same localized capture. Measurements
+   use a 360px reference width. The browser reuses the phone image. */
+.showcase__stage { container-type: inline-size; }
+.trip-focus {
+  position: absolute;
+  inset-inline: -50%;
+  margin-inline: auto;
+  inset-block-start: var(--card-center);
+  inline-size: min(324px, 84cqi, var(--focus-width, 145%));
+  display: grid;
+  gap: 10px;
+  transform: translateY(-50%);
+  transition: opacity 220ms var(--ease), transform 360ms var(--spring);
+  pointer-events: none;
 }
-.showcase__dot {
+.trip-section {
   position: relative;
-  inline-size: 8px;
-  block-size: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(17, 19, 24, .22);
-  cursor: pointer;
-  transition: inline-size 320ms var(--spring), background-color 240ms var(--ease);
+  inline-size: 100%;
+  aspect-ratio: var(--crop-width) / var(--crop-height);
+  border-radius: var(--r-inner);
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 16px 44px rgba(17, 19, 24, .2), 0 2px 6px rgba(17, 19, 24, .08);
 }
-.showcase__dot::before {
+.trip-section img {
+  position: absolute;
+  max-inline-size: none;
+  inline-size: calc(36000% / var(--crop-width));
+  inset-inline-start: calc(50% - 18000% / var(--crop-width));
+  inset-block-start: calc(-100% * var(--crop-top) / var(--crop-height));
+}
+/* Keep both details visible when the planner is static or motion is reduced. */
+[data-screen="profile"] {
+  --focus-width: 113%; --card-center: 50.5%;
+  --crop-width: 320; --crop-top: 116; --crop-height: 242;
+}
+[data-screen="profile"]:lang(ar) { --crop-height: 195; }
+/* Hide the original schedule heading in the gap, leaving the bezel visible. */
+.home-shell:not(.is-pinned) [data-screen="profile"] .trip-focus::before {
   content: "";
   position: absolute;
-  inset-block: -12px;
-  inset-inline: -4px;
+  inset-block: 35%;
+  inset-inline: 11%;
+  background: #dfd5cf;
 }
-.showcase__dot:hover {
-  background: rgba(17, 19, 24, .44);
+.trip-section--schedule {
+  --crop-width: 300; --crop-top: 363; --crop-height: 211;
 }
-.showcase__dot.is-active {
-  inline-size: 24px;
-  background: var(--action);
+.trip-section--schedule:lang(ar) {
+  --crop-top: 317; --crop-height: 246;
+}
+/* Focus one part of the profile at a time without moving the phone. */
+.is-pinned [data-screen="profile"] .trip-focus {
+  --focus-width: 135%;
+  --card-center: 50%;
+  block-size: 100%;
+}
+.is-pinned [data-screen="profile"] .trip-section {
+  position: absolute;
+  inset-block-start: 33%;
+  transform: translateY(var(--section-offset, -50%));
+  transition: opacity 200ms var(--ease) 90ms, transform 300ms var(--ease) 90ms;
+}
+.is-pinned [data-screen="profile"]:lang(ar) .trip-section { inset-block-start: 29%; }
+.is-pinned [data-screen="profile"] .trip-section--schedule { inset-block-start: 64%; }
+.is-pinned [data-screen="profile"]:lang(ar) .trip-section--schedule { inset-block-start: 60%; }
+.is-pinned .showcase:not(.is-schedule) .trip-section--schedule,
+.is-pinned .showcase.is-schedule [data-screen="profile"] .trip-section:first-child {
+  opacity: 0;
+  transform: translateY(var(--section-offset, -50%)) scale(.94);
+  transition-delay: 0ms;
+}
+[data-screen="flights"] {
+  --crop-width: 308; --crop-top: 478; --crop-height: 203; --card-center: 76%;
+}
+[data-screen="map"] {
+  --crop-width: 282; --crop-top: 495; --crop-height: 168; --card-center: 79%;
+}
+[data-screen="map"]:lang(ar) { --crop-height: 156; }
+[data-screen="itinerary"] {
+  --crop-width: 320; --crop-top: 186; --crop-height: 204; --card-center: 41%;
+}
+[data-screen="paste"] {
+  --crop-width: 318; --crop-top: 203; --crop-height: 269; --card-center: 46%;
+}
+.showcase__viewport.is-arriving .trip-focus,
+.js .showcase-screen:not(.is-active) .trip-focus {
+  opacity: 0;
+  transform: translateY(calc(-50% + 8px));
+}
+
+/* A single device stays in view while the trip views change. */
+#trip .home-shell { position: relative; --scroll-span: 180svh; }
+/* Keep the plan fragment outside the sticky element so native links land
+   on the final example. Compact layouts target the device above the tabs. */
+.trip-anchor {
+  position: absolute;
+  inset-block-start: var(--stage-offset, 0px);
+}
+.is-pinned .trip-anchor { inset-block-start: calc(var(--stage-offset) + var(--scroll-span) * .9); }
+#trip .home-shell.is-pinned {
+  block-size: calc(var(--frame-height) + var(--scroll-span));
+}
+.is-pinned .showcase {
+  position: sticky;
+  inset-block-start: max(72px, (100svh + var(--nav-h) - var(--frame-height)) / 2);
+}
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--planner-gap);
+  row-gap: 22px;
+  align-items: start;
+}
+.showcase .chapter-head {
+  align-self: end;
+  margin: 0;
+}
+.showcase__stage {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  touch-action: pan-y pinch-zoom;
+}
+.showcase-step__inner h3 { display: none; }
+.showcase-step__trigger:focus-visible,
+.pronunciation button:focus-visible,
+.city-gallery button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+html:not(.js) .showcase-screen:not(.is-active) { display: none; }
+@media (min-width: 901px) and (max-height: 810px) {
+  .journey-home main .showcase .chapter-head h2 { font-size: 36px; }
+  .showcase .chapter-head { gap: 6px; }
+  .showcase .chapter-lead { font-size: 16px; }
+  .showcase { row-gap: 14px; }
+  .showcase__steps { gap: 4px; }
+  .showcase-step__trigger { padding-block: 6px; }
+}
+@media (max-width: 900px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 18px;
+  }
+  #trip .home-shell { --scroll-span: 216svh; }
+  .is-pinned .showcase .chapter-head { transition: opacity 160ms var(--ease); }
+  .is-pinned.in-progress .showcase .chapter-head { opacity: 0; }
+  .is-pinned .showcase {
+    inset-block-start: calc(var(--nav-h) + 12px - var(--stage-offset));
+  }
+  .showcase__stage {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 14px;
+  }
+  .showcase__viewport {
+    /* Room for navigation, padding and gaps plus a small margin for subpixel
+       rounding. The framed screenshots are 1470 × 3000. */
+    inline-size: clamp(116px, (100svh - var(--tabs-height, 222px) - 132px) * .49, 292px);
+  }
+  .js .showcase__steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px 0;
+    align-items: start;
+  }
+  .js .showcase-step { display: contents; }
+  .js .showcase-step:not(:last-child) .showcase-step__trigger::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(50% + 26px);
+    inset-block-start: 24px;
+    inline-size: calc(100% - 52px);
+    border-block-start: 2px dotted var(--hairline);
+    pointer-events: none;
+  }
+  .js .showcase-step__trigger {
+    position: relative;
+    grid-row: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px 0;
+  }
+  .js .showcase-step__eyebrow { text-align: center; }
+  .js .showcase-step__h3 { display: none; }
+  .js .showcase-step__drawer {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-rows: 1fr;
+    transition: opacity 220ms var(--ease);
+  }
+  .js .showcase-step__inner { padding: 0; }
+  .js .showcase-step__inner p { line-height: 1.42; }
+  .js .showcase-step__copy { padding: 0; }
+  .js .showcase-step__inner h3 {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 640px) {
+  .showcase { gap: 10px; }
+  .showcase__stage { padding-block: 8px; }
+  .showcase__viewport { inline-size: clamp(116px, (100svh - var(--tabs-height, 222px) - 112px) * .49, 232px); }
+  .js .showcase__steps { row-gap: 4px; }
+  .js .showcase-step__inner h3 { font-size: 18px; margin-block-end: 3px; }
+  .js .showcase-step__inner p { font-size: 14px; }
 }
 
 /* ---------- CHAPTER 3: Transit & Intercity Hardware Showcase (#routes) ---------- */
+.routes-track.is-held .routes-showcase {
+  position: sticky;
+  inset-block-start: var(--route-top);
+}
 .routes-showcase {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -590,7 +852,9 @@ html:not(.js) .showcase-step__inner {
   box-shadow: var(--e2), 0 0 0 1px rgba(17, 19, 24, .07);
 }
 .route-showcase-card__copy {
+  flex: 1;
   display: grid;
+  grid-template-rows: auto auto 1fr auto;
   justify-items: start;
   gap: 10px;
 }
@@ -604,32 +868,148 @@ html:not(.js) .showcase-step__inner {
   line-height: 1.52;
 }
 .route-showcase-card__stage {
-  margin-inline: calc(-1 * clamp(10px, 1.5vw, 20px));
-  padding-block-start: 20px;
-  padding-inline: 20px;
-  border-start-start-radius: var(--r-card);
-  border-start-end-radius: var(--r-card);
-  background: var(--soft);
+  container-type: inline-size;
   display: grid;
   justify-items: center;
-  overflow: hidden;
+  padding-block-start: 12px;
+}
+/* Schematic routes follow reading direction. Only the line and vehicle move. */
+.route-line {
+  --travel: 1;
+  inline-size: min(100%, 380px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  margin-block-end: 20px;
+  font: 600 15px/1.4 var(--font-head);
+  color: var(--ink);
+}
+.route-line__track {
+  position: relative;
+  flex: 1;
+  block-size: 4px;
+  background: #D6D8DD;
+  border-radius: 2px;
+}
+.route-line__track::before,
+.route-line__track::after,
+.route-line__segments i + i::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  z-index: 1;
+}
+.route-line__track::before { inset-inline-start: -5px; }
+.route-line__track::after { inset-inline-end: -5px; }
+.route-line__segments {
+  display: flex;
+  block-size: 100%;
+  clip-path: inset(-6px calc((1 - var(--travel)) * 100%) -6px 0);
+}
+.route-line:dir(rtl) .route-line__segments {
+  clip-path: inset(-6px 0 -6px calc((1 - var(--travel)) * 100%));
+}
+.route-line__segments i {
+  position: relative;
+  flex: 1;
+  background: var(--line);
+}
+.route-line__segments i + i::before { inset-inline-start: -5px; }
+.route-line__vehicle {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  inset-inline-start: calc(var(--travel) * 100%);
+  inline-size: 0;
+}
+.route-line__vehicle .icon {
+  position: absolute;
+  inset-inline-start: -15px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: 30px;
+  max-inline-size: none;
+  block-size: 30px;
+  padding: 5px;
+  color: var(--paper);
+  background: var(--mode-train);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--paper), 0 4px 10px rgba(17, 19, 24, .13);
+}
+.route-line--city .icon { background: var(--route); }
+@media (max-width: 400px) {
+  .route-line { font-size: 14px; gap: 21px; }
 }
 .shelf-phone {
   inline-size: min(100%, 288px);
   max-block-size: 518px;
   overflow: hidden;
 }
+.route-showcase-card__stage .shelf-phone {
+  /* Keep the last stop and the lifted result in view on short screens. */
+  --phone-width: clamp(216px, 50svh - 80px, 288px);
+  inline-size: min(100%, var(--phone-width));
+  max-block-size: calc(var(--phone-width) * 1.93);
+  overflow: visible;
+}
+/* Crop only the selected result from each localized 360px reference. */
+.transit-screen {
+  position: relative;
+  transition: transform 420ms var(--spring);
+}
+.transit-screen--route-result {
+  --crop-width: 290; --crop-top: 510; --crop-height: 123; --card-center: 78.5%;
+}
+.transit-screen--trains {
+  --crop-width: 300; --crop-top: 245; --crop-height: 136; --card-center: 41.5%;
+}
+/* The Arabic sleeper screenshot lacks the selection ring in the English capture. */
+.transit-screen--trains:lang(ar) .trip-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.25px solid var(--action);
+  border-radius: inherit;
+}
+.transit-screen .trip-focus {
+  inline-size: min(352px, 100cqi + 24px, 128%);
+}
+.transit-screen .trip-section { border-radius: 4% / 9%; }
+@media (max-width: 900px) {
+  /* Cover the original profile header even on tall phones with narrow cards. */
+  .is-pinned [data-screen="profile"] .trip-section:first-child {
+    inset-block-start: 7.5%;
+    --section-offset: 0%;
+  }
+  .trip-focus { inline-size: min(296px, 88cqi, var(--focus-width, 122%)); }
+  .is-pinned [data-screen="profile"] .trip-focus { --focus-width: 122%; }
+  .transit-screen .trip-focus { inline-size: min(296px, 96cqi, 115%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .transit-screen .trip-focus:not(.is-focused) {
+    opacity: 0;
+    transform: translateY(-50%) scale(.9);
+  }
+}
 .shelf-phone--compact {
   inline-size: min(100%, 248px);
   max-block-size: 424px;
 }
-.shelf-phone img {
+.shelf-phone > picture img,
+.transit-screen > picture img {
   inline-size: 100%;
   block-size: auto;
   filter: drop-shadow(0 18px 34px rgba(17, 19, 24, .16));
   transition: transform 420ms var(--spring);
 }
-.route-showcase-card:hover .shelf-phone img,
+.route-showcase-card:hover .transit-screen,
 .shield-stage:hover .shelf-phone img {
   transform: translateY(-4px);
 }
@@ -666,10 +1046,8 @@ html:not(.js) .showcase-step__inner {
   font-size: 16px;
 }
 
-/* iOS Gliding Segmented Control */
+/* Price categories */
 .price-tabs {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -677,26 +1055,8 @@ html:not(.js) .showcase-step__inner {
   border-radius: 999px;
   background: rgba(17, 19, 24, .065);
 }
-.price-tabs.has-thumb::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: var(--thumb-w, 0px);
-  block-size: var(--thumb-h, 0px);
-  border-radius: 999px;
-  background: var(--paper);
-  box-shadow: 0 2px 8px rgba(17, 19, 24, .08), 0 0 0 1px rgba(17, 19, 24, .04);
-  transform: translate3d(var(--thumb-offset, 0px), var(--thumb-y, 0px), 0);
-  transition: transform 320ms var(--spring), inline-size 320ms var(--spring), block-size 320ms var(--spring);
-  pointer-events: none;
-}
-:dir(rtl) .price-tabs.has-thumb::before {
-  transform: translate3d(calc(-1 * var(--thumb-offset, 0px)), var(--thumb-y, 0px), 0);
-}
 .price-tab {
-  min-block-size: 38px;
+  min-block-size: 44px;
   padding: 6px 15px;
   border-radius: 999px;
   border: 0;
@@ -704,7 +1064,7 @@ html:not(.js) .showcase-step__inner {
   color: var(--ink-2);
   font: 600 14px/1.2 var(--font-head);
   cursor: pointer;
-  transition: color 200ms var(--ease), background-color 200ms var(--ease);
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 .price-tab:hover { color: var(--ink); }
 .price-tab[aria-selected="true"] {
@@ -712,29 +1072,21 @@ html:not(.js) .showcase-step__inner {
   color: var(--ink);
   box-shadow: var(--e1);
 }
-.price-tabs.has-thumb .price-tab[aria-selected="true"] {
-  background: transparent;
-  box-shadow: none;
-}
 .price-grid { display: grid; gap: 16px; }
 .price-panel {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-.price-panel[hidden] { display: none; }
-.js .price-panel:not(.is-active),
-.js-price-tabs .price-panel:not(.is-active) { display: none; }
-
-@keyframes spec-enter {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
-}
+/* Reserve the tallest category's space. Only the values and labels fade in. */
+.js .price-panel { grid-area: 1 / 1; }
+.js .price-panel:not(.is-active) { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .js-price-tabs .price-panel.is-active .price-spec {
-    animation: spec-enter 340ms var(--spring) backwards;
+  .js .price-spec > * { opacity: 0; }
+  .js .price-panel.is-active .price-spec > * {
+    opacity: 1;
+    transition: opacity 170ms var(--ease);
   }
-  .js-price-tabs .price-panel.is-active .price-spec:nth-child(2) { animation-delay: 45ms; }
-  .js-price-tabs .price-panel.is-active .price-spec:nth-child(3) { animation-delay: 90ms; }
 }
 
 .price-spec {
@@ -804,6 +1156,7 @@ html:not(.js) .showcase-step__inner {
   line-height: 1.52;
 }
 .shield-stage__phone {
+  inline-size: min(100%, 248px);
   align-self: end;
   justify-self: center;
 }
@@ -853,66 +1206,308 @@ html:not(.js) .showcase-step__inner {
 .safety-stage .panel-links { margin-block-start: auto; }
 
 /* ---------- CHAPTER 5: Cinematic Editorial Destination Gallery & Guides ---------- */
+.city-track {
+  inline-size: min(94%, 1280px);
+  margin-inline: auto;
+}
 .city-gallery {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-}
-.city-card figure {
+  --photo-height: clamp(384px, 48vw, 640px);
+  --caption-height: 0px;
   position: relative;
-  margin: 0;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--r-card);
-  overflow: hidden;
-  background: var(--paper);
-  box-shadow: 0 8px 22px rgba(17, 19, 24, .08);
-  transition: transform 420ms var(--spring), box-shadow 420ms var(--spring);
 }
-.city-card figure:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 36px rgba(17, 19, 24, .16);
-}
-.city-card picture,
-.city-card img {
-  inline-size: 100%;
-  block-size: 100%;
-}
-.city-card img {
-  object-fit: cover;
-  transition: transform 680ms var(--spring);
-}
-.city-card figure:hover img {
-  transform: scale(1.055);
-}
-.city-card figure::after {
-  content: "";
+.city-skip:not(:focus) {
   position: absolute;
-  inset: 42% 0 0;
-  background: linear-gradient(0deg, rgba(9, 11, 15, .76) 0%, rgba(9, 11, 15, .28) 56%, transparent 100%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.city-skip:focus {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-radius: var(--r-btn);
+}
+@media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .city-track.is-ready::after {
+    content: "";
+    display: block;
+    block-size: calc(var(--changes) * clamp(150px, 26svh, 240px));
+  }
+  .city-gallery.is-ready {
+    --photo-height: min(clamp(384px, 48vw, 640px), 100svh - 148px);
+    position: sticky;
+    inset-block-start: max(72px, (100svh + var(--nav-h) - var(--photo-height) - var(--caption-height) - 60px) / 2);
+  }
+}
+.city-gallery__photos {
+  --photo-width: 67%;
+  --gap: clamp(24px, 3.3vw, 48px);
+  --caption-start: calc(var(--photo-height) / 2 - 52px);
+  position: relative;
+  display: flex;
+  scroll-snap-type: inline mandatory;
+  overflow-x: auto;
+}
+.city-card {
+  display: grid;
+  grid-template-columns: var(--photo-width) minmax(0, 1fr);
+  gap: var(--gap);
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+  margin: 0;
+}
+.city-gallery.is-ready .city-gallery__photos {
+  display: grid;
+  overflow: clip;
+  scroll-snap-type: none;
+  touch-action: pan-y pinch-zoom;
+}
+.is-ready .city-card {
+  grid-area: 1 / 1;
+  transition: opacity 380ms var(--ease);
+}
+.is-ready .city-card:not(.is-active) {
+  opacity: 0;
   pointer-events: none;
 }
+/* Preserve the native frame, including the portrait photograph of Siwa. */
+.city-card picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--photo-height);
+}
+.city-card img {
+  inline-size: min(100%, var(--photo-height) * var(--ratio));
+  aspect-ratio: var(--ratio);
+  object-fit: contain;
+  border-radius: var(--r-panel);
+}
 .city-card figcaption {
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: 16px;
-  inset-inline-end: 16px;
-  inset-block-end: 16px;
+  align-self: start;
   display: grid;
-  gap: 3px;
+  gap: 10px;
+  margin-block-start: var(--caption-start);
+}
+.city-card__place { font: 600 15px/1.35 var(--font-head); color: var(--link); }
+.city-card__name { font: 700 clamp(28px, 3.3vw, 44px)/1.1 var(--font-head); text-wrap: balance; }
+.city-card__name:lang(ar) { line-height: 1.32; }
+.city-card__sub { color: var(--ink-2); font-size: clamp(16px, 1.35vw, 18px); text-wrap: pretty; }
+.city-card__progress {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  color: var(--ink-2);
+  font: 600 12px/1 var(--font-head);
+  font-variant-numeric: tabular-nums;
+}
+.city-card__progress span {
+  inline-size: 56px;
+  block-size: 2px;
+  background: var(--hairline);
+}
+.city-card__progress span::before {
+  content: "";
+  display: block;
+  block-size: 100%;
+  inline-size: calc(100% * var(--part));
+  background: var(--action);
+}
+.city-locator {
+  display: none;
+  position: absolute;
+  inset-inline-start: calc(var(--photo-width) + var(--gap));
+  inset-block-end: calc(100% - var(--caption-start) + 20px);
+  inline-size: clamp(90px, 9vw, 116px);
+  pointer-events: none;
+}
+.is-ready .city-locator { display: block; }
+.city-locator__land {
+  fill: var(--paper);
+  stroke: var(--ink-2);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.city-locator__river {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 1.6;
+}
+.city-locator__point { fill: var(--ink-2); }
+.city-locator__halo {
+  fill: var(--action);
+  opacity: 0;
+}
+.is-active > .city-locator__halo { opacity: .45; }
+.is-active > .city-locator__point {
+  fill: var(--action);
+  stroke: var(--paper);
+  stroke-width: 1;
+  transform: scale(2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .city-locator circle {
+    transition: transform 420ms var(--spring), opacity 320ms var(--ease), fill 260ms var(--ease);
+  }
+  .is-ready .city-card figcaption > span {
+    transition: opacity 230ms var(--ease) 90ms, transform 420ms var(--ease);
+  }
+  .is-ready .city-card:not(.is-active) figcaption > span {
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 90ms ease-out;
+  }
+}
+@media (max-width: 820px) {
+  .city-track { inline-size: 100%; }
+  .city-gallery, .city-gallery.is-ready {
+    --caption-height: 172px;
+    --photo-height: max(210px, min(125vw, 100svh - 336px));
+    --landscape-height: min(75vw, var(--photo-height));
+    /* Keep the scroll track fixed while captions follow the photo's bottom edge. */
+    --lift: calc((var(--landscape-height) - var(--photo-height)) / 2);
+  }
+  .city-gallery:has(.city-card--portrait.is-active) { --lift: 0px; }
+  .is-ready .city-card figcaption,
+  .is-ready .city-locator,
+  .city-gallery__controls {
+    transform: translateY(var(--lift));
+  }
+  .city-gallery__controls { margin-inline: var(--gutter); }
+  .city-card img { border-radius: 0; }
+  .city-gallery__photos {
+    --map-width: clamp(68px, 21vw, 108px);
+    --caption-start: calc(var(--photo-height) + 22px);
+  }
+  .city-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--photo-height) auto;
+    gap: 22px;
+  }
+  .city-card:not(.city-card--portrait) picture {
+    align-self: center;
+    align-items: flex-end;
+    block-size: var(--landscape-height);
+  }
+  .city-card figcaption {
+    margin-inline: var(--gutter);
+    margin-block-start: 0;
+    gap: 6px;
+  }
+  .is-ready .city-card figcaption { padding-inline-end: calc(var(--map-width) + 12px); }
+  .city-locator {
+    inset-inline-start: auto;
+    inset-inline-end: var(--gutter);
+    inset-block-start: var(--caption-start);
+    inset-block-end: auto;
+    inline-size: var(--map-width);
+  }
+  .city-card__place { font-size: 14px; }
+  .city-card__name { font-size: clamp(22px, 6.4vw, 32px); }
+  .city-card__sub { font-size: clamp(14px, 3.9vw, 17px); }
+}
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .is-ready .city-card figcaption,
+  .is-ready .city-locator,
+  .city-gallery__controls { transition: transform 380ms var(--ease); }
+  .is-ready .city-card--portrait:not(.is-active) { transition-duration: 180ms; }
+}
+.city-gallery__controls:not([hidden]) {
+  margin-block-start: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.6vw, 20px);
+}
+.city-gallery button,
+.pronunciation button {
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  min-block-size: 44px;
+  border-radius: 999px;
+  font: 600 15px/1.35 var(--font-head);
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--paper);
+  transition: color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.city-gallery__controls > button { inline-size: 44px; }
+.city-gallery__controls .icon { inline-size: 22px; block-size: 22px; }
+.city-gallery__controls:dir(rtl) svg { transform: scaleX(-1); }
+.city-gallery__choices {
+  display: flex;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.city-gallery__choices::-webkit-scrollbar { display: none; }
+.city-gallery__choices button {
+  white-space: nowrap;
+  padding-inline: clamp(11px, 1.1vw, 15px);
+  background: transparent;
+}
+.city-gallery__choices button:focus-visible { outline-offset: -3px; box-shadow: none; }
+.city-gallery__choices button[aria-pressed="true"] {
+  background: var(--ink);
   color: var(--paper);
 }
-.city-card__name {
-  font: 700 17px/1.2 var(--font-head);
-  letter-spacing: -.012em;
+@media (hover: hover) {
+  .city-gallery button:not([aria-pressed="true"]):hover,
+  .pronunciation button:hover { background: var(--warm); color: var(--link); }
 }
-.city-card__sub {
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: rgba(255, 255, 255, .76);
+
+/* Keep whole city names on both sides of the selection. */
+@media (max-width: 1120px) {
+  .city-gallery__choices {
+    --visible: 7;
+    flex: 1;
+    scroll-snap-type: inline mandatory;
+  }
+  .city-gallery__choices button {
+    flex: 0 0 calc(100% / var(--visible));
+    padding-inline: 2px;
+    scroll-snap-align: center;
+    font-size: 14px;
+  }
 }
+@media (max-width: 850px) {
+  .city-gallery__choices { --visible: 5; }
+}
+@media (max-width: 630px) {
+  .city-gallery__controls:not([hidden]) { gap: 6px; }
+  .city-gallery__choices { --visible: 3; }
+  .city-gallery__choices button { font-size: clamp(11px, 3.45vw, 14px); }
+}
+@media (max-width: 375px) {
+  .city-gallery__choices button { white-space: normal; padding-inline: 5px; min-inline-size: 0; }
+}
+
+/* User-initiated Arabic place-name audio. */
+.pronunciation { min-inline-size: 0; }
+.pronunciation audio { max-inline-size: 100%; }
+.pronunciation button[hidden] { display: none; }
+.pronunciation button {
+  gap: 7px;
+  padding-inline: 16px;
+  box-shadow: var(--e1);
+}
+.pronunciation .icon { inline-size: 22px; block-size: 22px; color: var(--link); }
+.pronunciation .is-playing {
+  background: var(--ink);
+  color: var(--paper);
+}
+.pronunciation .is-playing svg { color: var(--deep-accent); }
+
 .discover-foot {
   margin-block-start: 22px;
   display: flex;
@@ -958,7 +1553,7 @@ html:not(.js) .showcase-step__inner {
   line-height: 1.32;
 }
 
-/* ---------- CHAPTER 6: Apple Platform Craft, Pricing, Provenance & Smooth FAQ ---------- */
+/* ---------- CHAPTER 6: Apple Platform Craft, Provenance & Smooth FAQ ---------- */
 .eco-ipad {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -1039,78 +1634,8 @@ html:not(.js) .showcase-step__inner {
   color: var(--ink-2);
 }
 
-/* Free & Pro Comparison Cards (#free-paid) with Specular Obsidian Rim */
-.plan-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-inline-size: 940px;
-  margin-inline: auto;
-}
-.plan-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 20px;
-  padding: clamp(28px, 3.2vw, 42px);
-  border-radius: var(--r-panel);
-  background: var(--paper);
-  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .07);
-  transition: transform 320ms var(--spring), box-shadow 320ms var(--spring);
-}
-.plan-card:hover {
-  transform: translateY(-3px);
-}
-.plan-card--pro {
-  background: var(--obsidian-card);
-  color: var(--paper);
-  box-shadow: 0 22px 44px rgba(9, 11, 15, .18), inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .09);
-}
-.plan-card__head { display: grid; gap: 6px; }
-.plan-card h3 { font-size: 28px; line-height: 1.15; }
-.plan-card--pro h3 { color: var(--paper); }
-.plan-card .pro-badge { font-size: 12px; }
-.plan-card .clean-checks .icon { color: var(--success); }
-.plan-card--pro .clean-checks li { color: var(--deep-ink); }
-.plan-card--pro .clean-checks .icon { color: var(--deep-accent); }
-.plan-card__lead { color: var(--ink-2); font-size: 15.5px; }
-.plan-card--pro .plan-card__lead,
-.plan-card--pro .journey-note { color: var(--deep-soft-ink); }
-.plan-card__cta {
-  margin-block-start: auto;
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--hairline);
-  inline-size: 100%;
-}
-.plan-card--pro .plan-card__cta {
-  border-block-start-color: rgba(255, 255, 255, .10);
-}
-.plan-card__price {
-  font-size: 28px;
-  line-height: 1.1;
-  color: var(--ink);
-  margin-block-end: 4px;
-}
-.plan-card__rates {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 12px;
-}
-.plan-card__rates dt { font-size: 13px; color: var(--deep-soft-ink); }
-.plan-card__rates dd { margin: 2px 0 0; font-size: 18px; color: var(--paper); }
-.plan-card__cta .btn {
-  margin-block-start: 16px;
-  inline-size: 100%;
-  text-align: center;
-}
-
 /* Provenance & App Store Reviews (#maker) */
 .provenance {
-  margin-block-start: clamp(56px, 6.5vw, 88px);
-  padding-block-start: clamp(44px, 5vw, 64px);
-  border-block-start: 1px solid var(--hairline);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   gap: clamp(28px, 5vw, 64px);
@@ -1201,9 +1726,6 @@ html:not(.js) .showcase-step__inner {
   justify-content: space-between;
   gap: 16px;
   transition: color var(--t-hover) var(--ease);
-}
-.apple-faq summary:hover h3 {
-  color: var(--link);
 }
 .apple-faq summary::-webkit-details-marker { display: none; }
 .apple-faq summary h3 {
@@ -1369,6 +1891,7 @@ html:not(.js) .showcase-step__inner {
   letter-spacing: 0;
 }
 .finale-install__meta {
+  text-wrap: balance;
   font-size: 17px;
   color: rgba(255, 255, 255, .74);
 }
@@ -1391,36 +1914,15 @@ html:not(.js) .showcase-step__inner {
 
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1024px) {
-  .showcase {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .showcase__stage {
-    order: -1;
-    padding-block: 28px 20px;
-  }
-  .showcase-screen {
-    inline-size: min(100%, 256px);
-  }
   .shield-stage,
   .safety-stage { grid-column: span 12; }
   .eco-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .city-gallery {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    gap: 14px;
-    padding-block: 6px 10px;
-    scrollbar-width: none;
-  }
-  .city-gallery::-webkit-scrollbar { display: none; }
-  .city-card { flex: 0 0 min(244px, 70vw); scroll-snap-align: start; }
   .guides-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .finale-pillars { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 820px) {
   .routes-showcase,
-  .plan-cards,
   .provenance,
   .eco-ipad {
     grid-template-columns: minmax(0, 1fr);
@@ -1430,22 +1932,30 @@ html:not(.js) .showcase-step__inner {
     padding-block-end: 0;
   }
   .shield-stage__copy { padding-block-end: 4px; }
-  .price-panel { grid-template-columns: minmax(0, 1fr); }
+  .price-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+  .price-spec { padding-block: 18px; gap: 10px; }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  /* Balance the opening screen before the numbers scroll into view. */
+  .js .hero__inner {
+    min-block-size: 87svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
 }
 
 @media (max-width: 640px) {
   .hero h1 { font-size: clamp(34px, 9.2vw, 44px); }
   .hero:lang(ar) h1 { font-size: clamp(32px, 8.6vw, 42px); }
   .hero-trio {
-    grid-template-columns: 160px 226px 160px;
-    justify-content: center;
-    gap: 10px;
-    max-block-size: 340px;
+    gap: clamp(6px, 2vw, 12px);
     padding-inline: 0;
-  }
-  .hero-phone--side {
-    margin-block-start: 34px;
-    opacity: .68;
+    padding-block-end: 16px;
   }
   .hero-specs__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1454,27 +1964,13 @@ html:not(.js) .showcase-step__inner {
   .hero-specs__item:nth-child(odd) {
     border-inline-start: 0;
   }
-  .showcase {
-    padding: 12px;
-  }
-  .showcase-step__trigger {
-    padding: 14px 16px;
-    gap: 12px;
-  }
-  .showcase-step__inner {
-    padding-inline: 16px;
-  }
   .price-tabs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     inline-size: 100%;
     border-radius: var(--r-inner);
   }
-  .price-tabs.has-thumb::before {
-    border-radius: var(--r-btn);
-  }
   .price-tab {
-    min-block-size: 42px;
     border-radius: var(--r-btn);
     padding-inline: 8px;
   }

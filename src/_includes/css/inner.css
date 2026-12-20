@@ -128,6 +128,8 @@
 .metro-fields input::placeholder { color: var(--ink-2); opacity: 1; }
 .metro-fields button { display: grid; place-items: center; padding: 0; cursor: pointer; }
 .metro-fields [data-swap] { inline-size: 50px; border-radius: 50%; }
+.metro-fields [data-swap] .icon { inline-size: 22px; block-size: 22px; }
+.metro-fields [data-clear] .icon { inline-size: 18px; block-size: 18px; }
 .metro-fields [data-clear] { position: absolute; inset-inline-end: 3px; inset-block-end: 3px; border: 0;
   background: transparent; color: var(--ink-2); border-radius: var(--r-btn); inline-size: 44px; block-size: 44px; }
 .metro-fields button:hover { color: var(--link); border-color: currentColor; }

@@ -1,0 +1,162 @@
+[
+  {
+    "key": "photos/P32",
+    "point": "80 70",
+    "en": {
+      "place": "Luxor",
+      "name": "Hatshepsut’s Temple",
+      "hint": "Three terraces rise into the cliffs. Look for them just below the balloons.",
+      "alt": "Hot-air balloons above the terraces of Hatshepsut’s temple at sunrise"
+    },
+    "ar": {
+      "place": "الأقصر",
+      "name": "معبد حتشبسوت",
+      "hint": "تحت المناطيد مباشرةً، ترتفع ثلاث مصاطب نحو الجبل.",
+      "alt": "مناطيد فوق مصاطب معبد حتشبسوت عند الشروق"
+    }
+  },
+  {
+    "key": "photos/P24",
+    "point": "99 81",
+    "en": {
+      "place": "Marsa Alam",
+      "name": "Wadi El Gemal",
+      "hint": "In this desert park, mangrove trees grow along the Red Sea.",
+      "alt": "Mountain ridges around a green patch of desert in Wadi El Gemal"
+    },
+    "ar": {
+      "place": "مرسى علم",
+      "name": "وادي الجمال",
+      "hint": "يمتد الوادي من قلب الصحراء إلى غابات المانجروف على ساحل البحر الأحمر.",
+      "alt": "جبال تحيط ببقعة خضراء في وادي الجمال"
+    }
+  },
+  {
+    "key": "photos/P25",
+    "point": "102 38",
+    "en": {
+      "place": "Dahab",
+      "name": "Abu Galum",
+      "hint": "The mountains end at the water’s edge. Just offshore, a coral reef begins.",
+      "alt": "Sinai mountains reflected in the calm water beside beach huts at Abu Galum"
+    },
+    "ar": {
+      "place": "دهب",
+      "name": "أبو جالوم",
+      "hint": "تنتهي الجبال عند الشاطئ، وتبدأ الشعاب المرجانية تحت سطح الماء.",
+      "alt": "جبال سيناء تنعكس على مياه أبو جالوم أمام أكواخ الشاطئ"
+    }
+  },
+  {
+    "key": "photos/P26",
+    "point": "82 87",
+    "en": {
+      "place": "Aswan",
+      "name": "The Nile by Felucca",
+      "hint": "Sail to Kitchener’s Island. The entire island is a botanical garden.",
+      "alt": "Feluccas with blue and white sails crossing the Nile beside a palm-lined bank"
+    },
+    "ar": {
+      "place": "أسوان",
+      "name": "فلوكة على النيل",
+      "hint": "بالفلوكة تصل إلى جزيرة كتشنر، وهي حديقة نباتات بأكملها.",
+      "alt": "مراكب شراعية تعبر النيل أمام صف من النخيل"
+    }
+  },
+  {
+    "key": "photos/P27",
+    "point": "54 14",
+    "en": {
+      "place": "Alexandria",
+      "name": "Qaitbay Citadel",
+      "hint": "The Lighthouse of Alexandria once stood on this very spot.",
+      "alt": "A stone path leading to the round towers of Qaitbay Citadel"
+    },
+    "ar": {
+      "place": "الإسكندرية",
+      "name": "قلعة قايتباي",
+      "hint": "في هذا المكان بالتحديد كانت تقف فنارة الإسكندرية القديمة.",
+      "alt": "ممر حجري أمام أبراج قلعة قايتباي"
+    }
+  },
+  {
+    "key": "photos/P28",
+    "point": "68 26",
+    "en": {
+      "place": "Cairo",
+      "name": "Muhammad Ali Mosque",
+      "hint": "Look beyond the domes. Alabaster covers the walls inside and out.",
+      "alt": "Twin minarets and domes of Muhammad Ali Mosque in the Cairo Citadel"
+    },
+    "ar": {
+      "place": "القاهرة",
+      "name": "مسجد محمد علي",
+      "hint": "يسمّونه «مسجد المرمر» لأن المرمر يكسو جدرانه من الداخل والخارج.",
+      "alt": "قباب مسجد محمد علي ومئذنتاه في قلعة صلاح الدين"
+    }
+  },
+  {
+    "key": "photos/P29",
+    "point": "20 31",
+    "en": {
+      "place": "Siwa",
+      "name": "Siwa’s Salt Pools",
+      "hint": "The water is so salty you can float without moving a muscle.",
+      "alt": "A swimmer floating in a turquoise pool framed by white salt crystals"
+    },
+    "ar": {
+      "place": "سيوة",
+      "name": "بحيرات الملح",
+      "hint": "المياه شديدة الملوحة لدرجة أنك تطفو بلا أي مجهود.",
+      "alt": "شخص يطفو في مياه فيروزية تحيط بها بلورات الملح"
+    }
+  },
+  {
+    "key": "photos/P30",
+    "point": "40 50",
+    "en": {
+      "place": "Farafra",
+      "name": "White Desert",
+      "hint": "That giant mushroom is chalk, sculpted by wind and weather.",
+      "alt": "Mushroom-shaped chalk formation lit by the low sun in the White Desert"
+    },
+    "ar": {
+      "place": "الفرافرة",
+      "name": "الصحراء البيضاء",
+      "hint": "ما يشبه فطرًا عملاقًا هو في الحقيقة صخر طباشيري نحتته الرياح.",
+      "alt": "تكوين صخري على شكل فطر في ضوء الشمس المائل"
+    }
+  },
+  {
+    "key": "photos/P31",
+    "point": "70 104",
+    "en": {
+      "place": "Abu Simbel",
+      "name": "The Great Temple",
+      "hint": "Twice a year, sunlight reaches Ramesses II deep inside the temple.",
+      "alt": "Visitors beneath the colossal seated statues at the Great Temple of Abu Simbel"
+    },
+    "ar": {
+      "place": "أبو سمبل",
+      "name": "معبد رمسيس الثاني",
+      "hint": "تضيء الشمس وجه رمسيس الثاني في عمق المعبد مرّتين كل عام.",
+      "alt": "زوّار أمام تماثيل رمسيس الثاني الضخمة في أبو سمبل"
+    }
+  },
+  {
+    "key": "photos/P33",
+    "point": "64 28",
+    "en": {
+      "place": "Giza",
+      "name": "Khafre’s Pyramid",
+      "hint": "Look up. The smooth tip still wears its original limestone casing.",
+      "alt": "The pale limestone crown of Khafre’s pyramid behind stepped stone blocks"
+    },
+    "ar": {
+      "place": "الجيزة",
+      "name": "هرم خفرع",
+      "hint": "القمة الملساء هي ما تبقّى من كسوة الحجر الجيري التي غطّت الهرم.",
+      "alt": "قمة هرم خفرع الملساء بين أحجار الأهرامات"
+    }
+  }
+]

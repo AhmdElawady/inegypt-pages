@@ -2,19 +2,16 @@
   "title": "InEgypt: Egypt Trip Planner, Metro & Train Routes for iPhone",
   "description": "Plan each day of your Egypt trip, find metro, train and bus routes, and check fair prices with InEgypt. Free to download on iPhone and iPad.",
   "hero": {
-    "eyebrow": "iPhone · iPad · iPhone Duo",
     "h1": [
       "Plan your Egypt trip.",
       "Move with confidence."
     ],
     "lead": "Day-by-day itineraries, metro and train routes, and dated local prices before you pay.",
-    "exploreCta": "Explore features",
-    "exploreHref": "/features/",
-    "trust": "Free download · No account needed · Zero ads",
+    "trust": "Free · No account needed · No ads",
     "screens": {
-      "mainAlt": "InEgypt trip overview for Cairo: Dec 10 – 19, shortcuts for places, stays and flights, and Thursday's itinerary from arrival at Cairo Airport to dinner on the Nile.",
-      "startAlt": "Cairo transit route map in InEgypt from Giza to Cairo: 45 minutes across Metro Line 2, Line 3A and Monorail for 52 EGP.",
-      "endAlt": "A Giza day in InEgypt: the Pyramids at 7:30 AM, Great Sphinx, lunch at Khufu's Restaurant, and the Grand Egyptian Museum with entry fees and transport between stops."
+      "dashboardAlt": "InEgypt trip overview for Cairo: Dec 10 – 19, shortcuts for places, stays and flights, and Thursday's itinerary from arrival at Cairo Airport to dinner on the Nile.",
+      "routeAlt": "Cairo transit route map in InEgypt from Giza to Cairo: 45 minutes across Metro Line 2, Line 3A and Monorail for 52 EGP.",
+      "itineraryAlt": "A Giza day in InEgypt: the Pyramids at 7:30 AM, Great Sphinx, lunch at Khufu's Restaurant, and the Grand Egyptian Museum with entry fees and transport between stops."
     }
   },
   "proof": {
@@ -34,43 +31,59 @@
   "tripDay": {
     "eyebrow": "Trip Planner",
     "title": "Your whole trip, shaped day by day.",
-    "leadStrong": "Every visit, route, booking, and expense in one calm itinerary.",
-    "leadRest": "Build days yourself, paste a draft from ChatGPT or any blog, and see realistic travel times between every stop.",
+    "leadStrong": "Start with the big picture.",
+    "leadRest": "Keep visits, bookings and notes together as you plan each day.",
     "tabsLabel": "Trip planning views in InEgypt",
     "steps": [
       {
-        "id": "itinerary",
-        "tone": "amber",
-        "glyph": "calendar-blank",
-        "screen": "day-itinerary",
-        "label": "Day-by-day order",
-        "title": "Ordered by geography, not guesswork.",
-        "body": "Nearby sights are grouped together with opening hours, entry tickets, transport legs, and official reminders such as Grand Egyptian Museum timed entry.",
-        "link": "See how trip planning works",
+        "id": "profile",
+        "tone": "sand",
+        "glyph": "squares-four",
+        "screen": "trip-dashboard",
+        "label": "Trip",
+        "title": "Your trip at a glance.",
+        "body": "Check your dates and open your saved places, stays and flights from one screen.",
+        "schedule": {
+          "label": "Itinerary",
+          "glyph": "list-checks",
+          "title": "Your first day in Cairo.",
+          "body": "See when you land, check in and head to Cairo Tower."
+        },
+        "link": "Explore trip planning",
         "href": "/features/#plan",
-        "alt": "A day in Giza in InEgypt: the Pyramids, the Sphinx, lunch and the Grand Egyptian Museum, each with its time, entry price and transport leg."
-      },
-      {
-        "id": "map",
-        "tone": "nile",
-        "glyph": "map-pin",
-        "screen": "places-map",
-        "label": "Distance from your stay",
-        "title": "1 km, 2 km & 3 km rings on the map.",
-        "body": "Measure every museum, mosque, and restaurant directly from your hotel so you know what is walkable before adding it to a day.",
-        "alt": "Places map in InEgypt showing 1 km, 2 km and 3 km distance rings around Sofitel Cairo Nile El Gezirah with nearby museums and sights."
+        "alt": "Cairo trip overview with dates, shortcuts to places, stays and flights, and the first day’s itinerary."
       },
       {
         "id": "flights",
         "tone": "sky",
         "glyph": "airplane",
         "screen": "trip-arrive",
-        "label": "Flights & bookings",
-        "title": "Flights, stays, and expenses in sync.",
-        "body": "Add hotels, flights, and car rentals booked elsewhere so arrival and check-in times anchor your day, alongside multi-currency trip expenses.",
-        "link": "Compare Free and Pro tools",
-        "href": "/pro/",
+        "label": "Arrival",
+        "title": "Welcome to Cairo.",
+        "body": "See how much time you have between landing in Cairo and checking in at your hotel.",
         "alt": "Arrival day in InEgypt showing the flight path into Cairo on the map alongside departure and landing times."
+      },
+      {
+        "id": "map",
+        "tone": "nile",
+        "glyph": "map-pin",
+        "screen": "places-map",
+        "label": "Nearby",
+        "title": "A walk along the Nile?",
+        "body": "Use the 1, 2 and 3 km rings to see which sights are close to your hotel.",
+        "alt": "Places map in InEgypt showing 1 km, 2 km and 3 km distance rings around Sofitel Cairo Nile El Gezirah with nearby museums and sights."
+      },
+      {
+        "id": "itinerary",
+        "tone": "amber",
+        "glyph": "calendar-blank",
+        "screen": "day-itinerary",
+        "label": "Giza",
+        "title": "Pyramids first. Then the museum.",
+        "body": "Check travel time from the Pyramids so you can make your museum entry slot.",
+        "link": "See how trip planning works",
+        "href": "/features/#plan",
+        "alt": "A day in Giza in InEgypt: the Pyramids, the Sphinx, lunch and the Grand Egyptian Museum, each with its time, entry price and transport leg."
       },
       {
         "id": "paste",
@@ -78,9 +91,9 @@
         "tone": "sand",
         "glyph": "sparkle",
         "screen": "discover",
-        "label": "Bring your plan",
-        "title": "Paste a ChatGPT draft, or start from trip ideas.",
-        "body": "Paste any itinerary text to map stops and flag backtracking or Friday hours automatically, or browse curated multi-day Egypt routes.",
+        "label": "Next",
+        "title": "Where to after Giza?",
+        "body": "Explore trip ideas or paste a ChatGPT itinerary to check for backtracking and Friday hours.",
         "link": "How itinerary check works",
         "href": "/guides/check-your-egypt-itinerary/",
         "alt": "Discover screen in InEgypt showing curated Trip ideas for Nile Temples and Historic Cairo alongside popular Egyptian cities."
@@ -92,12 +105,15 @@
     "title": "From Cairo Metro to overnight trains.",
     "leadStrong": "{routes} lines and services across {modes} ways to travel.",
     "leadRest": "Step-by-step urban transit directions in Cairo and Alexandria, plus {enrTrains} national rail services, intercity coaches, and domestic flights.",
+    "giza": "Giza",
+    "cairo": "Cairo",
+    "luxor": "Luxor",
     "cityEyebrow": "Inside the City",
     "cityTitle": "Metro, Monorail, LRT, BRT & buses.",
     "cityBody": "Clear station transfers, walking legs, and official ticket fares across Cairo Metro, Monorail, LRT, Ring Road BRT, and city transit.",
-    "cityLink": "Try the Cairo Metro fare calculator",
-    "cityHref": "/guides/cairo-metro-fare-calculator/",
-    "cityScreenAlt": "Cairo transit route map in InEgypt showing transfers across Metro Line 2, Line 3A and East Nile Monorail with total time and official fare.",
+    "cityLink": "Read the Cairo Metro guide",
+    "cityHref": "/guides/cairo-metro/",
+    "cityScreenAlt": "Giza to Cairo in InEgypt. Take Metro Line 2, change to Line 3A at Attaba, then to the East Nile Monorail at Cairo Stadium.",
     "railEyebrow": "Between Cities",
     "railTitle": "Cairo to Luxor, compared side by side.",
     "railBody": "Compare Talgo, VIP, AC Russian, and overnight sleeper trains alongside coaches and flights, with published departure times and fares by class.",
@@ -172,52 +188,15 @@
     "title": "290+ places across 34 cities.",
     "leadStrong": "Visiting notes, opening hours, and curated city guides.",
     "leadRest": "Explore temples, museums, mosques, oases, and coastal towns, then add any stop straight to your trip.",
-    "moreNote": "Also covering Cairo, Giza, Hurghada, Sharm El Sheikh, Dahab, Siwa, Faiyum, Saint Catherine, and 21 more destinations.",
-    "galleryLabel": "Destinations across Egypt in InEgypt",
+    "moreNote": "Explore Hurghada, Sharm El Sheikh, Faiyum and Saint Catherine too.",
+    "controls": {
+      "previous": "Previous destination",
+      "next": "Next destination",
+      "skip": "Skip gallery"
+    },
+    "galleryLabel": "Places to explore in Egypt",
     "link": "Explore Discover in InEgypt",
-    "href": "/features/#nile",
-    "ribbon": [
-      {
-        "key": "photos/P04",
-        "alt": "Hot-air balloon drifting over the West Bank at Luxor",
-        "en": "Luxor",
-        "subEn": "Karnak & West Bank",
-        "ar": "الأقصر",
-        "subAr": "الكرنك والبر الغربي"
-      },
-      {
-        "key": "photos/P05",
-        "alt": "Felucca boats along the Nile at Aswan",
-        "en": "Aswan",
-        "subEn": "Nile Islands & Philae",
-        "ar": "أسوان",
-        "subAr": "جزر النيل ومعبد فيلة"
-      },
-      {
-        "key": "photos/P07",
-        "alt": "Arches and minaret of the Mosque of Ibn Tulun in Islamic Cairo",
-        "en": "Islamic Cairo",
-        "subEn": "Ibn Tulun & Al-Muizz",
-        "ar": "القاهرة الإسلامية",
-        "subAr": "ابن طولون وشارع المعز"
-      },
-      {
-        "key": "photos/P06",
-        "alt": "The Citadel of Qaitbay overlooking the harbor in Alexandria",
-        "en": "Alexandria",
-        "subEn": "Harbor & Qaitbay",
-        "ar": "الإسكندرية",
-        "subAr": "الميناء وقلعة قايتباي"
-      },
-      {
-        "key": "photos/P09",
-        "alt": "Carved colossi at the Great Temple of Abu Simbel",
-        "en": "Abu Simbel",
-        "subEn": "The Great Temples",
-        "ar": "أبو سمبل",
-        "subAr": "المعبدان الكبيران"
-      }
-    ]
+    "href": "/features/#nile"
   },
   "guidesPreview": {
     "title": "Fact-checked Egypt travel guides.",
@@ -263,37 +242,14 @@
       },
       {
         "glyph": "translate-fill",
+        "sample": {
+          "play": "Hear Cairo in Arabic",
+          "stop": "Stop pronunciation",
+          "error": "Audio unavailable. Try again."
+        },
         "title": "9 Languages & Arabic Audio",
         "body": "Full app interface in EN, AR, DE, FR, ES, IT, RU, TR, and Chinese, plus offline Arabic audio for drivers."
       }
-    ]
-  },
-  "plans": {
-    "eyebrow": "Transparent Pricing",
-    "title": "Most of InEgypt is free.",
-    "lead": "Start planning, checking prices, and finding routes with no account and no paywall shock. Upgrade only if you want offline route search or automatic trip building.",
-    "free": "Free",
-    "freeLead": "Everything you need to explore and get around",
-    "freePrice": "$0",
-    "freeNote": "Free forever · No account needed",
-    "freeCta": "Download free",
-    "proLead": "Offline search, automatic trip builder & full trip tools",
-    "proLabels": { "proMonthly": "Monthly", "proYearly": "Yearly", "tripPass": "14-day Trip Pass", "lifetime": "Lifetime" },
-    "currency": "Family Sharing included on Yearly and Lifetime. Local currency shown in the App Store.",
-    "features": "Compare Free and Pro",
-    "featuresHref": "/pro/",
-    "freeItems": [
-      "Plan each day by hand or paste your own itinerary",
-      "Search online transit routes with no daily limit",
-      "Check fair prices, Scam Shield warnings, and emergency numbers",
-      "Open your saved trip, places, and emergency page offline",
-      "Save two places and two routes"
-    ],
-    "proItems": [
-      "Offline route search, timetables, and Discover city pages",
-      "View and save full automatic and ready-made trips",
-      "10-day trip weather forecast and multi-currency expenses",
-      "Save unlimited places and routes"
     ]
   },
   "maker": {
@@ -342,11 +298,11 @@
         "a": "Yes. Add the stays, flights and car rentals you booked elsewhere, and they show on the right days of your plan. InEgypt does not sell tickets or bookings."
       },
       {
-        "q": "Is InEgypt free, or do I need Pro?",
-        "a": "Planning by hand, pasting an itinerary and finding routes online are free. To view and save a full automatic or ready-made trip, choose Pro or a 14-day Trip Pass.",
+        "q": "Is InEgypt free?",
+        "a": "Yes. You can plan each day yourself, paste an itinerary, find routes online and check local prices for free. To view and save full automatic or ready-made trips, you’ll need Pro or a 14-day Trip Pass.",
         "link": {
           "href": "/pro/",
-          "text": "Compare Free and Pro"
+          "text": "What Pro adds"
         }
       },
       {
@@ -385,6 +341,6 @@
   },
   "install": {
     "title": "Take InEgypt with you.",
-    "siri": "Ask Siri for directions on the way."
+    "availability": "Free on"
   }
 }

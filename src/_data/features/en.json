@@ -3,21 +3,17 @@
   "title": "InEgypt Features · Trip Planner, Metro & Train Routes, Fair Prices",
   "description": "Every feature in InEgypt 3.14 for iPhone and iPad: day-by-day trip planning, 2,400+ metro, train, bus and microbus routes, dated fair prices, Scam Shield, and widgets.",
   "eyebrow": "Version 3.14 · iPhone, iPad & iPhone Duo",
-  "h1": "Everything InEgypt does, and what’s free.",
-  "lead": "Every tool for planning and moving around Egypt, grouped by job, with clear Free and Pro labels.",
-  "heroCta": "Download free",
-  "heroProCta": "Compare Free & Pro",
+  "h1": "Explore InEgypt.",
+  "lead": "Organize your bookings, find routes and check local prices across Egypt.",
   "tierLabels": {
-    "free": "Free",
     "pro": "PRO",
-    "free_offline_pro": "Free · Offline with Pro",
-    "pro_plus_free": "Notes free · Weather & Expenses Pro"
+    "free_offline_pro": "Offline access with Pro",
+    "pro_plus_free": "Weather and expenses with Pro",
+    "offline_search_pro": "Offline route search with Pro"
   },
   "closing": {
-    "title": "Most of InEgypt is free.",
-    "body": "Start with unlimited online routes, Bring your plan, fair prices, Scam Shield, and offline emergencies, with no account required. Upgrade to Pro from {monthly}/month or a one-time {pass} 14-day Trip Pass.",
-    "primaryCta": "Download on the App Store",
-    "secondaryCta": "Compare Free & Pro"
+    "title": "Ready for Egypt?",
+    "body": "Plan each day, search routes online and check local prices for free. No account needed."
   },
   "groups": [
     {
@@ -26,14 +22,6 @@
       "glyph": "compass-fill",
       "summary": "Build each day in geographical order with real travel times, or paste a ChatGPT draft and see your stays, flights, and trains on one map.",
       "items": [
-        {
-          "id": "F1",
-          "name": "Automatic trip plan",
-          "benefit": "Dates and interests in, a realistic day-by-day plan out.",
-          "detail": "Choose when you travel, how long, and what you like, or describe your trip in your own words on Apple Intelligence devices. InEgypt orders each day with real travel time between stops and links cities by real train, coach, or flight legs.",
-          "tier": "pro",
-          "screen": "screens/s02-planner-input-light-framed"
-        },
         {
           "id": "F3",
           "name": "Trip day view",
@@ -49,6 +37,15 @@
           "detail": "Add the stays, flights, and car rentals you booked elsewhere. InEgypt places check-ins, airport times, and hotel distances directly on your itinerary and highlights each city stay clearly.",
           "tier": "free",
           "screen": "screens/trip-dashboard-light-framed"
+        },
+        {
+          "id": "F1",
+          "name": "Automatic trip plan",
+          "benefit": "Dates and interests in, a realistic day-by-day plan out.",
+          "detail": "Choose when you travel, how long, and what you like, or describe your trip in your own words on Apple Intelligence devices. InEgypt orders each day with real travel time between stops and links cities by real train, coach, or flight legs.",
+          "tier": "pro",
+          "screen": "screens/s02-planner-input-light-framed",
+          "link": { "href": "/pro/", "text": "Explore Pro" }
         },
         {
           "id": "F2",
@@ -243,7 +240,7 @@
           "name": "Offline-ready by design",
           "benefit": "Keep moving even inside temples, underground metro stations, or low signal.",
           "detail": "Saved trips, visited place pages, and emergency numbers work offline free for every traveler. Offline route search and offline Discover come with InEgypt Pro or the 14-day Trip Pass.",
-          "tier": "free_offline_pro",
+          "tier": "offline_search_pro",
           "glyph": "wifi-slash-fill"
         },
         {

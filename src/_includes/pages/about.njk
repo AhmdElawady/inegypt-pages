@@ -134,7 +134,13 @@
       <p>{{ ab.credits.lead }}</p>
       <ul class="about-credits__list">
         {%- for p in photos.photos %}
-        <li>{% if lang == "ar" %}تصوير <a href="{{ p.page }}" rel="noopener"><bdi>{{ p.photographer }}</bdi></a>{% if p.licence == "CC BY-SA 4.0" %} (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>، {{ ab.credits.ccAdjusted }}){% else %} · <bdi>{{ p.licence }}</bdi>{% endif %}{% else %}{{ p.use }}: <a href="{{ p.page }}" rel="noopener">{{ p.photographer }}</a>{% if p.licence == "CC BY-SA 4.0" %} (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, {{ ab.credits.ccAdjusted }}){% endif %}{% endif %}</li>
+        <li>
+          {%- if lang == "ar" %}تصوير {% else %}{{ p.use }}: {% endif -%}
+          <a href="{{ p.page }}" rel="noopener"><bdi>{{ p.photographer }}</bdi></a>
+          {%- if p.licenceURL %} (<a href="{{ p.licenceURL }}" rel="noopener license"><bdi>{{ p.licence }}</bdi></a>{{ "،" if lang == "ar" else "," }} {{ ab.credits.ccAdjusted }})
+          {%- elif lang == "ar" %} · <bdi>{{ p.licence }}</bdi>
+          {%- endif %}
+        </li>
         {%- endfor %}
         <li>{{ ab.credits.androidText }} ({% if lang == "ar" %}صفحة {% endif %}<a href="{{ ('/android/' | localUrl(lang)) | url }}">{{ ab.credits.androidPageText }}</a>{{ ab.credits.androidRest }} <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ ab.credits.androidLicense }}</a> {{ ab.credits.androidSuffix }}</li>
       </ul>

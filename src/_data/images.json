@@ -558,6 +558,178 @@
     "dir": "photos",
     "base": "P23"
   },
+  "photos/P24": {
+    "src": "P24-wadi-el-gemal.jpg",
+    "width": 1365,
+    "height": 911,
+    "widths": [
+      640,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P24"
+  },
+  "photos/P25": {
+    "src": "P25-abu-galum.jpg",
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P25"
+  },
+  "photos/P26": {
+    "src": "P26-aswan.jpg",
+    "width": 3250,
+    "height": 2168,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P26"
+  },
+  "photos/P27": {
+    "src": "P27-qaitbay.jpg",
+    "width": 1920,
+    "height": 1277,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P27"
+  },
+  "photos/P28": {
+    "src": "P28-cairo-citadel.jpg",
+    "width": 4906,
+    "height": 3680,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P28"
+  },
+  "photos/P29": {
+    "src": "P29-siwa.jpg",
+    "width": 768,
+    "height": 960,
+    "widths": [
+      640
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P29"
+  },
+  "photos/P30": {
+    "src": "P30-white-desert.jpg",
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P30"
+  },
+  "photos/P31": {
+    "src": "P31-abu-simbel.jpg",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P31"
+  },
+  "photos/P32": {
+    "src": "P32-k1XjZELq3No.jpg",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P32"
+  },
+  "photos/P33": {
+    "src": "P33-hAw4e-F4klY.jpg",
+    "width": 2400,
+    "height": 1531,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "dir": "photos",
+    "base": "P33"
+  },
   "screens/day-itinerary-ar-light-framed": {
     "src": "framed/day-itinerary-ar-light-framed.png",
     "width": 1470,

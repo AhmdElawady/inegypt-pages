@@ -20,8 +20,6 @@
 .dl-qr-card h2 { font-size: 17px; line-height: 1.3; }
 .dl-qr-card p { font-size: var(--fs-small); line-height: var(--lh-small); }
 .dl-qr-card .dl-compat { inline-size: 100%; padding-block-start: var(--s3); border-block-start: 1px solid var(--hairline); font-weight: 600; text-wrap: balance; }
-.dl-stage .badge { --badge-h: 50px; transition: transform 220ms var(--spring), opacity var(--t-hover) var(--ease); }
-.dl-stage .badge:hover { transform: translateY(-2px); opacity: .95; }
 
 .dl-included { margin-block-start: clamp(36px, 5vw, 60px); display: grid; gap: var(--s4); }
 .dl-included h2 { font-size: clamp(22px, 2vw, 26px); letter-spacing: -.018em; }

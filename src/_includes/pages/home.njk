@@ -1,7 +1,8 @@
-{#- InEgypt Flagship Homepage (English & Arabic). Coverage, dated prices and plan rates come from signed data. -#}
+{#- InEgypt Flagship Homepage (English & Arabic). Coverage and dated prices come from signed data. -#}
 {%- from "components/media.njk" import picture with context -%}
 {%- from "components/content.njk" import guideCard with context -%}
 {%- from "components/calls.njk" import badgeLink, installBtn, arrowLink with context -%}
+{%- from "components/home-art.njk" import routeLine, egyptLocator with context -%}
 {%- set h = home[lang] -%}
 {%- set arabic = lang == "ar" -%}
 {%- set ct = "web_ar_home_" if arabic else "web_home_" -%}
@@ -19,25 +20,30 @@
 <section class="hero" data-hero aria-labelledby="home-title">
   <div class="hero__inner">
     <div class="hero__copy">
-      <p class="hero__eyebrow"><bdi dir="ltr">{{ h.hero.eyebrow }}</bdi></p>
       <h1 id="home-title">{% for phrase in h.hero.h1 %}<span>{{ phrase }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
       <p class="hero__lead">{{ h.hero.lead }}</p>
       <div class="hero__actions">
-        {{ badgeLink(ct + "hero", lang) }}
-        <a class="btn hero__more" href="{{ h.hero.exploreHref | url }}">{{ h.hero.exploreCta }}</a>
+        {{ installBtn(ct + "hero", lang) }}
       </div>
       <p class="hero__trust">{{ h.hero.trust }}</p>
     </div>
 
-    <div class="hero-trio">
-      <div class="hero-phone hero-phone--side hero-phone--start">
-        {{ picture("screens/route-result" + sx + "-light-framed", h.hero.screens.startAlt, "(max-width: 760px) 186px, 268px", "eager") }}
+    <div class="hero-devices">
+      {# One shared photo key keeps the Giza skyline in its original orientation. #}
+      <div class="hero-horizon" aria-hidden="true">
+        {{ picture("photos/P01", "", "(max-width: 600px) 600px, 100vw", "eager") }}
       </div>
-      <div class="hero-phone hero-phone--main">
-        {{ picture("screens/trip-dashboard" + sx + "-light-framed", h.hero.screens.mainAlt, "(max-width: 760px) 246px, 324px", "high") }}
-      </div>
-      <div class="hero-phone hero-phone--side hero-phone--end">
-        {{ picture("screens/day-itinerary" + sx + "-light-framed", h.hero.screens.endAlt, "(max-width: 760px) 186px, 268px", "eager") }}
+      <div class="hero-trio">
+        {%- set phoneSizes = "(max-width: 900px) 30vw, (max-width: 1226px) 22.5vw, 276px" %}
+        <div class="hero-phone hero-phone--side hero-phone--start">
+          {{ picture("screens/route-result" + sx + "-light-framed", h.hero.screens.routeAlt, phoneSizes, "eager") }}
+        </div>
+        <div class="hero-phone hero-phone--side hero-phone--itinerary">
+          {{ picture("screens/day-itinerary" + sx + "-light-framed", h.hero.screens.itineraryAlt, phoneSizes, "eager") }}
+        </div>
+        <div class="hero-phone hero-phone--end">
+          {{ picture("screens/trip-dashboard" + sx + "-light-framed", h.hero.screens.dashboardAlt, phoneSizes, "high") }}
+        </div>
       </div>
     </div>
   </div>
@@ -55,50 +61,81 @@
 </section>
 
 {#- CHAPTER 2: Interactive Apple-Style Trip Planner Showcase (#trip, #plan) -#}
+{% macro tripCaption(step, field) -%}
+  {%- if step.schedule -%}
+  <span class="trip-caption">
+    <span>{{ step[field] }}</span>
+    <span>{{ step.schedule[field] }}</span>
+  </span>
+  {%- else -%}
+    {{ step[field] }}
+  {%- endif -%}
+{%- endmacro %}
 {%- set td = h.tripDay -%}
 <section class="chapter" id="trip" aria-labelledby="trip-title">
   <div class="home-shell">
-    <header class="chapter-head" data-reveal>
-      <p class="eyebrow">{{ td.eyebrow }}</p>
-      <h2 id="trip-title">{{ td.title }}</h2>
-      <p class="chapter-lead"><strong>{{ td.leadStrong }}</strong> {{ td.leadRest }}</p>
-    </header>
+    {%- for st in td.steps %}{% if st.anchorId %}
+    <span class="trip-anchor" id="{{ st.anchorId }}" data-target="{{ st.id }}" aria-hidden="true"></span>
+    {%- endif %}{% endfor %}
+    <div class="showcase" data-showcase>
+      <header class="chapter-head">
+        <p class="eyebrow">{{ td.eyebrow }}</p>
+        <h2 id="trip-title">{{ td.title }}</h2>
+        <p class="chapter-lead"><strong>{{ td.leadStrong }}</strong> {{ td.leadRest }}</p>
+      </header>
 
-    <div class="showcase" data-showcase data-reveal style="--i: 1">
       <div class="showcase__steps" role="tablist" aria-orientation="vertical" aria-label="{{ td.tabsLabel }}">
         {%- for st in td.steps %}
-        <div class="showcase-step{% if loop.first %} is-active{% endif %}" data-step="{{ st.id }}" data-tone="{{ st.tone }}"{% if st.anchorId %} id="{{ st.anchorId }}"{% endif %}>
+        <div class="showcase-step{% if loop.first %} is-active{% endif %}" data-step="{{ st.id }}" data-tone="{{ st.tone }}">
           <button type="button" class="showcase-step__trigger" role="tab" id="trip-tab-{{ st.id }}" aria-controls="trip-screen-{{ st.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-step-btn="{{ st.id }}">
-            <span class="showcase-step__icon" aria-hidden="true">{% icon st.glyph %}</span>
+            <span class="showcase-step__icon" aria-hidden="true">
+              {%- if st.schedule %}
+              <span class="trip-caption">
+                <span>{% icon st.glyph %}</span>
+                <span>{% icon st.schedule.glyph %}</span>
+              </span>
+              {%- else %}
+              {% icon st.glyph %}
+              {%- endif %}
+            </span>
             <span class="showcase-step__titles">
-              <span class="showcase-step__eyebrow">{{ st.label }}</span>
-              <span class="showcase-step__h3">{{ st.title }}</span>
+              <span class="showcase-step__eyebrow">{{ tripCaption(st, "label") }}</span>
+              <span class="showcase-step__h3">{{ tripCaption(st, "title") }}</span>
             </span>
           </button>
           <div class="showcase-step__drawer">
             <div class="showcase-step__inner">
-              <p>{{ st.body }}</p>
-              {%- if st.link %}
-              {{ arrowLink(st.href | url, st.link, arabic and st.enOnly) }}
-              {%- endif %}
+              <div class="showcase-step__copy">
+                <h3>{{ tripCaption(st, "title") }}</h3>
+                <p>{{ tripCaption(st, "body") }}</p>
+                {%- if st.link %}
+                {{ arrowLink(st.href | url, st.link, arabic and st.enOnly) }}
+                {%- endif %}
+              </div>
             </div>
           </div>
         </div>
         {%- endfor %}
       </div>
 
-      <div class="showcase__stage" data-stage-tone="amber">
+      <div class="showcase__stage" data-stage-tone="{{ td.steps[0].tone }}">
         <div class="showcase__glow" aria-hidden="true"></div>
         <div class="showcase__viewport">
           {%- for st in td.steps %}
           <div class="showcase-screen{% if loop.first %} is-active{% endif %}" role="tabpanel" id="trip-screen-{{ st.id }}" aria-labelledby="trip-tab-{{ st.id }}" data-screen="{{ st.id }}">
-            {{ picture("screens/" + st.screen + sx + "-light-framed", st.alt, "(max-width: 760px) 68vw, 296px", "eager" if loop.first else "lazy") }}
+            {%- set capture = "screens/" + st.screen + sx + "-light-framed" %}
+            {{ picture(capture, st.alt, "(max-width: 900px) 400px, (max-width: 1226px) 22.5vw, 276px" if loop.first else "400px", "eager" if loop.first else "lazy") }}
+            <div class="trip-focus" aria-hidden="true">
+              <div class="trip-section">
+                {{ picture(capture, "", "400px", "eager" if loop.first else "lazy") }}
+              </div>
+              {%- if st.id == "profile" %}
+              <div class="trip-section trip-section--schedule">
+                {{ picture(capture, "", "400px", "eager") }}
+              </div>
+              {%- endif %}
+            </div>
           </div>
-          {%- endfor %}
-        </div>
-        <div class="showcase__dots" aria-hidden="true">
-          {%- for st in td.steps %}
-          <button type="button" class="showcase__dot{% if loop.first %} is-active{% endif %}" tabindex="-1" data-step-dot="{{ st.id }}"></button>
           {%- endfor %}
         </div>
       </div>
@@ -107,6 +144,19 @@
 </section>
 
 {#- CHAPTER 3: Urban Transit & Intercity Rail (#routes) -#}
+{% macro transitPhone(screen, alt) -%}
+  {%- set capture = "screens/" + screen + sx + "-light-framed" %}
+  <div class="shelf-phone">
+    <div class="transit-screen transit-screen--{{ screen }}">
+      {{ picture(capture, alt, "(max-width: 760px) 72vw, 296px") }}
+      <div class="trip-focus" data-transit-result aria-hidden="true">
+        <div class="trip-section">
+          {{ picture(capture, "", "448px") }}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endmacro %}
 {%- set tr = h.train -%}
 <section class="chapter chapter--soft" id="routes" aria-labelledby="rail-title">
   <div class="home-shell">
@@ -119,34 +169,34 @@
       </p>
     </header>
 
-    <div class="routes-showcase">
-      <article class="studio-panel studio-panel--white route-showcase-card" data-reveal style="--i: 1">
-        <div class="route-showcase-card__copy">
-          <p class="eyebrow eyebrow--muted">{{ tr.cityEyebrow }}</p>
-          <h3>{{ tr.cityTitle }}</h3>
-          <p>{{ tr.cityBody }}</p>
-          {{ arrowLink(tr.cityHref | url, tr.cityLink) }}
-        </div>
-        <div class="route-showcase-card__stage">
-          <div class="shelf-phone">
-            {{ picture("screens/route-result" + sx + "-light-framed", tr.cityScreenAlt, "(max-width: 760px) 72vw, 296px") }}
+    <div class="routes-track">
+      <div class="routes-showcase">
+        <article class="studio-panel studio-panel--white route-showcase-card" data-reveal style="--i: 1">
+          <div class="route-showcase-card__copy">
+            <p class="eyebrow eyebrow--muted">{{ tr.cityEyebrow }}</p>
+            <h3>{{ tr.cityTitle }}</h3>
+            <p>{{ tr.cityBody }}</p>
+            {{ arrowLink(tr.cityHref | url, tr.cityLink) }}
           </div>
-        </div>
-      </article>
+          <div class="route-showcase-card__stage">
+            {{ routeLine(tr.giza, tr.cairo, true) }}
+            {{ transitPhone("route-result", tr.cityScreenAlt) }}
+          </div>
+        </article>
 
-      <article class="studio-panel studio-panel--white route-showcase-card" data-reveal style="--i: 2">
-        <div class="route-showcase-card__copy">
-          <p class="eyebrow eyebrow--muted">{{ tr.railEyebrow }}</p>
-          <h3>{{ tr.railTitle }}</h3>
-          <p>{{ tr.railBody }}</p>
-          {{ arrowLink(tr.railHref | url, tr.railLink) }}
-        </div>
-        <div class="route-showcase-card__stage">
-          <div class="shelf-phone">
-            {{ picture("screens/trains" + sx + "-light-framed", tr.railScreenAlt, "(max-width: 760px) 72vw, 296px") }}
+        <article class="studio-panel studio-panel--white route-showcase-card" data-reveal style="--i: 2">
+          <div class="route-showcase-card__copy">
+            <p class="eyebrow eyebrow--muted">{{ tr.railEyebrow }}</p>
+            <h3>{{ tr.railTitle }}</h3>
+            <p>{{ tr.railBody }}</p>
+            {{ arrowLink(tr.railHref | url, tr.railLink) }}
           </div>
-        </div>
-      </article>
+          <div class="route-showcase-card__stage">
+            {{ routeLine(tr.cairo, tr.luxor) }}
+            {{ transitPhone("trains", tr.railScreenAlt) }}
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -248,50 +298,67 @@
 {#- CHAPTER 5: Editorial Photography & Fact-Checked Guides (#discover, #guides-preview) -#}
 {%- set gp = h.guidesPreview -%}
 <section class="chapter chapter--soft" id="discover" aria-labelledby="discover-title">
-  <div class="home-shell">
-    <header class="chapter-head" data-reveal>
-      <p class="eyebrow">{{ h.discover.eyebrow }}</p>
-      <h2 id="discover-title">{{ h.discover.title }}</h2>
-      <p class="chapter-lead"><strong>{{ h.discover.leadStrong }}</strong> {{ h.discover.leadRest }}</p>
-    </header>
+  <header class="home-shell chapter-head" data-reveal>
+    <p class="eyebrow">{{ h.discover.eyebrow }}</p>
+    <h2 id="discover-title">{{ h.discover.title }}</h2>
+    <p class="chapter-lead"><strong>{{ h.discover.leadStrong }}</strong> {{ h.discover.leadRest }}</p>
+  </header>
 
-    <ul class="city-gallery" aria-label="{{ h.discover.galleryLabel }}" data-reveal>
-      {%- for city in h.discover.ribbon %}
-      <li class="city-card" style="--i: {{ loop.index0 }}">
-        <figure>
-          {{ picture(city.key, city.alt, "(max-width: 640px) 72vw, (max-width: 1024px) 32vw, 240px") }}
+  <div class="city-track">
+    <div class="city-gallery" data-cities role="group" aria-label="{{ h.discover.galleryLabel }}">
+      <a class="city-skip" href="#guides-preview">{{ h.discover.controls.skip }}</a>
+      <div class="city-gallery__photos" aria-live="off" aria-atomic="true">
+        {%- for city in home.attractions %}
+        {%- set place = city[lang] %}
+        <figure class="city-card{% if images[city.key].height > images[city.key].width %} city-card--portrait{% endif %}{% if loop.first %} is-active{% endif %}" id="city-{{ loop.index }}" style="--ratio: {{ images[city.key].width }} / {{ images[city.key].height }}">
+          {{ picture(city.key, place.alt, "(max-width: 820px) 100vw, (max-width: 1360px) 63vw, 858px") }}
           <figcaption>
-            <span class="city-card__name">{{ city.ar if arabic else city.en }}</span>
-            <span class="city-card__sub">{{ city.subAr if arabic else city.subEn }}</span>
+            <span class="city-card__progress" dir="ltr" aria-hidden="true">
+              <bdi data-order>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</bdi>
+              <span style="--part: {{ loop.index }} / {{ loop.length }}"></span>{{ loop.length }}
+            </span>
+            <span class="city-card__place">{{ place.place }}</span>
+            <span class="city-card__name">{{ place.name }}</span>
+            <span class="city-card__sub">{{ place.hint }}</span>
           </figcaption>
         </figure>
-      </li>
-      {%- endfor %}
-    </ul>
-
-    <div class="discover-foot" data-reveal>
-      <p>{{ h.discover.moreNote }}</p>
-      {{ arrowLink(h.discover.href | url, h.discover.link) }}
-    </div>
-
-    <div class="guides-block" id="guides-preview" aria-labelledby="guides-preview-title">
-      <div class="guides-block__head" data-reveal>
-        <div>
-          <h3 id="guides-preview-title">{{ gp.title }}</h3>
-          <p>{{ gp.body }}</p>
+        {%- endfor %}
+        {{ egyptLocator(home.attractions) }}
+      </div>
+      <div class="city-gallery__controls" hidden>
+        <button type="button" data-prev aria-label="{{ h.discover.controls.previous }}">{% icon "caret-left" %}</button>
+        <div class="city-gallery__choices">
+          {%- for city in home.attractions %}
+          <button type="button" aria-controls="city-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ city[lang].place }}</button>
+          {%- endfor %}
         </div>
-        {{ arrowLink(gp.allHref | url, gp.allLink | replace("{count}", guides.live | length)) }}
+        <button type="button" data-next aria-label="{{ h.discover.controls.next }}">{% icon "caret-right" %}</button>
       </div>
-      <div class="guides-strip">
-        {%- for item in gp.items %}{% if guideIndex[item.slug] %}
-        {{ guideCard(item.slug, lang, "h4", "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 270px", ' data-reveal style="--i: ' + loop.index + '"') }}
-        {%- endif %}{% endfor %}
+    </div>
+  </div>
+
+  <div class="home-shell discover-foot" data-reveal>
+    <p>{{ h.discover.moreNote }}</p>
+    {{ arrowLink(h.discover.href | url, h.discover.link) }}
+  </div>
+
+  <div class="home-shell guides-block" id="guides-preview" tabindex="-1" aria-labelledby="guides-preview-title">
+    <div class="guides-block__head" data-reveal>
+      <div>
+        <h3 id="guides-preview-title">{{ gp.title }}</h3>
+        <p>{{ gp.body }}</p>
       </div>
+      {{ arrowLink(gp.allHref | url, gp.allLink | replace("{count}", guides.live | length)) }}
+    </div>
+    <div class="guides-strip">
+      {%- for item in gp.items %}{% if guideIndex[item.slug] %}
+      {{ guideCard(item.slug, lang, "h4", "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 270px", ' data-reveal style="--i: ' + loop.index + '"') }}
+      {%- endif %}{% endfor %}
     </div>
   </div>
 </section>
 
-{#- CHAPTER 6: Apple Platform Craft, Pricing, Maker Provenance & FAQ (#ecosystem, #free-paid, #maker, #faq) -#}
+{#- CHAPTER 6: Apple Platform Craft, Maker Provenance & FAQ (#ecosystem, #maker, #faq) -#}
 {%- set eco = h.ecosystem -%}
 <section class="chapter" id="ecosystem" aria-labelledby="ecosystem-title">
   <div class="home-shell">
@@ -321,56 +388,26 @@
         <span class="eco-spec__icon" aria-hidden="true">{% icon tileItem.glyph %}</span>
         <h3>{{ tileItem.title }}</h3>
         <p>{{ tileItem.body }}</p>
+        {%- if tileItem.sample %}
+        {# Cairo pronunciation by Chyah (CC0), https://commons.wikimedia.org/wiki/File:Al-Qahirah.ogg #}
+        <div class="pronunciation" data-sample>
+          <audio controls preload="none" src="{{ '/assets/audio/cairo.mp3' | url }}" aria-label="{{ tileItem.sample.play }}"></audio>
+          <button type="button" hidden data-play="{{ tileItem.sample.play }}" data-stop="{{ tileItem.sample.stop }}" aria-label="{{ tileItem.sample.play }}">
+            {% icon "volume" %}
+            <bdi lang="en">Cairo</bdi> · <bdi lang="ar">القاهرة</bdi>
+          </button>
+          <small role="status" data-error="{{ tileItem.sample.error }}"></small>
+        </div>
+        {%- endif %}
       </article>
       {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="chapter chapter--soft" id="free-paid" aria-labelledby="plans-title">
+<section class="chapter chapter--soft" id="maker" aria-labelledby="maker-title">
   <div class="home-shell">
-    <header class="chapter-head chapter-head--center" data-reveal>
-      <p class="eyebrow">{{ h.plans.eyebrow }}</p>
-      <h2 id="plans-title">{{ h.plans.title }}</h2>
-      <p class="chapter-sub">{{ h.plans.lead }}</p>
-    </header>
-
-    <div class="plan-cards">
-      <article class="plan-card" data-reveal style="--i: 1">
-        <div class="plan-card__head">
-          <h3>{{ h.plans.free }}</h3>
-          <p class="plan-card__lead">{{ h.plans.freeLead }}</p>
-        </div>
-        <ul class="clean-checks">{% for item in h.plans.freeItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
-        <div class="plan-card__cta">
-          <p class="plan-card__price num"><bdi dir="ltr">{{ h.plans.freePrice }}</bdi></p>
-          <p class="journey-note">{{ h.plans.freeNote }}</p>
-          <a class="btn" href="{{ (ct + 'plans_free') | appLink }}">{{ h.plans.freeCta }}</a>
-        </div>
-      </article>
-
-      <article class="plan-card plan-card--pro" data-reveal style="--i: 2">
-        <div class="plan-card__head">
-          <h3><bdi dir="ltr" lang="en">InEgypt <span class="pro-badge">PRO</span></bdi></h3>
-          <p class="plan-card__lead">{{ h.plans.proLead }}</p>
-        </div>
-        <ul class="clean-checks">{% for item in h.plans.proItems %}<li>{% icon "check" %}<span>{{ item }}</span></li>{% endfor %}</ul>
-        <div class="plan-card__cta">
-          <dl class="plan-card__rates">
-            {%- for price, label in h.plans.proLabels %}
-            {%- if (price != "tripPass" or facts.prices.passesOnSale.value) and (price != "lifetime" or facts.prices.lifetimeProduct.value) %}
-            <div><dt>{{ label }}</dt><dd class="num"><bdi dir="ltr">{{ facts.prices[price].value }}</bdi></dd></div>
-            {%- endif %}
-            {%- endfor %}
-          </dl>
-          <p class="journey-note">{{ h.plans.currency }}</p>
-          <a class="btn btn--light" href="{{ h.plans.featuresHref | url }}">{{ h.plans.features }}</a>
-        </div>
-      </article>
-    </div>
-
-    {#- Maker Provenance & Verbatim App Store Quotes (#maker) -#}
-    <div class="provenance" id="maker" aria-labelledby="maker-title">
+    <div class="provenance">
       <div class="provenance__story" data-reveal>
         <div class="provenance__brand">
           <img src="{{ '/assets/logo/mark-orange.svg' | url }}" width="28" height="28" alt="" loading="lazy">
@@ -445,7 +482,7 @@
     <div class="finale-install" id="get">
       <img class="finale-install__icon" src="{{ '/assets/logo/icon-512.png' | url }}" width="512" height="512" loading="lazy" alt="" data-reveal>
       <h2 id="install-title" data-reveal style="--i: 1">{{ h.install.title }}</h2>
-      <p class="finale-install__meta" data-reveal style="--i: 2">{{ factsAr[facts.app.platforms.value] if arabic else facts.app.platforms.value }} · {{ h.install.siri }}</p>
+      <p class="finale-install__meta" data-reveal style="--i: 2">{{ h.install.availability }} {{ factsAr[facts.app.platforms.value] if arabic else facts.app.platforms.value }}</p>
       <div class="finale-install__cta" data-reveal style="--i: 3">
         {{ badgeLink(ct + "final", lang) }}
       </div>

@@ -2,8 +2,8 @@
   "_source": "Rows mirror the app's What's Included screen (WhatsIncludedView.swift; titles from en/ar Localizable.strings), updated 2026-12-07. Kept off the site on purpose: widgets (facts.iphoneFeatures), microbus (untested), 'exact' fares (fares are estimates). Automatic plans are Pro-only (owner 2026-12-07): no 'first ones are free'. Family Sharing: Yearly and Lifetime only (facts.prices.familySharing), row added 2026-12-11 as in the app. Trip Pass length and the FAQ follow the bundled Terms §3 (TripPassCoverage.swift: 14 days, or the saved trip's end + 2 days, at most 90 days after purchase).",
   "title": "InEgypt Pro: مسارات دون اتصال وخطط رحلات وطقس ومصاريف",
   "description": "ما يضيفه InEgypt Pro إلى التطبيق المجاني: البحث عن المسارات دون اتصال، والخطط التلقائية للرحلات، وخيارات المسار، وتوقعات الطقس لـ10 أيام، وتتبّع المصاريف. من {monthly} شهريًا، أو دفعة واحدة من {pass} (أسعار المتجر الأمريكي).",
-  "h1": "اعرف طريقك في مصر، حتى دون اتصال.",
-  "lead": "يضيف Pro البحث عن المسارات دون اتصال، والخطط التلقائية للرحلات، وخيارات المسار، وطقس رحلتك، وتتبّع المصاريف. ومعظم InEgypt يبقى مجانيًا.",
+  "h1": "اكتشف المزيد في رحلتك.",
+  "lead": "أنشئ خطة رحلتك تلقائيًا، وابحث عن المسارات دون إنترنت، وتابع الطقس ومصاريفك طوال الرحلة.",
   "trustChips": [
     "لا حاجة إلى حساب",
     "تذكرة الرحلة لا تتجدد تلقائيًا",

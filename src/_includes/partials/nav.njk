@@ -1,5 +1,5 @@
 {#- Links go to the page in the reader's language when it exists (localUrl reads each page's altUrls). -#}
-{%- set links = [["/features/", t.nav.features], ["/guides/", t.nav.guides], ["/pro/", t.nav.pricing], ["/support.html", t.nav.support]] -%}
+{%- set links = [["/features/", t.nav.features], ["/guides/", t.nav.guides], ["/pro/", t.nav.pro], ["/support.html", t.nav.support]] -%}
 {%- set other = altUrls | languageSwitch(lang, t.nav) -%}
 {%- set otherUrl = langSwitchUrl or (altUrls[other.code] if altUrls else ("/" if lang == "ar" else "/ar/")) -%}
 <header class="nav" data-nav>
@@ -15,7 +15,7 @@
       {% if other %}<a class="nav__lang" href="{{ otherUrl | url }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.label }}</a>{% endif %}
       <a class="btn nav__get" href="{{ (navCt or 'web_home_nav') | appLink }}">{% icon "arrow-circle-down-fill" %}<span class="nav__get-long">{{ t.nav.get }}</span><span class="nav__get-short">{{ t.nav.getShort }}</span></a>
       <details class="nav__menu">
-        <summary aria-label="{{ t.nav.menu }}">{% icon "list" %}</summary>
+        <summary aria-label="{{ t.nav.menu }}"><span aria-hidden="true"></span></summary>
         <nav class="nav__panel" aria-label="{{ t.nav.menu }}">
           {%- for l in links %}{% set href = l[0] | localUrl(lang) %}<a href="{{ href | url }}"{% if page.url.startsWith(href) %} aria-current="page"{% endif %}>{{ l[1] }}</a>{% endfor %}
         </nav>

@@ -39,7 +39,14 @@
   transition: color var(--t-hover) var(--ease);
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary:hover h3 { color: var(--link); }
+.faq summary, .apple-faq summary {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq summary:hover h3, .apple-faq summary:hover h3 { color: var(--link); }
+}
 .faq summary h3 { font-size: clamp(17px, 1.25vw, 18.5px); font-weight: 600; line-height: 1.35; transition: color var(--t-hover) var(--ease); }
 .faq summary .icon { color: var(--ink-2); transition: transform 280ms var(--spring), color var(--t-hover) var(--ease); }
 .faq details[open] summary .icon { transform: rotate(180deg); }
@@ -53,12 +60,15 @@
 /* ---------- Text link with tactile gliding arrow ---------- */
 .arrow-link { display: inline-flex; align-items: center; gap: var(--s2); inline-size: fit-content; min-block-size: 44px;
   color: var(--link); font: 600 15px/1.4 var(--font-head); text-decoration: none; }
+.arrow-link .icon { inline-size: 1em; block-size: 1em; }
 .arrow-link > span[aria-hidden] { display: inline-block; transition: transform 220ms var(--spring); }
 .arrow-link:hover, .arrow-link:focus-visible { text-decoration: underline; }
 .arrow-link:hover > span[aria-hidden], .arrow-link:focus-visible > span[aria-hidden] { transform: translateX(4px); }
 :dir(rtl) .arrow-link > span[aria-hidden] { transform: scaleX(-1); }
 :dir(rtl) .arrow-link:hover > span[aria-hidden], :dir(rtl) .arrow-link:focus-visible > span[aria-hidden] { transform: scaleX(-1) translateX(4px); }
-:dir(rtl) .flip-rtl { display: inline-block; transform: scaleX(-1); }
+.flip-rtl { display: inline-block; vertical-align: middle; }
+.flip-rtl .icon { inline-size: 1em; block-size: 1em; margin-inline: 0; }
+:dir(rtl) .flip-rtl { transform: scaleX(-1); }
 
 /* ---------- Guide card: photo, question, one line (Home, Guides hub, Android) ---------- */
 .guide-card {

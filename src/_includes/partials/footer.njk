@@ -11,7 +11,7 @@
       <div><h2>{{ t.footer.app }}</h2><ul>
         <li><a href="{{ '/features/' | localUrl(lang) | url }}"{% if page.url == ('/features/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.features }}</a></li>
         <li><a href="{{ '/whats-new/' | localUrl(lang) | url }}"{% if page.url == ('/whats-new/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.whatsNew }}</a></li>
-        <li><a href="{{ '/pro/' | localUrl(lang) | url }}"{% if page.url == ('/pro/' | localUrl(lang)) %} aria-current="page"{% endif %} dir="ltr">InEgypt <span class="pro-badge">PRO</span></a></li>
+        <li><a href="{{ '/pro/' | localUrl(lang) | url }}"{% if page.url == ('/pro/' | localUrl(lang)) %} aria-current="page"{% endif %} dir="ltr">{{ t.nav.pro }}</a></li>
         <li><a href="{{ '/android/' | localUrl(lang) | url }}"{% if page.url == ('/android/' | localUrl(lang)) %} aria-current="page"{% endif %}>{{ t.footer.android }}</a></li></ul></div>
       <div><h2>{{ t.footer.guides }}</h2><ul>
         <li><a href="{{ '/guides/cairo-airport-to-city/' | localUrl(lang) | url }}">{{ t.footer.guideAirport }}</a></li>

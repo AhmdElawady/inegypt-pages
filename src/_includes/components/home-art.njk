@@ -1,0 +1,33 @@
+{% macro routeLine(origin, destination, urban=false) -%}
+<div class="route-line{% if urban %} route-line--city{% endif %}" data-route-line aria-hidden="true">
+  <span>{{ origin }}</span>
+  <div class="route-line__track">
+    <div class="route-line__segments">
+      {%- if urban %}
+      {# The Giza to Cairo example transfers at Attaba and Cairo Stadium. #}
+      <i style="--line: {{ metro.lines[1].color }}"></i>
+      <i style="--line: {{ metro.lines[2].color }}"></i>
+      <i style="--line: var(--mode-monorail)"></i>
+      {%- else %}
+      <i style="--line: var(--mode-train)"></i>
+      {%- endif %}
+    </div>
+    <span class="route-line__vehicle">{% if urban %}{% icon "train-simple" %}{% else %}{% icon "train" %}{% endif %}</span>
+  </div>
+  <span>{{ destination }}</span>
+</div>
+{%- endmacro %}
+
+{# Schematic, north up. Positions share the outline's viewBox in both locales. #}
+{% macro egyptLocator(cities) -%}
+<svg class="city-locator" viewBox="0 0 128 120" aria-hidden="true" focusable="false">
+  <path class="city-locator__land" d="M8 10L18 8 24 11 33 12 42 17 49 18 54 14 62 10 68 9 75 12 81 15 89 13 94 10 99 27 96 34 95 41 92 46 86 39 79 25 80 34 89 49 89 56 93 65 98 70 105 84 107 91 114 98 121 110H7V26L10 20 7 16Z"/>
+  <path class="city-locator__river" d="M71 110L70 104 76 101 77 95 82 87Q83 80 80 76T80 70L84 66Q82 63 78 65T70 61L62 48 65 36 67 26 62 19 60 12M67 26L71 19 73 12"/>
+  {% for city in cities %}
+  <g transform="translate({{ city.point }})" data-city-marker{% if loop.first %} class="is-active"{% endif %}>
+    <circle class="city-locator__halo" r="10"/>
+    <circle class="city-locator__point" r="2.4"/>
+  </g>
+  {% endfor %}
+</svg>
+{%- endmacro %}

@@ -14,20 +14,32 @@ const FOOTER = (doc) => {
   const link = (href, label, extra = "") => `<li><a href="${href}"${href === `${doc}.html` ? ' aria-current="page"' : ""}${extra}>${label}</a></li>`;
   return `<!-- site-footer:start -->
 <style>
-  .sf { margin: 64px calc(50% - 50vw) 0; padding: 56px max(16px, calc(50vw - 560px)) 28px; border-top: 1px solid rgba(255, 255, 255, .08); background: #090B0F; color: #E5E7EB; font-size: 14px; line-height: 1.5; }
+  /* Size the site footer from the usable page width, excluding the scrollbar. */
+  :root { container-type: inline-size; background: var(--bg); }
+  body { padding-block-end: 0; }
+  .sf {
+    margin-block-start: 64px;
+    margin-inline: calc(50% - 50cqi);
+    padding-block: 64px 32px;
+    padding-inline: max(clamp(16px, 4cqi, 32px), 50cqi - 560px);
+    border-block-start: 1px solid rgba(255, 255, 255, .08);
+    background: #090B0F; color: #E5E7EB; font-size: 14px; line-height: 1.5;
+  }
+  .sf li, .sf p { font-size: inherit; margin-block-end: 0; }
   .sf a { color: #A6A7AB; text-decoration: none; transition: color .15s; }
   .sf a:hover, .sf a:focus-visible, .sf a[aria-current="page"] { color: #FFFFFF; }
   .sf a[aria-current="page"] { font-weight: 500; }
   .sf__grid { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 640px) { .sf__grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 1023px) { .sf__grid > div:first-child { grid-column: 1 / -1; } }
+  @media (min-width: 768px) { .sf__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .sf__grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)) 88px; } }
   .sf h2 { margin: 0 0 12px; font-size: 15px; color: #FFFFFF; }
   .sf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .sf__logo { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; margin-inline-start: -4px; border-radius: 999px; transition: background-color .15s;
     font: 700 18px/1 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -.018em; color: #FFFFFF !important; }
   .sf__logo:hover, .sf__logo:focus-visible { background: rgba(255, 255, 255, .10); }
   .sf__logo img { width: 24px; height: 24px; }
-  .sf__tag { margin: 12px 0 0; color: #828385; }
-  .sf__pro { display: inline-block; padding: 3px 6px; border-radius: 6px; color: #101010; font: 700 11px/1.1 ui-rounded, -apple-system, sans-serif; letter-spacing: .03em; background: linear-gradient(to top left, #CC4600, #F25C00); }
+  .sf__tag { margin-block-start: 8px; color: #828385; }
   .sf__base { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; color: #828385; }
   .sf__social { display: flex; gap: 8px; }
   .sf__social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
@@ -35,7 +47,7 @@ const FOOTER = (doc) => {
 <footer class="sf">
   <div class="sf__grid">
     <div><a class="sf__logo" href="./"><img src="assets/logo/mark-orange.svg" alt="" width="32" height="32"><span>InEgypt</span></a><p class="sf__tag">${T.tagline}</p></div>
-    <div><h2>${T.app}</h2><ul>${link("features/", T.features)}${link("whats-new/", T.whatsNew)}${link("pro/", 'InEgypt <span class="sf__pro">PRO</span>', ' dir="ltr"')}${link("android/", T.android)}</ul></div>
+    <div><h2>${T.app}</h2><ul>${link("features/", T.features)}${link("whats-new/", T.whatsNew)}${link("pro/", 'Pro', ' dir="ltr"')}${link("android/", T.android)}</ul></div>
     <div><h2>${T.guides}</h2><ul>${link("guides/cairo-airport-to-city/", T.guideAirport)}${link("guides/cairo-metro/", T.guideMetro)}${link("guides/egypt-trains/", T.guideTrains)}${link("guides/egypt-prices/", T.guidePrices)}${link("guides/egypt-emergency-numbers/", T.guideEmergency)}${link("guides/", T.allGuides)}</ul></div>
     <div><h2>${T.about}</h2><ul>${link("about/", T.aboutPage)}${link("press/", T.press)}${link("support.html", T.support)}${link(`mailto:${MAIL}`, T.contact)}</ul></div>
     <div><h2>${T.legal}</h2><ul>${link("privacy.html", T.privacy)}${link("terms.html", T.terms)}</ul></div>

@@ -32,6 +32,7 @@ export function appLink(ct) {
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "assets/fonts" });
   eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/audio": "assets/audio" });
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
   eleventyConfig.addPassthroughCopy({ "src/assets/badges": "assets/badges" });
   eleventyConfig.addPassthroughCopy({ "src/assets/logo": "assets/logo" });
@@ -151,9 +152,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("monthYear", (iso, lang = "en") => (iso ? (fmt[lang] || fmt.en).format(new Date(iso + "T00:00:00Z")) : ""));
 
   // Icon from the generated external sprite (scripts/build-icons.mjs → assets/icons/sprite.svg, cached once).
+  const iconVersion = hashOf(["scripts/build-icons.mjs", "package-lock.json"]);
   eleventyConfig.addShortcode("icon", (name, label = "") => {
     const a11y = label ? `role="img" aria-label="${label}"` : `aria-hidden="true" focusable="false"`;
-    return `<svg class="icon" ${a11y}><use href="${PATH_PREFIX}assets/icons/sprite.svg#i-${name}"></use></svg>`;
+    return `<svg class="icon" ${a11y}><use href="${PATH_PREFIX}assets/icons/sprite.svg?v=${iconVersion}#i-${name}"></use></svg>`;
   });
 
   return {

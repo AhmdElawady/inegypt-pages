@@ -1,5 +1,5 @@
 {
-  "_note": "Photo sources (materials/photos/CREDITS.md). Unsplash Licence: no attribution required; credited on /about/ anyway. P14, P17, P18 are Wikimedia Commons files under CC BY-SA 4.0: the credit and licence link on /about/ are required.",
+  "_note": "Photo sources in materials/photos/CREDITS.md. Keep credit and licence links on /about/ for Wikimedia Commons photos.",
   "photos": [
     {
       "slot": "P01",
@@ -19,7 +19,7 @@
     },
     {
       "slot": "P04",
-      "use": "Ribbon, Luxor",
+      "use": "Guide, Luxor",
       "file": "P04-uVftFKxJjh8.jpg",
       "page": "https://unsplash.com/photos/uVftFKxJjh8",
       "photographer": "Filip Crantz",
@@ -27,34 +27,18 @@
     },
     {
       "slot": "P05",
-      "use": "Ribbon, Aswan",
+      "use": "Guide, Aswan",
       "file": "P05-SkHkM4rcvpo.jpg",
       "page": "https://unsplash.com/photos/SkHkM4rcvpo",
       "photographer": "Noha Badawi",
       "licence": "Unsplash Licence"
     },
     {
-      "slot": "P06",
-      "use": "Qaitbay Citadel, Alexandria",
-      "file": "P06-cD4Ix4i1HZ8.jpg",
-      "page": "https://unsplash.com/photos/cD4Ix4i1HZ8",
-      "photographer": "abdullah ali",
-      "licence": "Unsplash Licence"
-    },
-    {
       "slot": "P07",
-      "use": "Ribbon, Islamic Cairo (Ibn Tulun)",
+      "use": "Guide, Islamic Cairo (Ibn Tulun)",
       "file": "P07-ZH1jmEnnQM0.jpg",
       "page": "https://unsplash.com/photos/ZH1jmEnnQM0",
       "photographer": "Fatih Beki",
-      "licence": "Unsplash Licence"
-    },
-    {
-      "slot": "P09",
-      "use": "Ribbon, Abu Simbel",
-      "file": "P09-GNdp2Q4VZjw.jpg",
-      "page": "https://unsplash.com/photos/GNdp2Q4VZjw",
-      "photographer": "AussieActive",
       "licence": "Unsplash Licence"
     },
     {
@@ -71,7 +55,8 @@
       "file": "P14-commons-Ramses-Station.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Ramses-Station.jpg",
       "photographer": "Osama Khalil",
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "slot": "P15",
@@ -95,7 +80,8 @@
       "file": "P17-commons-Qitar-al-Umr.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:قطار_العمر.jpg",
       "photographer": "Amal Aglan",
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "slot": "P18",
@@ -103,7 +89,8 @@
       "file": "P18-commons-Train-Station-1.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Train_Station_1.jpg",
       "photographer": "Mona Hassan Abo-Abda",
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "slot": "P19",
@@ -143,6 +130,40 @@
       "file": "P23-2oce__BZBqA.jpg",
       "page": "https://unsplash.com/photos/2oce__BZBqA",
       "photographer": "Ludovic Delot",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "slot": "P24",
+      "use": "Wadi El Gemal, Marsa Alam",
+      "file": "P24-wadi-el-gemal.jpg",
+      "page": "https://commons.wikimedia.org/?curid=58980799",
+      "photographer": "Ayman Muhammad (EXIF) / Rowaydaabdelgwad (Commons)",
+      "licence": "CC BY-SA 4.0",
+      "licenceURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "slot": "P27",
+      "use": "Qaitbay Citadel, Alexandria",
+      "file": "P27-qaitbay.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Qaitbay_Castle_in_Alexandria.jpg",
+      "photographer": "Ahmedherz",
+      "licence": "CC BY-SA 3.0",
+      "licenceURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "slot": "P32",
+      "use": "Hatshepsut’s Temple, Luxor",
+      "file": "P32-k1XjZELq3No.jpg",
+      "page": "https://unsplash.com/photos/k1XjZELq3No",
+      "photographer": "Nathalie Lays",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "slot": "P33",
+      "use": "Khafre’s Pyramid, Giza",
+      "file": "P33-hAw4e-F4klY.jpg",
+      "page": "https://unsplash.com/photos/hAw4e-F4klY",
+      "photographer": "Ricardo Gomez Angel",
       "licence": "Unsplash Licence"
     }
   ]

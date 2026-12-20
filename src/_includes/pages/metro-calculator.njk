@@ -28,7 +28,7 @@
         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ field }}-list"
         autocomplete="off" spellcheck="false" enterkeyhint="done">
       <button type="button" data-clear aria-label="{{ clear }}" title="{{ clear }}">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        {% icon "x" %}
       </button>
       <div class="metro-popup" hidden>
         <div id="{{ field }}-list" role="listbox" aria-labelledby="{{ field }}-label"></div>
@@ -40,7 +40,7 @@
     <div class="metro-fields">
       {{ station("from", copy.from, copy.clearFrom, "Maadi") }}
       <button type="button" data-swap aria-label="{{ copy.swap }}" title="{{ copy.swap }}">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>
+        {% icon "swap" %}
       </button>
       {{ station("to", copy.to, copy.clearTo, "Attaba") }}
     </div>

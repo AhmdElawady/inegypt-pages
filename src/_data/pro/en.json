@@ -2,8 +2,8 @@
   "_source": "Rows mirror the app's What's Included screen (WhatsIncludedView.swift; titles from en/ar Localizable.strings), updated 2026-12-07. Kept off the site on purpose: widgets (facts.iphoneFeatures), microbus (untested), 'exact' fares (fares are estimates). Automatic plans are Pro-only (owner 2026-12-07): no 'first ones are free'. Family Sharing: Yearly and Lifetime only (facts.prices.familySharing), row added 2026-12-11 as in the app. Trip Pass length and the FAQ follow the bundled Terms §3 (TripPassCoverage.swift: 14 days, or the saved trip's end + 2 days, at most 90 days after purchase).",
   "title": "InEgypt Pro: offline routes, trip plans, weather and expenses",
   "description": "What InEgypt Pro adds to the free app: offline route search, automatic trip plans, route options, a 10-day forecast and expense tracking. From {monthly} a month, or one payment from {pass} (US prices).",
-  "h1": "Find your way in Egypt, even offline.",
-  "lead": "Pro adds offline route search, automatic trip plans, route options, the weather for your trip and expense tracking. Most of InEgypt stays free.",
+  "h1": "Take your trip further.",
+  "lead": "Plan your trip automatically, find routes offline, and keep track of the weather and your spending along the way.",
   "trustChips": [
     "No account required",
     "Trip Pass never renews",

@@ -1,7 +1,7 @@
 {#- InEgypt 3.14 Features Showcase (English & Arabic). Preserves all legacy anchors (#plan, #route, #price, #nile, #dusk, #f1–#f24). -#}
 {%- from "components/media.njk" import device with context -%}
 {%- from "components/identity.njk" import tile with context -%}
-{%- from "components/calls.njk" import arrowLink with context -%}
+{%- from "components/calls.njk" import arrowLink, installBtn with context -%}
 {%- set areaOf = { plan: "plan", route: "route", price: "price", nile: "discover", dusk: "iphone" } -%}
 {%- set fx = features[lang] -%}
 {%- set L = fx.labels -%}
@@ -11,10 +11,8 @@
 {%- macro tierBadge(tier, labels) -%}
   {%- if tier == "pro" -%}
     <span class="pro-badge" dir="ltr" lang="en">{{ labels.pro }}</span>
-  {%- elif tier == "free" -%}
-    <span class="fx-tier fx-tier--free">{{ labels.free }}</span>
-  {%- else -%}
-    <span class="fx-tier fx-tier--mixed">{{ labels[tier] }}</span>
+  {%- elif tier != "free" -%}
+    <span class="fx-tier">{{ labels[tier] }}</span>
   {%- endif -%}
 {%- endmacro -%}
 
@@ -25,8 +23,7 @@
       <h1 id="fx-title">{{ fx.h1 }}</h1>
       <p class="lead">{{ fx.lead }}</p>
       <div class="page-actions">
-        <a class="btn btn--plan" href="{{ ct | appLink }}">{% icon "arrow-circle-down-fill" %}<span>{{ fx.heroCta }}</span></a>
-        <a class="btn btn--quiet" href="{{ ('/pro/' | localUrl(lang)) | url }}">{{ fx.heroProCta }}</a>
+        {{ installBtn(ct, lang) }}
       </div>
     </div>
 
@@ -125,7 +122,7 @@
         <h2 id="fx-close-title">{{ fx.closing.title }}</h2>
         <p>{{ fx.closing.body | fillFacts }}</p>
       </div>
-      <a class="btn btn--light" href="{{ ('/pro/' | localUrl(lang)) | url }}">{{ fx.closing.secondaryCta }}</a>
+      {{ installBtn(ct, lang, "light") }}
     </div>
   </div>
 </section>
