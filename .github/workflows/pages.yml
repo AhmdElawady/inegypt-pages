@@ -29,6 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
+      - run: npm test
       # Compare with the live sitemap before it is replaced. Never blocks a publish.
       - id: indexnow
         continue-on-error: true

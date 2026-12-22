@@ -1,0 +1,114 @@
+---
+layout: layouts/base.njk
+lang: en
+footerQr: true
+qrCt: web_guide_trip_budget_qr
+navCt: web_guide_trip_budget
+permalink: /guides/egypt-trip-budget-calculator/index.html
+altUrls: { en: "/guides/egypt-trip-budget-calculator/", ar: "/ar/guides/egypt-trip-budget-calculator/", ru: "/ru/guides/egypt-trip-budget-calculator/" }
+title: Multi-day Egypt trip budget calculator
+description: "Estimate 5, 7, 10 or 14 days in Egypt across Cairo, Luxor, Aswan, Alexandria and the Red Sea using dated local prices, separate USD visa and offline export."
+shareImage: /assets/share/egypt-trip-budget-calculator.png
+atomIds: [price_street_food, price_local_restaurant, price_midrange_restaurant, price_bottled_water, price_coffee_tea, price_restaurant_tip, price_metro_single_journey, price_city_taxi_metered, price_airport_taxi, price_private_driver_day, price_housekeeping_day, price_giza_plateau_area_entry_foreign_adult, price_major_sites, price_museums, price_temples, price_felucca_hour, price_nile_dinner_cruise, price_tour_guide_day, price_camel_ride_short, price_sim_card_tourist, price_visa_on_arrival]
+updatedOn: "2026-12-22"
+copy:
+  label: Free travel tool · Verified local ranges
+  lead: Estimate food, local transit, verified attraction baselines, tips and SIM cards for 5 to 14+ days in Egypt, then add your own hotel and flight quotes.
+  privacyBadge: All numbers stay on your device only
+  builderTitle: 1. Build your Egypt trip
+  daysLabel: Trip duration
+  daysUnit: days
+  nightsUnit: nights
+  cairoDaysLabel: "Days in Cairo (for Metro)"
+  decreaseCairoDays: Decrease Cairo days
+  increaseCairoDays: Increase Cairo days
+  assumptionsLabel: "Route & assumptions"
+  customQuoteBadge: Your quote
+  arrivalTransferLabel: "Imported arrival transfer"
+  handoffTitle: "Update this budget with your latest arrival plan?"
+  handoffApply: Apply arrival plan
+  handoffKeep: Keep current budget
+  classicPresetBtn: "Classic 7-day Cairo + Luxor + Aswan"
+  paceWarn: "More destinations selected than trip days. Consider adding days or trimming cities for a realistic pace."
+  adultsWord: adults
+  childrenWord: children
+  csvHeaders:
+    category: Category
+    item: Item
+    qty: Quantity
+    min: Min
+    max: Max
+    currency: Currency
+    total: Total
+    visa: Visa (USD)
+    excluded: Excluded
+    note: Note
+  offlineBrand: "InEgypt · Offline Trip Budget"
+  decreaseDays: Decrease days
+  increaseDays: Increase days
+  adultsLabel: Adults
+  decreaseAdults: Decrease adults
+  increaseAdults: Increase adults
+  childrenLabel: Children / youth
+  decreaseChildren: Decrease children
+  increaseChildren: Increase children
+  styleLabel: Daily travel style
+  citiesLabel: Regions included
+  addonsLabel: Optional verified add-ons
+  hotelLabel: Accommodation per night per room (EGP, optional)
+  hotelPlaceholder: "e.g. 3000"
+  hotelHint: "Multiplied by nights (days minus 1), not by travelers. Leave blank to keep excluded."
+  intercityLabel: Intercity trains, coaches or flights (EGP total for group)
+  intercityPlaceholder: "e.g. 6000"
+  intercityHint: "Leave blank if you have not quoted Cairo–Luxor/Aswan flights or sleeper trains yet."
+  excursionsLabel: Extra excursions, GEM or Red Sea transfers (EGP total)
+  excursionsPlaceholder: "e.g. 4000"
+  excursionsHint: "Add GEM timed tickets, pyramid interiors, Abu Simbel or Hurghada/Sharm boat trips."
+  fxSummary: Convert EGP total with your own exchange rate
+  fxCodeLabel: Currency
+  fxRateLabel: EGP per 1 unit
+  fxUsing: Using your rate
+  jumpSummary: Summary & export
+  outEyebrow: Live trip estimate
+  outTitle: Your Egypt Trip Budget
+  saveHtmlBtn: Save offline HTML
+  saveCsvBtn: Export CSV
+  copyBtn: Copy budget
+  printBtn: Print / PDF
+  resetBtn: Reset
+  copiedMsg: Trip budget copied
+  savedHtmlMsg: Offline HTML downloaded
+  savedCsvMsg: CSV exported
+  totalLabel: Verified & quoted EGP total
+  perPersonLabel: per person
+  perDayLabel: per day
+  visaSeparate: Visa on Arrival (kept separate in USD so no fake exchange rate is assumed)
+  unknownsLabel: Not yet included (needs your quote)
+  unknownHotel: Accommodation
+  unknownIntercity: Intercity trains / domestic flights
+  unknownExcursions: Optional Red Sea excursions
+  unknownRedSea: Red Sea transfers & excursions
+  childNote: "Meals and drinks include children; adult attraction tickets count adults only because youth/student discounts vary by site."
+  itemizedHeading: View itemized line-by-line breakdown
+  catFood: Daily food, water & coffee
+  catTransit: Local transit & arrival taxi
+  catAttractions: Verified attraction baselines & add-ons
+  catTipsSim: Tips & tourist SIM
+  catQuotes: Your hotel, intercity & excursion quotes
+  checkedLabel: Prices checked through
+  exclusions: Excludes international flights and any unchecked or unquoted items listed above.
+  faqTitle: Common questions
+  appTitle: Plan every day and route in Egypt offline on iPhone & iPad
+  appPoints:
+    - Day-by-day trip planner across 10+ Egypt cities
+    - Metro, ENR train and coach routing in one search
+    - Fair local prices and scam warnings beside every stop
+faq:
+  - q: "Why are hotels, domestic flights and GEM tickets left blank by default?"
+    a: "Rather than guessing prices that change by season and hotel star rating, InEgypt multiplies only verified everyday ranges from our knowledge base and lets you type your own quotes. Missing items stay visible in the orange banner."
+  - q: "Why is the Egypt Visa on Arrival shown separately in USD?"
+    a: "The official Visa on Arrival fee (30 USD per eligible traveler) is charged in USD cash at airport bank counters. Keeping it separate avoids assuming an outdated exchange rate."
+  - q: "Can I save this budget for offline use or spreadsheets?"
+    a: "Yes. Download a self-contained offline HTML file for airplane mode or export a UTF-8 CSV file for Excel, Numbers or Google Sheets."
+---
+{% include "pages/trip-budget-calculator.njk" %}

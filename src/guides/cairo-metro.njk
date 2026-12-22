@@ -7,7 +7,7 @@ permalink: /guides/cairo-metro/index.html
 title: How does the Cairo Metro work, and what does a ticket cost?
 description: Cairo Metro fares by number of stations, the three lines and where they meet, how to buy a ticket and ride, and the tricks to avoid.
 lang: en
-altUrls: { en: "/guides/cairo-metro/", ar: "/ar/guides/cairo-metro/" }
+altUrls: { en: "/guides/cairo-metro/", ar: "/ar/guides/cairo-metro/", ru: "/ru/guides/cairo-metro/" }
 navCt: web_guide_metro
 atomIds: [price_metro_single_journey, scam_metro_ticket, scam_metro_route, scam_metro_helper, process_metro_access_fares]
 related: [living-in-cairo-transit, gem-and-pyramids, egypt-trains]
@@ -21,7 +21,6 @@ related: [living-in-cairo-transit, gem-and-pyramids, egypt-trains]
   <p class="lead" style="color: var(--ink)">A single Cairo Metro ticket costs <bdi>{{ fare | priceText }}</bdi>, depending on how many stations you ride (official fares, checked {{ fare.lastVerifiedAt | monthYear }}). There are {{ metro.lines | length }} lines with {{ metro.stations }} stations and {{ metro.interchanges | length }} interchange stations. Buy the ticket for your number of stations and keep it until you exit: you need it at the final gate.</p>
 </div>
 <p><a class="arrow-link" href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">Calculate your Cairo Metro fare <span aria-hidden="true">→</span></a></p>
-<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, finds routes by metro, train, bus and other public transport, and shows fair prices and common scams before you pay.</p>
 
 <h2>Ticket prices</h2>
 <p>The fare depends on how many stations you travel, counted from where you enter to where you leave, including changes between lines.</p>
@@ -56,7 +55,7 @@ related: [living-in-cairo-transit, gem-and-pyramids, egypt-trains]
 {{ watch(["scam_metro_ticket", "scam_metro_route", "scam_metro_helper"]) }}
 
 <h2>What InEgypt does and does not do here</h2>
-<p>InEgypt does not sell metro tickets, and it does not show where trains are right now or when the next one arrives; it uses published timetables and the official fare table. It does plan the whole trip: the walk to the station, the line and direction, where to change, the fare, and how to continue by bus, monorail, LRT or train.</p>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It does not sell metro tickets, and it does not show where trains are right now or when the next one arrives; it uses published timetables and the official fare table. It does plan the whole trip: the walk to the station, the line and direction, where to change, the fare, and how to continue by bus, monorail, LRT or train.</p>
 
 <h2>Sources</h2>
 <ul class="sources">

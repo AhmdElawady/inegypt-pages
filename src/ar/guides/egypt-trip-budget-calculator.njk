@@ -1,0 +1,114 @@
+---
+layout: layouts/base.njk
+lang: ar
+footerQr: true
+qrCt: web_ar_guide_trip_budget_qr
+navCt: web_ar_guide_trip_budget
+permalink: /ar/guides/egypt-trip-budget-calculator/index.html
+altUrls: { en: "/guides/egypt-trip-budget-calculator/", ar: "/ar/guides/egypt-trip-budget-calculator/", ru: "/ru/guides/egypt-trip-budget-calculator/" }
+title: حاسبة ميزانية رحلة مصر متعددة الأيام
+description: "قدّر تكلفة رحلة 5 أو 7 أو 10 أو 14 يومًا في مصر عبر القاهرة والأقصر وأسوان والإسكندرية والبحر الأحمر بأسعار موثقة وتصدير CSV وملف دون إنترنت."
+shareImage: /assets/share/egypt-trip-budget-calculator-ar.png
+atomIds: [price_street_food, price_local_restaurant, price_midrange_restaurant, price_bottled_water, price_coffee_tea, price_restaurant_tip, price_metro_single_journey, price_city_taxi_metered, price_airport_taxi, price_private_driver_day, price_housekeeping_day, price_giza_plateau_area_entry_foreign_adult, price_major_sites, price_museums, price_temples, price_felucca_hour, price_nile_dinner_cruise, price_tour_guide_day, price_camel_ride_short, price_sim_card_tourist, price_visa_on_arrival]
+updatedOn: "2026-12-22"
+copy:
+  label: أداة مجانية · نطاقات أسعار محلية موثقة
+  lead: احسب الطعام والمواصلات المحلية والمزارات والبقشيش وشريحة الاتصال لرحلة 5 إلى 14+ يومًا في مصر، وأضف أسعار الفندق والتنقل بين المدن بنفسك.
+  privacyBadge: جميع الأرقام تبقى على جهازك فقط
+  builderTitle: 1. حدّد تفاصيل رحلتك في مصر
+  daysLabel: مدة الرحلة
+  daysUnit: أيام
+  nightsUnit: ليالٍ
+  cairoDaysLabel: "أيام القاهرة (لحساب المترو)"
+  decreaseCairoDays: تقليل أيام القاهرة
+  increaseCairoDays: زيادة أيام القاهرة
+  assumptionsLabel: "المسار والافتراضات"
+  customQuoteBadge: السعر الذي أدخلته
+  arrivalTransferLabel: "توصيلة الوصول المضافة"
+  handoffTitle: "هل تريد تحديث الميزانية بأحدث خطة وصول؟"
+  handoffApply: تطبيق خطة الوصول
+  handoffKeep: الاحتفاظ بالميزانية الحالية
+  classicPresetBtn: "مثال كلاسيكي: 7 أيام القاهرة والأقصر وأسوان"
+  paceWarn: "عدد المدن أكبر من عدد الأيام. أضف أيامًا إضافية أو قلّل الوجهات لتكون الرحلة واقعية."
+  adultsWord: بالغون
+  childrenWord: أطفال
+  csvHeaders:
+    category: الفئة
+    item: البند
+    qty: الكمية
+    min: الأدنى
+    max: الأعلى
+    currency: العملة
+    total: الإجمالي
+    visa: التأشيرة (USD)
+    excluded: غير مشمول
+    note: ملاحظة
+  offlineBrand: "InEgypt · ميزانية رحلة دون إنترنت"
+  decreaseDays: تقليل عدد الأيام
+  increaseDays: زيادة عدد الأيام
+  adultsLabel: البالغون
+  decreaseAdults: تقليل عدد البالغين
+  increaseAdults: زيادة عدد البالغين
+  childrenLabel: الأطفال / الصغار
+  decreaseChildren: تقليل عدد الأطفال
+  increaseChildren: زيادة عدد الأطفال
+  styleLabel: مستوى الإنفاق اليومي
+  citiesLabel: المدن والمناطق
+  addonsLabel: إضافات موثقة اختيارية
+  hotelLabel: الإقامة لليلة الواحدة للغرفة (اختياري، EGP)
+  hotelPlaceholder: "مثال: 3000"
+  hotelHint: "تُضرب في عدد الليالي (الأيام ناقص 1)، ولا تُضرب في عدد المسافرين."
+  intercityLabel: القطارات أو الأتوبيسات أو الطيران الداخلي (إجمالي المجموعة، EGP)
+  intercityPlaceholder: "مثال: 6000"
+  intercityHint: "اتركه فارغًا إن لم تحصل على عرض سعر بعد للتنقل بين المدن."
+  excursionsLabel: رحلات إضافية أو تذاكر GEM أو انتقالات البحر الأحمر (EGP)
+  excursionsPlaceholder: "مثال: 4000"
+  excursionsHint: "أضف تذاكر المتحف الكبير أو داخل الأهرامات أو رحلات الغردقة وشرم."
+  fxSummary: حوّل الإجمالي بسعر الصرف الذي تختاره
+  fxCodeLabel: العملة
+  fxRateLabel: كم جنيه يساوي 1
+  fxUsing: بسعر الصرف الذي أدخلته
+  jumpSummary: الملخص والتصدير
+  outEyebrow: تقدير حي للرحلة
+  outTitle: ميزانية رحلتك في مصر
+  saveHtmlBtn: حفظ ملف HTML دون إنترنت
+  saveCsvBtn: تصدير CSV
+  copyBtn: نسخ الميزانية
+  printBtn: طباعة / PDF
+  resetBtn: إعادة ضبط
+  copiedMsg: تم نسخ ميزانية الرحلة
+  savedHtmlMsg: تم تحميل ملف HTML
+  savedCsvMsg: تم تصدير ملف CSV
+  totalLabel: الإجمالي بالجنيه المصري (موثّق + عروضك)
+  perPersonLabel: لكل شخص
+  perDayLabel: في اليوم
+  visaSeparate: رسوم التأشيرة عند الوصول (تُعرض بالدولار منفصلة دون افتراض سعر صرف)
+  unknownsLabel: بنود غير محسوبة بعد (تحتاج عرض سعر)
+  unknownHotel: الإقامة الفندقية
+  unknownIntercity: التنقل بين المدن (قطارات / طيران داخلي)
+  unknownExcursions: رحلات البحر الأحمر الاختيارية
+  unknownRedSea: انتقالات ورحلات البحر الأحمر
+  childNote: "تشمل الوجبات والمشروبات الأطفال، بينما تُحسب تذاكر المزارات على البالغين فقط لاختلاف خصومات الصغار حسب الموقع."
+  itemizedHeading: عرض التفاصيل بندًا ببند
+  catFood: الطعام والمياه والقهوة اليومية
+  catTransit: المواصلات المحلية وتاكسي المطار
+  catAttractions: المزارات الموثقة والإضافات
+  catTipsSim: البقشيش وشريحة الاتصال
+  catQuotes: عروض الإقامة والتنقل والرحلات الإضافية
+  checkedLabel: آخر مراجعة للأسعار
+  exclusions: لا يشمل الطيران الدولي أو البنود غير المختارة وغير المسعّرة أعلاه.
+  faqTitle: أسئلة شائعة
+  appTitle: خطّط لكل يوم ومسار في مصر دون إنترنت على iPhone وiPad
+  appPoints:
+    - مخطط رحلات يومًا بيوم عبر أكثر من 10 مدن
+    - مسارات المترو والقطارات والأتوبيسات في بحث واحد
+    - أسعار عادلة وتنبيهات حيل بجانب كل محطة
+faq:
+  - q: "لماذا تبقى الإقامة والطيران الداخلي وتذاكر المتحف الكبير فارغة؟"
+    a: "تتغير هذه الأسعار حسب الموسم والفئة، لذلك نضرب النطاقات اليومية الموثقة فقط ونترك لك إدخال عروضك الفعلية مع تنبيه واضح لما لم يُحسب بعد."
+  - q: "لماذا تُعرض تأشيرة الوصول بالدولار منفصلة؟"
+    a: "تُدفع رسوم التأشيرة عند الوصول (30 دولارًا للفرد المؤهل) بالدولار نقدًا، وعرضها منفصلة يمنع افتراض سعر صرف غير دقيق."
+  - q: "هل يمكن حفظ الميزانية للاستخدام دون إنترنت أو في جداول البيانات؟"
+    a: "نعم. يمكنك تحميل ملف HTML مستقل يعمل دون اتصال أو تصدير ملف CSV متوافق مع Excel وGoogle Sheets."
+---
+{% include "pages/trip-budget-calculator.njk" %}

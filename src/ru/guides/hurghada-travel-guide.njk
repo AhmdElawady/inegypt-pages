@@ -1,0 +1,132 @@
+---
+footerQr: true
+qrCt: web_ru_guide_hurghada_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/hurghada-travel-guide-ru.png
+permalink: /ru/guides/hurghada-travel-guide/index.html
+title: Как спланировать Хургаду, трансфер и поездку в Луксор?
+description: "Районы отелей Хургады (HRG), Эль-Гуна, Макади и Сахл-Хашиш, реальное время дороги в Луксор, виза по прилете и проверенные цены."
+lang: ru
+altUrls: { en: "/guides/hurghada-travel-guide/", ru: "/ru/guides/hurghada-travel-guide/" }
+navCt: web_ru_guide_hurghada
+atomIds: [price_visa_on_arrival, process_entry_visa_and_passport, warning_red_sea_excursion_inclusions, price_sim_card_tourist, process_sim_registration_and_phone_exemption, price_local_restaurant, price_midrange_restaurant, price_bottled_water, price_restaurant_tip, price_major_sites, scam_airport_taxi, scam_atm_dcc, warning_tap_water_not_potable]
+related: [sharm-el-sheikh-travel-guide, luxor-and-aswan, getting-around-egypt, egypt-prices]
+faq:
+  - q: "Есть ли поезд в Хургаду?"
+    a: "Нет. В Хургаде нет пассажирской железной дороги. Туристы прилетают в аэропорт HRG либо едут междугородними автобусами из Каира."
+  - q: "Нужна ли полная виза Египта при прилете в Хургаду?"
+    a: "Да. Бесплатный 15-дневный штамп Южного Синая действует только при прямом прилете в Шарм-эль-Шейх, Табу или Нувейбу. В Хургаде граждане подходящих стран оплачивают визу по прилете в банковском окне до паспортного контроля или оформляют e-Visa на visa2egypt.gov.eg."
+  - q: "Реальна ли экскурсия из Хургады в Луксор одним днем?"
+    a: "Да, но день очень тяжелый: около 4–4,5 часов дороги в одну сторону плюс осмотр храмов (часто 16–18 часов всего). С одной ночевкой в Луксоре темп намного спокойнее."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set visa = atoms.atoms.price_visa_on_arrival -%}
+{%- set sim = atoms.atoms.price_sim_card_tourist -%}
+{%- set water = atoms.atoms.price_bottled_water -%}
+{%- set meal = atoms.atoms.price_local_restaurant -%}
+{%- set mid = atoms.atoms.price_midrange_restaurant -%}
+{%- set tip = atoms.atoms.price_restaurant_tip -%}
+{%- set major = atoms.atoms.price_major_sites -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Хургаду обслуживает аэропорт <b>HRG</b> (пассажирских поездов нет). Виза по прилете для подходящих граждан стоит <bdi>{{ visa | priceText }}</bdi> в банковском окне до паспортного контроля ({{ source(visa) }}). Курортные зоны тянутся более чем на 60 км от Эль-Гуны до Сома-Бей, поэтому фиксируйте цену трансфера и состав морских экскурсий письменно до оплаты.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы гида по Хургаде">
+  <a href="#hrg-zones">Районы и HRG</a>
+  <a href="#hurghada-to-luxor">Хургада – Луксор</a>
+  <a href="#hurghada-prices">Проверенные цены</a>
+  <a href="#hurghada-checklist">Чек-лист экскурсий</a>
+</nav>
+
+<h2 id="hrg-zones">Районы отелей Хургады и трансфер из аэропорта</h2>
+<p>InEgypt не публикует единую фиксированную цену такси из HRG, потому что она сильно зависит от зоны отеля, класса машины и времени суток. Уточняйте итоговую сумму, багаж и точку высадки до посадки либо соберите карточку для водителя и памятку со своей ценой в <a href="{{ '/ru/guides/first-day-in-egypt/' | url }}?airport=hrg">планировщике первого дня</a> (выберите HRG).</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Ориентировочное время в пути от аэропорта Хургады (HRG)</caption>
+  <thead><tr><th scope="col">Курортная зона</th><th scope="col">Дорога на авто</th><th scope="col">Что учесть</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Эль-Мамша / Village Road</th><td>~10–20 мин</td><td>Ближайший променад к HRG: кафе, аптеки и удобный выезд к марине.</td></tr>
+    <tr><th scope="row">Эль-Дахар / Саккала (центр)</th><td>~15–25 мин</td><td>Рынки, Hurghada Marina и офисы междугородних автобусов; вечером плотнее трафик.</td></tr>
+    <tr><th scope="row">Сахл-Хашиш</th><td>~25–35 мин</td><td>Закрытый залив к югу от аэропорта; обратный трансфер удобнее бронировать заранее.</td></tr>
+    <tr><th scope="row">Эль-Гуна</th><td>~30–40 мин</td><td>Отдельный городок с лагунами к северу от HRG; внутри курсируют тук-туки и шаттлы.</td></tr>
+    <tr><th scope="row">Макади-Бей / Сома-Бей</th><td>~35–55 мин</td><td>Южнее по трассе вдоль моря; закладывайте запас времени перед ранним вылетом.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hurghada-to-luxor">Хургада – Луксор: одним днем или с ночевкой?</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--warn">
+    <span class="compare-card__tag">Одним днем · Очень тяжело (16–18 ч)</span>
+    <h3>Ранний выезд и позднее возвращение</h3>
+    <ul>
+      <li><b>Дорога:</b> около 4–4,5 часов в каждую сторону через Восточную пустыню.</li>
+      <li><b>Что успеваете:</b> Карнак, Долину Царей и храм Хатшепсут в быстром темпе.</li>
+      <li><b>На что смотреть:</b> уточняйте, включены ли билеты в храмы и лодка через Нил, и есть ли заезды в магазины.</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">С ночевкой · Комфортный темп</span>
+    <h3>2 дня в Луксоре (1 ночь)</h3>
+    <ul>
+      <li><b>День 1:</b> переезд утром, Восточный берег (Карнак и Луксорский храм на закате), ночь в Луксоре.</li>
+      <li><b>День 2:</b> Западный берег на рассвете до жары и автобусов, возвращение в Хургаду днем.</li>
+      <li><b>Плюс:</b> вдвое меньше усталости и спокойный осмотр (<a href="{{ '/guides/luxor-and-aswan/' | localUrl(lang) | url }}">гид по Луксору и Асуану</a>).</li>
+    </ul>
+  </article>
+</div>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Расписание Хургада – Луксор и чек-лист цены на человека</caption>
+  <thead><tr><th scope="col">Что проверить до оплаты</th><th scope="col">Однодневный выезд</th><th scope="col">С ночевкой (комфортнее)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Типичный выезд и возврат</th><td>~04:00–05:00 выезд · ~09:00 приезд в Луксор · ~16:30–17:00 обратно · ~21:00–22:30 в отеле</td><td>Выезд утром в День 1, ночь в Луксоре, возврат вечером в День 2</td></tr>
+    <tr><th scope="row">Билеты в главные храмы</th><td>Уточните письменно, включены ли билеты (базовый ориентир для взрослого иностранца: <bdi>{{ major | priceText }}</bdi> за крупный объект, {{ source(major) }})</td><td>Оплата банковской картой на официальных сайтах или в кассе храма</td></tr>
+    <tr><th scope="row">Лодка через Нил и обед</th><td>Спросите, входят ли переправа между берегами, обед и вода или оплачиваются отдельно</td><td>Оплата на месте по понятным ценам</td></tr>
+    <tr><th scope="row">Доплата за дальнюю зону</th><td>Проверьте, есть ли доплата за трансфер из Эль-Гуны, Макади или Сома-Бей</td><td>Письменно фиксируйте время выезда и обратную машину</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hurghada-prices">Проверенные базовые цены (виза, SIM, еда и чаевые)</h2>
+<p>Цены на экскурсии и такси в курортной зоне зависят от оператора. Эти ориентиры для повседневных трат взяты напрямую из проверенной базы InEgypt, а всю поездку можно рассчитать в <a href="{{ '/ru/guides/egypt-trip-budget-calculator/' | url }}">калькуляторе бюджета поездки в Египет</a>:</p>
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>Базовые ориентиры в Хургаде и по Египту</caption>
+  <thead><tr><th scope="col">Позиция</th><th scope="col">Честный диапазон</th><th scope="col">Как считается</th><th scope="col">Источник и дата</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">{{ (visa | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ visa | priceText }}</bdi></td><td class="price-method">{{ visa | pricingMethod("ru") }}</td><td class="meta">{{ source(visa) }}</td></tr>
+    <tr><th scope="row">{{ (sim | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ sim | priceText }}</bdi></td><td class="price-method">{{ sim | pricingMethod("ru") }}</td><td class="meta">{{ source(sim) }}</td></tr>
+    <tr><th scope="row">{{ (water | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ water | priceText }}</bdi></td><td class="price-method">{{ water | pricingMethod("ru") }}</td><td class="meta">{{ source(water) }}</td></tr>
+    <tr><th scope="row">{{ (meal | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ meal | priceText }}</bdi></td><td class="price-method">{{ meal | pricingMethod("ru") }}</td><td class="meta">{{ source(meal) }}</td></tr>
+    <tr><th scope="row">{{ (mid | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ mid | priceText }}</bdi></td><td class="price-method">{{ mid | pricingMethod("ru") }}</td><td class="meta">{{ source(mid) }}</td></tr>
+    <tr><th scope="row">{{ (tip | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ tip | priceText }}</bdi></td><td class="price-method">{{ tip | pricingMethod("ru") }}</td><td class="meta">{{ source(tip) }}</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="hurghada-checklist" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Чек-лист трансфера и экскурсий в Хургаде</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Чек-лист для Хургады&#10;1. Письменно зафиксируйте полную цену трансфера из HRG для вашего района (Саккала, Мамша, Сахл-Хашиш, Макади или Эль-Гуна).&#10;2. Возьмите наличные USD для официальной кассы визы по прилете (или оформите e-Visa на visa2egypt.gov.eg).&#10;3. Регистрируйте египетскую SIM-карту только по оригиналу паспорта у официального оператора.&#10;4. До оплаты морских экскурсий получите письменное подтверждение: включены ли сборы заповедника, маска/ласты, обед и трансфер.&#10;5. Для поездки в Луксор уточните, входят ли входные билеты и лодка через Нил.&#10;6. В банкоматах и терминалах всегда выбирайте EGP.&#10;https://inegypt.app/ru/guides/hurghada-travel-guide/" data-copied="Чек-лист скопирован">{% icon "copy" %}<span>Копировать чек-лист</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Фиксируйте цену трансфера письменно</b> с учетом конкретного района (Эль-Гуна и Макади находятся далеко от центра).</li>
+    <li><b>Проверяйте состав морских прогулок:</b> сборы заповедника, снаряжение, обед и трансфер из отеля.</li>
+    <li><b>Для Луксора заранее уточните билеты:</b> входят ли храмы и лодка через Нил в итоговую цену.</li>
+    <li><b>Всегда выбирайте EGP</b> при оплате картой или снятии наличных.</li>
+  </ol>
+</section>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["warning_red_sea_excursion_inclusions", "process_entry_visa_and_passport", "process_sim_registration_and_phone_exemption", "scam_airport_taxi", "scam_atm_dcc", "warning_tap_water_not_potable"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Приложение не продает экскурсии, трансферы или визы, но дает ссылки на официальные порталы, проверенные базовые цены, предупреждения и офлайн-доступ к экстренным номерам.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Официальный портал туризма Египта: <a href="https://www.experienceegypt.eg/en/city/23/hurghada-" rel="noopener">experienceegypt.eg (Hurghada)</a>.</li>
+  <li>Правила визы и e-Visa: <a href="{{ visa.source.url }}" rel="noopener">moi.gov.eg</a> и <a href="https://visa2egypt.gov.eg/" rel="noopener">visa2egypt.gov.eg</a>.</li>
+  <li>Регистрация SIM по паспорту и правило 90 дней: <a href="https://www.telephony.gov.eg/" rel="noopener">telephony.gov.eg</a>.</li>
+</ul>
+
+{{ appbox("Держите план по Хургаде и Луксору под рукой", ["Проверенные диапазоны на визу, SIM, еду и чаевые", "Предупреждения и экстренные номера офлайн", "Прямые ссылки на официальные порталы e-Visa и билетов"], "web_ru_guide_hurghada", false, "ru") }}

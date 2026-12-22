@@ -21,7 +21,7 @@
   ["Intercity coaches", "--mode-coach", true] ] -%}
 <ul class="mode-badges"{% if label %} aria-label="{{ label }}"{% endif %}>
   {%- for m in modes %}
-  <li class="mode-badge{% if m[2] %} mode-badge--light{% endif %}" style="--c: var({{ m[1] }})">{{ (factsAr[m[0]] or m[0]) if lang == "ar" else m[0] }}</li>
+  <li class="mode-badge{% if m[2] %} mode-badge--light{% endif %}" style="--c: var({{ m[1] }})">{{ (factsAr[m[0]] or m[0]) if lang == "ar" else ((factsRu[m[0]] or m[0]) if lang == "ru" else m[0]) }}</li>
   {%- endfor %}
 </ul>
 {%- endmacro %}

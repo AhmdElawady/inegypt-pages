@@ -1,0 +1,73 @@
+---
+footerQr: true
+qrCt: web_ru_guide_apps_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/apps-for-egypt-ru.png
+permalink: /ru/guides/apps-for-egypt/index.html
+title: Какие приложения нужны для поездки в Египет?
+description: "Честный обзор приложений для самостоятельной поездки в Египет: такси, карты, официальные билеты, перевод, связь и планировщик маршрута."
+lang: ru
+altUrls: { en: "/guides/apps-for-egypt/", ru: "/ru/guides/apps-for-egypt/" }
+navCt: web_ru_guide_apps
+atomIds: [price_airport_taxi, price_metro_single_journey, price_sim_card_tourist, process_sim_registration_and_phone_exemption, scam_sim_markup, process_enr_official_booking, emergency_tourist_police]
+related: [check-your-egypt-itinerary, cairo-airport-to-city, egypt-scams]
+faq:
+  - q: "Какой набор приложений лучше всего подходит для Египта?"
+    a: "Обычно нужны Uber или InDrive для такси, Google Maps для пеших маршрутов и меток, Google Translate для вывесок на арабском, приложение местного оператора или eSIM и InEgypt (iPhone/iPad) для плана по дням, транспорта и честных цен."
+  - q: "Показывает ли Google Maps метро, монорельс, LRT и поезда Египта?"
+    a: "Google Maps отлично подходит для прогулок, авто и сохраненных точек, но покрытие общественного транспорта в Египте (LRT, монорельс, BRT и тарифы поездов ENR) неполное. InEgypt сфокусирован именно на 9 видах транспорта Египта и актуальных тарифах."
+  - q: "Есть ли версия для Android?"
+    a: "Нет. InEgypt создан для iPhone и iPad (iOS 18 и выше). Нет версии для Android."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source with context -%}
+{%- set sim = atoms.atoms.price_sim_card_tourist -%}
+{%- set metro = atoms.atoms.price_metro_single_journey -%}
+{%- set taxi = atoms.atoms.price_airport_taxi -%}
+{%- set simRule = atoms.atoms.process_sim_registration_and_phone_exemption -%}
+<p class="small muted">Автор: Ахмед Элавади, создатель InEgypt.</p>
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Ни одно приложение не закрывает в Египте абсолютно все. Самостоятельные путешественники обычно ставят <b>Uber / InDrive</b> для машин, <b>Google Maps</b> для прогулок и точек, <b>Google Translate</b> для арабского текста, пользуются <b>официальными сайтами билетов</b> (GEM, Ministry of Tourism, Abela Trains) и <b>InEgypt</b> (iPhone и iPad) для маршрутов по дням, транспорта и честных цен.</p>
+</div>
+
+<h2>Честный набор приложений для Египта</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Что лучше всего делает каждое приложение</caption>
+  <thead><tr><th scope="col">Задача</th><th scope="col">Что выбрать</th><th scope="col">Зачем и что учесть</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Такси и трансфер из аэропорта</th><td><b>Uber</b> или <b>InDrive</b></td><td>Цена и маршрут фиксируются заранее (сравнивайте с честным диапазоном из аэропорта <bdi>{{ taxi | priceText }}</bdi>). InEgypt не заказывает машины.</td></tr>
+    <tr><th scope="row">Пешая навигация и метки</th><td><b>Google Maps</b> или <b>Apple Maps</b></td><td>Удобны для прогулок, отзывов и сохраненных точек. Офлайн-карту лучше скачать до вылета.</td></tr>
+    <tr><th scope="row">План поездки, транспорт и цены</th><td><b>InEgypt</b> (iPhone и iPad)</td><td>Планировщик по дням + проверка планов из ChatGPT, 9 видов транспорта (метро <bdi>{{ metro | priceText }}</bdi>, LRT, монорельс, BRT, {{ facts.coverage.routes.breakdown.enrTrainServices }} поездов ENR, 280 автобусов), честные цены и предупреждения.</td></tr>
+    <tr><th scope="row">Билеты в музеи и на спальные поезда</th><td><b>tickets.gem.eg</b> · <b>egymonuments.gov.eg</b> · <b>abelatrains.com</b></td><td>Официальные порталы с оплатой картой. InEgypt дает прямые ссылки и не берет комиссию.</td></tr>
+    <tr><th scope="row">Перевод по камере</th><td><b>Google Translate</b></td><td>Скачайте офлайн-пакет арабского языка до посадки для меню, чеков и табличек на станциях.</td></tr>
+    <tr><th scope="row">Мобильный интернет</th><td><b>e&amp; Egypt / Vodafone / Orange</b> (или eSIM)</td><td>Туристические SIM-пакеты в аэропорту обычно стоят <bdi>{{ sim | priceText }}</bdi> ({{ source(sim) }}).</td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("Добавьте InEgypt к своему набору для Египта на iPhone и iPad.", [], "web_ru_guide_apps", true, "ru") }}
+
+<h2 id="sim-esim">Сравнение туристической SIM-карты и eSIM в Египте</h2>
+<p>До оплаты в аэропорту проверьте точное название пакета, объем гигабайт, срок действия и итоговую сумму. По правилам NTRA иностранные роуминг-SIM и международные travel-eSIM не подпадают под местную регистрацию телефона; при покупке египетской туристической SIM или местной eSIM требуется оригинал паспорта, а ваш телефон получает временное освобождение на 90 дней, отдельное от срока действия самого тарифа ({{ source(simRule) }}).</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Варианты мобильного интернета для туристов в Египте</caption>
+  <thead><tr><th scope="col">Вариант</th><th scope="col">Интернет и местные звонки</th><th scope="col">Активация и паспорт</th><th scope="col">Ориентир цены и источник</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Местная физическая SIM (e&amp;, Vodafone, Orange)</th><td>Большие пакеты ГБ + египетский номер для звонков и связи с водителями Uber</td><td>Оригинал паспорта на официальной стойке оператора; действует правило 90 дней</td><td>e&amp; Traveler (7–40 ГБ): <bdi>{{ sim | priceText }}</bdi> ({{ source(sim) }})</td></tr>
+    <tr><th scope="row">Местная eSIM оператора</th><td>Тот же местный номер и покрытие на телефонах с поддержкой eSIM</td><td>Также требуется официальная регистрация по паспорту у оператора</td><td>Те же тарифы оператора; уточните плату за активацию</td></tr>
+    <tr><th scope="row">Международная travel-eSIM</th><td>Обычно только интернет, без местного египетского номера для звонков</td><td>Ставится до вылета; правило 90 дней для местных SIM на нее не влияет</td><td>Зависит от провайдера; сравнивайте с тарифом e&amp; Traveler выше</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Чего InEgypt не заменяет</h2>
+<ul>
+  <li><b>Нет версии для Android:</b> InEgypt создан нативно для iPhone и iPad (iOS 18 и выше).</li>
+  <li><b>Без заказа такси и продажи билетов:</b> держите Uber/InDrive для машин и официальные порталы для билетов по времени.</li>
+  <li><b>Без GPS-позиций транспорта:</b> маршруты строятся по опубликованным расписаниям и официальным тарифам.</li>
+</ul>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Все цены и официальные ссылки выше взяты из базы знаний InEgypt, проверено {{ sim.lastVerifiedAt | monthYear("ru") }} и {{ metro.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Сделайте поездку в Египет удобной на месте", ["Планируйте дни или вставьте маршрут из ChatGPT", "Метро, поезда, монорельс, LRT и автобусы в одном поиске", "Честные цены в EGP и экстренные номера офлайн"], "web_ru_guide_apps", false, "ru") }}

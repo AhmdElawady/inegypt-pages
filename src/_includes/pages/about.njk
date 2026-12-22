@@ -3,7 +3,7 @@
 {%- from "components/identity.njk" import tile with context -%}
 {%- set ab = about[lang] -%}
 {%- set f = facts -%}
-{%- set ct = "web_ar_about" if lang == "ar" else "web_about" -%}
+{%- set ct = "web_ar_about" if lang == "ar" else ("web_ru_about" if lang == "ru" else "web_about") -%}
 {%- set operatorsCount = f.coverage.routes.breakdown.operators -%}
 {%- set langsCount = f.app.languages.value | length -%}
 {%- set routesLabel = ab.stats.routesLabel | replace("{operators}", operatorsCount) -%}
@@ -114,7 +114,7 @@
           <a class="btn" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span>{{ ab.studio.actions.emailLabel }}</span></a>
           <a class="btn btn--quiet" href="{{ ab.studio.actions.whatsNewHref | url }}">{{ ab.studio.actions.whatsNewLabel }}</a>
           <a class="btn btn--quiet" href="{{ ab.studio.actions.pressHref | url }}">{{ ab.studio.actions.pressLabel }}</a>
-          <a class="btn btn--quiet" href="{{ ab.studio.actions.privacyHref | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ ab.studio.actions.privacyLabel }}</a>
+          <a class="btn btn--quiet" href="{{ ab.studio.actions.privacyHref | url }}"{% if lang != "en" %} hreflang="en"{% endif %}>{{ ab.studio.actions.privacyLabel }}</a>
         </div>
       </div>
     </article>
@@ -135,14 +135,14 @@
       <ul class="about-credits__list">
         {%- for p in photos.photos %}
         <li>
-          {%- if lang == "ar" %}تصوير {% else %}{{ p.use }}: {% endif -%}
+          {%- if lang == "ar" %}تصوير {% elif lang == "ru" %}Фото: {% else %}{{ p.use }}: {% endif -%}
           <a href="{{ p.page }}" rel="noopener"><bdi>{{ p.photographer }}</bdi></a>
           {%- if p.licenceURL %} (<a href="{{ p.licenceURL }}" rel="noopener license"><bdi>{{ p.licence }}</bdi></a>{{ "،" if lang == "ar" else "," }} {{ ab.credits.ccAdjusted }})
-          {%- elif lang == "ar" %} · <bdi>{{ p.licence }}</bdi>
+          {%- elif lang != "en" %} · <bdi>{{ p.licence }}</bdi>
           {%- endif %}
         </li>
         {%- endfor %}
-        <li>{{ ab.credits.androidText }} ({% if lang == "ar" %}صفحة {% endif %}<a href="{{ ('/android/' | localUrl(lang)) | url }}">{{ ab.credits.androidPageText }}</a>{{ ab.credits.androidRest }} <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ ab.credits.androidLicense }}</a> {{ ab.credits.androidSuffix }}</li>
+        <li>{{ ab.credits.androidText }} ({% if lang == "ar" %}صفحة {% elif lang == "ru" %}страница {% endif %}<a href="{{ ('/android/' | localUrl(lang)) | url }}">{{ ab.credits.androidPageText }}</a>{{ ab.credits.androidRest }} <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license"{% if lang != "en" %} hreflang="en"{% endif %}>{{ ab.credits.androidLicense }}</a> {{ ab.credits.androidSuffix }}</li>
       </ul>
     </div>
   </div>

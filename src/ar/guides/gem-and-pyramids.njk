@@ -2,22 +2,22 @@
 footerQr: true
 qrCt: web_ar_guide_gem_qr
 layout: layouts/guide.njk
-shareImage: /assets/share/gem-and-pyramids.png
+shareImage: /assets/share/gem-and-pyramids-ar.png
 permalink: /ar/guides/gem-and-pyramids/index.html
 title: كيف تزور المتحف المصري الكبير وأهرامات الجيزة؟
-description: القواعد الرسمية للدفع بالبطاقة وتذاكر المواعيد المحددة للمتحف المصري الكبير وهضبة الجيزة، وأسعار الدخول، وكيفية الوصول، وأسعار الجمال العادلة، والحيل التي تتجنبها.
+description: القواعد الرسمية للدفع بالبطاقة، وخطتان عمليتان بالوقت، ومخطط المسار، وحاسبة تكلفة يوم الجيزة، والحيل التي تتجنبها.
 lang: ar
 navCt: web_ar_guide_gem
-altUrls: { en: "/guides/gem-and-pyramids/", ar: "/ar/guides/gem-and-pyramids/" }
-atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
+altUrls: { en: "/guides/gem-and-pyramids/", ar: "/ar/guides/gem-and-pyramids/", ru: "/ru/guides/gem-and-pyramids/" }
+atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, price_city_taxi_metered, price_bottled_water, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
 related: [egypt-scams, cairo-metro, egypt-prices]
 faq:
   - q: "هل يمكن الدفع نقدًا عند شبابيك تذاكر المتحف المصري الكبير أو أهرامات الجيزة؟"
     a: "لا. يقبل كل من المتحف المصري الكبير وهضبة الجيزة البطاقات البنكية أو الحجز الإلكتروني عبر المواقع الرسمية فقط، ولا يُقبل الدفع النقدي عند البوابات."
   - q: "كم سعر تذكرة دخول هضبة الجيزة للأجنبي البالغ؟"
-    a: "تذكرة دخول منطقة هضبة الجيزة للأجنبي البالغ 700 جنيه مصري (السعر الرسمي لوزارة السياحة والآثار)، ولا تشمل دخول الأهرامات أو المقابر ذات التذاكر المنفصلة."
+    a: "تذكرة دخول منطقة هضبة الجيزة للأجنبي البالغ {price_giza_plateau_area_entry_foreign_adult} (السعر الرسمي لوزارة السياحة والآثار)، ولا تشمل دخول الأهرامات أو المقابر ذات التذاكر المنفصلة."
   - q: "هل يمكن زيارة المتحف المصري الكبير والأهرامات في اليوم نفسه؟"
-    a: "نعم، يقعان في منطقة الجيزة نفسها، لذا فالجمع بينهما في يوم واحد يوفر عبور القاهرة مرتين. احجز موعد المتحف أولًا واترك وقتًا كافيًا بينهما."
+    a: "نعم، يقعان في منطقة الجيزة نفسها، لذا فالجمع بينهما في يوم واحد يوفر عبور القاهرة مرتين. احجز موعد المتحف أولًا واترك فاصلًا زمنيًا من 20 إلى 30 دقيقة للتنقل والتفتيش بينهما."
 ---
 {#- Arabic of src/guides/gem-and-pyramids.njk: same atoms, same sources. -#}
 {%- from "components/content.njk" import appbox with context -%}
@@ -30,36 +30,77 @@ faq:
 <div class="answer">
   <p class="lead" style="color: var(--ink)">يشترط كل من <b>المتحف المصري الكبير (GEM)</b> و<b>هضبة أهرامات الجيزة</b> الدفع بالبطاقات البنكية أو الحجز الإلكتروني المسبق، ولا يُقبل الدفع النقدي عند البوابات. تذكرة دخول منطقة هضبة الجيزة للأجنبي البالغ هي <bdi dir="ltr">{{ gizaPrice | priceText }}</bdi> ({{ source(gizaPrice) }})، بينما يتطلب المتحف المصري الكبير حجز موعد دخول عبر <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> ({{ source(gem) }}).</p>
 </div>
-<p>{{ facts.sentence.ar }}</p>
 
-<h2>التذاكر والأسعار والقواعد</h2>
+<nav class="guide-jumps" aria-label="أقسام دليل الجيزة">
+  <a href="#giza-tickets">التذاكر والقواعد</a>
+  <a href="#giza-cost-calculator">حاسبة اليوم</a>
+  <a href="#timed-plans">خطط بالوقت</a>
+  <a href="#giza-scams">انتبه من</a>
+</nav>
+
+<h2 id="giza-tickets">التذاكر والأسعار والقواعد</h2>
 <div class="table-wrap"><table class="facts-table">
   <caption>أساسيات زيارة المتحف المصري الكبير وهضبة الجيزة</caption>
   <thead><tr><th scope="col">البند</th><th scope="col">القاعدة أو السعر العادل</th><th scope="col">المصدر والتاريخ</th></tr></thead>
   <tbody>
     <tr><th scope="row">المتحف المصري الكبير (GEM)</th><td>تذكرة بموعد دخول محدد؛ الدفع بالبطاقة أو عبر <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> فقط.</td><td class="meta">{{ source(gem) }}</td></tr>
     <tr><th scope="row">دخول هضبة الجيزة (أجنبي بالغ)</th><td class="num-cell"><bdi dir="ltr">{{ gizaPrice | priceText }}</bdi></td><td class="meta">{{ source(gizaPrice) }}</td></tr>
-    <tr><th scope="row">شروط تذكرة الجيزة والدفع</th><td>بطاقة بنكية أو <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a> فقط (بلا كاش). دخول الأهرامات والمقابر بتذاكر إضافية.</td><td class="meta">{{ source(gizaScope) }}</td></tr>
+    <tr><th scope="row">شروط تذكرة الجيزة والدفع</th><td>بطاقة بنكية أو <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a> فقط (بلا كاش). دخول الأهرامات والمقابر بتذاكر إضافية منفصلة.</td><td class="meta">{{ source(gizaScope) }}</td></tr>
     <tr><th scope="row">جولة جمل قصيرة (15–20 دقيقة)</th><td class="num-cell"><bdi dir="ltr">{{ camelShort | priceText }}</bdi></td><td class="meta">{{ source(camelShort) }}</td></tr>
     <tr><th scope="row">جولة جمل (1–2 ساعة)</th><td class="num-cell"><bdi dir="ltr">{{ camelTour | priceText }}</bdi></td><td class="meta">{{ source(camelTour) }}</td></tr>
   </tbody>
 </table></div>
 
-{{ appbox("يعرض InEgypt طرق المواصلات إلى الجيزة والمتحف الكبير، وروابط الحجز الرسمية، وأسعار الجولات العادلة.", [], "web_ar_guide_gem", compact=true, lang="ar") }}
+{% include "components/giza-day-calculator.njk" %}
 
-<h2>الوصول وتنظيم اليوم</h2>
-<ol>
-  <li><b>اجمع المتحف الكبير والأهرامات في يوم واحد.</b> يقع الاثنان في نطاق هضبة الجيزة الغربي، ما يوفر ساعات في زحام القاهرة.</li>
-  <li><b>احجز موعد المتحف الكبير مسبقًا</b> على <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> واحمل بطاقة بنكية سارية.</li>
-  <li><b>استخدم تطبيق توصيل أو المترو مع التوصيل</b> حتى بوابة الزوار الرسمية لهضبة الجيزة ولا تتوقف على الطرق المؤدية للمدخل.</li>
-  <li><b>اتفق على سعر ركوب الجمل أو الحصان بوضوح بالجنيه</b> (مع المدة وهل يشمل العودة) قبل الركوب.</li>
-</ol>
+<h2 id="timed-plans">خطتان عمليتان لزيارة المتحف والأهرامات في يوم واحد</h2>
+<p>يقع المكانان في غرب الجيزة، لذا فالجمع بينهما يجنّبك عبور النيل مرتين. احجز موعد دخول المتحف الكبير أولًا واترك فاصلًا من 20 إلى 30 دقيقة للتنقل والتفتيش الأمني.</p>
 
-<h2>انتبه من</h2>
+<figure class="route-diagram">
+  <svg viewBox="0 0 720 116" role="img" aria-labelledby="giza-diagram-title-ar">
+    <title id="giza-diagram-title-ar">المسار والفاصل الزمني بين وسط القاهرة وبوابة هضبة الجيزة والمتحف المصري الكبير</title>
+    <line x1="88" y1="48" x2="360" y2="48" stroke="#28425D" stroke-width="4" stroke-linecap="round"/>
+    <line x1="360" y1="48" x2="626" y2="48" stroke="#B84400" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <circle cx="88" cy="48" r="10" fill="#28425D"/>
+    <circle cx="360" cy="48" r="10" fill="#1E7A34"/>
+    <circle cx="626" cy="48" r="10" fill="#B84400"/>
+    <text x="88" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">وسط القاهرة</text>
+    <text x="360" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">بوابة هضبة الجيزة</text>
+    <text x="626" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">المتحف الكبير (موعد)</text>
+    <text x="224" y="80" text-anchor="middle" font-size="12" fill="#555D69">تطبيق توصيل أو مترو + تاكسي</text>
+    <text x="493" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#B84400">20–30 دقيقة تنقّل وتفتيش</text>
+    <text x="360" y="102" text-anchor="middle" font-size="12" fill="#555D69">الدفع بالبطاقة أو الحجز الإلكتروني فقط</text>
+  </svg>
+  <figcaption>توجّه مباشرة إلى البوابات الرسمية للزوار ولا تتوقف على الطرق المؤدية للمدخل.</figcaption>
+</figure>
+
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">الخيار أ · الأنسب للأيام الدافئة</span>
+    <h3>الأهرامات صباحًا ثم المتحف ظهرًا</h3>
+    <ol>
+      <li><b>07:30–08:00</b> الوصول إلى بوابة الزوار الرسمية لهضبة الجيزة قبل الحرارة والزحام.</li>
+      <li><b>08:00–11:30</b> جولة الأهرامات ونقطة البانوراما وأبو الهول (أضف وقتًا إضافيًا لدخول أحد الأهرامات).</li>
+      <li><b>11:30–13:00</b> استراحة غداء مع 20–30 دقيقة للتنقل والتفتيش نحو المتحف الكبير.</li>
+      <li><b>13:30–17:00</b> زيارة المتحف المصري الكبير المكيّف في الموعد المحجوز مسبقًا.</li>
+    </ol>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">الخيار ب · إضاءة مسائية لطيفة</span>
+    <h3>المتحف صباحًا ثم الأهرامات عصرًا</h3>
+    <ol>
+      <li><b>09:00–12:30</b> ابدأ بالمتحف المصري الكبير صباحًا في موعد الدخول المحجوز.</li>
+      <li><b>12:30–14:00</b> استراحة غداء ثم انتقال من 20–30 دقيقة إلى بوابة هضبة الجيزة.</li>
+      <li><b>14:00–16:30</b> زيارة الهضبة وأبو الهول في ضوء العصر (تحقق من آخر موعد للدخول حسب الموسم).</li>
+    </ol>
+  </article>
+</div>
+
+<h2 id="giza-scams">انتبه من</h2>
 {{ watch(["scam_closed_road", "scam_fake_tickets", "scam_unofficial_guides", "scam_ride_pricing"]) }}
 
 <h2>ما يفعله التطبيق وما لا يفعله</h2>
-<p>لا يبيع InEgypt تذاكر المتحف أو الأهرامات؛ بل يربط مباشرة بالبوابات الرسمية (<bdi dir="ltr">tickets.gem.eg</bdi> و<bdi dir="ltr">egymonuments.gov.eg</bdi>). وداخل مخطّط الرحلات، يرتّب زيارة الجيزة والمتحف الكبير بشكل منطقي وينبّهك إذا كان اليوم مزدحمًا.</p>
+<p>{{ facts.sentence.ar }} لا يبيع InEgypt تذاكر المتحف أو الأهرامات؛ بل يربط مباشرة بالبوابات الرسمية (<bdi dir="ltr">tickets.gem.eg</bdi> و<bdi dir="ltr">egymonuments.gov.eg</bdi>). وداخل مخطّط الرحلات، يرتّب زيارة الجيزة والمتحف الكبير بشكل منطقي وينبّهك إذا كان اليوم مزدحمًا.</p>
 
 <h2>المصادر</h2>
 <ul class="sources">

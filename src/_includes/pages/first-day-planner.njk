@@ -1,0 +1,282 @@
+{%- from "components/content.njk" import appbox, related as relatedCards with context -%}
+{%- set ar = lang == "ar" -%}
+{%- set ru = lang == "ru" -%}
+{%- set g = strings[lang].guide -%}
+{%- set aTaxi = atoms.atoms.price_airport_taxi -%}
+{%- set aMeal = atoms.atoms.price_local_restaurant -%}
+{%- set aWater = atoms.atoms.price_bottled_water -%}
+{%- set aSim = atoms.atoms.price_sim_card_tourist -%}
+{%- set aPorter = atoms.atoms.price_hotel_porter -%}
+{%- set latestCheck = [aTaxi.lastVerifiedAt, aMeal.lastVerifiedAt, aWater.lastVerifiedAt, aSim.lastVerifiedAt, aPorter.lastVerifiedAt] | sort | last -%}
+
+{%- from "components/arrival-routes.njk" import districts, methods, airports with context -%}
+{%- set arrivalTimes = [
+  { id: "morning", label: "نهارًا (06:00–16:00)" if ar else ("Днем (06:00–16:00)" if ru else "Daytime (06:00–16:00)") },
+  { id: "evening", label: "مساءً (16:00–22:00)" if ar else ("Вечером (16:00–22:00)" if ru else "Evening (16:00–22:00)") },
+  { id: "late", label: "متأخرًا / ليلًا (22:00–06:00)" if ar else ("Поздно / ночью (22:00–06:00)" if ru else "Late night (22:00–06:00)") }
+] -%}
+
+{%- set extraDefs = [
+  { id: "price_local_restaurant", basis: "per_person", defaultOn: true },
+  { id: "price_bottled_water", basis: "per_person", defaultOn: true },
+  { id: "price_sim_card_tourist", basis: "per_item", defaultOn: false },
+  { id: "price_hotel_porter", basis: "per_item", defaultOn: false }
+] -%}
+{%- set extras = [] -%}
+{%- for def in extraDefs -%}
+  {%- set atom = atoms.atoms[def.id] -%}
+  {%- if atom and atom.siteUsable -%}
+    {%- set at = atom | atomText(lang, atomsRu) -%}
+    {%- set _ = extras.push({ "id": def.id, "title": at.title, "min": atom.min, "max": atom.max, "currency": atom.currency, "basis": def.basis, "defaultOn": def.defaultOn }) -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- set emergencyIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline"] -%}
+{%- set emergencyContacts = [] -%}
+{%- for id in emergencyIds -%}
+  {%- set c = atoms.atoms[id] -%}
+  {%- if c and c.siteUsable -%}
+    {%- set ct = c | atomText(lang, atomsRu) -%}
+    {%- set _ = emergencyContacts.push({ "id": id, "title": ct.title, "arTitle": c.ar.title, "number": c.number, "visitor": (id == "emergency_tourist_police" or id == "contact_tourism_hotline") }) -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- set taxiText = aTaxi | atomText(lang, atomsRu) -%}
+{%- set transferAtom = { "id": "price_airport_taxi", "title": taxiText.title, "min": aTaxi.min, "max": aTaxi.max, "currency": aTaxi.currency } -%}
+{%- set baseMin = aTaxi.min + (aMeal.min * 2) + (aWater.min * 2) -%}
+{%- set baseMax = aTaxi.max + (aMeal.max * 2) + (aWater.max * 2) -%}
+{%- set basePpMin = (baseMin / 2) | round -%}
+{%- set basePpMax = (baseMax / 2) | round -%}
+
+{%- set payload = {
+  "lang": lang,
+  "pageUrl": page.url | absUrl,
+  "latestCheck": latestCheck,
+  "transferAtom": transferAtom,
+  "airports": airports,
+  "districts": districts,
+  "methods": methods,
+  "arrivalTimes": arrivalTimes,
+  "extras": extras,
+  "emergency": emergencyContacts,
+  "copy": copy
+} -%}
+
+{%- set questions = [] -%}
+{%- for item in faq -%}
+  {%- set _ = questions.push({ "@type": "Question", "name": item.q, "acceptedAnswer": { "@type": "Answer", "text": item.a } }) -%}
+{%- endfor -%}
+{%- set graph = [
+  { "@type": "WebApplication", "name": title, "description": description, "url": page.url | absUrl,
+    "inLanguage": lang, "applicationCategory": "TravelApplication", "operatingSystem": "Any",
+    "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EGP" } },
+  { "@type": "FAQPage", "inLanguage": lang, "mainEntity": questions }
+] -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graph } | json | safe }}</script>
+
+<div class="page-body container guide__body first-day" id="first-day-planner">
+  <header class="page-hero__head">
+    <nav class="small muted" aria-label="{{ 'مسار التنقل' if ar else ('Навигация' if ru else 'Breadcrumb') }}"><a href="{{ '/' | localUrl(lang) | url }}">{{ g.crumbHome }}</a> {{ "‹" if ar else "›" }} <a href="{{ '/guides/' | localUrl(lang) | url }}">{{ g.crumbGuides }}</a></nav>
+    <span class="page-label">{{ copy.label }}</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ copy.lead }}</p>
+    <p class="answer__checked">{% icon "check-circle" %}<span>{{ g.latestPriceCheck }} <time datetime="{{ latestCheck }}"><bdi>{{ latestCheck }}</bdi></time> · {{ copy.privacyBadge }}</span></p>
+  </header>
+
+  <div class="fd-handoff" data-fd-handoff hidden role="status" aria-live="polite">
+    <span data-fd-handoff-text>{{ copy.handoffTitle }}</span>
+    <div class="fd-handoff__actions">
+      <button type="button" class="btn btn--plan" data-fd-handoff-apply>{{ copy.handoffApply }}</button>
+      <button type="button" class="btn btn--quiet" data-fd-handoff-keep>{{ copy.handoffKeep }}</button>
+    </div>
+  </div>
+
+  <section class="fd-builder card" id="first-day-form" aria-labelledby="fd-form-title">
+    <h2 id="fd-form-title">{{ copy.builderTitle }}</h2>
+
+    <div class="fd-step">
+      <span class="fd-step__label">{{ copy.airportLabel }}</span>
+      <div class="driver-pills" role="group" aria-label="{{ copy.airportLabel }}">
+        {%- for ap in airports %}
+        <button type="button" class="driver-pill" data-fd-airport="{{ ap.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ ap.label }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="fd-step">
+      <span class="fd-step__label">{{ copy.districtLabel }}</span>
+      <div class="driver-pills" role="group" aria-label="{{ copy.districtLabel }}" data-fd-district-group>
+        {%- for d in districts %}
+        <button type="button" class="driver-pill" data-fd-district="{{ d.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ d.label }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="fd-step">
+      <span class="fd-step__label">{{ copy.methodLabel }}</span>
+      <div class="driver-pills" role="group" aria-label="{{ copy.methodLabel }}">
+        {%- for m in methods %}
+        <button type="button" class="driver-pill" data-fd-method="{{ m.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ m.label }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="fd-grid">
+      <div class="fd-step">
+        <span class="fd-step__label">{{ copy.timeLabel }}</span>
+        <div class="driver-pills" role="group" aria-label="{{ copy.timeLabel }}">
+          {%- for tm in arrivalTimes %}
+          <button type="button" class="driver-pill" data-fd-time="{{ tm.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ tm.label }}</button>
+          {%- endfor %}
+        </div>
+      </div>
+
+      <div class="fd-step">
+        <span class="fd-step__label">{{ copy.travelersLabel }}</span>
+        <div class="budget-stepper">
+          <button type="button" data-fd-travelers-minus aria-label="{{ copy.decreaseTravelers }}">−</button>
+          <output data-fd-travelers-out aria-live="polite">2</output>
+          <button type="button" data-fd-travelers-plus aria-label="{{ copy.increaseTravelers }}">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fd-grid">
+      <div class="fd-field">
+        <label for="fd-hotel">{{ copy.hotelLabel }}</label>
+        <input id="fd-hotel" type="text" maxlength="80" autocomplete="off" placeholder="{{ copy.hotelPlaceholder }}">
+        <span class="small muted">{{ copy.hotelPrivacy }}</span>
+      </div>
+
+      <div class="fd-field">
+        <label for="fd-custom-quote">{{ copy.quoteLabel }}</label>
+        <input id="fd-custom-quote" type="number" inputmode="decimal" min="0" max="50000" step="1" placeholder="{{ copy.quotePlaceholder }}">
+        <span class="small muted" data-fd-quote-hint>{{ copy.quoteHintVerified }}</span>
+      </div>
+    </div>
+
+    <fieldset class="fd-extras">
+      <legend class="fd-step__label">{{ copy.extrasLabel }}</legend>
+      <div class="fd-extras__grid">
+        {%- for ex in extras %}
+        <label class="fd-extra-item">
+          <input type="checkbox" data-fd-extra="{{ ex.id }}"{% if ex.defaultOn %} checked{% endif %}>
+          <span>
+            <strong>{{ ex.title }}</strong>
+            <span class="small muted"><bdi dir="ltr">{% if ex.min == ex.max %}{{ ex.min }}{% else %}{{ ex.min }}–{{ ex.max }}{% endif %} {{ ex.currency }}</bdi> · {{ copy.perPerson if ex.basis == "per_person" else copy.perItem }}</span>
+          </span>
+        </label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+
+    <details class="budget-fx">
+      <summary>{{ copy.fxSummary }}</summary>
+      <div class="budget-fx__presets" role="group" aria-label="{{ copy.fxCodeLabel }}">
+        {%- for cur in ["USD", "EUR", "GBP", "RUB", "SAR"] %}
+        <button type="button" class="budget-fx__preset" data-fd-fx-preset="{{ cur }}" aria-pressed="{{ 'true' if cur == 'USD' else 'false' }}">{{ cur }}</button>
+        {%- endfor %}
+      </div>
+      <div class="budget-fx__fields">
+        <label><span>{{ copy.fxCodeLabel }}</span> <input id="fd-fx-code" type="text" maxlength="6" value="USD" placeholder="{{ 'USD / SAR' if ar else ('USD / RUB' if ru else 'USD / EUR') }}"></label>
+        <label><span>{{ copy.fxRateLabel }}</span> <input id="fd-fx-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="{{ 'مثال: 50' if ar else ('напр. 50' if ru else 'e.g. 50') }}"></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="fd-pack" id="first-day-pack" aria-labelledby="fd-pack-title">
+    <div class="fd-pack__head">
+      <div>
+        <p class="page-label">{{ copy.packEyebrow }}</p>
+        <h2 id="fd-pack-title">{{ copy.packTitle }}</h2>
+        <p class="small muted" data-fd-pack-meta>{{ districts[0].label }} · {{ methods[0].label }} · {{ copy.travelersLabel }}: 2</p>
+      </div>
+      <div class="fd-pack__actions">
+        <button type="button" class="btn btn--plan" data-fd-save-html>{% icon "arrow-circle-down-fill" %}<span>{{ copy.saveHtmlBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-fd-save-png>{% icon "device-mobile" %}<span>{{ copy.savePngBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-fd-copy>{% icon "copy" %}<span>{{ copy.copyBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-print-card>{% icon "printer" %}<span>{{ copy.printBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-fd-reset>{% icon "rotate-ccw" %}<span>{{ copy.resetBtn }}</span></button>
+        <span class="small muted" data-fd-status role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="driver-screen" aria-live="polite">
+      <p class="driver-screen__hotel" dir="auto" data-fd-driver-hotel hidden></p>
+      <p class="driver-screen__ar" lang="ar" dir="rtl" data-fd-driver-ar>{{ districts[0].driverAr }}</p>
+      <p class="driver-screen__en" data-fd-driver-local>{{ districts[0].driverLocal }}</p>
+      <div class="driver-screen__rule">
+        <p class="driver-screen__rule-ar" lang="ar" dir="rtl" data-fd-rule-ar>{{ methods[0].ruleAr }}</p>
+        <p class="driver-screen__rule-en" data-fd-rule-local>{{ methods[0].ruleLocal }}</p>
+      </div>
+    </div>
+
+    <div class="fd-budget" aria-live="polite">
+      <div class="budget-summary__totals">
+        <div>
+          <span class="budget-summary__label">{{ copy.totalLabel }}</span>
+          <div><strong class="budget-summary__total" dir="ltr" data-fd-total>{{ baseMin | formatNum }}–{{ baseMax | formatNum }} EGP</strong></div>
+        </div>
+        <span class="budget-summary__pp" data-fd-pp><bdi dir="ltr">{{ basePpMin | formatNum }}–{{ basePpMax | formatNum }} EGP</bdi> {{ copy.perPersonLabel }}</span>
+      </div>
+      <p class="fd-quote-note" data-fd-quote-note hidden></p>
+      <p class="budget-fx__result" data-fd-fx hidden></p>
+      <ul class="fd-lines" data-fd-lines>
+        <li><span>{{ transferAtom.title }} (×1)</span><bdi dir="ltr">{{ aTaxi.min }}–{{ aTaxi.max }} EGP</bdi></li>
+        <li><span>{{ (aMeal | atomText(lang, atomsRu)).title }} (×2)</span><bdi dir="ltr">{{ (aMeal.min * 2) | formatNum }}–{{ (aMeal.max * 2) | formatNum }} EGP</bdi></li>
+        <li><span>{{ (aWater | atomText(lang, atomsRu)).title }} (×2)</span><bdi dir="ltr">{{ (aWater.min * 2) | formatNum }}–{{ (aWater.max * 2) | formatNum }} EGP</bdi></li>
+      </ul>
+      <p class="small muted">{{ copy.checkedLabel }} <time datetime="{{ latestCheck }}"><bdi>{{ latestCheck }}</bdi></time>. {{ copy.exclusions }}</p>
+    </div>
+
+    <div class="fd-checklist">
+      <h3>{{ copy.checklistTitle }}</h3>
+      <ol class="fd-steps" data-fd-steps>
+        <li>{{ methods[0].pickup }}</li>
+        <li>{{ copy.stepAtm }}</li>
+        <li>{{ copy.stepSim }}</li>
+        <li>{{ districts[0].activityMorning }}</li>
+        <li>{{ copy.stepSavePack }}</li>
+      </ol>
+    </div>
+
+    <div class="fd-emergency">
+      <h3>{{ copy.emergencyTitle }}</h3>
+      <div class="emergency-tiles">
+        {%- for c in emergencyContacts %}
+        <a class="emergency-tile{% if c.visitor %} emergency-tile--visitor{% endif %}" href="tel:{{ c.number }}">
+          <span class="emergency-tile__names">
+            <strong>{{ c.title }}</strong>
+            <span lang="ar" dir="rtl">{{ c.arTitle }}</span>
+          </span>
+          <span class="emergency-tile__dial">
+            <bdi class="num" dir="ltr">{{ c.number }}</bdi>
+            <span class="tile tile--filled {{ 'area-route' if c.visitor else 'area-safe' }}" aria-hidden="true">{% icon "phone" %}</span>
+          </span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+    <p class="fd-print-note">InEgypt · {{ page.url | absUrl }} · {{ copy.privacyBadge }}</p>
+    <div class="budget-next">
+      <a class="arrow-link" href="{{ '/guides/egypt-trip-budget-calculator/' | localUrl(lang) | url }}?from=first-day">{{ copy.continueTripBudget }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+    </div>
+  </section>
+
+  <script id="first-day-data" type="application/json">{{ payload | json | safe }}</script>
+  <script type="module" src="{{ '/assets/js/first-day.js' | url }}?v={{ assetVersion.firstDay }}"></script>
+
+  <section class="stack">
+    <h2>{{ g.related }}</h2>
+    {{ relatedCards(["cairo-airport-to-city", "egypt-prices", "egypt-emergency-numbers", "gem-and-pyramids"] | relatedGuides(guideIndex, lang, atoms.atoms)) }}
+  </section>
+
+  <section class="stack">
+    <h2>{{ copy.faqTitle }}</h2>
+    <div class="faq">
+      {% for item in faq %}<details><summary><h3>{{ item.q }}</h3>{% icon "caret-down" %}</summary><p>{{ item.a }}</p></details>{% endfor %}
+    </div>
+  </section>
+
+  {{ appbox(copy.appTitle, copy.appPoints, navCt, false, lang) }}
+</div>

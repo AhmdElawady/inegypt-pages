@@ -19,6 +19,13 @@ export const fillFacts = (text) => String(text).replace(/\{(\w+)\}/g, (m, k) => 
     One-time options appear only while facts.prices says they are on sale. `html` wraps prices in <bdi> for Arabic pages. */
 export function proPrices(lang = "en", html = true) {
   const $ = (v) => (html ? `<bdi>${v}</bdi>` : v);
+  if (lang === "ru") {
+    const once = [];
+    if (P.passesOnSale.value) once.push(`${$(P.tripPass.value)} за проездной Trip Pass`);
+    if (P.lifetimeProduct.value) once.push(`${$(P.lifetime.value)} навсегда`);
+    const subs = `${$(P.proMonthly.value)} в месяц или ${$(P.proYearly.value)} в год`;
+    return once.length ? `${subs}, либо разовый платеж: ${once.join(" или ")}` : subs;
+  }
   const ar = lang === "ar";
   const once = [];
   if (P.passesOnSale.value) once.push(ar ? `${$(P.tripPass.value)} لتذكرة الرحلة` : `${$(P.tripPass.value)} for a Trip Pass`);

@@ -1,0 +1,93 @@
+---
+footerQr: true
+qrCt: web_ru_guide_trains_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-trains-ru.png
+permalink: /ru/guides/egypt-trains/index.html
+title: Как работают поезда в Египте и как купить билет?
+description: Инструкция для иностранцев по покупке билетов ENR и спальных поездов Abela, вокзалы Рамсес и Баштиль, сравнение путей в Луксор и чек-лист.
+lang: ru
+altUrls: { en: "/guides/egypt-trains/", ar: "/ar/guides/egypt-trains/", ru: "/ru/guides/egypt-trains/" }
+navCt: web_ru_guide_trains
+atomIds: [process_enr_official_booking, warning_train_keep_ticket, scam_station_tout, scam_porter_grab, price_station_porter]
+related: [getting-around-egypt, cairo-metro, egypt-scams]
+faq:
+  - q: "Могут ли иностранные туристы купить билеты ENR онлайн?"
+    a: "На обычные дневные поезда обычно нет: сайт и приложение ENR чаще продают билеты по тарифам для граждан Египта. Иностранцы покупают билеты с паспортом в кассе вокзала. Спальные поезда бронируются на abelatrains.com."
+  - q: "С каких вокзалов Каира уходят поезда?"
+    a: "Большинство поездов в Александрию, Луксор и Асуан отправляются с вокзала Рамсес (связан с метро Al Shohadaa). Часть поездов Верхнего Египта идет с вокзала Баштиль в Гизе."
+  - q: "Нужно ли сохранять билет после посадки?"
+    a: "Да. Необходимо хранить бумажный или электронный билет до выхода со станции прибытия."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set booking = atoms.atoms.process_enr_official_booking -%}
+{%- set keepTicket = atoms.atoms.warning_train_keep_ticket -%}
+{%- set porter = atoms.atoms.price_station_porter -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Египетские железные дороги (ENR) соединяют Каир, Александрию, Луксор и Асуан, а спальные поезда продаются на <a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a>. Иностранцы обычно покупают билеты на дневные поезда с паспортом в кассе вокзала ({{ source(booking) }}). Сохраняйте билет до выхода.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы гида по поездам">
+  <a href="#booking-walkthrough">Покупка билета</a>
+  <a href="#train-comparison">Каир – Луксор</a>
+  <a href="#station-checklist">Чек-лист вокзала</a>
+  <a href="#train-scams">Чего избегать</a>
+</nav>
+
+<h2 id="booking-walkthrough">Как купить билет иностранцу</h2>
+<p>Если <a href="https://obs.enr.gov.eg/o-city/obs/enr/railway/en/home" rel="noopener">obs.enr.gov.eg</a> отклоняет иностранную карту или требует местный ID, покупайте билеты только через официальные каналы:</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Официальные каналы бронирования</caption>
+  <thead><tr><th scope="col">Тип поезда</th><th scope="col">Основные направления</th><th scope="col">Где покупать иностранцам</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Дневные и вечерние поезда</th><td>Каир ↔ Александрия · Каир ↔ Луксор ↔ Асуан</td><td>Кассы вокзала (паспорт; в сезон лучше за 1–3 дня; {{ source(booking) }})</td></tr>
+    <tr><th scope="row">Ночной спальный поезд</th><td>Каир ↔ Луксор ↔ Асуан</td><td>Официальный сайт <a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a></td></tr>
+    <tr><th scope="row">Носильщик на вокзале</th><td>Помощь с багажом до платформы</td><td class="num-cell"><bdi>{{ porter | priceText }}</bdi><div class="meta">{{ source(porter) }}</div></td></tr>
+  </tbody>
+</table></div>
+
+<p><b>Проверяйте вокзал отправления в Каире:</b> <b>Рамсес (Misr Station)</b> соединен с линиями метро 1 и 2 на станции <b>Al Shohadaa</b> (<a href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">калькулятор метро</a>). Часть поездов на юг отправляется с нового вокзала <b>Баштиль (Upper Egypt Station)</b> в Гизе.</p>
+
+<h2 id="train-comparison">Каир – Луксор: поезд, спальный, автобус или самолет?</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Сравнение способов поездки между Каиром и Луксором</caption>
+  <thead><tr><th scope="col">Вариант</th><th scope="col">Время в пути</th><th scope="col">Покупка и плюсы</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Дневной/вечерний поезд ENR</th><td>~9–11 часов</td><td>Касса с паспортом. Вид на долину Нила и доступная цена.</td></tr>
+    <tr><th scope="row">Спальный поезд Abela</th><td>~11–13 часов ночью</td><td>Онлайн на <a href="https://www.abelatrains.com/" rel="noopener">abelatrains.com</a>. Экономит ночь в отеле.</td></tr>
+    <tr><th scope="row">Междугородний автобус</th><td>~9–11 часов</td><td>Частные операторы с онлайн-оплатой картой.</td></tr>
+    <tr><th scope="row">Внутренний перелет</th><td>~1 час в небе</td><td>Лучший вариант, если на Египет меньше 7 дней.</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="station-checklist" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Чек-лист для вокзала</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Чек-лист для вокзала в Египте&#10;1. Возьмите паспорт для покупки билета в кассе.&#10;2. Проверьте вокзал на билете: Рамсес (метро Al Shohadaa) или Баштиль.&#10;3. Покупайте только в официальной кассе или на abelatrains.com.&#10;4. Сверьте дату, номер поезда, вагон и место у кассы.&#10;5. Заранее договоритесь о цене носильщика.&#10;6. Сохраняйте билет до выхода со станции прибытия.&#10;https://inegypt.app/ru/guides/egypt-trains/" data-copied="Чек-лист скопирован">{% icon "copy" %}<span>Копировать чек-лист</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Возьмите паспорт</b> для покупки билета на обычный поезд в кассе.</li>
+    <li><b>Сверьте вокзал (Рамсес или Баштиль)</b> и заложите время на досмотр.</li>
+    <li><b>Проверяйте данные билета сразу у окна</b>: дату, номер поезда, вагон и место.</li>
+    <li><b>Сохраняйте билет до выхода</b> (<span class="meta">{{ source(keepTicket) }}</span>).</li>
+  </ol>
+</section>
+
+<h2 id="train-scams">На что обратить внимание</h2>
+{{ watch(["scam_station_tout", "scam_porter_grab", "warning_train_keep_ticket"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Приложение не продает билеты, а использует опубликованные расписания ENR и ведет к официальным сайтам.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Официальное бронирование ENR: <a href="{{ booking.source.url }}" rel="noopener">enr.gov.eg</a>, проверено {{ booking.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Спальные поезда: <a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a>.</li>
+  <li>Правило хранения билета: <a href="{{ keepTicket.source.url }}" rel="noopener">cairo.gov.eg</a>, проверено {{ keepTicket.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Планируйте поездки на поезде уверенно", [facts.coverage.routes.breakdown.enrTrainServices ~ " поездов ENR и 280 автобусных маршрутов", "Стыковки с метро до самого вокзала", "Официальные ссылки и советы по вокзалам"], "web_ru_guide_trains", false, "ru") }}

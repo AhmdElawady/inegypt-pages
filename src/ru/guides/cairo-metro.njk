@@ -1,0 +1,60 @@
+---
+footerQr: true
+qrCt: web_ru_guide_metro_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/cairo-metro-ru.png
+permalink: /ru/guides/cairo-metro/index.html
+title: Как работает метро Каира и сколько стоит билет?
+description: Тарифы метро Каира по числу станций, три линии и пересадки, как купить билет и каких уловок избегать.
+lang: ru
+navCt: web_ru_guide_metro
+altUrls: { en: "/guides/cairo-metro/", ar: "/ar/guides/cairo-metro/", ru: "/ru/guides/cairo-metro/" }
+atomIds: [price_metro_single_journey, scam_metro_ticket, scam_metro_route, scam_metro_helper, process_metro_access_fares]
+related: [living-in-cairo-transit, gem-and-pyramids, egypt-trains]
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set fare = atoms.atoms.price_metro_single_journey -%}
+{%- set bands = fare.en.note | fareBands -%}
+{%- set access = atoms.atoms.process_metro_access_fares -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Разовый билет в метро Каира стоит <bdi>{{ fare | priceText }}</bdi> в зависимости от числа станций (официальные тарифы, проверено {{ fare.lastVerifiedAt | monthYear("ru") }}). В сети <bdi>{{ metro.lines | length }}</bdi> линии, <bdi>{{ metro.stations }}</bdi> станций и <bdi>{{ metro.interchanges | length }}</bdi> пересадочных узлов. Сохраняйте билет до выхода: он нужен на турникете.</p>
+</div>
+<p><a class="arrow-link" href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">Рассчитать стоимость билета в метро <span aria-hidden="true">→</span></a></p>
+
+<h2>Тарифы на билеты</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Тарифы на одну поездку в метро Каира ({{ source(fare) }})</caption>
+  <thead><tr><th scope="col">Количество станций</th><th scope="col">Цена</th></tr></thead>
+  <tbody>{% for b in bands %}<tr><td><bdi>{{ b.from }}{% if b.to %}–{{ b.to }}{% else %}+{% endif %}</bdi></td><td class="num-cell"><bdi>{{ b.fare }} {{ fare.currency }}</bdi></td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Три линии и пересадки</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Линии и число станций в данных InEgypt</caption>
+  <thead><tr><th scope="col">Линия</th><th scope="col">Конечные станции</th><th scope="col">Станций</th></tr></thead>
+  <tbody>{% for l in metro.lines %}<tr><th scope="row"><span class="line-chip" style="--c: {{ l.color }}">{{ l.id }}</span></th><td>{{ l.ends }}</td><td class="num-cell">{{ l.stations }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<ul>{% for i in metro.interchanges %}<li><b>{{ i.name }}</b> (<bdi lang="ar">{{ i.nameAr }}</bdi>): {% for l in i.lines %}<span class="line-chip" style="--c: {{ metro.colors[l] }}">{{ l }}</span>{% if not loop.last %} и {% endif %}{% endfor %}</li>{% endfor %}</ul>
+
+<h2>Как пользоваться метро шаг за шагом</h2>
+<ol>
+  <li><b>Заранее узнайте линию и направление</b> (обозначается по конечной станции).</li>
+  <li><b>Посчитайте станции</b> или воспользуйтесь калькулятором выше.</li>
+  <li><b>Купите билет</b> в кассе или официальном автомате; держите мелкие купюры.</li>
+  <li><b>Сохраняйте билет</b> до выхода через турникет на станции назначения.</li>
+</ol>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["scam_metro_ticket", "scam_metro_route", "scam_metro_helper"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Приложение не продает билеты и не показывает поезда на карте вживую, но строит маршруты по официальным расписаниям и тарифам.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Тарифы: <a href="{{ fare.source.url }}" rel="noopener">sis.gov.eg</a>, проверено {{ fare.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Льготы и абонементы: <a href="{{ access.source.url }}" rel="noopener">cairometro.gov.eg</a>, проверено {{ access.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Ездите на метро без подсчета станций", ["Линия, направление и пересадки между любыми точками", "Точная цена поездки", "Монорельс, LRT, BRT и поезда в одном поиске"], "web_ru_guide_metro", false, "ru") }}

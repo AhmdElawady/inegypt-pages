@@ -5,7 +5,9 @@
 {%- from "components/home-art.njk" import routeLine, egyptLocator with context -%}
 {%- set h = home[lang] -%}
 {%- set arabic = lang == "ar" -%}
-{%- set ct = "web_ar_home_" if arabic else "web_home_" -%}
+{%- set russian = lang == "ru" -%}
+{%- set notEn = lang != "en" -%}
+{%- set ct = "web_ar_home_" if arabic else ("web_ru_home_" if russian else "web_home_") -%}
 {%- set sx = "-ar" if arabic else "" -%}
 {%- set cov = facts.coverage -%}
 {%- set proofValues = {
@@ -24,6 +26,7 @@
       <p class="hero__lead">{{ h.hero.lead }}</p>
       <div class="hero__actions">
         {{ installBtn(ct + "hero", lang) }}
+        <a class="hero__tools-link" href="{{ '/guides/#travel-tools' | localUrl(lang) | url }}">{{ h.hero.toolsLink }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
       </div>
       <p class="hero__trust">{{ h.hero.trust }}</p>
     </div>
@@ -84,10 +87,10 @@
         <p class="chapter-lead"><strong>{{ td.leadStrong }}</strong> {{ td.leadRest }}</p>
       </header>
 
-      <div class="showcase__steps" role="tablist" aria-orientation="vertical" aria-label="{{ td.tabsLabel }}">
-        {%- for st in td.steps %}
-        <div class="showcase-step{% if loop.first %} is-active{% endif %}" data-step="{{ st.id }}" data-tone="{{ st.tone }}">
-          <button type="button" class="showcase-step__trigger" role="tab" id="trip-tab-{{ st.id }}" aria-controls="trip-screen-{{ st.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-step-btn="{{ st.id }}">
+      <div class="showcase__steps">
+        <div class="showcase__tabs" role="tablist" aria-orientation="vertical" aria-label="{{ td.tabsLabel }}">
+          {%- for st in td.steps %}
+          <button type="button" class="showcase-step__trigger{% if loop.first %} is-active{% endif %}" role="tab" id="trip-tab-{{ st.id }}" aria-controls="trip-panel-{{ st.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-step-btn="{{ st.id }}" data-tone="{{ st.tone }}">
             <span class="showcase-step__icon" aria-hidden="true">
               {%- if st.schedule %}
               <span class="trip-caption">
@@ -103,26 +106,27 @@
               <span class="showcase-step__h3">{{ tripCaption(st, "title") }}</span>
             </span>
           </button>
-          <div class="showcase-step__drawer">
-            <div class="showcase-step__inner">
-              <div class="showcase-step__copy">
-                <h3>{{ tripCaption(st, "title") }}</h3>
-                <p>{{ tripCaption(st, "body") }}</p>
-                {%- if st.link %}
-                {{ arrowLink(st.href | url, st.link, arabic and st.enOnly) }}
-                {%- endif %}
-              </div>
-            </div>
-          </div>
+          {%- endfor %}
         </div>
-        {%- endfor %}
+
+        <div class="showcase__panels">
+          {%- for st in td.steps %}
+          <div class="showcase-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="trip-panel-{{ st.id }}" aria-labelledby="trip-tab-{{ st.id }}" data-panel="{{ st.id }}"{% if not loop.first %} hidden{% endif %}>
+            <h3>{{ tripCaption(st, "title") }}</h3>
+            <p>{{ tripCaption(st, "body") }}</p>
+            {%- if st.link %}
+            {{ arrowLink(st.href | url, st.link, notEn and st.enOnly) }}
+            {%- endif %}
+          </div>
+          {%- endfor %}
+        </div>
       </div>
 
       <div class="showcase__stage" data-stage-tone="{{ td.steps[0].tone }}">
         <div class="showcase__glow" aria-hidden="true"></div>
         <div class="showcase__viewport">
           {%- for st in td.steps %}
-          <div class="showcase-screen{% if loop.first %} is-active{% endif %}" role="tabpanel" id="trip-screen-{{ st.id }}" aria-labelledby="trip-tab-{{ st.id }}" data-screen="{{ st.id }}">
+          <div class="showcase-screen{% if loop.first %} is-active{% endif %}" data-screen="{{ st.id }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
             {%- set capture = "screens/" + st.screen + sx + "-light-framed" %}
             {{ picture(capture, st.alt, "(max-width: 900px) 400px, (max-width: 1226px) 22.5vw, 276px" if loop.first else "400px", "eager" if loop.first else "lazy") }}
             <div class="trip-focus" aria-hidden="true">
@@ -131,7 +135,7 @@
               </div>
               {%- if st.id == "profile" %}
               <div class="trip-section trip-section--schedule">
-                {{ picture(capture, "", "400px", "eager") }}
+                {{ picture(capture, "", "400px", "lazy") }}
               </div>
               {%- endif %}
             </div>
@@ -176,7 +180,10 @@
             <p class="eyebrow eyebrow--muted">{{ tr.cityEyebrow }}</p>
             <h3>{{ tr.cityTitle }}</h3>
             <p>{{ tr.cityBody }}</p>
-            {{ arrowLink(tr.cityHref | url, tr.cityLink) }}
+            <div class="panel-links">
+              {{ arrowLink(tr.cityHref | url, tr.cityLink) }}
+              {{ arrowLink(tr.calcHref | url, tr.calcLink) }}
+            </div>
           </div>
           <div class="route-showcase-card__stage">
             {{ routeLine(tr.giza, tr.cairo, true) }}
@@ -234,7 +241,7 @@
             {%- set st = strings[lang] -%}
             {%- if a and a.siteUsable %}
             <article class="price-spec">
-              <div class="price-spec__label">{{ a[lang].title }}</div>
+              <div class="price-spec__label">{{ (a | atomText(lang, atomsRu)).title }}</div>
               <div class="price-spec__value num" dir="ltr">
                 <bdi>{% if a.min == a.max %}{{ a.min }}{% else %}{{ a.min }}–{{ a.max }}{% endif %}</bdi>
                 <span class="price-spec__unit">{{ "%" if a.unit == "percent" else a.currency }}</span>
@@ -251,6 +258,7 @@
         </div>
 
         <div class="panel-links">
+          {{ arrowLink(h.price.calcHref | url, h.price.calcLink) }}
           {% if h.price.fullList.guide in guides.live %}{{ arrowLink(h.price.fullList.href | url, h.price.fullList.text) }}{% endif %}
           {{ arrowLink(h.price.href | url, h.price.link) }}
         </div>
@@ -282,7 +290,7 @@
         <ul class="emergency-list">
           {%- for aid in h.safety.atoms %}{% set em = atoms.atoms[aid] %}{% if em and em.siteUsable %}
           <li>
-            <span class="emergency-list__name">{{ em[lang].title }}</span>
+            <span class="emergency-list__name">{{ (em | atomText(lang, atomsRu)).title }}</span>
             <bdi class="emergency-list__num num" dir="ltr">{{ em.number }}</bdi>
           </li>
           {%- endif %}{% endfor %}
@@ -475,14 +483,14 @@
 
       <div class="finale-privacy__foot">
         <p>{{ pv.transparency }}</p>
-        {{ arrowLink('/privacy.html' | url, pv.policyLink, arabic) }}
+        {{ arrowLink('/privacy.html' | url, pv.policyLink, notEn) }}
       </div>
     </div>
 
     <div class="finale-install" id="get">
       <img class="finale-install__icon" src="{{ '/assets/logo/icon-512.png' | url }}" width="512" height="512" loading="lazy" alt="" data-reveal>
       <h2 id="install-title" data-reveal style="--i: 1">{{ h.install.title }}</h2>
-      <p class="finale-install__meta" data-reveal style="--i: 2">{{ h.install.availability }} {{ factsAr[facts.app.platforms.value] if arabic else facts.app.platforms.value }}</p>
+      <p class="finale-install__meta" data-reveal style="--i: 2">{{ h.install.availability }} {{ factsAr[facts.app.platforms.value] if arabic else (factsRu[facts.app.platforms.value] if russian else facts.app.platforms.value) }}</p>
       <div class="finale-install__cta" data-reveal style="--i: 3">
         {{ badgeLink(ct + "final", lang) }}
       </div>

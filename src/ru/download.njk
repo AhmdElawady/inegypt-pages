@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+footerQr: true
+qrCt: web_ru_download_qr
+shareImage: /assets/share/home-ru.png
+permalink: /ru/download/index.html
+lang: ru
+navCt: web_ru_download
+altUrls: { en: "/download/", ar: "/ar/download/", ru: "/ru/download/" }
+eleventyComputed:
+  title: "{{ download.ru.title }}"
+  description: "{{ download.ru.description }}"
+---
+{% include "pages/download.njk" %}

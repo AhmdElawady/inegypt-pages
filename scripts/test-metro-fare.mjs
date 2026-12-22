@@ -2,10 +2,12 @@
 // distances, where a single ride may end at any stop on the same service.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { network, journey, tierFor } from "../src/assets/js/metro-fare.js";
+import { network, journey, tierFor, normalize, stationKeys } from "../src/assets/js/metro-fare.js";
 
 const pageData = prefix => {
   const html = fs.readFileSync(`_site/${prefix}guides/cairo-metro-fare-calculator/index.html`, "utf8");
+  assert.ok(!/<p class="lead"[^>]*\bhidden\b/.test(html), `${prefix} #metro-lead must not be hidden (CLS fix)`);
+  assert.ok(!/<form class="card" id="metro-journey"[^>]*\bhidden\b/.test(html), `${prefix} #metro-journey must not be hidden (CLS fix)`);
   const data = JSON.parse(html.match(/<script id="metro-data" type="application\/json">(.+?)<\/script>/)[1]);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   assert.deepEqual(ld["@graph"].map(item => item["@type"]), ["WebApplication", "FAQPage"]);
@@ -16,12 +18,21 @@ const pageData = prefix => {
 };
 const { metro, bands } = pageData("");
 const ar = pageData("ar/");
+const ru = pageData("ru/");
 assert.deepEqual(ar.metro, metro);
 assert.deepEqual(ar.bands, bands);
+assert.deepEqual(ru.metro, metro);
+assert.deepEqual(ru.bands, bands);
 const graph = network(metro);
 const stops = [...graph.edges.keys()];
 assert.equal(stops.length, metro.stations);
 assert.ok(stops.every(name => graph.namesAr.get(name)));
+assert.ok(stops.every(name => graph.namesRu.get(name) && /[а-яё]/i.test(graph.namesRu.get(name))), "Every station must have a Cyrillic name in stationNamesRu");
+for (const [query, expected] of [["Гиза", "Giza"], ["Маади", "Maadi"], ["Садат", "Sadat"], ["Аттаба", "Attaba"], ["Аш-Шухада", "Al Shohadaa"], ["Рамсес", "Al Shohadaa"], ["Замалек", "Safaa Hegazy"]]) {
+  const q = normalize(query);
+  const hit = stops.find(s => stationKeys(graph, s).includes(q)) || stops.find(s => stationKeys(graph, s).some(k => k.includes(q)));
+  assert.equal(hit, expected, `Cyrillic search "${query}" expected ${expected}, got ${hit}`);
+}
 assert.deepEqual(stops.filter(s => graph.lines.get(s).size > 1).sort(), metro.interchanges.map(i => i.name).sort());
 for (const i of metro.interchanges) assert.deepEqual([...graph.lines.get(i.name)], i.lines);
 
@@ -57,4 +68,4 @@ bands.forEach(({ from, to }, i) => {
   assert.equal(tierFor(from, bands), i);
   if (to) assert.equal(tierFor(to, bands), i);
 });
-console.log(`Metro: ${n * (n - 1)} distinct ordered pairs, ${n} same-station cases, ${transfers.size} changes and ${bands.length} fare tiers passed in both page datasets.`);
+console.log(`Metro: ${n * (n - 1)} distinct ordered pairs, ${n} same-station cases, ${transfers.size} changes, ${bands.length} fare tiers, zero-CLS markup and 84 Cyrillic station names passed in EN/AR/RU.`);

@@ -7,6 +7,7 @@
       "Move with confidence."
     ],
     "lead": "Day-by-day itineraries, metro and train routes, and dated local prices before you pay.",
+    "toolsLink": "Try free travel tools",
     "trust": "Free · No account needed · No ads",
     "screens": {
       "dashboardAlt": "InEgypt trip overview for Cairo: Dec 10 – 19, shortcuts for places, stays and flights, and Thursday's itinerary from arrival at Cairo Airport to dinner on the Nile.",
@@ -113,6 +114,8 @@
     "cityBody": "Clear station transfers, walking legs, and official ticket fares across Cairo Metro, Monorail, LRT, Ring Road BRT, and city transit.",
     "cityLink": "Read the Cairo Metro guide",
     "cityHref": "/guides/cairo-metro/",
+    "calcLink": "Calculate Cairo Metro fare",
+    "calcHref": "/guides/cairo-metro-fare-calculator/",
     "cityScreenAlt": "Giza to Cairo in InEgypt. Take Metro Line 2, change to Line 3A at Attaba, then to the East Nile Monorail at Cairo Stadium.",
     "railEyebrow": "Between Cities",
     "railTitle": "Cairo to Luxor, compared side by side.",
@@ -140,6 +143,8 @@
     "body": "Check what taxis, metro rides, entry tickets, and tips actually cost right now.",
     "link": "Cairo Airport arrival guide",
     "href": "/guides/cairo-airport-to-city/",
+    "calcLink": "Estimate your first day in Cairo",
+    "calcHref": "/guides/egypt-prices/#budget-calculator",
     "fullList": {
       "text": "See all fair prices",
       "href": "/guides/egypt-prices/",

@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+footerQr: true
+qrCt: web_ru_about_qr
+shareImage: /assets/share/home-ru.png
+permalink: /ru/about/index.html
+lang: ru
+navCt: web_ru_about
+altUrls: { en: "/about/", ar: "/ar/about/", ru: "/ru/about/" }
+eleventyComputed:
+  title: "{{ about.ru.title }}"
+  description: "{{ about.ru.description }}"
+---
+{% include "pages/about.njk" %}

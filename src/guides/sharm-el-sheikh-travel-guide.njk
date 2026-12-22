@@ -1,0 +1,128 @@
+---
+footerQr: true
+qrCt: web_guide_sharm_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/sharm-el-sheikh-travel-guide.png
+permalink: /guides/sharm-el-sheikh-travel-guide/index.html
+title: How do you plan Sharm El-Sheikh, the Sinai stamp and Cairo trips?
+description: "Sharm El-Sheikh (SSH) free 15-day South Sinai stamp vs full Egypt visa, Naama Bay, Nabq and Old Market zones, Dahab transfers, and Cairo flight vs coach."
+lang: en
+altUrls: { en: "/guides/sharm-el-sheikh-travel-guide/", ru: "/ru/guides/sharm-el-sheikh-travel-guide/" }
+navCt: web_guide_sharm
+atomIds: [process_south_sinai_free_stamp, price_visa_on_arrival, process_entry_visa_and_passport, warning_red_sea_excursion_inclusions, price_sim_card_tourist, process_sim_registration_and_phone_exemption, price_local_restaurant, price_bottled_water, scam_atm_dcc, process_heat_sun_and_desert_safety]
+related: [hurghada-travel-guide, gem-and-pyramids, getting-around-egypt, 7-day-egypt-itinerary]
+faq:
+  - q: "Who can get the free 15-day Sinai Only stamp in Sharm El-Sheikh?"
+    a: "Eligible travelers arriving directly at Sharm El-Sheikh Airport (SSH), Taba or Nuweiba can request the free 15-day stamp covering Sharm El-Sheikh, Dahab, Nuweiba, Taba and St. Catherine. Leaving South Sinai for Cairo, Luxor or Hurghada requires a full Egypt tourist visa."
+  - q: "Can you take a train from Sharm El-Sheikh to Cairo?"
+    a: "No. There is no passenger railway in Sinai. Travelers choose between a domestic flight (~1 hour airborne) or an intercity coach (typically 6 to 8+ hours depending on checkpoints and traffic)."
+  - q: "Do I need a full Egypt visa to fly from Sharm El-Sheikh to Cairo for the Pyramids?"
+    a: "Yes. Even a one-day flight excursion from Sharm El-Sheikh to Cairo leaves South Sinai, so you must hold a standard Egypt tourist visa rather than the Sinai Only stamp."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set sinai = atoms.atoms.process_south_sinai_free_stamp -%}
+{%- set visa = atoms.atoms.price_visa_on_arrival -%}
+{%- set sim = atoms.atoms.price_sim_card_tourist -%}
+{%- set water = atoms.atoms.price_bottled_water -%}
+{%- set meal = atoms.atoms.price_local_restaurant -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Arriving at <b>Sharm El-Sheikh (SSH)</b>, eligible visitors can request the free <b>15-day "Sinai Only" stamp</b> covering Sharm, Dahab, Nuweiba, Taba and St. Catherine ({{ source(sinai) }}). If you plan to visit <b>Cairo, Luxor or Hurghada</b>, get the standard <bdi>{{ visa | priceText }}</bdi> Egypt tourist visa instead. There are no trains in Sinai; fly to Cairo when time is short.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Sharm El-Sheikh sections">
+  <a href="#sinai-stamp">Sinai stamp vs visa</a>
+  <a href="#sharm-zones">Zones &amp; Dahab</a>
+  <a href="#sharm-to-cairo">Sharm to Cairo</a>
+  <a href="#sharm-checklist">Arrival checklist</a>
+</nav>
+
+<h2 id="sinai-stamp">Free 15-day Sinai stamp vs full Egypt visa</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Free · Staying in South Sinai</span>
+    <h3>15-day "Sinai Only" stamp</h3>
+    <ul>
+      <li><b>Covers:</b> Sharm El-Sheikh, Dahab, Nuweiba, Taba and St. Catherine.</li>
+      <li><b>Does not cover:</b> Cairo, Giza Pyramids, Luxor, Aswan, Hurghada or Ras Mohamed boat rules requiring mainland visa checks.</li>
+      <li><b>Source:</b> <a href="{{ sinai.source.url }}" rel="noopener">experienceegypt.eg FAQ</a>, checked {{ sinai.lastVerifiedAt | monthYear }}.</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">Standard visa · Leaving Sinai</span>
+    <h3>Full Egypt tourist visa (<bdi>{{ visa | priceText }}</bdi>)</h3>
+    <ul>
+      <li><b>Required for:</b> flying or riding to Cairo, Giza, Luxor, Aswan, Alexandria or Hurghada.</li>
+      <li><b>Where to get it:</b> airport bank counter before passport control (USD cash) or online at <a href="https://visa2egypt.gov.eg/" rel="noopener">visa2egypt.gov.eg</a>.</li>
+      <li><b>Always check eligibility:</b> rules depend on passport nationality ({{ source(visa) }}).</li>
+    </ul>
+  </article>
+</div>
+
+<h2 id="sharm-zones">Resort zones &amp; SSH arrival times</h2>
+<p>Sharm El-Sheikh stretches along the Sinai coast from Nabq Bay to the Old Market. Because transfer quotes vary by hotel zone and pickup time, agree the total price upfront, or save a bilingual driver card &amp; arrival pack with your quote in the <a href="{{ '/guides/first-day-in-egypt/' | url }}?airport=ssh">Arrival Planner (SSH)</a>.</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Key Sharm El-Sheikh zones from SSH airport</caption>
+  <thead><tr><th scope="col">Zone</th><th scope="col">Typical drive</th><th scope="col">What it suits</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Sharks Bay / SOHO Square</th><td>~10–15 min</td><td>Closest resort strip to SSH; reefs, dining promenade and easy airport hops.</td></tr>
+    <tr><th scope="row">Naama Bay</th><td>~15–20 min</td><td>Central sandy bay, cafés and evening promenade.</td></tr>
+    <tr><th scope="row">Nabq Bay</th><td>~15–25 min</td><td>Larger resort complexes north of SSH; often windier in winter.</td></tr>
+    <tr><th scope="row">Hadaba &amp; Old Market</th><td>~25–30 min</td><td>Older local market area, Al-Sahaba Mosque and cliffside views.</td></tr>
+    <tr><th scope="row">Dahab (day or stay)</th><td>~1–1.5 hours</td><td>Relaxed reef town north of Sharm; confirm road pickup and passport checkpoints.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="sharm-to-cairo">Sharm El-Sheikh to Cairo: flight vs coach</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Comparing options from South Sinai to Cairo</caption>
+  <thead><tr><th scope="col">Option</th><th scope="col">Typical time</th><th scope="col">What to know</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Domestic flight (SSH → CAI)</th><td>~1 hour airborne</td><td>Only realistic option for a short Cairo/Pyramids add-on. Still requires the full Egypt visa (not the Sinai Only stamp).</td></tr>
+    <tr><th scope="row">Intercity coach</th><td>~6–8+ hours</td><td>No trains serve Sinai. Road time depends heavily on Suez tunnel traffic and security checkpoints; carry your passport.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="sharm-prices">Dated reference prices</h2>
+<p>To estimate a full Red Sea or Cairo + Sharm trip with your own hotel and flight quotes, use the <a href="{{ '/guides/egypt-trip-budget-calculator/' | url }}">Multi-day Egypt trip budget calculator</a>.</p>
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>Verified everyday costs for arrivals in Egypt</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col">Fair range</th><th scope="col">How it is priced</th><th scope="col">Checked and source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">{{ visa.en.title }}</th><td class="num-cell"><bdi>{{ visa | priceText }}</bdi></td><td class="price-method">{{ visa | pricingMethod("en") }}</td><td class="meta">{{ source(visa) }}</td></tr>
+    <tr><th scope="row">{{ sim.en.title }}</th><td class="num-cell"><bdi>{{ sim | priceText }}</bdi></td><td class="price-method">{{ sim | pricingMethod("en") }}</td><td class="meta">{{ source(sim) }}</td></tr>
+    <tr><th scope="row">{{ water.en.title }}</th><td class="num-cell"><bdi>{{ water | priceText }}</bdi></td><td class="price-method">{{ water | pricingMethod("en") }}</td><td class="meta">{{ source(water) }}</td></tr>
+    <tr><th scope="row">{{ meal.en.title }}</th><td class="num-cell"><bdi>{{ meal | priceText }}</bdi></td><td class="price-method">{{ meal | pricingMethod("en") }}</td><td class="meta">{{ source(meal) }}</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="sharm-checklist" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Copyable Sharm El-Sheikh arrival checklist</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Sharm El-Sheikh arrival checklist&#10;1. Choose Sinai Only stamp ONLY if staying inside Sharm, Dahab, Nuweiba, Taba or St. Catherine.&#10;2. Buy a full Egypt visa (30 USD cash or visa2egypt.gov.eg) if visiting Cairo, Luxor or Hurghada.&#10;3. Carry your original passport for road checkpoints (e.g. Dahab or Cairo) and SIM registration.&#10;4. Confirm reef/boat trip inclusions in writing: marine park fees, gear, lunch and transfers.&#10;5. Always pick EGP at ATMs and card machines.&#10;https://inegypt.app/guides/sharm-el-sheikh-travel-guide/" data-copied="Checklist copied">{% icon "copy" %}<span>Copy checklist</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Pick the right entry stamp</b> before joining the passport-control line (Sinai Only vs full visa).</li>
+    <li><b>Keep your passport handy</b> for road checkpoints to Dahab/St. Catherine and official SIM registration.</li>
+    <li><b>Get boat &amp; diving inclusions in writing</b> (marine park fees, gear, lunch, hotel pickup).</li>
+    <li><b>Always choose EGP</b> at ATMs and card terminals.</li>
+  </ol>
+</section>
+
+<h2>Watch out for</h2>
+{{ watch(["process_south_sinai_free_stamp", "warning_red_sea_excursion_inclusions", "process_entry_visa_and_passport", "process_sim_registration_and_phone_exemption", "scam_atm_dcc", "process_heat_sun_and_desert_safety"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It does not sell flights, coaches, boat tours or visas; it points to official government portals, keeps verified everyday costs and warnings together, and opens emergency contacts offline.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Official Egypt Tourism Authority: <a href="https://www.experienceegypt.eg/en/City/16/sharm-al-sheikh" rel="noopener">experienceegypt.eg (Sharm El-Sheikh)</a> and <a href="{{ sinai.source.url }}" rel="noopener">South Sinai stamp FAQ</a>.</li>
+  <li>Visa rules &amp; e-Visa: <a href="{{ visa.source.url }}" rel="noopener">moi.gov.eg</a> and <a href="https://visa2egypt.gov.eg/" rel="noopener">visa2egypt.gov.eg</a>.</li>
+  <li>SIM passport registration &amp; 90-day tourist rule: <a href="https://www.telephony.gov.eg/" rel="noopener">telephony.gov.eg</a>.</li>
+</ul>
+
+{{ appbox("Plan Sharm El-Sheikh and Cairo together", ["Clear visa rules, verified costs and scam warnings", "Links to official e-Visa and museum portals", "Offline emergency contacts on iPhone & iPad"], "web_guide_sharm") }}

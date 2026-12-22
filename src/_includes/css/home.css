@@ -185,6 +185,9 @@ html:has(> .journey-home) {
 }
 .hero__actions {
   margin-block-start: 26px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
 }
 .hero__actions .btn {
   min-block-size: 52px;
@@ -199,6 +202,23 @@ html:has(> .journey-home) {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
   transform: translateY(-1px);
 }
+.hero__tools-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  color: var(--deep-accent);
+  font: 600 15px/1.3 var(--font-head);
+  text-decoration: none;
+  border-radius: 999px;
+}
+.hero__tools-link .icon { inline-size: 1em; block-size: 1em; }
+.hero__tools-link > span[aria-hidden] { display: inline-block; transition: transform 220ms var(--spring); }
+.hero__tools-link:hover, .hero__tools-link:focus-visible { text-decoration: underline; }
+.hero__tools-link:hover > span[aria-hidden], .hero__tools-link:focus-visible > span[aria-hidden] { transform: translateX(4px); }
+:dir(rtl) .hero__tools-link > span[aria-hidden] { transform: scaleX(-1); }
+:dir(rtl) .hero__tools-link:hover > span[aria-hidden], :dir(rtl) .hero__tools-link:focus-visible > span[aria-hidden] { transform: scaleX(-1) translateX(4px); }
 .hero__trust {
   margin-block-start: 14px;
   font-size: 13.5px;
@@ -426,28 +446,20 @@ html:has(> .journey-home) {
 
 /* ---------- CHAPTER 2: Interactive Apple-Style Trip Planner Showcase (#trip, #plan) ---------- */
 .showcase__steps {
+  display: grid;
+  gap: 14px;
+}
+.showcase__tabs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-.showcase-step {
-  border-radius: var(--r-card);
-  background: transparent;
-  transition: background-color 280ms var(--spring), box-shadow 320ms var(--spring), transform 280ms var(--spring);
-}
-.showcase-step:not(.is-active):hover {
-  background: rgba(17, 19, 24, .035);
-}
-.showcase-step.is-active {
-  background: var(--paper);
-  box-shadow: 0 14px 32px rgba(17, 19, 24, .07), 0 0 0 1px rgba(17, 19, 24, .06);
+  gap: 6px;
 }
 .showcase-step__trigger {
   inline-size: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 16px;
+  padding: 11px 16px;
   border: 0;
   border-radius: var(--r-card);
   background: transparent;
@@ -455,6 +467,14 @@ html:has(> .journey-home) {
   text-align: start;
   cursor: pointer;
   font: inherit;
+  transition: background-color 280ms var(--spring), box-shadow 320ms var(--spring);
+}
+.showcase-step__trigger:not(.is-active):hover {
+  background: rgba(17, 19, 24, .035);
+}
+.showcase-step__trigger.is-active {
+  background: var(--paper);
+  box-shadow: 0 14px 32px rgba(17, 19, 24, .07), 0 0 0 1px rgba(17, 19, 24, .06);
 }
 .showcase-step__icon {
   flex: none;
@@ -471,7 +491,7 @@ html:has(> .journey-home) {
   inline-size: 20px;
   block-size: 20px;
 }
-.showcase-step.is-active .showcase-step__icon {
+.showcase-step__trigger.is-active .showcase-step__icon {
   background: linear-gradient(to top left, var(--action-deep), var(--action));
   color: var(--paper);
   transform: scale(1.04);
@@ -486,7 +506,7 @@ html:has(> .journey-home) {
   color: var(--ink-2);
   transition: color 240ms var(--ease);
 }
-.showcase-step.is-active .showcase-step__eyebrow {
+.showcase-step__trigger.is-active .showcase-step__eyebrow {
   color: var(--link);
 }
 .showcase-step__h3 {
@@ -495,12 +515,12 @@ html:has(> .journey-home) {
   color: var(--ink-2);
   transition: color 240ms var(--ease);
 }
-.showcase-step:lang(ar) .showcase-step__h3 {
+.showcase-step__trigger:lang(ar) .showcase-step__h3 {
   letter-spacing: 0;
   line-height: 1.35;
 }
-.showcase-step.is-active .showcase-step__h3,
-.showcase-step:hover .showcase-step__h3 {
+.showcase-step__trigger.is-active .showcase-step__h3,
+.showcase-step__trigger:hover .showcase-step__h3 {
   color: var(--ink);
 }
 
@@ -511,49 +531,54 @@ html:has(> .journey-home) {
   transition: opacity 160ms var(--ease) 100ms, visibility 0s linear 100ms;
 }
 .trip-caption > :last-child,
-.is-pinned .is-schedule .showcase-step.is-active .trip-caption > :first-child {
+.is-pinned .is-schedule .showcase-step__trigger.is-active .trip-caption > :first-child,
+.is-pinned .is-schedule .showcase-panel.is-active .trip-caption > :first-child {
   opacity: 0;
   visibility: hidden;
   transition: opacity 100ms var(--ease), visibility 0s linear 100ms;
 }
-.is-pinned .is-schedule .showcase-step.is-active .trip-caption > :last-child {
+.is-pinned .is-schedule .showcase-step__trigger.is-active .trip-caption > :last-child,
+.is-pinned .is-schedule .showcase-panel.is-active .trip-caption > :last-child {
   opacity: 1;
   visibility: visible;
   transition: opacity 160ms var(--ease) 100ms, visibility 0s linear 100ms;
 }
 
-/* Smooth CSS Grid Accordion Drawer */
-.showcase-step__drawer {
+/* Separate tabpanel container (valid ARIA tablist pattern, zero layout shift via grid overlap) */
+.showcase__panels {
   display: grid;
-  grid-template-rows: 1fr;
+  padding: 18px 20px;
+  border-radius: var(--r-card);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .06);
+}
+.js .showcase__panels.is-ready .showcase-panel {
+  grid-area: 1 / 1;
+  transition: opacity 240ms var(--ease), visibility 0s linear 240ms;
+}
+.js .showcase__panels.is-ready .showcase-panel:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.js .showcase__panels.is-ready .showcase-panel.is-active {
   opacity: 1;
-  transition: grid-template-rows 380ms var(--spring), opacity 260ms var(--ease);
+  visibility: visible;
+  transition: opacity 240ms var(--ease);
 }
-.js .showcase-step:not(.is-active) .showcase-step__drawer { opacity: 0; }
-/* Compact captions share one grid cell, reserving the tallest caption. */
-@media (min-width: 901px) {
-  .js .showcase-step:not(.is-active) .showcase-step__drawer { grid-template-rows: 0fr; }
+.showcase-panel {
+  display: grid;
+  align-content: start;
+  gap: 6px;
 }
-.showcase-step__inner {
-  overflow: hidden;
-  padding-inline: 68px 18px;
-}
-@media (min-width: 901px) {
-  .showcase-step__inner {
-    display: grid;
-    grid-template-rows: var(--drawer-size, auto);
-    align-items: start;
-  }
-}
-.showcase-step__copy { padding-block-end: 16px; }
-.showcase-step__inner p {
+.showcase-panel p {
   font-size: 15.5px;
   line-height: 1.54;
   color: var(--ink-2);
-  max-inline-size: 46ch;
+  max-inline-size: 48ch;
 }
-.showcase-step__inner .arrow-link {
-  margin-block-start: 4px;
+.showcase-panel .arrow-link {
+  margin-block-start: 2px;
   min-block-size: 44px;
 }
 
@@ -740,7 +765,7 @@ html:has(> .journey-home) {
   align-self: stretch;
   touch-action: pan-y pinch-zoom;
 }
-.showcase-step__inner h3 { display: none; }
+.showcase-panel h3 { display: none; }
 .showcase-step__trigger:focus-visible,
 .pronunciation button:focus-visible,
 .city-gallery button:focus-visible {
@@ -753,8 +778,10 @@ html:not(.js) .showcase-screen:not(.is-active) { display: none; }
   .showcase .chapter-head { gap: 6px; }
   .showcase .chapter-lead { font-size: 16px; }
   .showcase { row-gap: 14px; }
-  .showcase__steps { gap: 4px; }
+  .showcase__steps { gap: 10px; }
+  .showcase__tabs { gap: 4px; }
   .showcase-step__trigger { padding-block: 6px; }
+  .showcase__panels { padding: 14px 16px; }
 }
 @media (max-width: 900px) {
   .showcase {
@@ -778,14 +805,13 @@ html:not(.js) .showcase-screen:not(.is-active) { display: none; }
        rounding. The framed screenshots are 1470 × 3000. */
     inline-size: clamp(116px, (100svh - var(--tabs-height, 222px) - 132px) * .49, 292px);
   }
-  .js .showcase__steps {
+  .js .showcase__tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px 0;
+    gap: 0;
     align-items: start;
   }
-  .js .showcase-step { display: contents; }
-  .js .showcase-step:not(:last-child) .showcase-step__trigger::after {
+  .js .showcase-step__trigger:not(:last-child)::after {
     content: "";
     position: absolute;
     inset-inline-start: calc(50% + 26px);
@@ -796,25 +822,26 @@ html:not(.js) .showcase-screen:not(.is-active) { display: none; }
   }
   .js .showcase-step__trigger {
     position: relative;
-    grid-row: 1;
     flex-direction: column;
     gap: 6px;
     padding: 5px 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .js .showcase-step__trigger.is-active {
+    background: transparent;
+    box-shadow: none;
   }
   .js .showcase-step__eyebrow { text-align: center; }
   .js .showcase-step__h3 { display: none; }
-  .js .showcase-step__drawer {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    grid-template-rows: 1fr;
-    transition: opacity 220ms var(--ease);
+  .js .showcase__panels {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
   }
-  .js .showcase-step__inner { padding: 0; }
-  .js .showcase-step__inner p { line-height: 1.42; }
-  .js .showcase-step__copy { padding: 0; }
-  .js .showcase-step__inner h3 {
+  .js .showcase-panel p { line-height: 1.42; }
+  .js .showcase-panel h3 {
     display: block;
-    margin-block-end: 6px;
     font-size: 21px;
   }
 }
@@ -823,9 +850,9 @@ html:not(.js) .showcase-screen:not(.is-active) { display: none; }
   .showcase { gap: 10px; }
   .showcase__stage { padding-block: 8px; }
   .showcase__viewport { inline-size: clamp(116px, (100svh - var(--tabs-height, 222px) - 112px) * .49, 232px); }
-  .js .showcase__steps { row-gap: 4px; }
-  .js .showcase-step__inner h3 { font-size: 18px; margin-block-end: 3px; }
-  .js .showcase-step__inner p { font-size: 14px; }
+  .js .showcase__steps { gap: 6px; }
+  .js .showcase-panel h3 { font-size: 18px; }
+  .js .showcase-panel p { font-size: 14px; }
 }
 
 /* ---------- CHAPTER 3: Transit & Intercity Hardware Showcase (#routes) ---------- */

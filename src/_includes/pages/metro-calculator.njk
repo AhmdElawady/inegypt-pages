@@ -17,14 +17,14 @@
   <header class="page-hero__head">
     <span class="page-label">{{ copy.label }}</span>
     <h1>{{ title }}</h1>
-    <p class="lead" hidden id="metro-lead">{{ copy.lead }}</p>
+    <p class="lead" id="metro-lead">{{ copy.lead }}</p>
     <p class="answer__checked">{% icon "check-circle" %}<span>{{ guide.lastChecked }} <time datetime="{{ fare.lastVerifiedAt }}"><bdi>{{ fare.lastVerifiedAt }}</bdi></time> · <a href="{{ fare.source.url }}">{{ guide.officialSource }}</a></span></p>
   </header>
 
-  {% macro station(field, label, clear, example) %}
+  {% macro station(field, label, clear, example, initialValue, initialLines) %}
     <div class="metro-station">
-      <label for="metro-{{ field }}" id="{{ field }}-label">{{ label }} <span data-lines></span></label>
-      <input id="metro-{{ field }}" name="{{ field }}" data-example="{{ example }}" placeholder="{{ copy.search }}"
+      <label for="metro-{{ field }}" id="{{ field }}-label">{{ label }} <span data-lines>{% for ln in initialLines %}<bdi class="line-chip" style="--c: {{ metro.colors[ln] }}">{{ ln }}</bdi>{% endfor %}</span></label>
+      <input id="metro-{{ field }}" name="{{ field }}" data-example="{{ example }}" data-station="{{ example }}" value="{{ initialValue }}" placeholder="{{ copy.search }}"
         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ field }}-list"
         autocomplete="off" spellcheck="false" enterkeyhint="done">
       <button type="button" data-clear aria-label="{{ clear }}" title="{{ clear }}">
@@ -36,30 +36,54 @@
       </div>
     </div>
   {% endmacro %}
-  <form class="card" id="metro-journey" aria-label="{{ title }}" hidden>
+  {%- set initFromVal = "المعادي" if lang == "ar" else "Maadi" -%}
+  {%- set initToVal = "العتبة" if lang == "ar" else "Attaba" -%}
+  {%- set initArrow = " ← " if lang == "ar" else " → " -%}
+  {%- set initTitle = ("المعادي (Maadi)" ~ initArrow ~ "العتبة (Attaba)") if lang == "ar" else ("Maadi (المعادي)" ~ initArrow ~ "Attaba (العتبة)") -%}
+  {%- set initNasser = "جمال عبد الناصر (Nasser)" if lang == "ar" else "Nasser (جمال عبد الناصر)" -%}
+  {%- set initMarg = "المرج الجديدة (New El-Marg)" if lang == "ar" else "New El-Marg (المرج الجديدة)" -%}
+  {%- set initAdly = "عدلي منصور (Adly Mansour)" if lang == "ar" else "Adly Mansour (عدلي منصور)" -%}
+  <form class="card" id="metro-journey" aria-label="{{ title }}">
     <div class="metro-fields">
-      {{ station("from", copy.from, copy.clearFrom, "Maadi") }}
+      {{ station("from", copy.from, copy.clearFrom, "Maadi", initFromVal, ["M1"]) }}
       <button type="button" data-swap aria-label="{{ copy.swap }}" title="{{ copy.swap }}">
         {% icon "swap" %}
       </button>
-      {{ station("to", copy.to, copy.clearTo, "Attaba") }}
+      {{ station("to", copy.to, copy.clearTo, "Attaba", initToVal, ["M2", "M3"]) }}
+    </div>
+    <div class="metro-presets" aria-label="{{ copy.presetsLabel }}">
+      <span class="metro-presets__label">{{ copy.presetsLabel }}</span>
+      <button type="button" class="metro-preset" data-preset-from="Maadi" data-preset-to="Attaba">{{ "المعادي ← العتبة" if lang == "ar" else ("Маади → Аттаба" if lang == "ru" else "Maadi → Attaba") }}</button>
+      <button type="button" class="metro-preset" data-preset-from="Sadat" data-preset-to="Giza">{{ "السادات ← الجيزة" if lang == "ar" else ("Садат → Гиза" if lang == "ru" else "Sadat → Giza") }}</button>
+      <button type="button" class="metro-preset" data-preset-from="Al Shohadaa" data-preset-to="Sadat">{{ "الشهداء ← السادات" if lang == "ar" else ("Аш-Шухада → Садат" if lang == "ru" else "Al Shohadaa → Sadat") }}</button>
     </div>
     <div role="status" aria-live="polite" aria-atomic="true">
       <p data-notice></p>
-      <div class="metro-ticket" data-result hidden>
+      <div class="metro-ticket" data-result data-color="green">
+        <p class="metro-example" data-example-note>{{ copy.exampleBadge }}</p>
+        <p class="metro-route-title" data-route-title>{{ initTitle }}</p>
         <div class="metro-ticket__head">
-          <strong class="num" data-fare dir="ltr"></strong>
-          <span class="metro-swatch" data-ticket></span>
+          <strong class="num" data-fare dir="ltr">12 {{ fare.currency }}</strong>
+          <span class="metro-swatch" data-ticket>{{ copy.green }}</span>
         </div>
         <div class="metro-ticket__facts">
-          <span>{{ copy.count }} <strong data-count></strong></span>
-          <span>{{ copy.changes }} <strong data-changes></strong></span>
+          <span>{{ copy.count }} <strong data-count>10</strong></span>
+          <span>{{ copy.changes }} <strong data-changes>{{ initNasser }}</strong></span>
         </div>
-        <ol></ol>
+        <ol>
+          <li><bdi class="line-chip" style="--c: {{ metro.colors.M1 }}">M1</bdi><span>{{ copy.toward }} {{ initMarg }}</span></li>
+          <li><bdi class="line-chip" style="--c: {{ metro.colors.M3 }}">M3</bdi><span>{{ copy.change }} {{ initNasser }} {{ copy.toward }} {{ initAdly }}</span></li>
+        </ol>
+        <div class="metro-ticket__foot">
+          <button type="button" class="btn btn--quiet metro-copy-btn" data-copy-trip>{% icon "copy" %}<span>{{ copy.copySummary }}</span></button>
+          <span class="small muted">{{ copy.checkedOn }} <time datetime="{{ fare.lastVerifiedAt }}"><bdi>{{ fare.lastVerifiedAt }}</bdi></time></span>
+          <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+        </div>
       </div>
     </div>
   </form>
-  <script id="metro-data" type="application/json">{{ { "metro": metro, "bands": bands, "currency": fare.currency, "copy": copy } | json | safe }}</script>
+  <noscript><style>#metro-journey { display: none; }</style></noscript>
+  <script id="metro-data" type="application/json">{{ { "metro": metro, "bands": bands, "currency": fare.currency, "copy": copy, "checkedAt": fare.lastVerifiedAt, "pageUrl": page.url | absUrl } | json | safe }}</script>
   <script type="module" src="{{ '/assets/js/metro-fare.js' | url }}?v={{ assetVersion.metro }}"></script>
 
   <section class="stack">

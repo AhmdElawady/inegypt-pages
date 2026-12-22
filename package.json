@@ -15,7 +15,8 @@
     "build": "npm run icons && npm run fonts && eleventy",
     "serve": "npm run icons && npm run fonts && eleventy --serve",
     "check": "node scripts/check-contrast.mjs && node scripts/check-claims.mjs && node scripts/check-legal.mjs && node scripts/check-css-logical.mjs && node scripts/check-links.mjs",
-    "all": "npm run sync && npm run build && npm run check",
+    "test": "node scripts/test-metro-fare.mjs && node scripts/test-budget-calc.mjs && node scripts/test-itinerary-check.mjs && node scripts/test-first-day.mjs && node scripts/test-trip-budget.mjs",
+    "all": "npm run sync && npm run build && npm run check && npm test",
     "share": "node scripts/build-share-cards.mjs",
     "press": "node scripts/build-press-kit.mjs"
   },

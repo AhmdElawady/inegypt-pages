@@ -1,0 +1,274 @@
+[
+  {
+    "id": "first-day-in-egypt",
+    "glyph": "airplane",
+    "area": "plan",
+    "thumb": "photos/P20",
+    "keywords": "first day arrival planner CAI HRG SSH Hurghada Sharm airport driver card budget offline emergency checklist первый день прилет аэропорт Хургада Шарм карточка бюджет офлайн экстренные اليوم الأول المطار بطاقة السائق خطة الوصول",
+    "href": {
+      "en": "/guides/first-day-in-egypt/",
+      "ar": "/ar/guides/first-day-in-egypt/",
+      "ru": "/ru/guides/first-day-in-egypt/"
+    },
+    "en": {
+      "title": "Egypt Airport Arrival Planner",
+      "short": "Pick Cairo (CAI), Hurghada (HRG) or Sharm El-Sheikh (SSH), your zone and group to generate an offline pack with driver card, costs and emergency contacts.",
+      "cta": "Build my arrival pack",
+      "badge": "Flagship tool",
+      "shareTitle": ["Egypt airport", "arrival planner"],
+      "shareSubtitle": ["Cairo, Hurghada & Sharm: driver card,", "first-day costs, checklist & 112/126."]
+    },
+    "ar": {
+      "title": "مخطط الوصول لمطارات مصر",
+      "short": "اختر مطار القاهرة أو الغردقة أو شرم الشيخ ومنطقتك وطريقة الوصول لتجهيز حزمة دون إنترنت مع بطاقة السائق والتكاليف وأرقام الطوارئ.",
+      "cta": "جهّز خطة الوصول",
+      "badge": "الأداة الرئيسية",
+      "shareTitle": ["مخطط الوصول", "لمطارات مصر"],
+      "shareSubtitle": ["القاهرة والغردقة وشرم: بطاقة السائق،", "التكاليف، الخطوات وأرقام الطوارئ."]
+    },
+    "ru": {
+      "title": "План прилёта в Египет",
+      "short": "Выберите Каир (CAI), Хургаду (HRG) или Шарм-эль-Шейх (SSH), район и группу для офлайн-памятки с карточкой водителю, бюджетом и экстренными номерами.",
+      "cta": "Собрать памятку прилета",
+      "badge": "Главная утилита",
+      "shareTitle": ["План прилёта", "в Египет"],
+      "shareSubtitle": ["Каир, Хургада и Шарм: карточка водителю,", "бюджет, чек-лист и 112/126."]
+    }
+  },
+  {
+    "id": "egypt-trip-budget-calculator",
+    "glyph": "calculator",
+    "area": "price",
+    "thumb": "photos/P21",
+    "keywords": "7 days seven days one week budget 5 days 10 days 14 days how much money Egypt cost calculator multi-day trip RUB EUR USD сколько денег на 7 дней бюджет Египет калькулятор поездки ميزانية السفر لمصر 7 أيام",
+    "href": {
+      "en": "/guides/egypt-trip-budget-calculator/",
+      "ar": "/ar/guides/egypt-trip-budget-calculator/",
+      "ru": "/ru/guides/egypt-trip-budget-calculator/"
+    },
+    "en": {
+      "title": "Multi-day Egypt Trip Budget",
+      "short": "Estimate 5, 7, 10 or 14 days across Cairo, Luxor, Aswan, Alexandria and the Red Sea with dated local costs, CSV and offline HTML export.",
+      "cta": "Plan trip budget",
+      "badge": "Free tool",
+      "shareTitle": ["Egypt trip", "budget planner"],
+      "shareSubtitle": ["5, 7, 10 or 14 days with dated prices,", "separate USD visa & offline export."]
+    },
+    "ar": {
+      "title": "حاسبة ميزانية رحلة مصر",
+      "short": "قدّر تكلفة 5 أو 7 أو 10 أو 14 يومًا بين القاهرة والأقصر وأسوان والإسكندرية والبحر الأحمر مع تصدير CSV وملف دون إنترنت.",
+      "cta": "احسب ميزانية الرحلة",
+      "badge": "أداة مجانية",
+      "shareTitle": ["حاسبة ميزانية", "رحلة مصر"],
+      "shareSubtitle": ["5 أو 7 أو 10 أو 14 يومًا بأسعار مؤرخة", "وتصدير CSV وملف دون إنترنت."]
+    },
+    "ru": {
+      "title": "Бюджет поездки в Египет",
+      "short": "Оценка на 5, 7, 10 или 14 дней по Каиру, Луксору, Асуану и Красному морю с визой USD отдельно, CSV и офлайн HTML.",
+      "cta": "Посчитать поездку",
+      "badge": "Инструмент",
+      "shareTitle": ["Бюджет поездки", "в Египет"],
+      "shareSubtitle": ["5, 7, 10 или 14 дней по проверенным ценам,", "экспорт CSV и офлайн HTML."]
+    }
+  },
+  {
+    "id": "cairo-metro-fare-calculator",
+    "glyph": "train-simple",
+    "area": "route",
+    "thumb": "photos/P15",
+    "href": {
+      "en": "/guides/cairo-metro-fare-calculator/",
+      "ar": "/ar/guides/cairo-metro-fare-calculator/",
+      "ru": "/ru/guides/cairo-metro-fare-calculator/"
+    },
+    "en": {
+      "title": "Cairo Metro Fare Calculator",
+      "short": "Pick two stations to see your exact ticket price, color, stops and transfers on Lines 1, 2 and 3.",
+      "cta": "Open metro calculator",
+      "badge": "Free tool",
+      "shareTitle": [
+        "Cairo Metro",
+        "fare calculator"
+      ],
+      "shareSubtitle": [
+        "Ticket price, color, stops and transfers",
+        "for Lines 1, 2 and 3."
+      ]
+    },
+    "ar": {
+      "title": "حاسبة سعر تذكرة مترو القاهرة",
+      "short": "اختر محطتين لمعرفة سعر التذكرة ولونها وعدد المحطات وأماكن التبديل على الخطوط 1 و2 و3.",
+      "cta": "افتح حاسبة المترو",
+      "badge": "أداة مجانية",
+      "shareTitle": [
+        "حاسبة تذكرة",
+        "مترو القاهرة"
+      ],
+      "shareSubtitle": [
+        "سعر التذكرة ولونها وعدد المحطات",
+        "وأماكن التبديل بين الخطوط الثلاثة."
+      ]
+    },
+    "ru": {
+      "title": "Калькулятор метро Каира",
+      "short": "Выберите две станции и узнайте точную цену билета, цвет, число остановок и пересадки.",
+      "cta": "Открыть калькулятор",
+      "badge": "Инструмент",
+      "shareTitle": [
+        "Калькулятор",
+        "метро Каира"
+      ],
+      "shareSubtitle": [
+        "Цена билета, цвет, остановки",
+        "и пересадки на линиях 1, 2 и 3."
+      ]
+    },
+    "keywords": "metro fare calculator ticket color stops transfer Maadi Sadat Giza метро калькулятор билет цена مترو حاسبة"
+  },
+  {
+    "id": "cairo-budget-calculator",
+    "glyph": "calculator",
+    "area": "price",
+    "href": {
+      "en": "/guides/egypt-prices/#budget-calculator",
+      "ar": "/ar/guides/egypt-prices/#budget-calculator",
+      "ru": "/ru/guides/egypt-prices/#budget-calculator"
+    },
+    "en": {
+      "title": "Cairo First-Day Budget Calculator",
+      "short": "Estimate arrival rides, meals, water and optional sights for your group using dated local ranges.",
+      "cta": "Estimate your first day",
+      "badge": "Free tool"
+    },
+    "ar": {
+      "title": "حاسبة ميزانية أول يوم في القاهرة",
+      "short": "قدّر تكلفة الوصول والوجبات والمياه والزيارات لمجموعتك باستخدام نطاقات أسعار محلية مؤرخة.",
+      "cta": "احسب يومك الأول",
+      "badge": "أداة مجانية"
+    },
+    "ru": {
+      "title": "Расходы на день в Каире",
+      "short": "Оцените трансфер, еду, воду и дополнительные расходы на первый день для вашей группы.",
+      "cta": "Рассчитать первый день",
+      "badge": "Инструмент"
+    },
+    "keywords": "budget cost calculator first day Cairo SIM eSIM taxi meals water tip RUB EUR USD бюджет калькулятор цены сим карта сим-карта есим ميزانية حاسبة"
+  },
+  {
+    "id": "giza-day-cost-calculator",
+    "glyph": "ticket",
+    "area": "price",
+    "href": {
+      "en": "/guides/gem-and-pyramids/#giza-cost-calculator",
+      "ar": "/ar/guides/gem-and-pyramids/#giza-cost-calculator",
+      "ru": "/ru/guides/gem-and-pyramids/#giza-cost-calculator"
+    },
+    "en": {
+      "title": "Giza Sightseeing Day Estimator",
+      "short": "Add up Giza Plateau entry, optional GEM or pyramid interior quotes, local taxi, water, camel rides, a guide or a driver.",
+      "cta": "Estimate Giza day",
+      "badge": "Free tool"
+    },
+    "ar": {
+      "title": "حاسبة تكلفة يوم الجيزة والأهرامات",
+      "short": "احسب دخول هضبة الجيزة وأضف أسعار تذاكر المتحف الكبير أو داخل الأهرامات مع التاكسي والمياه والجمال والمرشد والسائق.",
+      "cta": "احسب يوم الجيزة",
+      "badge": "أداة مجانية"
+    },
+    "ru": {
+      "title": "Расчет дня в Гизе и у пирамид",
+      "short": "Посчитайте вход на плато Гиза, свои цены билетов в GEM или внутрь пирамид, такси, воду, верблюдов, гида и водителя.",
+      "cta": "Рассчитать день в Гизе",
+      "badge": "Инструмент"
+    },
+    "keywords": "GEM Giza Pyramids Giza tickets cost calculator camel guide driver пирамида пирамиды Гиза GEM билеты калькулятор الجيزة الأهرامات تذاكر"
+  },
+  {
+    "id": "cairo-airport-driver-card",
+    "glyph": "taxi",
+    "area": "route",
+    "href": {
+      "en": "/guides/cairo-airport-to-city/#driver-card",
+      "ar": "/ar/guides/cairo-airport-to-city/#driver-card",
+      "ru": "/ru/guides/cairo-airport-to-city/#driver-card"
+    },
+    "en": {
+      "title": "Airport Driver Card (EN/AR)",
+      "short": "Pick Downtown, Zamalek, Maadi, Giza or New Cairo to show your driver clear Arabic instructions.",
+      "cta": "Open driver card",
+      "badge": "Printable card"
+    },
+    "ar": {
+      "title": "بطاقة سائق مطار القاهرة",
+      "short": "اختر وسط البلد أو الزمالك أو المعادي أو الجيزة أو القاهرة الجديدة لعرض تعليمات واضحة للسائق.",
+      "cta": "افتح بطاقة السائق",
+      "badge": "قابلة للطباعة"
+    },
+    "ru": {
+      "title": "Карточка для водителя (RU/AR)",
+      "short": "Выберите район Каира и покажите водителю понятный текст на арабском языке.",
+      "cta": "Открыть карточку",
+      "badge": "Для печати"
+    },
+    "keywords": "airport driver card Arabic Downtown Zamalek Maadi Giza New Cairo taxi аэропорт карточка водителю مطار سائق بطاقة"
+  },
+  {
+    "id": "egypt-itinerary-checker",
+    "glyph": "list-checks",
+    "area": "plan",
+    "enOnlyAr": true,
+    "href": {
+      "en": "/guides/check-your-egypt-itinerary/#itinerary-checker",
+      "ar": "/guides/check-your-egypt-itinerary/#itinerary-checker",
+      "ru": "/ru/guides/check-your-egypt-itinerary/#itinerary-checker"
+    },
+    "en": {
+      "title": "Egypt Itinerary Reality Checker",
+      "short": "Paste any ChatGPT or blog plan locally in your browser to catch Luxor day-trip, Friday and traffic errors.",
+      "cta": "Check your itinerary",
+      "badge": "Free tool"
+    },
+    "ar": {
+      "title": "Egypt Itinerary Reality Checker",
+      "short": "Paste any ChatGPT or blog plan locally in your browser to catch Luxor day-trip, Friday and traffic errors.",
+      "cta": "Check your itinerary",
+      "badge": "Free tool"
+    },
+    "ru": {
+      "title": "Проверка маршрута по Египту",
+      "short": "Вставьте план из ChatGPT или блога и найдите ошибки с Луксором, пятницей и пробками.",
+      "cta": "Проверить маршрут",
+      "badge": "Инструмент"
+    },
+    "keywords": "itinerary checker ChatGPT AI plan validate traffic Friday 7 days проверка маршрута план فحص خطة"
+  },
+  {
+    "id": "egypt-emergency-card",
+    "glyph": "phone",
+    "area": "safe",
+    "href": {
+      "en": "/guides/egypt-emergency-numbers/#emergency-card",
+      "ar": "/ar/guides/egypt-emergency-numbers/#emergency-card",
+      "ru": "/ru/guides/egypt-emergency-numbers/#emergency-card"
+    },
+    "en": {
+      "title": "Bilingual Emergency Card",
+      "short": "One-tap call links for 112, Police, Ambulance, Tourist Police and hotlines in English and Arabic.",
+      "cta": "Open emergency card",
+      "badge": "Printable card"
+    },
+    "ar": {
+      "title": "بطاقة الطوارئ ثنائية اللغة",
+      "short": "أزرار اتصال مباشر للأرقام 112 والشرطة والإسعاف وشرطة السياحة والخط الساخن بالعربية والإنجليزية.",
+      "cta": "افتح بطاقة الطوارئ",
+      "badge": "قابلة للطباعة"
+    },
+    "ru": {
+      "title": "Экстренные номера (RU/AR)",
+      "short": "Кнопки вызова 112, полиции, скорой, туристической полиции и горячей линии на двух языках.",
+      "cta": "Открыть карточку",
+      "badge": "Для печати"
+    },
+    "keywords": "emergency card PNG download screenshot 112 122 123 126 19654 police ambulance экстренные номера карточка скачать طوارئ بطاقة"
+  }
+]

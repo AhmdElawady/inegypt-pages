@@ -1,0 +1,112 @@
+---
+footerQr: true
+qrCt: web_ru_guide_itinerary_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/check-your-egypt-itinerary-ru.png
+permalink: /ru/guides/check-your-egypt-itinerary/index.html
+title: Составили маршрут по Египту в ChatGPT? Проверьте, сработает ли он
+description: "Бесплатная проверка любого маршрута из ИИ или блога прямо в браузере: расстояния Каир–Луксор, пробки в Гизе, пятница, билеты ENR и трамвай в Александрии."
+lang: ru
+altUrls: { en: "/guides/check-your-egypt-itinerary/", ru: "/ru/guides/check-your-egypt-itinerary/" }
+navCt: web_ru_guide_itinerary
+atomIds: [process_gem_timed_entry, process_giza_ticket_scope, process_enr_official_booking, warning_alexandria_tram_suspended, scam_closed_road]
+related: [gem-and-pyramids, egypt-trains, getting-around-egypt]
+faq:
+  - q: "Можно ли вставить маршрут из ChatGPT прямо в InEgypt?"
+    a: "Да. Откройте План → Перенести свой план, вставьте текст из ChatGPT, блога или заметок, и InEgypt сопоставит места, расставит остановки, добавит время в пути и отметит ошибки."
+  - q: "Почему из Каира в Луксор нельзя съездить одним днем?"
+    a: "Луксор находится более чем в 650 км к югу от Каира. Дорога или дневной поезд займут почти весь день в каждую сторону, поэтому для Луксора нужны отдельные дни с ночным поездом или перелетом."
+  - q: "Что меняется в Каире в пятницу днем?"
+    a: "Пятница является днем общей молитвы: меняются пробки, вход туристов в мечети ограничен во время полуденной молитвы, а многие рынки и офисы открываются позже."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set gem = atoms.atoms.process_gem_timed_entry -%}
+{%- set enr = atoms.atoms.process_enr_official_booking -%}
+{%- set tram = atoms.atoms.warning_alexandria_tram_suspended -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Обычные ИИ-чаты пишут гладкие маршруты по Египту, но часто недооценивают пробки Каира, предлагают съездить в Луксор одним днем, забывают про пятничную молитву, онлайн-ограничения ENR и приостановку трамвая в Александрии. Проверьте черновик ниже прямо в браузере или вставьте его в <b>InEgypt → Перенести свой план</b>.</p>
+</div>
+
+<section class="itinerary-checker" id="itinerary-checker" aria-labelledby="checker-title">
+  <div class="itinerary-checker__head">
+    <p class="page-label">Бесплатный инструмент · Работает локально в браузере</p>
+    <h2 id="checker-title">Сработает ли мой маршрут по Египту?</h2>
+    <p class="small muted">Текст никуда не отправляется. Проверка ловит 7 частых ошибок по расстояниям, пробкам, пятнице, билетам и поездам.</p>
+  </div>
+  <p data-check-static class="small muted">Включите JavaScript для мгновенной проверки или сравните свой черновик с примером ниже.</p>
+  <div data-check-app hidden class="stack">
+    <label for="itinerary-input">Вставьте ваш маршрут по Египту (разделяйте дни как «День 1:», «День 2:»)</label>
+    <textarea id="itinerary-input" placeholder="День 1: Пирамиды Гизы и Большой Египетский музей...&#10;День 2: Хан-эль-Халили и Цитадель..."></textarea>
+    <div class="itinerary-checker__actions">
+      <button type="button" class="btn btn--plan" data-check-run>Проверить маршрут</button>
+      <button type="button" class="btn btn--quiet" data-check-example>Загрузить перегруженный пример</button>
+      <button type="button" class="btn btn--quiet" data-check-clear>Очистить</button>
+      <button type="button" class="btn btn--quiet" data-check-copy disabled>Копировать отчет</button>
+      <span class="small muted" data-check-status role="status" aria-live="polite"></span>
+    </div>
+    <div class="checker-results" data-check-results role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="{{ '/assets/js/itinerary-check.js' | url }}?v={{ assetVersion.itinerary }}"></script>
+</section>
+
+<h2 id="cairo-3-day-comparison">Перегруженный и исправленный план на 3 дня в Каире</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--warn">
+    <span class="compare-card__tag">Перегруженный черновик · Избегайте</span>
+    <h3>Типичный ответ ИИ на 3 дня</h3>
+    <ul>
+      <li><b>День 1:</b> Пирамиды Гизы + GEM + Хан-эль-Халили + Цитадель в один день (пересечение всего города по пробкам).</li>
+      <li><b>День 2 (пятница):</b> мечети на Аль-Муизз в полдень + поездка в Луксор одним днем на поезде (нереально: 650+ км в одну сторону).</li>
+      <li><b>День 3:</b> поездка в Александрию и прогулка на историческом трамвае Raml (временно приостановлен).</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Исправлено · Реалистичный темп</span>
+    <h3>По районам и времени в пути</h3>
+    <ol>
+      <li><b>День 1 (Западный берег / Гиза):</b> Пирамиды утром, обед и запас 20–30 минут, заранее купленный слот GEM днем (только карта).</li>
+      <li><b>День 2 (Исламский Каир):</b> Цитадель утром, улица Аль-Муизз и Хан-эль-Халили днем (без осмотра мечетей в пятницу днем).</li>
+      <li><b>День 3 (Центр и Старый Каир):</b> Коптский Каир утром, Египетский музей на Тахрире днем, набережная Нила или фелука на закате.</li>
+    </ol>
+  </article>
+</div>
+
+<div class="checklist-card" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Скопируйте исправленный план на 3 дня</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="День 1: Пирамиды Гизы утром, обед и запас 20-30 минут, слот в Большой Египетский музей (GEM) днем (только оплата картой или онлайн).&#10;День 2: Цитадель Саладина утром, улица Аль-Муизз и Хан-эль-Халили днем (избегайте мечетей во время пятничной дневной молитвы).&#10;День 3: Коптский Каир утром, Египетский музей на Тахрире днем, прогулка по Нилу или фелука на закате." data-copied="План скопирован">{% icon "copy" %}<span>Копировать план</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="small muted">Сохраните в Заметки или вставьте прямо в InEgypt → План → Перенести свой план.</p>
+</div>
+
+<h2>Пять частых ошибок ИИ-маршрутов по Египту</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Что советует ИИ и что происходит на деле</caption>
+  <thead><tr><th scope="col">Частая ошибка в плане</th><th scope="col">Реальность на месте</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1. «Однодневная поездка в Луксор из Каира»</th><td>До Луксора более 650 км. Дорога займет весь день в одну сторону: закладывайте ночной спальный поезд или перелет и минимум 2–3 ночи.</td></tr>
+    <tr><th scope="row">2. Пирамиды + GEM + Хан-эль-Халили утром</th><td>Гиза и GEM на западе, Исламский Каир на другом конце города. Совмещение съест часы в пробках и сорвет слот GEM ({{ source(gem) }}).</td></tr>
+    <tr><th scope="row">3. «Купите поезд Каир–Луксор онлайн на ENR»</th><td>Сайт и приложение ENR чаще продают тарифы для граждан Египта; иностранцы берут обычные билеты с паспортом в кассе, либо спальные поезда на Abela Trains ({{ source(enr) }}).</td></tr>
+    <tr><th scope="row">4. Мечети в пятницу в полдень</th><td>Во время дневной пятничной молитвы вход в мечети закрыт для туристов, а часть лавок открывается позже.</td></tr>
+    <tr><th scope="row">5. «Прокатитесь на трамвае Raml в Александрии»</th><td>Трамвай Raml приостановлен на время реконструкции; пользуйтесь автобусами или такси ({{ source(tram) }}).</td></tr>
+  </tbody>
+</table></div>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["process_gem_timed_entry", "process_giza_ticket_scope", "process_enr_official_booking", "warning_alexandria_tram_suspended"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Функция «Перенести свой план» не требует аккаунта: она читает вставленный текст, проверяет его по местам, транспорту и календарю Египта, но не бронирует отели, рейсы или билеты.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Билеты GEM по времени: <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>, проверено {{ gem.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Правила ENR: <a href="{{ enr.source.url }}" rel="noopener">enr.gov.eg</a>, проверено {{ enr.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Трамвай в Александрии: <a href="{{ tram.source.url }}" rel="noopener">sis.gov.eg</a>, проверено {{ tram.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Превратите черновик ИИ в рабочий план", ["Вставьте маршрут из ChatGPT, блога или заметок", "Реальное время в пути и пятничные предупреждения", "Маршруты метро, поездов и автобусов до каждой точки"], "web_ru_guide_itinerary", false, "ru") }}

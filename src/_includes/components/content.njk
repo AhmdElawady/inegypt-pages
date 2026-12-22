@@ -7,9 +7,9 @@
 {% macro ticket(id, lang="en") -%}
 {%- set a = atoms.atoms[id] -%}
 {%- set t = strings[lang] -%}
-{%- if a and a.siteUsable -%}
+{%- if a and a.siteUsable -%}{%- set at = a | atomText(lang, atomsRu) -%}
 <article class="ticket">
-  <div class="ticket__label">{{ a[lang].title }}</div>
+  <div class="ticket__label">{{ at.title }}</div>
   <div class="ticket__value num" dir="ltr"><bdi>{% if a.min == a.max %}{{ a.min }}{% else %}{{ a.min }}–{{ a.max }}{% endif %}</bdi> <span class="ticket__unit">{{ "%" if a.unit == "percent" else a.currency }}</span></div>
   <div class="ticket__tear" aria-hidden="true"></div>
   <div class="ticket__meta">
@@ -33,15 +33,15 @@
     English one and says so. level: the heading level that fits the page. -#}
 {% macro guideCard(slug, lang="en", level="h3", sizes="(max-width: 639px) 92vw, (max-width: 1023px) 44vw, 340px", attrs="") -%}
 {%- set g = guideIndex[slug] -%}
-{%- set inAr = lang == "ar" and g.ar -%}
-{%- set enOnly = lang == "ar" and not g.ar -%}
-{%- set text = g.ar if inAr else g -%}
-<a class="guide-card" href="{{ (("/ar/guides/" if inAr else "/guides/") + slug + "/") | url }}"{% if enOnly %} hreflang="en"{% endif %}{{ attrs | safe }}>
+{%- set localized = lang != "en" and g[lang] -%}
+{%- set enOnly = lang != "en" and not g[lang] -%}
+{%- set text = g[lang] if localized else g -%}
+<a class="guide-card" href="{{ (("/" + lang + "/guides/" if localized else "/guides/") + slug + "/") | url }}"{% if enOnly %} hreflang="en"{% endif %}{% if g.keywords %} data-search-terms="{{ g.keywords }}"{% endif %}{{ attrs | safe }}>
   <div class="guide-card__media">{{ picture(g.thumb, "", sizes) }}</div>
   <div class="guide-card__body">
-    {%- if enOnly %}<span class="guide-card__lang">بالإنجليزية · <bdi lang="en">English</bdi></span>{% endif %}
+    {%- if enOnly %}<span class="guide-card__lang">{{ "بالإنجليزية" if lang == "ar" else "На английском" }} · <bdi lang="en">English</bdi></span>{% endif %}
     <{{ level }}{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ text.title }}</{{ level }}>
-    <p{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ text.short }}</p>
+    <p{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ text.short | fillAtoms(atoms.atoms) }}</p>
   </div>
 </a>
 {%- endmacro %}

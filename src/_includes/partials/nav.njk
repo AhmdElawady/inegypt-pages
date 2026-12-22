@@ -1,10 +1,10 @@
 {#- Links go to the page in the reader's language when it exists (localUrl reads each page's altUrls). -#}
 {%- set links = [["/features/", t.nav.features], ["/guides/", t.nav.guides], ["/pro/", t.nav.pro], ["/support.html", t.nav.support]] -%}
-{%- set other = altUrls | languageSwitch(lang, t.nav) -%}
-{%- set otherUrl = langSwitchUrl or (altUrls[other.code] if altUrls else ("/" if lang == "ar" else "/ar/")) -%}
+{%- set langOpts = altUrls | languageOptions(lang) -%}
+{%- set homeLabel = "، الرئيسية" if lang == "ar" else (", главная" if lang == "ru" else ", home") -%}
 <header class="nav" data-nav>
   <div class="container container--wide nav__bar">
-    <a class="nav__logo" href="{{ '/' | localUrl(lang) | url }}" aria-label="InEgypt{{ '، الرئيسية' if lang == 'ar' else ', home' }}">
+    <a class="nav__logo" href="{{ '/' | localUrl(lang) | url }}" aria-label="InEgypt{{ homeLabel }}">
       <img src="{{ '/assets/logo/mark-orange.svg' | url }}" alt="" width="32" height="32">
       <span>InEgypt</span>
     </a>
@@ -12,7 +12,15 @@
       {%- for l in links %}{% set href = l[0] | localUrl(lang) %}<a href="{{ href | url }}"{% if page.url.startsWith(href) %} aria-current="page"{% endif %}>{{ l[1] }}</a>{% endfor %}
     </nav>
     <div class="nav__end">
-      {% if other %}<a class="nav__lang" href="{{ otherUrl | url }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.label }}</a>{% endif %}
+      <details class="nav__lang-menu">
+        <summary class="nav__lang" aria-label="{{ lang | upper }}: {{ t.nav.langLabel or 'Language' }}"><bdi dir="ltr">{{ lang | upper }}</bdi>{% icon "caret-down" %}</summary>
+        <nav class="nav__lang-panel" aria-label="{{ t.nav.langLabel or 'Language' }}">
+          {%- for opt in langOpts %}
+          {%- set fallbackHint = "Home" if opt.code == "en" else ("الرئيسية" if opt.code == "ar" else "Главная") %}
+          <a href="{{ opt.href | url }}" lang="{{ opt.code }}" hreflang="{{ opt.code }}" data-lang-choice="{{ opt.code }}"{% if opt.fallback %} data-lang-fallback="1"{% endif %}{% if opt.current %} aria-current="true"{% endif %}><span>{{ opt.label }}</span>{% if opt.fallback %}<span class="nav__lang-hint">{{ fallbackHint }}</span>{% endif %}</a>
+          {%- endfor %}
+        </nav>
+      </details>
       <a class="btn nav__get" href="{{ (navCt or 'web_home_nav') | appLink }}">{% icon "arrow-circle-down-fill" %}<span class="nav__get-long">{{ t.nav.get }}</span><span class="nav__get-short">{{ t.nav.getShort }}</span></a>
       <details class="nav__menu">
         <summary aria-label="{{ t.nav.menu }}"><span aria-hidden="true"></span></summary>

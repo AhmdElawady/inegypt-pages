@@ -1,0 +1,95 @@
+---
+footerQr: true
+qrCt: web_ru_guide_emergency_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-emergency-numbers-ru.png
+permalink: /ru/guides/egypt-emergency-numbers/index.html
+title: Какие экстренные номера действуют в Египте?
+description: Официальные номера экстренных служб и туристической полиции Египта (112, 122, 123, 180, 126, 19654) с кнопками вызова и двуязычной карточкой.
+lang: ru
+altUrls: { en: "/guides/egypt-emergency-numbers/", ar: "/ar/guides/egypt-emergency-numbers/", ru: "/ru/guides/egypt-emergency-numbers/" }
+navCt: web_ru_guide_emergency
+atomIds: [emergency_unified, emergency_police, emergency_ambulance, emergency_fire, emergency_tourist_police, contact_tourism_hotline, emergency_traffic, emergency_gas, emergency_electricity, contact_cairo_transport_complaints]
+related: [cairo-airport-to-city, cairo-metro, egypt-prices]
+faq:
+  - q: "Какой единый номер экстренных служб в Египте?"
+    a: "112: единый номер экстренных служб, а также 122 (полиция), 123 (скорая) и 180 (пожарная служба)."
+  - q: "Какой номер туристической полиции в Египте?"
+    a: "Туристическая полиция: 126. Горячая линия Министерства туризма и древностей: 19654."
+  - q: "Открываются ли экстренные номера в InEgypt без интернета?"
+    a: "Да. Страница экстренных номеров в приложении InEgypt работает офлайн."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source with context -%}
+{%- set primaryIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline"] -%}
+{%- set contactIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline", "emergency_traffic", "emergency_gas", "emergency_electricity", "contact_cairo_transport_complaints"] -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">В Египте звоните <a class="tel-link" href="tel:112"><bdi dir="ltr">112</bdi></a> (единый номер), <a class="tel-link" href="tel:122"><bdi dir="ltr">122</bdi></a> (полиция), <a class="tel-link" href="tel:123"><bdi dir="ltr">123</bdi></a> (скорая), <a class="tel-link" href="tel:180"><bdi dir="ltr">180</bdi></a> (пожарные), <a class="tel-link" href="tel:126"><bdi dir="ltr">126</bdi></a> (туристическая полиция) и <a class="tel-link" href="tel:19654"><bdi dir="ltr">19654</bdi></a> (горячая линия туризма).</p>
+</div>
+
+<section class="emergency-card" id="emergency-card" aria-labelledby="emergency-card-title" data-copy-group>
+  <div class="emergency-card__head">
+    <div>
+      <h2 id="emergency-card-title">Нажмите для вызова · Двуязычная карточка</h2>
+      <p class="small muted">Сделайте скриншот или распечатайте карточку. Нажатие лишь открывает набор номера и не звонит автоматически.</p>
+    </div>
+    <div class="emergency-card__actions">
+      <button type="button" class="btn btn--plan" data-download-emergency-png>{% icon "arrow-circle-down-fill" %}<span>Скачать карточку PNG</span></button>
+      <button type="button" class="btn btn--quiet" data-print-card>{% icon "printer" %}<span>Печать / PDF</span></button>
+      <button type="button" class="btn btn--quiet" data-compact-card aria-pressed="false" data-enter-label="Режим скриншота" data-exit-label="Обычный вид">{% icon "device-mobile" %}<span>Режим скриншота</span></button>
+      {%- set copyLines = ["Экстренные номера Египта"] -%}
+      {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}{% set ct = c | atomText("ru", atomsRu) %}{% set _ = copyLines.push(c.number ~ " · " ~ ct.title ~ " (" ~ c.ar.title ~ ")") %}{% endif %}{% endfor -%}
+      {%- set _ = copyLines.push("https://inegypt.app/ru/guides/egypt-emergency-numbers/") -%}
+      <button type="button" class="btn btn--quiet" data-copy-text="{{ copyLines | join('\n') }}" data-copied="Номера скопированы">{% icon "copy" %}<span>Копировать все номера ({{ contactIds | length }})</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  {%- set pngPrimary = [] -%}
+  {%- set pngSecondary = [] -%}
+  {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}{% set ct = c | atomText("ru", atomsRu) -%}
+    {%- if id in primaryIds %}{% set _ = pngPrimary.push({ title: ct.title, arTitle: c.ar.title, number: c.number, visitor: (id == "emergency_tourist_police" or id == "contact_tourism_hotline") }) -%}
+    {%- else %}{% set _ = pngSecondary.push({ title: ct.title, number: c.number }) -%}{% endif -%}
+  {%- endif %}{% endfor -%}
+  <script id="emergency-card-data" type="application/json">{{ { lang: "ru", title: "Экстренные номера Египта", subtitle: "Официальные службы и помощь туристам · Сохраните офлайн", url: "https://inegypt.app/ru/guides/egypt-emergency-numbers/", primary: pngPrimary, secondary: pngSecondary } | json | safe }}</script>
+  <p class="emergency-card__print-note">InEgypt · https://inegypt.app/ru/guides/egypt-emergency-numbers/ · Официальные экстренные номера Египта.</p>
+  <div class="emergency-tiles">
+    {%- for id in primaryIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}{% set ct = c | atomText("ru", atomsRu) %}
+    {%- set isVisitor = id == "emergency_tourist_police" or id == "contact_tourism_hotline" %}
+    <a class="emergency-tile{% if isVisitor %} emergency-tile--visitor{% endif %}" href="tel:{{ c.number }}" aria-label="Позвонить: {{ ct.title }} {{ c.number }}">
+      <span class="emergency-tile__names">
+        <strong>{{ ct.title }}</strong>
+        <span lang="ar" dir="rtl">{{ c.ar.title }}</span>
+      </span>
+      <span class="emergency-tile__dial">
+        <bdi class="num" dir="ltr">{{ c.number }}</bdi>
+        <span class="tile tile--filled {{ 'area-route' if isVisitor else 'area-safe' }}" aria-hidden="true">{% icon "phone" %}</span>
+      </span>
+    </a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<h2>Официальные номера служб</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Экстренные и справочные номера Египта</caption>
+  <thead><tr><th scope="col">Служба</th><th scope="col">Номер</th><th scope="col">Назначение</th></tr></thead>
+  <tbody>
+    {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}{% set ct = c | atomText("ru", atomsRu) %}
+    <tr>
+      <th scope="row">{{ ct.title }}<div class="meta" lang="ar" dir="rtl">{{ c.ar.title }}</div></th>
+      <td class="num-cell"><a class="tel-link" href="tel:{{ c.number }}" aria-label="Позвонить {{ c.number }}"><bdi dir="ltr">{{ c.number }}</bdi></a></td>
+      <td>{{ ct.subtitle }}<div class="meta">{{ source(c) }}</div></td>
+    </tr>
+    {%- endif %}{% endfor %}
+  </tbody>
+</table></div>
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Приложение независимо и не связано с государственными органами. Этот сайт не записывает, на какие номера вы нажимаете.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>NTRA (<a href="https://www.tra.gov.eg/ar/atrc-faq/important-telephone-numbers/" rel="noopener">tra.gov.eg</a>), МВД Египта (<a href="https://moi.gov.eg/home/EmergancyNumber" rel="noopener">moi.gov.eg</a>), Министерство туризма и древностей (19654) и губернаторство Каира (15496).</li>
+</ul>
+
+{{ appbox("Сохраните экстренные номера офлайн на iPhone", ["112, 122, 123, 126 и 19654 всегда доступны без сети", "Честные цены и советы против уловок на 9 языках", "Сохраненный план поездки работает без интернета"], "web_ru_guide_emergency", false, "ru") }}

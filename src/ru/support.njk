@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+footerQr: true
+qrCt: web_ru_support_qr
+shareImage: /assets/share/home-ru.png
+permalink: /ru/support/index.html
+lang: ru
+navCt: web_ru_support
+altUrls: { en: "/support.html", ar: "/ar/support/", ru: "/ru/support/" }
+eleventyComputed:
+  title: "{{ support.ru.title }}"
+  description: "{{ support.ru.description }}"
+---
+{% include "pages/support.njk" %}

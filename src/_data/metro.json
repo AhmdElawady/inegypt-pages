@@ -264,5 +264,126 @@
     "green",
     "red",
     "blue"
-  ]
+  ],
+  "stationNamesRu": {
+    "Helwan": "Хелуан",
+    "Ain Helwan": "Айн-Хелуан",
+    "Helwan University": "Университет Хелуан",
+    "Wadi Hof": "Вади-Хоф",
+    "Hadayeq Helwan": "Хадаек-Хелуан",
+    "El Maasara": "Эль-Маасара",
+    "Tora El Asmant": "Тора-эль-Асмант",
+    "Kozzika": "Коззика",
+    "Tora El Balad": "Тора-эль-Балад",
+    "Thakanat El Maadi": "Саканат-эль-Маади",
+    "Maadi": "Маади",
+    "Hadayeq El Maadi": "Хадаек-эль-Маади",
+    "Dar El Salam": "Дар-эс-Салам",
+    "El Zahraa": "Эз-Захраа",
+    "Mar Girgis": "Мар-Гиргис",
+    "El Malek El Saleh": "Эль-Малик-эс-Салих",
+    "Sayeda Zeinab": "Сайеда-Зейнаб",
+    "Saad Zaghloul": "Саад-Заглул",
+    "Sadat": "Садат",
+    "Nasser": "Насер",
+    "Ahmed Orabi": "Ахмед Ораби",
+    "Al Shohadaa": "Аш-Шухада",
+    "Ghamra": "Гамра",
+    "El Demerdash": "Эль-Демирдаш",
+    "Manshiet El Sadr": "Маншият-эс-Садр",
+    "Kobri El Qobba": "Кобри-эль-Кубба",
+    "Hammamat El Qobba": "Хаммамат-эль-Кубба",
+    "Saray El Qobba": "Сарай-эль-Кубба",
+    "Hadayeq El Zaitoun": "Хадаек-эз-Зейтун",
+    "Helmeyet El Zaitoun": "Хельмият-эз-Зейтун",
+    "El Matareya": "Эль-Матария",
+    "Ain Shams": "Айн-Шамс",
+    "Ezbet El Nakhl": "Эзбет-эн-Нахль",
+    "El Marg": "Эль-Марг",
+    "New El-Marg": "Новый Эль-Марг",
+    "Shobra El Kheima": "Шубра-эль-Хейма",
+    "Kolleyet El Zeraa": "Коллият-эз-Зераа",
+    "El Mezallat": "Эль-Мезаллат",
+    "El Khalafawy": "Эль-Халафави",
+    "St. Teresa": "Св. Тереза",
+    "Rod El Farag": "Род-эль-Фараг",
+    "Masarra": "Масарра",
+    "Attaba": "Аттаба",
+    "Mohamed Naguib": "Мохамед Нагиб",
+    "Opera": "Опера",
+    "Dokki": "Докки",
+    "El Bohouth": "Эль-Бухус",
+    "Cairo University": "Каирский университет",
+    "Faisal": "Файсал",
+    "Giza": "Гиза",
+    "Omm El Masryeen": "Умм-эль-Масриин",
+    "Sakiat Mekky": "Сакият-Мекки",
+    "El Mounib": "Эль-Муниб",
+    "Adly Mansour": "Адли Мансур",
+    "El Haykestep": "Эль-Хайкстеп",
+    "Omar Ibn El Khattab": "Омар ибн эль-Хаттаб",
+    "Qubaa": "Кубаа",
+    "Hesham Barakat": "Хишам Баракат",
+    "El Nozha": "Эн-Нузха",
+    "Nadi El Shams": "Нади-эш-Шамс",
+    "Alf Maskan": "Альф Маскан",
+    "Heliopolis": "Гелиополис",
+    "Haroun": "Харун",
+    "Al Ahram": "Эль-Ахрам",
+    "Kolleyet El Banat": "Коллият-эль-Банат",
+    "Stadium": "Стадион",
+    "Fair Zone": "Выставочный центр",
+    "Abbassia": "Аббасия",
+    "Abdo Pasha": "Абдо Паша",
+    "El Geish": "Эль-Гейш",
+    "Bab El Shaaria": "Баб-эш-Шаария",
+    "Maspero": "Масперо",
+    "Safaa Hegazy": "Сафаа Хегази",
+    "Kit Kat": "Кит-Кат",
+    "Sudan": "Судан",
+    "Imbaba": "Имбаба",
+    "El Bohy": "Эль-Бохи",
+    "El Qawmeya El Arabiya": "Эль-Каумия эль-Арабия",
+    "Ring Road": "Кольцевая дорога",
+    "Rod El Farag Corridor": "Коридор Род-эль-Фараг",
+    "Tawfikia": "Тауфикия",
+    "Wadi El Nile": "Вади-эн-Нил",
+    "Gamet El Dowal": "Гамет-эд-Доваль",
+    "Boulaq El Dakrour": "Булак-эд-Дакрур"
+  },
+  "stationAliasesRu": {
+    "Al Shohadaa": [
+      "Аль-Шухада",
+      "Шухада",
+      "Рамсес"
+    ],
+    "Cairo University": [
+      "Университет Каира"
+    ],
+    "Safaa Hegazy": [
+      "Замалек"
+    ],
+    "Sadat": [
+      "Тахрир"
+    ],
+    "Mar Girgis": [
+      "Коптский Каир",
+      "Мар Гиргис"
+    ],
+    "Nasser": [
+      "Гамаль Абдель Насер"
+    ],
+    "Heliopolis": [
+      "Гелиополис",
+      "Миср аль-Гедида"
+    ],
+    "Attaba": [
+      "Эль-Атаба",
+      "Атаба"
+    ],
+    "Fair Zone": [
+      "Ярмарка",
+      "Фэйр Зоун"
+    ]
+  }
 }

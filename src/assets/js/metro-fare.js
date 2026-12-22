@@ -3,6 +3,8 @@
 export function network(metro) {
   const edges = new Map();
   const namesAr = new Map(Object.entries(metro.stationNamesAr));
+  const namesRu = new Map(Object.entries(metro.stationNamesRu || {}));
+  const aliasesRu = metro.stationAliasesRu || {};
   const lines = new Map();
   for (const { name, nameAr } of metro.interchanges) namesAr.set(name, nameAr);
   for (const line of metro.lines) {
@@ -23,7 +25,7 @@ export function network(metro) {
       }
     }
   }
-  return { edges, namesAr, lines };
+  return { edges, namesAr, namesRu, aliasesRu, lines };
 }
 
 // Breadth first by stops ridden. Keep separate arrivals on each service
@@ -60,10 +62,19 @@ export function tierFor(count, bands) {
   return bands.findIndex(({ from, to }, i) => count >= from && (i === bands.length - 1 || count <= to));
 }
 
-// Match either spelling, ignoring accents, Arabic vowel marks and punctuation.
-const normalize = text => text.toLowerCase().normalize("NFD").replace(/[\p{M}\s.ـ-]/gu, "");
+// Match EN, AR, or RU spellings, ignoring accents, Cyrillic ё/е, Arabic vowel marks and punctuation.
+export const normalize = text => String(text || "").toLowerCase().replace(/ё/g, "е").normalize("NFD").replace(/[\p{M}\s.ـ-]/gu, "");
 
-function stationPicker(input, stations, name, graph, badge, update) {
+export function stationKeys(graph, id) {
+  const keys = [normalize(id), normalize(graph.namesAr.get(id))];
+  const ru = graph.namesRu?.get(id);
+  if (ru) keys.push(normalize(ru));
+  const aliases = graph.aliasesRu?.[id];
+  if (Array.isArray(aliases)) for (const a of aliases) keys.push(normalize(a));
+  return keys.filter(Boolean);
+}
+
+function stationPicker(input, stations, name, graph, badge, update, initialId, lang) {
   const field = input.closest(".metro-station");
   const popup = field.querySelector(".metro-popup");
   const list = popup.querySelector('[role="listbox"]');
@@ -75,14 +86,15 @@ function stationPicker(input, stations, name, graph, badge, update) {
     option.id = list.id + "-" + i;
     option.setAttribute("role", "option");
     const label = document.createElement("span");
-    label.textContent = name(id);
+    const ruName = lang === "ru" ? graph.namesRu?.get(id) : null;
+    label.textContent = ruName ? `${id} · ${ruName}` : name(id);
     option.append(label, ...badges(id));
     option.addEventListener("click", () => {
       select(id);
       input.blur(); // Dismiss the on-screen keyboard after a tap.
     });
     list.append(option);
-    return { id, option, keys: [normalize(id), normalize(graph.namesAr.get(id))] };
+    return { id, option, keys: stationKeys(graph, id) };
   });
   let matches, active, previous;
 
@@ -185,16 +197,27 @@ function stationPicker(input, stations, name, graph, badge, update) {
     input.focus();
     open();
   });
-  set(input.dataset.example);
+  set(initialId || input.dataset.example);
   return set;
 }
 
 function enhance(form) {
-  const { metro, bands, copy, currency } = JSON.parse(document.getElementById("metro-data").textContent);
+  const { metro, bands, copy, currency, checkedAt, pageUrl } = JSON.parse(document.getElementById("metro-data").textContent);
   const graph = network(metro);
   const lang = document.documentElement.lang;
   const name = id => lang === "ar" ? graph.namesAr.get(id) : id;
+  const bilingual = id => {
+    const ar = graph.namesAr.get(id);
+    if (!ar) return id;
+    return lang === "ar" ? `${ar} (${id})` : `${id} (${ar})`;
+  };
   const { from, to } = form.elements;
+  const STORE_KEY = "inegypt_metro_pair";
+  let savedPair = null;
+  try {
+    const parsed = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
+    if (parsed && graph.edges.has(parsed.from) && graph.edges.has(parsed.to)) savedPair = parsed;
+  } catch { /* sessionStorage unavailable */ }
   const stations = [...graph.edges.keys()].sort((a, b) => name(a).localeCompare(name(b), lang));
   function badge(line) {
     const chip = document.createElement("bdi");
@@ -205,40 +228,87 @@ function enhance(form) {
   }
   const result = form.querySelector("[data-result]");
   const notice = form.querySelector("[data-notice]");
+  const exampleNote = form.querySelector("[data-example-note]");
+  const routeTitle = form.querySelector("[data-route-title]");
+  const copyBtn = form.querySelector("[data-copy-trip]");
+  const copyStatus = form.querySelector("[data-copy-status]");
   const rows = document.querySelectorAll("[data-tier]");
-  function update() {
+  let isDefaultExample = !savedPair;
+  let lastSummary = "";
+  function update(fromUser = false) {
+    if (fromUser) isDefaultExample = false;
     const start = from.dataset.station, end = to.dataset.station;
+    if (fromUser && start && end && graph.edges.has(start) && graph.edges.has(end)) {
+      try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ from: start, to: end })); } catch { /* ignore */ }
+    }
     const path = journey(graph, start, end);
     const tier = path ? tierFor(path.count, bands) : -1;
     rows.forEach((row, i) => row.classList.toggle("is-selected", i === tier));
     result.hidden = tier < 0;
     const message = !start || !end ? copy.empty : start === end ? copy.same : path ? "" : copy.unavailable;
     if (notice.textContent !== message) notice.textContent = message;
-    if (tier < 0) return;
+    if (tier < 0) { lastSummary = ""; return; }
     const color = metro.tierColors[tier];
+    const arrow = lang === "ar" ? " ← " : " → ";
+    const fareText = bands[tier].fare + " " + currency;
+    const changesText = path.legs.length === 1
+      ? copy.direct : path.legs.slice(1).map(leg => bilingual(leg.at)).join(lang === "ar" ? "، " : ", ");
     result.dataset.color = color;
-    result.querySelector("[data-fare]").textContent = bands[tier].fare + " " + currency;
+    if (exampleNote) exampleNote.hidden = !isDefaultExample;
+    if (routeTitle) routeTitle.textContent = bilingual(start) + arrow + bilingual(end);
+    result.querySelector("[data-fare]").textContent = fareText;
     result.querySelector("[data-count]").textContent = path.count;
     result.querySelector("[data-ticket]").textContent = copy[color];
-    result.querySelector("[data-changes]").textContent = path.legs.length === 1
-      ? copy.direct : path.legs.slice(1).map(leg => name(leg.at)).join(lang === "ar" ? "، " : ", ");
+    result.querySelector("[data-changes]").textContent = changesText;
+    const stepTexts = [];
     const steps = path.legs.map(({ at, line, direction }, i) => {
       const step = document.createElement("li");
       const instruction = document.createElement("span");
-      instruction.textContent = (i ? copy.change + " " + name(at) + " " : "") + copy.toward + " " + name(direction);
+      const text = (i ? copy.change + " " + bilingual(at) + " " : "") + copy.toward + " " + bilingual(direction);
+      instruction.textContent = text;
+      stepTexts.push(`${line}: ${text}`);
       step.append(badge(line), instruction);
       return step;
     });
     result.querySelector("ol").replaceChildren(...steps);
+    lastSummary = [
+      `${bilingual(start)}${arrow}${bilingual(end)}`,
+      `${copy.fare}: ${fareText} (${copy[color]})`,
+      `${copy.count}: ${path.count} | ${copy.changes}: ${changesText}`,
+      ...stepTexts,
+      `${copy.checkedOn}: ${checkedAt}`,
+      pageUrl
+    ].filter(Boolean).join("\n");
   }
-  const [setFrom, setTo] = [from, to].map(input => stationPicker(input, stations, name, graph, badge, update));
+  const [setFrom, setTo] = [from, to].map((input, i) =>
+    stationPicker(input, stations, name, graph, badge, () => update(true), savedPair ? (i === 0 ? savedPair.from : savedPair.to) : input.dataset.example, lang)
+  );
   form.querySelector("[data-swap]").addEventListener("click", () => {
     const start = from.dataset.station;
     setFrom(to.dataset.station);
     setTo(start);
-    update();
+    update(true);
   });
-  update();
+  form.querySelectorAll("[data-preset-from]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setFrom(btn.dataset.presetFrom);
+      setTo(btn.dataset.presetTo);
+      update(true);
+    });
+  });
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      if (!lastSummary) return;
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        if (copyStatus) {
+          copyStatus.textContent = copy.copiedSummary || "";
+          setTimeout(() => { copyStatus.textContent = ""; }, 2600);
+        }
+      } catch { /* clipboard unavailable */ }
+    });
+  }
+  update(false);
   document.getElementById("metro-lead").hidden = false;
   form.hidden = false;
 }

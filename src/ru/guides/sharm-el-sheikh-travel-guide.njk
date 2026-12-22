@@ -1,0 +1,128 @@
+---
+footerQr: true
+qrCt: web_ru_guide_sharm_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/sharm-el-sheikh-travel-guide-ru.png
+permalink: /ru/guides/sharm-el-sheikh-travel-guide/index.html
+title: Как спланировать Шарм-эль-Шейх, Синайский штамп и Каир?
+description: "Бесплатный 15-дневный штамп Южного Синая или полная виза, районы Шарм-эль-Шейха (SSH), Дахаб и сравнение перелета и автобуса в Каир."
+lang: ru
+altUrls: { en: "/guides/sharm-el-sheikh-travel-guide/", ru: "/ru/guides/sharm-el-sheikh-travel-guide/" }
+navCt: web_ru_guide_sharm
+atomIds: [process_south_sinai_free_stamp, price_visa_on_arrival, process_entry_visa_and_passport, warning_red_sea_excursion_inclusions, price_sim_card_tourist, process_sim_registration_and_phone_exemption, price_local_restaurant, price_bottled_water, scam_atm_dcc, process_heat_sun_and_desert_safety]
+related: [hurghada-travel-guide, gem-and-pyramids, getting-around-egypt, 7-day-egypt-itinerary]
+faq:
+  - q: "Кто может получить бесплатный Синайский штамп на 15 дней?"
+    a: "Подходящие путешественники, прилетающие напрямую в аэропорт Шарм-эль-Шейха (SSH), Табу или Нувейбу, могут запросить бесплатный штамп «Sinai Only» для Шарма, Дахаба, Нувейбы, Табы и Санта-Катарины. Для выезда в Каир, Луксор или Хургаду нужна полная виза Египта."
+  - q: "Есть ли поезд из Шарм-эль-Шейха в Каир?"
+    a: "Нет. На Синайском полуострове нет пассажирских поездов. Можно выбрать внутренний перелет (~1 час в небе) или автобус (обычно 6–8+ часов с учетом блокпостов и дороги)."
+  - q: "Нужна ли полная виза Египта для полета из Шарма в Каир к пирамидам?"
+    a: "Да. Даже однодневный перелет из Шарма в Каир выводит за пределы Южного Синая, поэтому вместо Синайского штампа нужна стандартная туристическая виза."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set sinai = atoms.atoms.process_south_sinai_free_stamp -%}
+{%- set visa = atoms.atoms.price_visa_on_arrival -%}
+{%- set sim = atoms.atoms.price_sim_card_tourist -%}
+{%- set water = atoms.atoms.price_bottled_water -%}
+{%- set meal = atoms.atoms.price_local_restaurant -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">При прямом прилете в <b>Шарм-эль-Шейх (SSH)</b> подходящие граждане могут бесплатно получить <b>15-дневный штамп «Sinai Only»</b> (Шарм, Дахаб, Нувейба, Таба и Санта-Катарина; {{ source(sinai) }}). Если планируете поездку в <b>Каир, Луксор или Хургаду</b>, нужна стандартная виза Египта (<bdi>{{ visa | priceText }}</bdi>). Поездов на Синае нет: для короткой поездки в Каир выбирайте перелет.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы гида по Шарм-эль-Шейху">
+  <a href="#sinai-stamp">Штамп или виза</a>
+  <a href="#sharm-zones">Районы и Дахаб</a>
+  <a href="#sharm-to-cairo">Шарм – Каир</a>
+  <a href="#sharm-checklist">Чек-лист прилета</a>
+</nav>
+
+<h2 id="sinai-stamp">Бесплатный Синайский штамп или полная виза Египта?</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Бесплатно · Только Южный Синай</span>
+    <h3>Штамп «Sinai Only» на 15 дней</h3>
+    <ul>
+      <li><b>Действует в:</b> Шарм-эль-Шейхе, Дахабе, Нувейбе, Табе и Санта-Катарине.</li>
+      <li><b>Не действует в:</b> Каире, Гизе, Луксоре, Асуане и Хургаде (проверяйте требования для отдельных морских экскурсий).</li>
+      <li><b>Источник:</b> <a href="{{ sinai.source.url }}" rel="noopener">FAQ experienceegypt.eg</a>, проверено {{ sinai.lastVerifiedAt | monthYear("ru") }}.</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">Стандартная виза · Выезд с Синая</span>
+    <h3>Полная виза Египта (<bdi>{{ visa | priceText }}</bdi>)</h3>
+    <ul>
+      <li><b>Нужна для:</b> перелетов или автобусов в Каир, Гизу, Луксор, Асуан, Александрию и Хургаду.</li>
+      <li><b>Где оформить:</b> банковское окно до паспортного контроля (USD наличными) либо онлайн на <a href="https://visa2egypt.gov.eg/" rel="noopener">visa2egypt.gov.eg</a>.</li>
+      <li><b>Право зависит от паспорта:</b> уточняйте заранее ({{ source(visa) }}).</li>
+    </ul>
+  </article>
+</div>
+
+<h2 id="sharm-zones">Районы курорта и дорога от аэропорта SSH</h2>
+<p>Отели Шарм-эль-Шейха тянутся вдоль побережья от Набк-Бей до Старого рынка. Поскольку стоимость трансфера зависит от зоны и времени суток, договаривайтесь о полной цене до посадки либо соберите карточку для водителя и офлайн-памятку в <a href="{{ '/ru/guides/first-day-in-egypt/' | url }}?airport=ssh">планировщике прилёта (SSH)</a>.</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Основные районы Шарм-эль-Шейха от аэропорта SSH</caption>
+  <thead><tr><th scope="col">Район</th><th scope="col">Дорога на авто</th><th scope="col">Кому подойдет</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Шаркс-Бей / SOHO Square</th><td>~10–15 мин</td><td>Ближайший район к аэропорту: рифы, променад с ресторанами и быстрый трансфер.</td></tr>
+    <tr><th scope="row">Наама-Бей</th><td>~15–20 мин</td><td>Центральный залив с песчаным заходом, кафе и вечерними прогулками.</td></tr>
+    <tr><th scope="row">Набк-Бей</th><td>~15–25 мин</td><td>Крупные отельные комплексы к северу от SSH; зимой здесь чаще дует ветер.</td></tr>
+    <tr><th scope="row">Хадаба и Старый рынок</th><td>~25–30 мин</td><td>Колоритный рынок, мечеть Аль-Сахаба и виды со скал.</td></tr>
+    <tr><th scope="row">Дахаб (поездка или ночевка)</th><td>~1–1,5 ч</td><td>Спокойный дайв-городок к северу; держите паспорт при себе для блокпостов.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="sharm-to-cairo">Шарм-эль-Шейх – Каир: самолет или автобус?</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Сравнение способов добраться из Южного Синая в Каир</caption>
+  <thead><tr><th scope="col">Вариант</th><th scope="col">Время в пути</th><th scope="col">Что учесть</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Внутренний перелет (SSH → CAI)</th><td>~1 час в небе</td><td>Единственный разумный вариант для короткой поездки к пирамидам. Требуется полная виза Египта.</td></tr>
+    <tr><th scope="row">Междугородний автобус</th><td>~6–8+ часов</td><td>Поездов на Синае нет. Время сильно зависит от туннеля под Суэцким каналом и проверок на дороге.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="sharm-prices">Проверенные базовые цены</h2>
+<p>Чтобы оценить всю поездку на Красное море или маршрут Каир + Шарм с вашими ценами на отель и перелет, откройте <a href="{{ '/ru/guides/egypt-trip-budget-calculator/' | url }}">калькулятор бюджета поездки в Египет</a>.</p>
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>Базовые ориентиры для прилета в Египет</caption>
+  <thead><tr><th scope="col">Позиция</th><th scope="col">Честный диапазон</th><th scope="col">Как считается</th><th scope="col">Источник и дата</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">{{ (visa | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ visa | priceText }}</bdi></td><td class="price-method">{{ visa | pricingMethod("ru") }}</td><td class="meta">{{ source(visa) }}</td></tr>
+    <tr><th scope="row">{{ (sim | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ sim | priceText }}</bdi></td><td class="price-method">{{ sim | pricingMethod("ru") }}</td><td class="meta">{{ source(sim) }}</td></tr>
+    <tr><th scope="row">{{ (water | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ water | priceText }}</bdi></td><td class="price-method">{{ water | pricingMethod("ru") }}</td><td class="meta">{{ source(water) }}</td></tr>
+    <tr><th scope="row">{{ (meal | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ meal | priceText }}</bdi></td><td class="price-method">{{ meal | pricingMethod("ru") }}</td><td class="meta">{{ source(meal) }}</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="sharm-checklist" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Чек-лист прилета в Шарм-эль-Шейх</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Чек-лист для Шарм-эль-Шейха&#10;1. Выбирайте бесплатный штамп Sinai Only, только если остаетесь в Шарме, Дахабе, Нувейбе, Табе или Санта-Катарине.&#10;2. Для поездок в Каир, Луксор или Хургаду берите полную визу Египта (30 USD наличными или visa2egypt.gov.eg).&#10;3. Берите оригинал паспорта для дорожных блокпостов (Дахаб, Каир) и регистрации SIM.&#10;4. Письменно уточняйте состав морских экскурсий: сборы заповедника, снаряжение, обед и трансфер.&#10;5. В банкоматах и терминалах всегда выбирайте EGP.&#10;https://inegypt.app/ru/guides/sharm-el-sheikh-travel-guide/" data-copied="Чек-лист скопирован">{% icon "copy" %}<span>Копировать чек-лист</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Выберите нужный штамп</b> до подхода к паспортному контролю (Sinai Only или полная виза).</li>
+    <li><b>Держите паспорт под рукой</b> для поездок в Дахаб/Санта-Катарину и регистрации SIM-карты.</li>
+    <li><b>Проверяйте состав морских прогулок письменно</b> (сборы, снаряжение, обед, трансфер).</li>
+    <li><b>Всегда выбирайте EGP</b> в банкоматах и терминалах.</li>
+  </ol>
+</section>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["process_south_sinai_free_stamp", "warning_red_sea_excursion_inclusions", "process_entry_visa_and_passport", "process_sim_registration_and_phone_exemption", "scam_atm_dcc", "process_heat_sun_and_desert_safety"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Приложение не продает билеты, экскурсии или визы, но дает ссылки на официальные порталы, базовые цены, предупреждения и офлайн-номера экстренных служб.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Официальный портал туризма Египта: <a href="https://www.experienceegypt.eg/en/City/16/sharm-al-sheikh" rel="noopener">experienceegypt.eg (Sharm El-Sheikh)</a> и <a href="{{ sinai.source.url }}" rel="noopener">FAQ по штампу Южного Синая</a>.</li>
+  <li>Правила визы и e-Visa: <a href="{{ visa.source.url }}" rel="noopener">moi.gov.eg</a> и <a href="https://visa2egypt.gov.eg/" rel="noopener">visa2egypt.gov.eg</a>.</li>
+  <li>Регистрация SIM по паспорту и правило 90 дней: <a href="https://www.telephony.gov.eg/" rel="noopener">telephony.gov.eg</a>.</li>
+</ul>
+
+{{ appbox("Планируйте Шарм-эль-Шейх и Каир вместе", ["Понятные правила виз, цены и предупреждения", "Прямые ссылки на официальные порталы e-Visa и музеев", "Экстренные номера офлайн на iPhone и iPad"], "web_ru_guide_sharm", false, "ru") }}

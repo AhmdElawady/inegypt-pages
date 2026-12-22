@@ -7,7 +7,7 @@ const SITE = "_site";
 const EXCLUDE = new Set(["privacy.html", "terms.html"]);
 
 // Allowed sentences are removed before the banned list is applied.
-const ALLOWED = [/android robot/gi, /روبوت android/gi, /inegypt (for|على) android/gi, /قائمة انتظار android/gi, /android waitlist/gi, /is there an android version\?/gi, /توجد نسخة android/gi, /no live tracking/gi, /no android version/gi, /not on android/gi, /no android/gi, /there is no android/gi];
+const ALLOWED = [/android robot/gi, /روبوت android/gi, /робот android/gi, /brt egypt app \(android\)/gi, /приложении brt egypt \(android\)/gi, /inegypt (for|على|для) android/gi, /قائمة انتظار android/gi, /лист ожидания android/gi, /android waitlist/gi, /is there an android version\?/gi, /توجد نسخة android/gi, /версия для android/gi, /no live tracking/gi, /no android version/gi, /not on android/gi, /no android/gi, /there is no android/gi, /нет версии для android/gi, /не для android/gi, /на android пока нет/gi, /нет android/gi, /отсутствует android/gi];
 const BANNED = [
   [/free trial/i, "free trial"], [/7[\s-]days? free/i, "7 days free"], [/real[\s-]?time/i, "real-time"],
   [/live tracking/i, "live tracking"], [/\blive (bus|train|metro) /i, "live vehicles"], [/100\s?% offline/i, "100% offline"],
@@ -18,6 +18,8 @@ const BANNED = [
   [/hidden gems?/i, "voice: hidden gems"], [/like a local/i, "voice: like a local"],
   [/\u2014|&mdash;/, "voice: em dash"],
   [/تجربة مجانية/, "free trial (ar)"],
+  [/бесплатн\w* пробн/i, "free trial (ru)"],
+  [/в реальном времени/i, "real-time (ru)"],
 ];
 if (!facts.prices.lifetimeProduct.value) BANNED.push([/lifetime/i, "Lifetime while it is not on sale (F3)"], [/مدى الحياة/, "lifetime (ar)"]);
 // Family Sharing only once the owner confirmed which plans carry it (2026-12-07: Yearly and Lifetime).
@@ -39,7 +41,7 @@ const text = (html) => html
 
 let problems = 0, files = 0;
 // The Android status page names Android throughout; there the rule is narrower: nothing may say an Android app exists.
-const ANDROID_PAGES = new Set(["android/index.html", "ar/android/index.html"]);
+const ANDROID_PAGES = new Set(["android/index.html", "ar/android/index.html", "ru/android/index.html"]);
 const ANDROID_CLAIMS = [[/google play/i, "Google Play"], [/(download|install|get) (inegypt )?(on|for) android/i, "download on Android"],
   [/available (on|for) android/i, "available on Android"], [/android (app|version) (is )?(available|out|now)/i, "Android app available"], [/play store/i, "Play Store"]];
 for (const rel of fs.readdirSync(SITE, { recursive: true })) {

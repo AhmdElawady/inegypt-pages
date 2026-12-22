@@ -1,0 +1,83 @@
+---
+footerQr: true
+qrCt: web_ru_guide_7day_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/7-day-egypt-itinerary-ru.png
+permalink: /ru/guides/7-day-egypt-itinerary/index.html
+title: Как выглядит реалистичный маршрут по Египту на 7 дней?
+description: Сбалансированный план первой поездки в Египет на неделю (Каир, Гиза, Луксор и Асуан без гонки), сравнение 5 vs 7 vs 10 дней и готовый список.
+lang: ru
+altUrls: { en: "/guides/7-day-egypt-itinerary/", ru: "/ru/guides/7-day-egypt-itinerary/" }
+navCt: web_ru_guide_7day
+atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_enr_official_booking, price_airport_taxi, price_felucca_hour]
+related: [check-your-egypt-itinerary, luxor-and-aswan, gem-and-pyramids, egypt-prices]
+faq:
+  - q: "Можно ли увидеть Каир, Луксор и Асуан за 7 дней?"
+    a: "Да, если перелететь между Каиром и Верхним Египтом (или взять один ночной спальный поезд Abela) и не добавлять Александрию или курорты Красного моря в ту же неделю."
+  - q: "Стоит ли добавлять Хургаду или Шарм-эль-Шейх в недельную поездку?"
+    a: "Обычно нет. С морем на Каир, Луксор и Асуан останется по одному спешному дню. Лучше отложить курорты для поездки на 10–14 дней."
+  - q: "Что лучше для 7 дней: спальный поезд или внутренний перелет?"
+    a: "Перелет экономит максимум светлого времени при короткой поездке. Спальный поезд удобен, если хотите совместить дорогу с ночевкой."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source with context -%}
+{%- set giza = atoms.atoms.price_giza_plateau_area_entry_foreign_adult -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Реалистичный <b>маршрут по Египту на 7 дней</b> делится на <b>3 дня в Каире и Гизе</b>, <b>2 дня в Луксоре</b> и <b>2 дня в Асуане</b> (перелет или ночной поезд между Каиром и Верхним Египтом). Не пытайтесь впихнуть Александрию и Красное море в ту же неделю.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы маршрута на 7 дней">
+  <a href="#seven-day-plan">План по дням</a>
+  <a href="#trip-length-compare">5 vs 7 vs 10 дней</a>
+  <a href="#copy-7-day">Скопировать маршрут</a>
+</nav>
+
+<h2 id="seven-day-plan">Сбалансированный план на 7 дней</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Расписание по дням с учетом районов и переездов</caption>
+  <thead><tr><th scope="col">День</th><th scope="col">База</th><th scope="col">Главные места и ритм</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">День 1</th><td>Каир</td><td>Прилет в CAI (<a href="{{ '/guides/cairo-airport-to-city/' | localUrl(lang) | url }}">гид по аэропорту</a>), заселение, легкая прогулка у Нила. Оцените расходы прилета в <a href="{{ '/guides/egypt-prices/#budget-calculator' | localUrl(lang) | url }}">калькуляторе бюджета</a>.</td></tr>
+    <tr><th scope="row">День 2</th><td>Каир / Гиза</td><td>Пирамиды Гизы утром (<bdi>{{ giza | priceText }}</bdi> для иностранцев, только карта/онлайн), обед и запас 20–30 мин, заранее купленный слот GEM днем (<a href="{{ '/guides/gem-and-pyramids/' | localUrl(lang) | url }}">гид по Гизе и GEM</a>).</td></tr>
+    <tr><th scope="row">День 3</th><td>Каир</td><td>Цитадель Саладина утром, улица Аль-Муизз и Хан-эль-Халили днем (помните о пятнице). Вечерний перелет или ночной поезд в Луксор.</td></tr>
+    <tr><th scope="row">День 4</th><td>Луксор</td><td>Восточный берег: Карнакский храм утром, отдых днем, Луксорский храм на закате (<a href="{{ '/guides/luxor-and-aswan/' | localUrl(lang) | url }}">гид по Луксору и Асуану</a>).</td></tr>
+    <tr><th scope="row">День 5</th><td>Луксор</td><td>Западный берег рано утром: Долина Царей, храм Хатшепсут и колоссы Мемнона. Вечером поезд в Асуан (~3–3,5 ч).</td></tr>
+    <tr><th scope="row">День 6</th><td>Асуан</td><td>Храм Филе на моторной лодке утром, прогулка по набережной, фелука на закате (<bdi>{{ atoms.atoms.price_felucca_hour | priceText }}</bdi> {{ atoms.atoms.price_felucca_hour.unit | unitText("ru") }}).</td></tr>
+    <tr><th scope="row">День 7</th><td>Асуан → Каир</td><td>Нубийская деревня утром или ранний выезд в Абу-Симбел (если подходит вечерний рейс), затем обратный перелет в Каир.</td></tr>
+  </tbody>
+</table></div>
+<p><a class="arrow-link" href="{{ '/ru/guides/egypt-trip-budget-calculator/' | url }}">Посчитать бюджет этой поездки на 7 дней <span aria-hidden="true">→</span></a></p>
+
+<h2 id="trip-length-compare">Сравнение: 5, 7 и 10–14 дней</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Что комфортно умещается по длительности поездки</caption>
+  <thead><tr><th scope="col">Срок</th><th scope="col">Реалистичные регионы</th><th scope="col">Что лучше пропустить</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">5 дней</th><td>Каир, Гиза и Саккара (или Каир + 2 дня Луксора перелетом)</td><td>Асуан, Александрию и Красное море.</td></tr>
+    <tr><th scope="row">7 дней</th><td>Каир, Гиза, Луксор и Асуан</td><td>Курорты Красного моря и оазис Сива.</td></tr>
+    <tr><th scope="row">10–14 дней</th><td>Каир, Луксор, Асуан + Абу-Симбел + Красное море (или Александрия)</td><td>Оставляйте буфер перед международным вылетом.</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="copy-7-day" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Скопировать маршрут для «Перенести свой план»</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="День 1: Прилет в аэропорт Каира, заселение в отель, вечерняя прогулка у Нила.&#10;День 2: Пирамиды Гизы утром, обед и запас 20-30 минут, слот в Большой Египетский музей (GEM) днем (только карта).&#10;День 3: Цитадель Саладина утром, улица Аль-Муизз и Хан-эль-Халили днем. Ночной поезд или вечерний рейс в Луксор.&#10;День 4: Восточный берег Луксора: Карнакский храм утром, Луксорский храм на закате.&#10;День 5: Западный берег Луксора: Долина Царей рано утром, храм Хатшепсут, колоссы Мемнона. Переезд поездом в Асуан.&#10;День 6: Асуан: храм Филе утром, фелука на закате по Нилу.&#10;День 7: Прогулка в Асуане или нубийская деревня, обратный перелет в Каир." data-copied="План на 7 дней скопирован">{% icon "copy" %}<span>Копировать план на 7 дней</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="small muted">Хотите проверить свой вариант? Прогоните его через <a href="{{ '/guides/check-your-egypt-itinerary/#itinerary-checker' | localUrl(lang) | url }}">проверку маршрута по Египту</a> или вставьте в InEgypt → План → Перенести свой план.</p>
+</section>
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Ручное планирование и перенос своего плана бесплатны. Автоматическое создание маршрута и офлайн-поиск транспорта входят в InEgypt Pro или Trip Pass. Билеты и рейсы приложение не продает.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Вход в Гизу и слоты GEM: <a href="{{ giza.source.url }}" rel="noopener">egymonuments.gov.eg</a> и <a href="{{ atoms.atoms.process_gem_timed_entry.source.url }}" rel="noopener">tickets.gem.eg</a>.</li>
+  <li>Правила ENR: <a href="{{ atoms.atoms.process_enr_official_booking.source.url }}" rel="noopener">enr.gov.eg</a>.</li>
+  <li>Все ориентиры в EGP взяты напрямую из проверенной базы знаний InEgypt.</li>
+</ul>
+
+{{ appbox("Держите 7-дневный план по Египту офлайн", ["Бесплатно вставьте этот план в «Перенести свой план»", "Карта по дням и время в пути между точками", "Экстренные номера и места работают офлайн"], "web_ru_guide_7day", false, "ru") }}

@@ -1,0 +1,68 @@
+---
+footerQr: true
+qrCt: web_ru_guide_expat_cairo_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/living-in-cairo-transit-ru.png
+permalink: /ru/guides/living-in-cairo-transit/index.html
+title: "Жизнь в Каире без машины: метро, монорельс, LRT, BRT и честные тарифы"
+description: "Практичный гид по ежедневному транспорту Каира для экспатов, студентов и жителей: метро, монорельс, LRT, BRT, такси со счетчиком и микроавтобусы."
+lang: ru
+altUrls: { en: "/guides/living-in-cairo-transit/", ru: "/ru/guides/living-in-cairo-transit/" }
+navCt: web_ru_guide_expat_cairo
+atomIds: [price_metro_single_journey, process_metro_access_fares, price_city_taxi_metered, price_microbus, contact_cairo_transport_complaints, process_cairo_transport_fare_complaint, scam_metro_route, scam_ridehail_pickup]
+related: [cairo-metro, egypt-prices, egypt-emergency-numbers]
+faq:
+  - q: "Могут ли иностранцы оформить абонемент на каирское метро?"
+    a: "Льготные тарифы и смарт-карты действуют для отдельных категорий (студенты, пенсионеры, регулярные пассажиры); условия и документы стоит уточнить на официальном портале каирского метро."
+  - q: "Какой рельсовый транспорт связывает Восточный Каир и Новую столицу?"
+    a: "Линия 3 метро доходит на востоке до узла Adly Mansour, где стыкуется с легким метро LRT в Бадр, 10th of Ramadan и Новую административную столицу, а также дополняется монорельсом и BRT на Кольцевой дороге."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set metroFare = atoms.atoms.price_metro_single_journey -%}
+{%- set metroSub = atoms.atoms.process_metro_access_fares -%}
+{%- set taxi = atoms.atoms.price_city_taxi_metered -%}
+{%- set microbus = atoms.atoms.price_microbus -%}
+{%- set complaint = atoms.atoms.contact_cairo_transport_complaints -%}
+{%- set tariff = atoms.atoms.process_cairo_transport_fare_complaint -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">По Большому Каиру можно передвигаться без машины, сочетая <b>метро Каира</b> (<bdi>{{ metroFare | priceText }}</bdi>, {{ source(metroFare) }}), <b>LRT от Adly Mansour</b>, <b>монорельс</b>, <b>BRT на Кольцевой дороге</b> и такси или белые такси со счетчиком (<bdi>{{ taxi | priceText }}</bdi>).</p>
+</div>
+<p>{{ factsRu.sentence }} Выберите профиль <b>Житель</b>, чтобы держать под рукой дом, работу и частые городские маршруты.</p>
+
+<h2>Ежедневный транспорт Большого Каира и тарифы</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Основные виды транспорта Каира и ориентировочные цены</caption>
+  <thead><tr><th scope="col">Транспорт</th><th scope="col">Где особенно удобен</th><th scope="col">Тариф / правило</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Метро Каира (линии 1–3)</th><td>Маади, центр, Замалек (Safaa Hegazy), Докки, Гелиополис, Cairo University, Adly Mansour</td><td class="num-cell"><bdi>{{ metroFare | priceText }}</bdi><div class="meta">{{ source(metroFare) }}</div></td></tr>
+    <tr><th scope="row">LRT и монорельс</th><td>Эль-Шорук, Бадр, Новая столица, Пятое поселение</td><td class="meta">Пересадки на Adly Mansour и линии 3; показаны в поиске маршрутов InEgypt</td></tr>
+    <tr><th scope="row">BRT на Кольцевой дороге</th><td>Выделенные полосы скоростного автобуса вдоль Ring Road</td><td class="meta">Включены в поиск маршрутов InEgypt</td></tr>
+    <tr><th scope="row">Белое такси со счетчиком</th><td>Короткие поездки по району и «последняя миля»</td><td class="num-cell"><bdi>{{ taxi | priceText }}</bdi><div class="meta">{{ source(taxi) }}</div></td></tr>
+    <tr><th scope="row">Маршрутный микроавтобус</th><td>Прямые магистральные направления</td><td class="num-cell"><bdi>{{ microbus | priceText }}</bdi><div class="meta">{{ source(microbus) }}</div></td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("Сохраните дом, работу и частые остановки Каира для быстрого поиска.", [], "web_ru_guide_expat_cairo", true, "ru") }}
+
+<h2>Абонементы, утвержденные тарифы и жалобы</h2>
+<ul>
+  <li><b>Абонементы на метро:</b> {{ (metroSub | atomText("ru", atomsRu)).detail }} (<span class="meta">{{ source(metroSub) }}</span>).</li>
+  <li><b>Тарифы автобусов и микроавтобусов:</b> {{ (tariff | atomText("ru", atomsRu)).detail }} (<span class="meta">{{ source(tariff) }}</span>).</li>
+  <li><b>Жалобы на тарифы транспорта в Каире:</b> звоните <bdi>{{ complaint.number }}</bdi> (<span class="meta">{{ source(complaint) }}</span>).</li>
+</ul>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["scam_metro_route", "scam_ridehail_pickup"]) }}
+
+<h2>Как помогает InEgypt каждый день</h2>
+<p>InEgypt охватывает метро Каира, монорельс, LRT, BRT, автобусы Каира и Александрии, региональные микроавтобусы, поезда ENR и междугородние автобусы по опубликованным расписаниям и тарифам.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Тарифы и абонементы метро: <a href="{{ metroFare.source.url }}" rel="noopener">sis.gov.eg</a> и <a href="{{ metroSub.source.url }}" rel="noopener">cairometro.gov.eg</a>.</li>
+  <li>Тарифы Каира и горячая линия <bdi>{{ complaint.number }}</bdi>: <a href="{{ tariff.source.url }}" rel="noopener">cairo.gov.eg</a>, проверено {{ tariff.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Ориентиры по такси и микроавтобусам: прайс-лист InEgypt, проверено {{ taxi.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Ежедневные маршруты по Каиру без машины", ["Метро, монорельс, LRT, BRT и автобусы в одном поиске", "Сохраняйте дом, работу и любимые остановки", "Опубликованные расписания и тарифы"], "web_ru_guide_expat_cairo", false, "ru") }}

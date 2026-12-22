@@ -1,9 +1,10 @@
 {#- Support page, English (/support.html, the App Store support URL) and Arabic (/ar/support/). Copy: _data/support.json. -#}
 {%- from "components/identity.njk" import tile with context -%}
 {%- from "components/calls.njk" import arrowLink with context -%}
-{%- set su = support.ar if lang == "ar" else support -%}
+{%- set su = support.ar if lang == "ar" else (support.ru if lang == "ru" else support) -%}
 {%- set mail = facts.site.contactEmail.value -%}
 {%- set ar = lang == "ar" -%}
+{%- set ru = lang == "ru" -%}
 
 <section class="page-hero" aria-labelledby="su-title">
   <div class="container">
@@ -43,7 +44,7 @@
     <header class="band__head"><h2 id="su-faq-title">{{ su.questionsLabel }}</h2></header>
     <div class="faq faq--cols">
       {%- for it in su.extra.concat(home[lang].faq.items) %}
-      <details><summary><h3>{{ it.q }}</h3>{% icon "caret-down" %}</summary><p>{{ it.a | fillFacts }}{% if it.link %} <a href="{{ it.link.href | url }}"{% if ar and not it.link.href.startsWith('/ar/') %} hreflang="en"{% endif %}>{{ it.link.text }}</a>{% endif %}</p></details>
+      <details><summary><h3>{{ it.q }}</h3>{% icon "caret-down" %}</summary><p>{{ it.a | fillFacts }}{% if it.link %} <a href="{{ it.link.href | url }}"{% if (ar or ru) and not it.link.href.startsWith('/' + lang + '/') %} hreflang="en"{% endif %}>{{ it.link.text }}</a>{% endif %}</p></details>
       {%- endfor %}
     </div>
   </div>
@@ -57,12 +58,17 @@
         <p>{{ su.contactCard.body }}</p>
         <a class="btn btn--light" href="mailto:{{ mail }}">{% icon "envelope-simple" %}<span>{{ mail }}</span></a>
       </div>
-      <nav class="vault__side su-link-list" aria-label="{{ 'روابط ذات صلة' if ar else 'Helpful links' }}">
+      <nav class="vault__side su-link-list" aria-label="{{ 'روابط ذات صلة' if ar else ('Полезные ссылки' if ru else 'Helpful links') }}">
         {%- if ar %}
         <a href="{{ '/ar/about/' | url }}">عن InEgypt</a>
         <a href="{{ '/ar/whats-new/' | url }}">{{ su.contactCard.whatsNew }}</a>
         <a href="{{ '/privacy.html' | url }}" hreflang="en">سياسة الخصوصية (بالإنجليزية)</a>
         <a href="{{ '/terms.html' | url }}" hreflang="en">شروط الاستخدام (بالإنجليزية)</a>
+        {%- elif ru %}
+        <a href="{{ '/ru/about/' | url }}">О InEgypt</a>
+        <a href="{{ '/ru/whats-new/' | url }}">{{ su.contactCard.whatsNew }}</a>
+        <a href="{{ '/privacy.html' | url }}" hreflang="en">Политика конфиденциальности (на английском)</a>
+        <a href="{{ '/terms.html' | url }}" hreflang="en">Условия использования (на английском)</a>
         {%- else %}
         <a href="{{ '/about/' | url }}">About InEgypt</a>
         <a href="{{ '/whats-new/' | url }}">{{ su.contactCard.whatsNew }}</a>

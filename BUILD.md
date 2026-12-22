@@ -1,8 +1,6 @@
 # Building the InEgypt website (Plan 47)
 
-The new site is built with Eleventy from `src/` into `_site/`, in English and Arabic. **Nothing here is live yet**:
-GitHub Pages still serves the hand-written `index.html`, `ar/`, `privacy.html`, `terms.html`, `support.html` at the
-repo root until the relaunch (phase 8). `materials/` stays out of git (`.git/info/exclude`).
+The site is built with Eleventy from `src/` into `_site/`, in English, Arabic and Russian, and published live to `https://inegypt.app/` by `.github/workflows/pages.yml` on every push to `main`. `materials/` stays out of git (`.git/info/exclude`).
 
 ```sh
 npm install            # once; exact versions are pinned in package.json
@@ -13,6 +11,11 @@ npm run share -- --guides  # rebuild only the guide link previews
 npm run press          # rebuild the press kit zip (src/assets/press/) from the App Store exports + materials/screens/framed
 npm run build          # icons + fonts + Eleventy → _site/
 npm run check          # contrast, banned claims, legal byte-equality, logical CSS, links/anchors/hreflang
+node scripts/test-metro-fare.mjs    # verifies all Cairo Metro station pairs, transfers and fare tiers (EN/AR/RU)
+node scripts/test-budget-calc.mjs   # verifies Cairo budget & Giza day calculators, tip scoping, FX and EN/AR/RU HTML
+node scripts/test-itinerary-check.mjs # verifies all 7 EN/RU itinerary checker rules and built HTML
+node scripts/test-first-day.mjs       # verifies My First Day in Egypt planner, quote gating, FX and offline HTML
+node scripts/test-trip-budget.mjs     # verifies Multi-day Egypt Trip Budget, styles, USD visa, CSV and offline HTML
 npm run serve          # preview at http://localhost:8080/
 ```
 
@@ -21,15 +24,17 @@ npm run serve          # preview at http://localhost:8080/
 | Where | What |
 |---|---|
 | `src/_data/facts.json` | The signed fact sheet. Every count, price and on/off switch comes from here (Arabic Siri phrases: `iphoneFeatures.siriPhrases.valueAr`) |
-| `src/_data/factsAr.json` | Arabic for the English values in `facts.json` (languages, modes, dates…), keyed by the English text |
-| `src/_data/atoms.json` | Published knowledge atoms from the app (`npm run sync`), with English and Arabic text; every price on the site comes from here |
-| `src/_data/home/`, `features/`, `support.json`, `strings/` | Page copy, one file per language (`en`, `ar`) or an `ar` block inside |
+| `src/_data/factsAr.json`, `src/_data/factsRu.json` | Arabic and Russian for the English values in `facts.json` (languages, modes, dates…), keyed by the English text |
+| `src/_data/atoms.json`, `src/_data/atomsRu.json` | Published knowledge atoms from the app (`npm run sync`), with English and Arabic text (`atoms.json`) and extracted Russian text (`atomsRu.json`); every price on the site comes from here |
+| `src/_data/tools.json` | Free browser travel tools registry (kept separate from `guideIndex.json` so article counts stay accurate) |
+| `src/assets/js/metro-fare.js`, `src/assets/js/budget-calc.js`, `src/assets/js/driver-card.js`, `src/assets/js/itinerary-check.js`, `src/assets/js/first-day.js`, `src/assets/js/trip-budget.js` | Page-scoped progressive-enhancement ES modules (0 KB on homepage) for the metro calculator, shared Cairo/Giza cost estimator, airport driver card, itinerary checker, My First Day in Egypt arrival planner and Multi-day Egypt Trip Budget calculator |
+| `src/_data/home/`, `features/`, `support.json`, `strings/` | Page copy, one file per language (`en`, `ar`, `ru`) or per-language blocks inside |
 | `src/_data/images.json` | Sizes of the built images (`npm run images`) |
 | `src/_data/qr.js` | QR codes for every `web_…_qr` campaign found in the templates |
-| `src/_includes/css/` | `tokens.css` (colors, type, space, radii; every text pair is contrast-checked), `base.css` (layout, nav, footer, buttons), `components.css` (parts used across pages: FAQ, arrow link, guide card, ticket, app box, tables), `inner.css` (the one hero, band, card and dark panel of every inner page), then what is special to a page: `home.css`, `pro.css`, `android.css`, `pages.css`, `features.css`. Bundled and minified into `/assets/css/site.css` |
+| `src/_includes/css/` | `tokens.css` (colors, type, space, radii; every text pair is contrast-checked), `base.css` (layout, nav, footer, buttons), `components.css` (parts used across pages: FAQ, arrow link, guide card, ticket, app box, tables), `tools.css` (free travel tools: emergency card, cost estimators, driver card, SVG corridor diagram, itinerary checker, print styles), `inner.css` (the one hero, band, card and dark panel of every inner page), then what is special to a page: `home.css`, `pro.css`, `android.css`, `pages.css`, `features.css`. Bundled and minified into `/assets/css/site.css` |
 | `src/_includes/components/` | Nunjucks macros: `picture`/`device`, `ticket`/`appbox`/`guideCard`/`related`, `tile`/`modeBadges`, calls (`installBtn`, `arrowLink`, badge, QR, share), guide helpers |
-| `src/_includes/pages/` | Templates shared by the English and Arabic page (home, features, support, what's new) |
-| `src/ar/` | The Arabic pages. Prose pages (about, press, guides) are separate files; keep them in step with the English one |
+| `src/_includes/pages/` | Templates shared across languages (home, features, support, what's new, guides hub, metro calculator) |
+| `src/ar/`, `src/ru/` | The Arabic and Russian pages. Prose pages (about, press, guides) are separate files; keep them in step with the English one |
 | `src/legal-pages.11ty.js` | `/privacy.html`, `/terms.html` = the app's bundled files byte for byte + footer (English only, on purpose) |
 | `src/sitemap.njk`, `src/robots.njk` | `sitemap.xml` with hreflang alternates and `<lastmod>`, `robots.txt` |
 | `src/_lib/lastmod.js` | The `<lastmod>` date: last commit of the files holding the page's text, the guide's `updatedOn`, or its newest fact check. Layout and CSS edits do not count. A page whose text moves to a new data file needs a line in `textFiles` |
@@ -37,12 +42,11 @@ npm run serve          # preview at http://localhost:8080/
 | `scripts/` | sync, icons, fonts, images, share cards and the five checks |
 | `.github/workflows/pages.yml` | Build + check + publish. **Every push to `main` publishes the site** (or run it by hand); it needs Settings → Pages → Source = GitHub Actions |
 
-## Two languages
+## Three languages & suggestion bar
 
-Every page that exists in both languages declares the pair in its front matter: `altUrls: { en: "/x/", ar: "/ar/x/" }`.
-That one line makes the hreflang tags, the sitemap alternates, the language switch, and the `localUrl` filter:
-`{{ "/features/" | localUrl(lang) | url }}` goes to the Arabic page when it exists, otherwise to the English one.
-Never hand-write `"/ar/…" if lang == "ar"` in shared templates. `npm run check` fails if a pair does not point both ways.
+Every page that exists in multiple languages declares its group in front matter: `altUrls: { en: "/x/", ar: "/ar/x/", ru: "/ru/x/" }` (or `{ en, ru }` when no Arabic page exists).
+That one line makes the hreflang tags, the sitemap alternates, the header language dropdown, the `localUrl` filter (`{{ "/features/" | localUrl(lang) | url }}`), and the zero-cookie smart top suggestion bar (`.lang-bar` in `src/assets/js/site.js`, which checks `navigator.languages` against `<link rel="alternate" hreflang="...">` and stores dismissal/choice in `sessionStorage` only).
+Never hand-write `"/ar/…" if lang == "ar"` in shared templates. `npm run check` fails if any pair does not point both ways.
 
 ## Images
 
@@ -69,7 +73,7 @@ The logo files in `src/assets/logo/` (icon PNGs, apple-touch-icon, favicon, mark
 ## Rules the checks enforce
 
 - **Contrast** (`check-contrast`): every text/background token pair ≥ 4.5:1, UI shapes ≥ 3:1. Add new colours to `tokens.css`, not as hex in a component.
-- **Claims** (`check-claims`): no feature the app does not have (live tracking, Android, Trip Pass…), in English and Arabic.
+- **Claims** (`check-claims`): no feature the app does not have (live tracking, Android, Trip Pass…), in English, Arabic and Russian.
 - **Legal** (`check-legal`): privacy and terms equal the app's bundled files.
 - **Logical CSS** (`check-css-logical`): no left/right properties, so the Arabic page mirrors by itself.
 - **Links** (`check-links`): every internal link and `#anchor` resolves, every hreflang pair is reciprocal, and no Arabic link is marked "(بالإنجليزية)" while pointing to an Arabic page.

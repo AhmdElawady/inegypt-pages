@@ -1,0 +1,83 @@
+---
+footerQr: true
+qrCt: web_guide_7day_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/7-day-egypt-itinerary.png
+permalink: /guides/7-day-egypt-itinerary/index.html
+title: What does a realistic 7-day Egypt itinerary look like?
+description: A balanced 7-day first-time Egypt itinerary covering Cairo, Giza, Luxor and Aswan without transit burnout, plus 5-day vs 10-day comparisons and a copyable plan.
+lang: en
+altUrls: { en: "/guides/7-day-egypt-itinerary/", ru: "/ru/guides/7-day-egypt-itinerary/" }
+navCt: web_guide_7day
+atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_enr_official_booking, price_airport_taxi, price_felucca_hour]
+related: [check-your-egypt-itinerary, luxor-and-aswan, gem-and-pyramids, egypt-prices]
+faq:
+  - q: "Can you visit Cairo, Luxor and Aswan in 7 days?"
+    a: "Yes, if you fly between Cairo and Upper Egypt (or use one overnight Abela sleeper train) and skip adding Alexandria or the Red Sea resorts in the same week."
+  - q: "Should you add Hurghada or Sharm El-Sheikh to a 7-day trip?"
+    a: "Usually no. Adding a Red Sea resort to Cairo, Luxor and Aswan leaves only one rushed day in each place. Save the Red Sea for a 10 to 14 day itinerary."
+  - q: "Is a sleeper train or a domestic flight better for a 7-day Egypt trip?"
+    a: "A domestic flight saves the most daylight when you only have 7 days. An overnight sleeper train works well if you want to combine transport with a night’s lodging."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source with context -%}
+{%- set giza = atoms.atoms.price_giza_plateau_area_entry_foreign_adult -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">A realistic <b>7-day first-time Egypt itinerary</b> splits cleanly into <b>3 days in Cairo &amp; Giza</b>, <b>2 days in Luxor</b>, and <b>2 days in Aswan</b> (with a flight or overnight sleeper train linking Cairo and Upper Egypt). Resist squeezing Alexandria or the Red Sea into the same week so you spend your trip at temples and museums instead of transit hubs.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="7-day itinerary sections">
+  <a href="#seven-day-plan">Day-by-day plan</a>
+  <a href="#trip-length-compare">5 vs 7 vs 10 days</a>
+  <a href="#copy-7-day">Copyable itinerary</a>
+</nav>
+
+<h2 id="seven-day-plan">Balanced 7-day Egypt itinerary</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Day-by-day schedule grouped by neighborhood and travel time</caption>
+  <thead><tr><th scope="col">Day</th><th scope="col">Base</th><th scope="col">Main stops &amp; pacing note</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Day 1</th><td>Cairo</td><td>Arrive at CAI (<a href="{{ '/guides/cairo-airport-to-city/' | url }}">airport guide</a>), settle into your hotel, light evening walk or Nile dinner. Estimate arrival costs in our <a href="{{ '/guides/egypt-prices/#budget-calculator' | url }}">budget calculator</a>.</td></tr>
+    <tr><th scope="row">Day 2</th><td>Cairo / Giza</td><td>Giza Plateau Pyramids in the morning (<bdi>{{ giza | priceText }}</bdi> foreign adult, card/online only), lunch + 20–30 min buffer, pre-booked GEM timed slot afternoon (<a href="{{ '/guides/gem-and-pyramids/' | url }}">Giza &amp; GEM guide</a>).</td></tr>
+    <tr><th scope="row">Day 3</th><td>Cairo</td><td>Saladin Citadel morning, Al-Muizz Street and Khan el-Khalili afternoon (note Friday midday prayer closures at mosques). Evening flight or overnight sleeper train to Luxor.</td></tr>
+    <tr><th scope="row">Day 4</th><td>Luxor</td><td>East Bank pacing: Karnak Temple Complex morning, rest midday, Luxor Temple at sunset (<a href="{{ '/guides/luxor-and-aswan/' | url }}">Luxor &amp; Aswan guide</a>).</td></tr>
+    <tr><th scope="row">Day 5</th><td>Luxor</td><td>West Bank early start: Valley of the Kings, Hatshepsut Temple and Colossi of Memnon. Late afternoon or evening transfer to Aswan (~3–3.5h train).</td></tr>
+    <tr><th scope="row">Day 6</th><td>Aswan</td><td>Philae Temple by motorboat morning, relax on the Corniche, sunset felucca ride (<bdi>{{ atoms.atoms.price_felucca_hour | priceText }}</bdi> {{ atoms.atoms.price_felucca_hour.unit | unitText("en") }}).</td></tr>
+    <tr><th scope="row">Day 7</th><td>Aswan → Cairo</td><td>Morning Nubian village visit or optional early Abu Simbel trip (only if evening flight out of Aswan fits), then return flight to Cairo for departure.</td></tr>
+  </tbody>
+</table></div>
+<p><a class="arrow-link" href="{{ '/guides/egypt-trip-budget-calculator/' | url }}">Estimate how much this 7-day Egypt trip costs <span aria-hidden="true">→</span></a></p>
+
+<h2 id="trip-length-compare">5-day vs 7-day vs 10-day pacing</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>What fits comfortably by trip length</caption>
+  <thead><tr><th scope="col">Length</th><th scope="col">Realistic regions</th><th scope="col">What to skip</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">5 days</th><td>Cairo, Giza &amp; Saqqara (or Cairo + 2 days Luxor by flight)</td><td>Skip Aswan, Alexandria and Red Sea resorts.</td></tr>
+    <tr><th scope="row">7 days</th><td>Cairo, Giza, Luxor &amp; Aswan</td><td>Skip Red Sea resorts and Siwa Oasis.</td></tr>
+    <tr><th scope="row">10–14 days</th><td>Cairo, Luxor, Aswan + Abu Simbel + Red Sea (or Alexandria)</td><td>Leave buffers before international flights.</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="copy-7-day" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Copy this 7-day plan for Bring your plan</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Day 1: Arrive at Cairo International Airport, hotel check-in, evening Nile walk.&#10;Day 2: Giza Pyramids morning, lunch and 20-30 min transfer buffer, Grand Egyptian Museum timed slot afternoon (cashless cards only).&#10;Day 3: Saladin Citadel morning, Al-Muizz Street and Khan el-Khalili afternoon. Overnight sleeper train or evening flight to Luxor.&#10;Day 4: Luxor East Bank: Karnak Temple Complex morning, Luxor Temple at sunset.&#10;Day 5: Luxor West Bank: Valley of the Kings early, Hatshepsut Temple, Colossi of Memnon. Transfer to Aswan by train.&#10;Day 6: Aswan: Philae Temple morning, sunset felucca sail on the Nile.&#10;Day 7: Aswan morning stroll or Nubian village, return flight to Cairo." data-copied="7-day plan copied">{% icon "copy" %}<span>Copy 7-day plan</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="small muted">Want to double-check your own draft? Run it through our <a href="{{ '/guides/check-your-egypt-itinerary/#itinerary-checker' | url }}">Egypt Itinerary Reality Checker</a> or paste it into InEgypt → Plan → Bring your plan.</p>
+</section>
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. Manual planning and pasting an itinerary with Bring your plan are free. Automatic trip generation and offline route search require InEgypt Pro or a Trip Pass. InEgypt does not sell flights, trains or attraction tickets.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Giza Plateau entry &amp; GEM timed entry: <a href="{{ giza.source.url }}" rel="noopener">egymonuments.gov.eg</a> &amp; <a href="{{ atoms.atoms.process_gem_timed_entry.source.url }}" rel="noopener">tickets.gem.eg</a>.</li>
+  <li>ENR train booking guidance: <a href="{{ atoms.atoms.process_enr_official_booking.source.url }}" rel="noopener">enr.gov.eg</a>.</li>
+  <li>All EGP reference ranges are pulled directly from InEgypt’s reviewed knowledge base.</li>
+</ul>
+
+{{ appbox("Keep your 7-day Egypt plan offline on iPhone", ["Paste this itinerary into Bring your plan for free", "Day-by-day map with transit times between stops", "Emergency numbers and saved places work offline"], "web_guide_7day") }}

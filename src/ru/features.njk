@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+footerQr: true
+qrCt: web_ru_features_qr
+shareImage: /assets/share/home-ru.png
+permalink: /ru/features/index.html
+lang: ru
+navCt: web_ru_features
+altUrls: { en: "/features/", ar: "/ar/features/", ru: "/ru/features/" }
+eleventyComputed:
+  title: "{{ features.ru.title }}"
+  description: "{{ features.ru.description }}"
+---
+{% include "pages/features.njk" %}

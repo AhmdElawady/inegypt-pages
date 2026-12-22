@@ -1,0 +1,299 @@
+{%- from "components/content.njk" import appbox, related as relatedCards with context -%}
+{%- set ar = lang == "ar" -%}
+{%- set ru = lang == "ru" -%}
+{%- set g = strings[lang].guide -%}
+{%- set neededIds = [
+  "price_street_food", "price_local_restaurant", "price_midrange_restaurant",
+  "price_bottled_water", "price_coffee_tea", "price_restaurant_tip",
+  "price_metro_single_journey", "price_city_taxi_metered", "price_airport_taxi",
+  "price_private_driver_day", "price_housekeeping_day",
+  "price_giza_plateau_area_entry_foreign_adult", "price_major_sites",
+  "price_museums", "price_temples", "price_felucca_hour",
+  "price_nile_dinner_cruise", "price_tour_guide_day", "price_camel_ride_short",
+  "price_sim_card_tourist", "price_visa_on_arrival"
+] -%}
+{%- set dates = [] -%}
+{%- set atomList = [] -%}
+{%- for id in neededIds -%}
+  {%- set a = atoms.atoms[id] -%}
+  {%- if a and a.siteUsable -%}
+    {%- set at = a | atomText(lang, atomsRu) -%}
+    {%- set dates = (dates.push(a.lastVerifiedAt), dates) -%}
+    {%- set _ = atomList.push({ "id": id, "title": at.title, "min": a.min, "max": a.max, "currency": a.currency, "unit": a.unit, "lastVerifiedAt": a.lastVerifiedAt }) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set latestCheck = dates | sort | last -%}
+{%- set defaultVisaUsd = (atoms.atoms.price_visa_on_arrival.min * 2) if atoms.atoms.price_visa_on_arrival else 0 -%}
+
+{%- set cityDefs = [
+  { "id": "cairo", "label": "القاهرة والجيزة" if ar else ("Каир и Гиза" if ru else "Cairo & Giza"), "defaultOn": true },
+  { "id": "luxor", "label": "الأقصر" if ar else ("Луксор" if ru else "Luxor"), "defaultOn": true },
+  { "id": "aswan", "label": "أسوان" if ar else ("Асуан" if ru else "Aswan"), "defaultOn": true },
+  { "id": "alexandria", "label": "الإسكندرية" if ar else ("Александрия" if ru else "Alexandria"), "defaultOn": false },
+  { "id": "red_sea", "label": "البحر الأحمر (الغردقة / شرم)" if ar else ("Красное море (Хургада / Шарм)" if ru else "Red Sea (Hurghada / Sharm)"), "defaultOn": false }
+] -%}
+
+{%- set styleDefs = [
+  { "id": "budget", "label": "اقتصادي" if ar else ("Бюджетный" if ru else "Budget") },
+  { "id": "midrange", "label": "متوسط" if ar else ("Средний" if ru else "Mid-range") },
+  { "id": "comfort", "label": "مريح (سائق خاص)" if ar else ("Комфорт (водитель)" if ru else "Comfort (driver)") }
+] -%}
+
+{%- set addonDefs = [
+  { "id": "sim_card", "atomId": "price_sim_card_tourist", "defaultOn": true, "basis": "group" },
+  { "id": "restaurant_tip", "atomId": "price_restaurant_tip", "defaultOn": true, "basis": "food_pct" },
+  { "id": "visa_usd", "atomId": "price_visa_on_arrival", "defaultOn": true, "basis": "usd_person" },
+  { "id": "nile_cruise", "atomId": "price_nile_dinner_cruise", "defaultOn": false, "basis": "person" },
+  { "id": "tour_guide", "atomId": "price_tour_guide_day", "defaultOn": false, "basis": "group" },
+  { "id": "camel_ride", "atomId": "price_camel_ride_short", "defaultOn": false, "basis": "person" }
+] -%}
+
+{# Share route identity and pricing eligibility with the planner. Only ship the fields the budget uses. #}
+{%- from "components/arrival-routes.njk" import airports, methods with context -%}
+{%- set arrivalDistricts = [] -%}
+{%- for ap in airports -%}
+  {%- for district in ap.districts -%}
+    {%- set _ = arrivalDistricts.push({ "airportId": ap.id, "id": district.id, "label": district.label, "central": district.downtownEstimateValid }) -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- set arrivalMethods = [] -%}
+{%- for method in methods -%}
+  {%- set _ = arrivalMethods.push({ "id": method.id, "label": method.label }) -%}
+{%- endfor -%}
+{%- set payload = {
+  "arrivalDistricts": arrivalDistricts,
+  "arrivalMethods": arrivalMethods,
+  "lang": lang,
+  "pageUrl": page.url | absUrl,
+  "latestCheck": latestCheck,
+  "atoms": atomList,
+  "cities": cityDefs,
+  "styles": styleDefs,
+  "addons": addonDefs,
+  "copy": copy
+} -%}
+
+{%- set questions = [] -%}
+{%- for item in faq -%}
+  {%- set _ = questions.push({ "@type": "Question", "name": item.q, "acceptedAnswer": { "@type": "Answer", "text": item.a } }) -%}
+{%- endfor -%}
+{%- set graph = [
+  { "@type": "WebApplication", "name": title, "description": description, "url": page.url | absUrl,
+    "inLanguage": lang, "applicationCategory": "TravelApplication", "operatingSystem": "Any",
+    "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EGP" } },
+  { "@type": "FAQPage", "inLanguage": lang, "mainEntity": questions }
+] -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graph } | json | safe }}</script>
+
+<div class="page-body container guide__body trip-budget" id="trip-budget-planner">
+  <header class="page-hero__head">
+    <nav class="small muted" aria-label="{{ 'مسار التنقل' if ar else ('Навигация' if ru else 'Breadcrumb') }}"><a href="{{ '/' | localUrl(lang) | url }}">{{ g.crumbHome }}</a> {{ "‹" if ar else "›" }} <a href="{{ '/guides/' | localUrl(lang) | url }}">{{ g.crumbGuides }}</a></nav>
+    <span class="page-label">{{ copy.label }}</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ copy.lead }}</p>
+    <p class="answer__checked">{% icon "check-circle" %}<span>{{ g.latestPriceCheck }} <time datetime="{{ latestCheck }}"><bdi>{{ latestCheck }}</bdi></time> · {{ copy.privacyBadge }}</span></p>
+  </header>
+
+  <div class="fd-handoff" data-tb-handoff hidden role="status" aria-live="polite">
+    <span data-tb-handoff-text>{{ copy.handoffTitle }}</span>
+    <div class="fd-handoff__actions">
+      <button type="button" class="btn btn--plan" data-tb-handoff-apply>{{ copy.handoffApply }}</button>
+      <button type="button" class="btn btn--quiet" data-tb-handoff-keep>{{ copy.handoffKeep }}</button>
+    </div>
+  </div>
+
+  <section class="fd-builder card" id="trip-budget-form" aria-labelledby="tb-form-title">
+    <h2 id="tb-form-title">{{ copy.builderTitle }}</h2>
+
+    <div class="fd-step">
+      <span class="fd-step__label">{{ copy.daysLabel }}</span>
+      <div class="tb-days-row">
+        <div class="driver-pills" role="group" aria-label="{{ copy.daysLabel }}">
+          {%- for d in [5, 7, 10, 14] %}
+          <button type="button" class="driver-pill" data-tb-day-preset="{{ d }}" aria-pressed="{{ 'true' if d == 7 else 'false' }}">{{ d }} {{ copy.daysUnit }}</button>
+          {%- endfor %}
+        </div>
+        <div class="budget-stepper">
+          <button type="button" data-tb-days-minus aria-label="{{ copy.decreaseDays }}">−</button>
+          <output data-tb-days-out aria-live="polite">7</output>
+          <button type="button" data-tb-days-plus aria-label="{{ copy.increaseDays }}">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fd-grid">
+      <div class="fd-step">
+        <span class="fd-step__label">{{ copy.adultsLabel }}</span>
+        <div class="budget-stepper">
+          <button type="button" data-tb-adults-minus aria-label="{{ copy.decreaseAdults }}">−</button>
+          <output data-tb-adults-out aria-live="polite">2</output>
+          <button type="button" data-tb-adults-plus aria-label="{{ copy.increaseAdults }}">+</button>
+        </div>
+      </div>
+      <div class="fd-step">
+        <span class="fd-step__label">{{ copy.childrenLabel }}</span>
+        <div class="budget-stepper">
+          <button type="button" data-tb-children-minus aria-label="{{ copy.decreaseChildren }}">−</button>
+          <output data-tb-children-out aria-live="polite">0</output>
+          <button type="button" data-tb-children-plus aria-label="{{ copy.increaseChildren }}">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fd-step">
+      <span class="fd-step__label">{{ copy.styleLabel }}</span>
+      <div class="driver-pills" role="group" aria-label="{{ copy.styleLabel }}">
+        {%- for st in styleDefs %}
+        <button type="button" class="driver-pill" data-tb-style="{{ st.id }}" aria-pressed="{{ 'true' if st.id == 'midrange' else 'false' }}">{{ st.label }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <fieldset class="fd-extras">
+      <legend class="fd-step__label">{{ copy.citiesLabel }}</legend>
+      <div class="fd-extras__grid">
+        {%- for c in cityDefs %}
+        <label class="fd-extra-item">
+          <input type="checkbox" data-tb-city="{{ c.id }}"{% if c.defaultOn %} checked{% endif %}>
+          <span><strong>{{ c.label }}</strong></span>
+        </label>
+        {%- endfor %}
+      </div>
+      <div class="fd-step" data-tb-cairo-days-wrap style="margin-block-start:10px">
+        <span class="fd-step__label">{{ copy.cairoDaysLabel }}</span>
+        <div class="budget-stepper">
+          <button type="button" data-tb-cairo-days-minus aria-label="{{ copy.decreaseCairoDays }}">−</button>
+          <output data-tb-cairo-days-out aria-live="polite">2</output>
+          <button type="button" data-tb-cairo-days-plus aria-label="{{ copy.increaseCairoDays }}">+</button>
+        </div>
+        <button type="button" class="driver-pill" data-tb-classic-preset>{{ copy.classicPresetBtn }}</button>
+      </div>
+      {%- if not ar %}
+      <p class="small muted">{{ "Planning the Red Sea? See our " if not ru else "Едете на Красное море? Откройте гиды по " }}<a href="{{ '/guides/hurghada-travel-guide/' | localUrl(lang) | url }}">{{ "Hurghada" if not ru else "Хургаде" }}</a> {{ "and" if not ru else "и" }} <a href="{{ '/guides/sharm-el-sheikh-travel-guide/' | localUrl(lang) | url }}">{{ "Sharm El-Sheikh" if not ru else "Шарм-эль-Шейху" }}</a>{{ " guides." if not ru else "." }}</p>
+      {%- endif %}
+    </fieldset>
+
+    <fieldset class="fd-extras">
+      <legend class="fd-step__label">{{ copy.addonsLabel }}</legend>
+      <div class="fd-extras__grid">
+        {%- for ad in addonDefs %}
+          {%- set aa = atoms.atoms[ad.atomId] -%}
+          {%- if aa and aa.siteUsable -%}
+          {%- set at = aa | atomText(lang, atomsRu) -%}
+          <label class="fd-extra-item">
+            <input type="checkbox" data-tb-addon="{{ ad.id }}"{% if ad.defaultOn %} checked{% endif %}>
+            <span>
+              <strong>{{ at.title }}</strong>
+              <span class="small muted"><bdi dir="ltr">{% if aa.min == aa.max %}{{ aa.min }}{% else %}{{ aa.min }}–{{ aa.max }}{% endif %} {{ "%" if aa.unit == "percent" else aa.currency }}</bdi></span>
+            </span>
+          </label>
+          {%- endif -%}
+        {%- endfor %}
+      </div>
+    </fieldset>
+
+    <div class="fd-grid">
+      <div class="fd-field">
+        <label for="tb-hotel-night">{{ copy.hotelLabel }}</label>
+        <input id="tb-hotel-night" type="number" inputmode="decimal" min="0" max="500000" step="100" placeholder="{{ copy.hotelPlaceholder }}">
+        <span class="small muted">{{ copy.hotelHint }}</span>
+      </div>
+      <div class="fd-field">
+        <label for="tb-intercity">{{ copy.intercityLabel }}</label>
+        <input id="tb-intercity" type="number" inputmode="decimal" min="0" max="500000" step="100" placeholder="{{ copy.intercityPlaceholder }}">
+        <span class="small muted">{{ copy.intercityHint }}</span>
+      </div>
+    </div>
+
+    <div class="fd-field">
+      <label for="tb-excursions">{{ copy.excursionsLabel }}</label>
+      <input id="tb-excursions" type="number" inputmode="decimal" min="0" max="500000" step="100" placeholder="{{ copy.excursionsPlaceholder }}">
+      <span class="small muted">{{ copy.excursionsHint }}</span>
+    </div>
+
+    <details class="budget-fx">
+      <summary>{{ copy.fxSummary }}</summary>
+      <div class="budget-fx__presets" role="group" aria-label="{{ copy.fxCodeLabel }}">
+        {%- for cur in ["USD", "EUR", "GBP", "RUB", "SAR"] %}
+        <button type="button" class="budget-fx__preset" data-tb-fx-preset="{{ cur }}" aria-pressed="{{ 'true' if cur == 'USD' else 'false' }}">{{ cur }}</button>
+        {%- endfor %}
+      </div>
+      <div class="budget-fx__fields">
+        <label><span>{{ copy.fxCodeLabel }}</span> <input id="tb-fx-code" type="text" maxlength="6" value="USD" placeholder="{{ 'USD / SAR' if ar else ('USD / RUB' if ru else 'USD / EUR') }}"></label>
+        <label><span>{{ copy.fxRateLabel }}</span> <input id="tb-fx-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="{{ 'مثال: 50' if ar else ('напр. 50' if ru else 'e.g. 50') }}"></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="fd-pack" id="trip-budget-output" aria-labelledby="tb-out-title">
+    <div class="budget-sticky" aria-live="polite">
+      <div class="budget-sticky__nums">
+        <strong class="budget-sticky__total" dir="ltr" data-tb-sticky-total>–</strong>
+        <span class="budget-sticky__pp" data-tb-sticky-pp></span>
+      </div>
+      <button type="button" class="budget-sticky__jump" data-tb-jump>{{ copy.jumpSummary }}</button>
+    </div>
+
+    <div class="fd-pack__head">
+      <div>
+        <p class="page-label">{{ copy.outEyebrow }}</p>
+        <h2 id="tb-out-title">{{ copy.outTitle }}</h2>
+        <p class="small muted" data-tb-meta>7 {{ copy.daysUnit }} · {{ copy.adultsLabel }}: 2 · {{ styleDefs[1].label }}</p>
+      </div>
+      <div class="fd-pack__actions">
+        <button type="button" class="btn btn--plan" data-tb-save-html>{% icon "arrow-circle-down-fill" %}<span>{{ copy.saveHtmlBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-tb-save-csv>{% icon "calculator" %}<span>{{ copy.saveCsvBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-tb-copy>{% icon "copy" %}<span>{{ copy.copyBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-print-card>{% icon "printer" %}<span>{{ copy.printBtn }}</span></button>
+        <button type="button" class="btn btn--quiet" data-tb-reset>{% icon "rotate-ccw" %}<span>{{ copy.resetBtn }}</span></button>
+        <span class="small muted" data-tb-status role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="fd-budget" aria-live="polite">
+      <div class="budget-summary__totals">
+        <div>
+          <span class="budget-summary__label">{{ copy.totalLabel }}</span>
+          <div><strong class="budget-summary__total" dir="ltr" data-tb-total>–</strong></div>
+        </div>
+        <div class="tb-subtotals">
+          <span class="budget-summary__pp" data-tb-pp></span>
+          <span class="small muted" data-tb-per-day></span>
+        </div>
+      </div>
+      <p class="tb-visa-pill" data-tb-visa><bdi dir="ltr">+ {{ defaultVisaUsd }} USD</bdi> · {{ copy.visaSeparate }}</p>
+      <p class="budget-unknowns" data-tb-unknowns></p>
+      <p class="small muted" data-tb-assumptions></p>
+      <p class="budget-unknowns" data-tb-pace-warn hidden></p>
+      <p class="small muted" data-tb-child-note hidden></p>
+      <p class="budget-fx__result" data-tb-fx hidden></p>
+    </div>
+
+    <div class="tb-cats" data-tb-categories></div>
+
+    <details class="budget-addons">
+      <summary>{{ copy.itemizedHeading }}</summary>
+      <ul class="fd-lines" data-tb-lines></ul>
+    </details>
+
+    <p class="small muted">{{ copy.checkedLabel }} <time datetime="{{ latestCheck }}"><bdi>{{ latestCheck }}</bdi></time>. {{ copy.exclusions }}</p>
+    <p class="fd-print-note">InEgypt · {{ page.url | absUrl }} · {{ copy.privacyBadge }}</p>
+  </section>
+
+  <script id="trip-budget-data" type="application/json">{{ payload | json | safe }}</script>
+  <script type="module" src="{{ '/assets/js/trip-budget.js' | url }}?v={{ assetVersion.tripBudget }}"></script>
+
+  <section class="stack">
+    <h2>{{ g.related }}</h2>
+    {{ relatedCards(["7-day-egypt-itinerary", "egypt-prices", "luxor-and-aswan", "gem-and-pyramids"] | relatedGuides(guideIndex, lang, atoms.atoms)) }}
+  </section>
+
+  <section class="stack">
+    <h2>{{ copy.faqTitle }}</h2>
+    <div class="faq">
+      {% for item in faq %}<details><summary><h3>{{ item.q }}</h3>{% icon "caret-down" %}</summary><p>{{ item.a }}</p></details>{% endfor %}
+    </div>
+  </section>
+
+  {{ appbox(copy.appTitle, copy.appPoints, navCt, false, lang) }}
+</div>

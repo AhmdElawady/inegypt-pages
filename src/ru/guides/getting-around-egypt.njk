@@ -1,0 +1,58 @@
+---
+footerQr: true
+qrCt: web_ru_guide_getting_around_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/getting-around-egypt-ru.png
+permalink: /ru/guides/getting-around-egypt/index.html
+title: Как передвигаться между городами Египта?
+description: Сравнение поездов ENR, спальных поездов Abela, междугородних автобусов (GoBus, SuperJet), внутренних перелетов и городского транспорта.
+lang: ru
+navCt: web_ru_guide_getting_around
+altUrls: { en: "/guides/getting-around-egypt/", ar: "/ar/guides/getting-around-egypt/", ru: "/ru/guides/getting-around-egypt/" }
+atomIds: [process_enr_official_booking, warning_train_keep_ticket, price_metro_single_journey, price_city_taxi_metered, warning_alexandria_tram_suspended, warning_accessible_travel_backup]
+related: [egypt-trains, cairo-metro, cairo-airport-to-city]
+faq:
+  - q: "Как лучше добраться из Каира в Александрию?"
+    a: "Между Каиром и Александрией часто ходят поезда ENR и междугородние автобусы (например, GoBus и SuperJet). Дорога обычно занимает около 2,5–3,5 часов в зависимости от рейса и места отправления."
+  - q: "Как путешествовать между Каиром, Луксором и Асуаном?"
+    a: "На этом маршруте обычно выбирают ночной спальный поезд Abela, дневные поезда ENR или короткий внутренний перелет."
+  - q: "Есть ли поезда в Хургаду или Шарм-эль-Шейх?"
+    a: "Прямых пассажирских поездов до Хургады и Шарм-эль-Шейха нет: туда едут на междугороднем автобусе (GoBus, SuperJet) или летят внутренним рейсом."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set enr = atoms.atoms.process_enr_official_booking -%}
+{%- set tram = atoms.atoms.warning_alexandria_tram_suspended -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Между городами долины Нила и дельты (Каир, Александрия, Луксор, Асуан) ходят <b>поезда</b>, а до курортов Красного моря (Хургада, Шарм-эль-Шейх, Дахаб) можно добраться <b>автобусом</b> (GoBus, SuperJet) или <b>самолетом</b>. InEgypt ищет {{ facts.coverage.routes.breakdown.enrTrainServices }} поездов ENR и 280 автобусных маршрутов в одном поиске.</p>
+</div>
+<p>{{ factsRu.sentence }} Приложение сравнивает поезда, междугородние автобусы, внутренние перелеты и городской транспорт.</p>
+
+<h2>Междугородний транспорт по направлениям</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Основные способы поездок между городами Египта</caption>
+  <thead><tr><th scope="col">Маршрут</th><th scope="col">Основные варианты</th><th scope="col">Что важно знать</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Каир ↔ Александрия</th><td>Поезда ENR · Автобусы</td><td>Частые рейсы с вокзала Рамсес и автостанций Каира; трамвай Raml в Александрии временно приостановлен ({{ source(tram) }}).</td></tr>
+    <tr><th scope="row">Каир ↔ Луксор ↔ Асуан</th><td>Дневные поезда ENR · Спальный поезд Abela · Авиаперелет</td><td>Большое расстояние (~650–900 км); ночной поезд или перелет экономят целый светлый день.</td></tr>
+    <tr><th scope="row">Каир ↔ Хургада / Шарм-эль-Шейх / Дахаб</th><td>Междугородние автобусы · Авиаперелет</td><td>Пассажирских поездов к Красному морю нет; автобусы уходят с центральных и восточных терминалов Каира. См. гиды по <a href="{{ '/ru/guides/hurghada-travel-guide/' | url }}">Хургаде</a> и <a href="{{ '/ru/guides/sharm-el-sheikh-travel-guide/' | url }}">Шарм-эль-Шейху</a>.</td></tr>
+    <tr><th scope="row">Внутри Большого Каира</th><td>Метро · Монорельс · LRT · BRT · Такси</td><td>Рельсовые линии помогают объезжать пробки между центром, Гизой, Маади, Гелиополисом и Новым Каиром.</td></tr>
+  </tbody>
+</table></div>
+
+{{ appbox("Сравните поезда, автобусы и городской транспорт в одном поиске.", [], "web_ru_guide_getting_around", true, "ru") }}
+
+<h2>На что обратить внимание</h2>
+{{ watch(["process_enr_official_booking", "warning_train_keep_ticket", "warning_alexandria_tram_suspended", "warning_accessible_travel_backup"]) }}
+
+<h2>Как помогает InEgypt</h2>
+<p>InEgypt строит маршруты по 9 видам транспорта (метро, поезда ENR, междугородние автобусы, городской транспорт Каира и Александрии и региональные микроавтобусы) по опубликованным расписаниям и со ссылками на официальные билеты.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Правила бронирования ENR: <a href="{{ enr.source.url }}" rel="noopener">enr.gov.eg</a>, проверено {{ enr.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Приостановка трамвая в Александрии: <a href="{{ tram.source.url }}" rel="noopener">sis.gov.eg</a>, проверено {{ tram.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Охват сети ({{ facts.coverage.routes.breakdown.enrTrainServices }} поездов, 280 автобусных маршрутов): база расписаний InEgypt, подсчет {{ facts.coverage.countedAt.value }}.</li>
+</ul>
+
+{{ appbox("Один поиск для каждого этапа поездки", [facts.coverage.routes.breakdown.enrTrainServices ~ " поездов и 280 междугородних автобусных маршрутов", "Маршруты от двери до двери с метро Каира и LRT", "Время в пути, пересадки и тарифы"], "web_ru_guide_getting_around", false, "ru") }}

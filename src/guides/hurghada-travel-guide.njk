@@ -1,0 +1,132 @@
+---
+footerQr: true
+qrCt: web_guide_hurghada_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/hurghada-travel-guide.png
+permalink: /guides/hurghada-travel-guide/index.html
+title: How do you plan Hurghada, airport transfers and a Luxor trip?
+description: "Hurghada (HRG) resort zones and transfer tips, El Gouna, Makadi and Sahl Hasheesh travel times, Hurghada to Luxor day-trip reality, visa rules and dated prices."
+lang: en
+altUrls: { en: "/guides/hurghada-travel-guide/", ru: "/ru/guides/hurghada-travel-guide/" }
+navCt: web_guide_hurghada
+atomIds: [price_visa_on_arrival, process_entry_visa_and_passport, warning_red_sea_excursion_inclusions, price_sim_card_tourist, process_sim_registration_and_phone_exemption, price_local_restaurant, price_midrange_restaurant, price_bottled_water, price_restaurant_tip, price_major_sites, scam_airport_taxi, scam_atm_dcc, warning_tap_water_not_potable]
+related: [sharm-el-sheikh-travel-guide, luxor-and-aswan, getting-around-egypt, egypt-prices]
+faq:
+  - q: "Is there a train to Hurghada?"
+    a: "No. Hurghada has no passenger railway station. Visitors arrive via Hurghada International Airport (HRG), intercity coaches from Cairo, or private road transfers."
+  - q: "Do you need the full Egypt visa when arriving at Hurghada Airport?"
+    a: "Yes. The free 15-day South Sinai stamp applies only to direct South Sinai arrivals such as Sharm El-Sheikh, Taba and Nuweiba. Eligible nationalities flying into Hurghada buy the standard Visa on Arrival at bank counters before passport control or apply online at visa2egypt.gov.eg."
+  - q: "Is a one-day excursion from Hurghada to Luxor realistic?"
+    a: "Yes, though it is a long day: expect roughly 4 to 4.5 hours by road each way plus sightseeing (often 16 to 18 hours total). Staying one night in Luxor gives a much calmer pace for Karnak and the West Bank."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set visa = atoms.atoms.price_visa_on_arrival -%}
+{%- set sim = atoms.atoms.price_sim_card_tourist -%}
+{%- set water = atoms.atoms.price_bottled_water -%}
+{%- set meal = atoms.atoms.price_local_restaurant -%}
+{%- set mid = atoms.atoms.price_midrange_restaurant -%}
+{%- set tip = atoms.atoms.price_restaurant_tip -%}
+{%- set major = atoms.atoms.price_major_sites -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Hurghada is served by <b>Hurghada International Airport (HRG)</b> with no passenger trains. Eligible travelers pay <bdi>{{ visa | priceText }}</bdi> for a Visa on Arrival before passport control ({{ source(visa) }}). Hotel zones stretch over 60 km from El Gouna to Soma Bay, so confirm every transfer and boat excursion price in writing before paying.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Hurghada guide sections">
+  <a href="#hrg-zones">Hotel zones &amp; HRG</a>
+  <a href="#hurghada-to-luxor">Hurghada to Luxor</a>
+  <a href="#hurghada-prices">Dated reference prices</a>
+  <a href="#hurghada-checklist">Excursion checklist</a>
+</nav>
+
+<h2 id="hrg-zones">Hurghada hotel zones &amp; airport transfers</h2>
+<p>InEgypt does not publish a fixed airport taxi rate for HRG because prices vary widely by resort zone, vehicle size and time of night. Confirm the total fare, luggage inclusion and drop-off gate in writing before stepping into a car, or build a bilingual driver card &amp; arrival pack with your own quote in the <a href="{{ '/guides/first-day-in-egypt/' | url }}?airport=hrg">First-Day Arrival Planner</a> (select HRG).</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Approximate road times from Hurghada International Airport (HRG)</caption>
+  <thead><tr><th scope="col">Resort zone</th><th scope="col">Typical drive</th><th scope="col">Good to know</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">El Mamsha / Village Road</th><td>~10–20 min</td><td>Closest resort strip to HRG; easy access to cafés, pharmacies and marina taxis.</td></tr>
+    <tr><th scope="row">El Dahar / Sekalla (Downtown)</th><td>~15–25 min</td><td>Local markets, Hurghada Marina and intercity coach offices; busiest evening traffic.</td></tr>
+    <tr><th scope="row">Sahl Hasheesh</th><td>~25–35 min</td><td>Gated resort bay south of the airport; agree return pickups in advance.</td></tr>
+    <tr><th scope="row">El Gouna</th><td>~30–40 min</td><td>Separate gated lagoon town north of HRG; internal tuk-tuks and shuttles connect marinas.</td></tr>
+    <tr><th scope="row">Makadi Bay / Soma Bay</th><td>~35–55 min</td><td>Farther south along the Red Sea road; budget extra transfer time for early flights.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hurghada-to-luxor">Hurghada to Luxor: day trip vs overnight</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--warn">
+    <span class="compare-card__tag">Day trip · Very long (16–18h)</span>
+    <h3>Early departure &amp; late return</h3>
+    <ul>
+      <li><b>Road time:</b> roughly 4 to 4.5 hours each way through the Eastern Desert.</li>
+      <li><b>What fits:</b> Karnak, Valley of the Kings, Hatshepsut Temple and quick stops at a fast pace.</li>
+      <li><b>Watch out for:</b> mandatory factory/shop stops and excluded temple tickets or Nile boat crossings.</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Overnight · Recommended pace</span>
+    <h3>2 days in Luxor (1 night)</h3>
+    <ul>
+      <li><b>Day 1:</b> Drive over in the morning, East Bank (Karnak &amp; Luxor Temple at sunset), sleep in Luxor.</li>
+      <li><b>Day 2:</b> West Bank at sunrise before heat and tour buses, return to Hurghada late afternoon.</li>
+      <li><b>Why it wins:</b> Half the exhaustion, better sunrise photos and flexible pacing (<a href="{{ '/guides/luxor-and-aswan/' | url }}">Luxor &amp; Aswan guide</a>).</li>
+    </ul>
+  </article>
+</div>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Hurghada to Luxor schedule &amp; per-person quote checklist</caption>
+  <thead><tr><th scope="col">Check before booking</th><th scope="col">Day trip</th><th scope="col">Overnight (recommended)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Typical pickup &amp; return</th><td>~04:00–05:00 pickup · ~09:00 Luxor arrival · ~16:30–17:00 departure · ~21:00–22:30 hotel return</td><td>Morning Day 1 drive; stay 1 night in Luxor; return Day 2 late afternoon</td></tr>
+    <tr><th scope="row">Major temple entry tickets</th><td>Ask whether included in writing (baseline foreign adult range: <bdi>{{ major | priceText }}</bdi> per major site, {{ source(major) }})</td><td>Book cashless card entry yourself on official portals or directly at site gates</td></tr>
+    <tr><th scope="row">Nile boat crossing &amp; lunch</th><td>Verify whether East–West Bank boat crossing, lunch and bottled water are included or billed extra</td><td>Pay locally on the day with clear prices</td></tr>
+    <tr><th scope="row">Resort zone surcharge</th><td>Confirm whether pickup from El Gouna, Makadi Bay or Soma Bay adds an extra fee</td><td>Confirm one-way drop-off and return pickup times in writing</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hurghada-prices">Dated reference prices (visa, SIM, food &amp; tips)</h2>
+<p>Exact resort-area excursion and taxi quotes vary by operator. Use these verified baseline prices from InEgypt's reviewed knowledge base for everyday costs on arrival, or model your whole stay in the <a href="{{ '/guides/egypt-trip-budget-calculator/' | url }}">Multi-day Egypt trip budget calculator</a>:</p>
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>Baseline costs in Hurghada and across Egypt</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col">Fair range</th><th scope="col">How it is priced</th><th scope="col">Checked and source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">{{ visa.en.title }}</th><td class="num-cell"><bdi>{{ visa | priceText }}</bdi></td><td class="price-method">{{ visa | pricingMethod("en") }}</td><td class="meta">{{ source(visa) }}</td></tr>
+    <tr><th scope="row">{{ sim.en.title }}</th><td class="num-cell"><bdi>{{ sim | priceText }}</bdi></td><td class="price-method">{{ sim | pricingMethod("en") }}</td><td class="meta">{{ source(sim) }}</td></tr>
+    <tr><th scope="row">{{ water.en.title }}</th><td class="num-cell"><bdi>{{ water | priceText }}</bdi></td><td class="price-method">{{ water | pricingMethod("en") }}</td><td class="meta">{{ source(water) }}</td></tr>
+    <tr><th scope="row">{{ meal.en.title }}</th><td class="num-cell"><bdi>{{ meal | priceText }}</bdi></td><td class="price-method">{{ meal | pricingMethod("en") }}</td><td class="meta">{{ source(meal) }}</td></tr>
+    <tr><th scope="row">{{ mid.en.title }}</th><td class="num-cell"><bdi>{{ mid | priceText }}</bdi></td><td class="price-method">{{ mid | pricingMethod("en") }}</td><td class="meta">{{ source(mid) }}</td></tr>
+    <tr><th scope="row">{{ tip.en.title }}</th><td class="num-cell"><bdi>{{ tip | priceText }}</bdi></td><td class="price-method">{{ tip | pricingMethod("en") }}</td><td class="meta">{{ source(tip) }}</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="hurghada-checklist" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Copyable Hurghada transfer &amp; excursion checklist</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Hurghada transfer &amp; excursion checklist&#10;1. Confirm total airport transfer price in writing for your exact zone (Sekalla, Mamsha, Sahl Hasheesh, Makadi, or El Gouna).&#10;2. Bring USD cash for the official bank Visa on Arrival counter (or e-Visa from visa2egypt.gov.eg).&#10;3. Register any Egyptian SIM with your original passport at an official carrier desk.&#10;4. Before paying for boat/diving trips, get written confirmation of marine park fees, gear rental, lunch and hotel pickup.&#10;5. For Luxor excursions, confirm whether temple entry tickets and Nile boat crossings are included.&#10;6. Always select EGP on ATMs and card machines.&#10;https://inegypt.app/guides/hurghada-travel-guide/" data-copied="Checklist copied">{% icon "copy" %}<span>Copy checklist</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Confirm written transfer quotes</b> for your exact hotel zone (El Gouna and Makadi Bay are far outside downtown Hurghada).</li>
+    <li><b>Verify boat &amp; reef inclusions in writing:</b> marine park fees, gear rental, lunch and hotel transfers.</li>
+    <li><b>Check Luxor inclusions:</b> ask whether temple tickets and Nile boat crossings are extra.</li>
+    <li><b>Always choose EGP</b> at ATMs and card machines to avoid extra conversion markups.</li>
+  </ol>
+</section>
+
+<h2>Watch out for</h2>
+{{ watch(["warning_red_sea_excursion_inclusions", "process_entry_visa_and_passport", "process_sim_registration_and_phone_exemption", "scam_airport_taxi", "scam_atm_dcc", "warning_tap_water_not_potable"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It does not sell boat trips, hotel transfers or visas; it links to official government portals, keeps verified everyday price ranges and scam alerts beside your stops, and stores emergency numbers offline.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Official Egypt Tourism Authority destination overview: <a href="https://www.experienceegypt.eg/en/city/23/hurghada-" rel="noopener">experienceegypt.eg (Hurghada)</a>.</li>
+  <li>Visa rules &amp; e-Visa portal: <a href="{{ visa.source.url }}" rel="noopener">moi.gov.eg</a> and <a href="https://visa2egypt.gov.eg/" rel="noopener">visa2egypt.gov.eg</a>.</li>
+  <li>SIM passport registration &amp; 90-day tourist rule: <a href="https://www.telephony.gov.eg/" rel="noopener">telephony.gov.eg</a>.</li>
+</ul>
+
+{{ appbox("Keep your Red Sea & Luxor trip organized", ["Verified visa, SIM, food and tipping ranges with dates", "Scam warnings and offline emergency numbers", "Direct links to official e-Visa and ticket portals"], "web_guide_hurghada") }}

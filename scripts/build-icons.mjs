@@ -20,7 +20,8 @@ const icons = {
   money: "banknote", siren: "siren", bed: "bed", car: "car", "user-circle": "circle-user-round",
   "eye-slash": "eye-off", "navigation-arrow": "navigation", "chart-bar": "chart-column",
   "credit-card": "credit-card", "squares-four": "layout-grid", devices: "tablet-smartphone",
-  "bell-ringing": "bell-ring", "device-tablet": "tablet", volume: "volume-2", swap: "arrow-right-left"
+  "bell-ringing": "bell-ring", "device-tablet": "tablet", volume: "volume-2", swap: "arrow-right-left",
+  calculator: "calculator", printer: "printer", plus: "plus", minus: "minus", "rotate-ccw": "rotate-ccw"
 };
 // Preserve the ids referenced by cached pages, including the former solid variants.
 const legacy = [

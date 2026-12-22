@@ -33,11 +33,26 @@ eleventyExcludeFromCollections: true
 - **{{ a.en.title | safe }}**: {{ (a.en.detail or a.en.note) | safe }} (checked {{ a.lastVerifiedAt }})
 {% endif %}{% endfor %}
 
+## Free Web Travel Tools
+
+{% for tool in tools -%}
+- [{{ tool.en.title | safe }}]({{ tool.href.en | absUrl }}): {{ tool.en.short | safe }}
+{% if tool.ar and tool.href.ar and not tool.enOnlyAr -%}
+- [{{ tool.ar.title | safe }}]({{ tool.href.ar | absUrl }}): {{ tool.ar.short | safe }}
+{% endif -%}
+{% if tool.ru and tool.href.ru -%}
+- [{{ tool.ru.title | safe }}]({{ tool.href.ru | absUrl }}): {{ tool.ru.short | safe }}
+{% endif -%}
+{% endfor %}
+
 ## Published Travel & Transit Guides
 
 {% for slug, g in guideIndex %}{% if slug != "_note" -%}
-- **{{ g.title | safe }}** ({{ ("/guides/" + slug + "/") | absUrl }}): {{ g.short | safe }}. {{ g.first | fillFacts | safe }}
+- **{{ g.title | safe }}** ({{ ("/guides/" + slug + "/") | absUrl }}): {{ g.short | fillAtoms(atoms.atoms) | fillFacts | safe }}. {{ g.first | fillAtoms(atoms.atoms) | fillFacts | safe }}
 {% if g.ar -%}
-  - Arabic: **{{ g.ar.title | safe }}** ({{ ("/ar/guides/" + slug + "/") | absUrl }}): {{ g.ar.short | safe }}
+  - Arabic: **{{ g.ar.title | safe }}** ({{ ("/ar/guides/" + slug + "/") | absUrl }}): {{ g.ar.short | fillAtoms(atoms.atoms) | fillFacts | safe }}
+{% endif -%}
+{% if g.ru -%}
+  - Russian: **{{ g.ru.title | safe }}** ({{ ("/ru/guides/" + slug + "/") | absUrl }}): {{ g.ru.short | fillAtoms(atoms.atoms) | fillFacts | safe }}
 {% endif -%}
 {% endif %}{% endfor %}

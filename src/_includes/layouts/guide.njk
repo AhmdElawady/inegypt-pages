@@ -9,9 +9,11 @@ layout: layouts/base.njk
 {%- set ids = (atoms.atoms | priceGroups(priceGuideGroups, priceGuideExclude) | priceIds) if atomIdsFrom == "prices" else atomIds -%}
 {%- set checked = (ids | maxDate(atoms.atoms)) or atoms.syncedAt -%}
 {%- set guide = guideIndex[page.fileSlug] -%}
+{%- set pubDate = (guide[lang] and guide[lang].publishedOn) or guide.publishedOn -%}
+{%- set modDate = (guide[lang] and guide[lang].updatedOn) or (guide.updatedOn if lang != "ru" else undefined) -%}
 {%- set graph = [
   { "@type": "Article", "headline": title, "description": description, "inLanguage": lang,
-    "datePublished": guide.publishedOn or undefined, "dateModified": guide.updatedOn or undefined,
+    "datePublished": pubDate or undefined, "dateModified": modDate or undefined,
     "image": (shareImage | absUrl) if shareImage else undefined,
     "author": { "@type": "Person", "name": "Ahmed Elawady" }, "publisher": { "@type": "Organization", "name": "InEgypt" }, "mainEntityOfPage": page.url | absUrl },
   { "@type": "BreadcrumbList", "itemListElement": [
@@ -21,7 +23,7 @@ layout: layouts/base.njk
 {%- if faq and faq.length -%}
   {%- set faqItems = [] -%}
   {%- for item in faq -%}
-    {%- set _ = faqItems.push({ "@type": "Question", "name": item.q, "acceptedAnswer": { "@type": "Answer", "text": item.a } }) -%}
+    {%- set _ = faqItems.push({ "@type": "Question", "name": item.q, "acceptedAnswer": { "@type": "Answer", "text": item.a | fillAtoms(atoms.atoms) } }) -%}
   {%- endfor -%}
   {%- set _ = graph.push({ "@type": "FAQPage", "inLanguage": lang, "mainEntity": faqItems }) -%}
 {%- endif -%}
@@ -30,13 +32,14 @@ layout: layouts/base.njk
 <article class="section guide" style="padding-block-start: var(--page-hero-top)">
   <div class="container guide__body">
     <header class="page-hero__head">
-      <nav class="small muted" aria-label="{{ 'مسار التنقل' if lang == 'ar' else 'Breadcrumb' }}"><a href="{{ '/' | localUrl(lang) | url }}">{{ g.crumbHome }}</a> {{ "‹" if lang == "ar" else "›" }} <a href="{{ '/guides/' | localUrl(lang) | url }}">{{ g.crumbGuides }}</a></nav>
+      <nav class="small muted" aria-label="{{ 'مسار التنقل' if lang == 'ar' else ('Навигация' if lang == 'ru' else 'Breadcrumb') }}"><a href="{{ '/' | localUrl(lang) | url }}">{{ g.crumbHome }}</a> {{ "‹" if lang == "ar" else "›" }} <a href="{{ '/guides/' | localUrl(lang) | url }}">{{ g.crumbGuides }}</a></nav>
       <h1>{{ title }}</h1>
-      <p class="answer__checked">{% icon "check-circle" %}<span>{{ g.lastChecked }} <time datetime="{{ checked }}">{{ checked | monthYear(lang) }}</time> · {{ g.everyFact }}</span></p>
+      <p class="answer__checked">{% icon "check-circle" %}<span>{{ g.latestPriceCheck if atomIdsFrom == "prices" else g.lastChecked }} <time datetime="{{ checked }}">{{ checked | monthYear(lang) }}</time> · {{ g.everyFact }}</span></p>
+      <p class="small muted guide__byline">{{ g.byAuthor }} <a href="{{ '/about/' | localUrl(lang) | url }}">{{ g.authorName }}</a> · <a href="mailto:{{ facts.site.contactEmail.value }}?subject={{ ('Correction: ' + title) | urlencode }}">{{ g.reportCorrection }}</a></p>
     </header>
     {{ content | safe }}
     <h2>{{ g.related }}</h2>
-    {{ relatedCards(related | relatedGuides(guideIndex, lang)) }}
+    {{ relatedCards(related | relatedGuides(guideIndex, lang, atoms.atoms)) }}
     {{ shareRow(page.url | url, lang) }}
   </div>
 </article>

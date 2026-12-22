@@ -1,8 +1,8 @@
 {#- Smart Download & QR landing page (English and Arabic). Supports ?ct=<campaign> query forwarding via site.js. -#}
 {%- from "components/calls.njk" import installBtn, arrowLink with context -%}
 {%- set d = download[lang] -%}
-{%- set ct = "web_ar_download" if lang == "ar" else "web_download" -%}
-{%- set qrKey = qrCt or ("web_ar_download_qr" if lang == "ar" else "web_download_qr") -%}
+{%- set ct = "web_ar_download" if lang == "ar" else ("web_ru_download" if lang == "ru" else "web_download") -%}
+{%- set qrKey = qrCt or ("web_ar_download_qr" if lang == "ar" else ("web_ru_download_qr" if lang == "ru" else "web_download_qr")) -%}
 
 <section class="page-body" data-download-page aria-labelledby="dl-title">
   <div class="container">
@@ -47,7 +47,7 @@
         <span>{{ d.androidNote }}</span>
         <a href="{{ ('/android/' | localUrl(lang)) | url }}">{{ d.androidLink }}</a>
       </p>
-      <nav class="dl-quick-nav" aria-label="{{ 'روابط ذات صلة' if lang == 'ar' else 'Related' }}">
+      <nav class="dl-quick-nav" aria-label="{{ 'روابط ذات صلة' if lang == 'ar' else ('Полезные разделы' if lang == 'ru' else 'Related') }}">
         <a href="{{ ('/features/' | localUrl(lang)) | url }}">{{ d.exploreLink }}</a>
         <a href="{{ ('/about/' | localUrl(lang)) | url }}">{{ d.aboutLink }}</a>
         <a href="{{ ('/guides/' | localUrl(lang)) | url }}">{{ d.guidesLink }}</a>

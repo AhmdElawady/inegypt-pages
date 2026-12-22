@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+footerQr: true
+qrCt: web_ru_pro_qr
+shareImage: /assets/share/home-ru.png
+permalink: /ru/pro/index.html
+bodyClass: page-pro
+lang: ru
+navCt: web_ru_pro
+altUrls: { en: "/pro/", ar: "/ar/pro/", ru: "/ru/pro/" }
+eleventyComputed:
+  title: "{{ pro.ru.title }}"
+  description: "{{ pro.ru.description | fillFacts }}"
+---
+{% include "pages/pro.njk" %}

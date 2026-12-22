@@ -5,10 +5,10 @@ layout: layouts/guide.njk
 shareImage: /assets/share/cairo-airport-to-city-ar.png
 permalink: /ar/guides/cairo-airport-to-city/index.html
 title: كيف أصل من مطار القاهرة إلى المدينة؟
-description: التاكسي أو سيارات التطبيقات أو الأتوبيس والمترو من مطار القاهرة الدولي، والأجرة المناسبة للتاكسي، والحيل التي تتجنبها عند الوصول.
+description: مقارنة طرق الوصول من مطار القاهرة إلى وسط البلد والجيزة والمعادي والقاهرة الجديدة، وتعليمات الصالات، وبطاقة سائق ثنائية اللغة، والحيل التي تتجنبها عند الوصول.
 lang: ar
 navCt: web_ar_guide_airport
-altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/" }
+altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/", ru: "/ru/guides/cairo-airport-to-city/" }
 atomIds: [price_airport_taxi, scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination]
 related: [egypt-prices, cairo-metro, egypt-emergency-numbers]
 ---
@@ -18,23 +18,51 @@ related: [egypt-prices, cairo-metro, egypt-emergency-numbers]
 {%- set taxi = atoms.atoms.price_airport_taxi -%}
 {%- set meter = atoms.atoms.warning_airport_taxi_meter -%}
 <div class="answer">
-  <p class="lead" style="color: var(--ink)">التاكسي أو سيارة تطبيقات التوصيل من مطار القاهرة الدولي إلى وسط المدينة يكلّف عادةً <bdi dir="ltr">{{ taxi | priceText }}</bdi> (تقدير InEgypt، روجع في {{ taxi.lastVerifiedAt | monthYear("ar") }}). استخدم موقف التاكسي الرسمي أو سيارة تحجزها من تطبيق، واتفق على السعر أو طريقة حسابه قبل أن تركب، وتجاهل أي شخص يعرض عليك توصيلة داخل صالة الوصول.</p>
+  <p class="lead" style="color: var(--ink)">التاكسي أو سيارة تطبيقات التوصيل من مطار القاهرة الدولي إلى <b>وسط القاهرة</b> يكلّف عادةً <bdi dir="ltr">{{ taxi | priceText }}</bdi> (تقدير InEgypt، روجع في {{ taxi.lastVerifiedAt | monthYear("ar") }}؛ وتختلف الأجرة إلى الجيزة أو القاهرة الجديدة أو المعادي حسب المسافة والزحام). استخدم موقف التاكسي الرسمي أو سيارة تحجزها من تطبيق، واتفق على السعر أو طريقة حسابه قبل أن تركب، وتجاهل أي شخص يعرض عليك توصيلة داخل صالة الوصول.</p>
 </div>
-<p>InEgypt تطبيق مجاني على iPhone لزيارة مصر والتنقل فيها. يخطط رحلتك يومًا بيوم، ويجد المسارات بالمترو والقطار والأتوبيس وغيرها من المواصلات العامة، ويعرض الأسعار المناسبة والحيل الشائعة قبل أن تدفع. هذا الدليل خاص بـ<b>مطار القاهرة الدولي</b> فقط.</p>
 
-<h2>طرق الخروج من المطار</h2>
+<nav class="guide-jumps" aria-label="أقسام دليل المطار">
+  <a href="#airport-options">طرق الخروج</a>
+  <a href="#airport-destinations">حسب المنطقة</a>
+  <a href="#terminal-pickup">نقاط الاستلام بالصالات</a>
+  <a href="#driver-card">بطاقة السائق</a>
+</nav>
+
+<h2 id="airport-options">طرق الخروج من المطار</h2>
 <div class="table-wrap"><table class="facts-table">
   <caption>طرق الوصول من مطار القاهرة الدولي إلى المدينة</caption>
   <thead><tr><th scope="col">الطريقة</th><th scope="col">ما الذي تتوقعه</th><th scope="col">السعر المناسب</th></tr></thead>
   <tbody>
-    <tr><th scope="row">سيارة من تطبيق توصيل</th><td>تحجزها من التطبيق؛ تظهر الأجرة قبل التأكيد، وتُسجَّل الرحلة.</td><td class="num-cell" rowspan="2"><bdi dir="ltr">{{ taxi | priceText }}</bdi><div class="meta">{{ source(taxi) }}</div></td></tr>
+    <tr><th scope="row">سيارة من تطبيق توصيل</th><td>تحجزها من التطبيق؛ تظهر الأجرة قبل التأكيد، وتُسجَّل الرحلة.</td><td class="num-cell" rowspan="2"><bdi dir="ltr">{{ taxi | priceText }}</bdi><div class="meta">وسط القاهرة · {{ source(taxi) }}</div></td></tr>
     <tr><th scope="row">تاكسي من الموقف الرسمي</th><td>التاكسي الأبيض يعمل بالعداد؛ اتفق على تشغيل العداد قبل التحرك.</td></tr>
     <tr><th scope="row">خدمات النقل من المطار</th><td>أسعار متفاوض عليها أو ثابتة حسب الوجهة أو فئة السيارة. تأكد من الخدمة وطريقة التسعير أولًا.</td><td class="meta">{{ source(meter) }}</td></tr>
-    <tr><th scope="row">أتوبيس إلى المترو، ثم المترو</th><td>غالبًا الطريقة الأرخص، وهي أبطأ وفيها تبديل أو اثنان. أسهل مع حقائب خفيفة وخارج ساعات الذروة.</td><td class="meta">يعرض InEgypt الأجرة في كل نتيجة مسار</td></tr>
+    <tr><th scope="row">أتوبيس إلى المترو، ثم المترو</th><td>غالبًا الطريقة الأرخص، وهي أبطأ وفيها تبديل أو اثنان. أسهل مع حقائب خفيفة وخارج ساعات الذروة. <a href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">احسب سعر تذكرة المترو</a>.</td><td class="meta">تذكرة المترو: <bdi dir="ltr">{{ atoms.atoms.price_metro_single_journey | priceText }}</bdi></td></tr>
+  </tbody>
+</table></div>
+<p><a class="arrow-link" href="{{ '/guides/egypt-prices/#budget-calculator' | localUrl(lang) | url }}">احسب ميزانية يومك الأول في القاهرة <span aria-hidden="true">→</span></a></p>
+
+<h2 id="airport-destinations">الزمن التقريبي حسب المنطقة</h2>
+<p>تتأثر مدة الرحلة بزحام ساعات الذروة (تقريبًا 08:00 إلى 10:30 و15:00 إلى 19:00 أيام العمل). ينشر InEgypt تقديرًا مؤرخًا لوسط القاهرة فقط؛ ولباقي المناطق تحقّق من السعر الظاهر داخل تطبيق التوصيل قبل التأكيد.</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>متوسط زمن القيادة وملاحظات الأجرة من مطار القاهرة الدولي (CAI)</caption>
+  <thead><tr><th scope="col">الوجهة</th><th scope="col">الزمن التقريبي</th><th scope="col">ملاحظة الأجرة والمسار</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">مصر الجديدة ومدينة نصر</th><td>15–35 دقيقة</td><td>أقرب المناطق إلى المطار؛ غالبًا أقل من مشوار وسط البلد.</td></tr>
+    <tr><th scope="row">وسط البلد والزمالك</th><td>30–60+ دقيقة</td><td><bdi dir="ltr">{{ taxi | priceText }}</bdi> ({{ source(taxi) }})؛ النطاق المرجعي لوسط القاهرة.</td></tr>
+    <tr><th scope="row">القاهرة الجديدة (التجمع الخامس)</th><td>25–55 دقيقة</td><td>شرق المطار عبر طريق السويس أو الدائري. راجع سعر التطبيق قبل التأكيد.</td></tr>
+    <tr><th scope="row">المعادي</th><td>40–75+ دقيقة</td><td>جنوب القاهرة عبر الدائري أو صلاح سالم. راجع سعر التطبيق قبل التأكيد.</td></tr>
+    <tr><th scope="row">الجيزة والأهرامات</th><td>50–90+ دقيقة</td><td>الجهة المقابلة من القاهرة الكبرى عبر النيل؛ اترك وقتًا إضافيًا عند الوصول مساءً.</td></tr>
   </tbody>
 </table></div>
 
-{{ appbox("يعرض InEgypt الطرق من صالة وصولك إلى فندقك، والسعر المناسب لكل طريقة.", [], "web_ar_guide_airport", compact=true, lang="ar") }}
+{% include "components/airport-driver-card.njk" %}
+
+<h2 id="terminal-pickup">نقاط الاستلام بالصالات ونصائح الحقائب</h2>
+<ul>
+  <li><b>صالات 1 و2 و3:</b> اخرج متجاوزًا عروض التوصيل داخل صالة الوصول. يقف التاكسي الرسمي في الموقف المحدد خارج الصالة، بينما توجهك تطبيقات التوصيل إلى نقاط الانتظار وساحات السيارات المخصصة (راجع <a href="https://www.uber.com/global/en/r/airports/cai/pickup/" rel="noopener" hreflang="en">دليل أوبر لنقاط الاستلام في مطار القاهرة</a> (بالإنجليزية)).</li>
+  <li><b>حقيبتان كبيرتان أو أكثر:</b> اختر سيارة تطبيق توصيل أو تاكسي رسمي أو نقل مسبق الحجز. التحويل بين الأتوبيس والمترو يحتاج مشيًا وصعود سلالم أو بوابات.</li>
+  <li><b>تأكد من رقم الصالة في رحلة العودة:</b> صالات المطار منفصلة وتحتاج تنقّلًا بالسيارة بينها؛ تحقق من رقم الصالة على تذكرة السفر قبل المغادرة.</li>
+</ul>
 
 <h2>خطوة بخطوة عند الوصول</h2>
 <ol>
@@ -50,12 +78,13 @@ related: [egypt-prices, cairo-metro, egypt-emergency-numbers]
 {{ watch(["scam_airport_taxi", "warning_airport_taxi_meter", "scam_ridehail_pickup", "scam_different_destination"]) }}
 
 <h2>ما يفعله InEgypt هنا وما لا يفعله</h2>
-<p>لا يحجز InEgypt سيارات التاكسي أو التوصيل، ولا يعرض مواقع الأتوبيسات أو السيارات لحظة بلحظة. يعرض طرق الوصول من المطار إلى عنوانك، مع المدة وعدد مرات التبديل والأجرة في المواصلات العامة، والسعر المناسب للتاكسي، لتعرف الرقم قبل أن يذكره لك أحد. وصفحة الطوارئ تفتح دون اتصال.</p>
+<p>هذا الدليل خاص بـ<b>مطار القاهرة الدولي</b> فقط. InEgypt تطبيق مجاني على iPhone لزيارة مصر والتنقل فيها. لا يحجز سيارات التاكسي أو التوصيل، ولا يعرض مواقع الأتوبيسات أو السيارات لحظة بلحظة. يعرض طرق الوصول من المطار إلى عنوانك، مع المدة وعدد مرات التبديل والأجرة في المواصلات العامة، والسعر المناسب للتاكسي، لتعرف الرقم قبل أن يذكره لك أحد. وصفحة الطوارئ تفتح دون اتصال.</p>
 
 <h2>المصادر</h2>
 <ul class="sources">
   <li>مطار القاهرة، «الانتقال من/إلى المطار»: <a href="{{ meter.source.url }}" rel="noopener">cairo-airport.com</a>، روجع في {{ meter.lastVerifiedAt | monthYear("ar") }}.</li>
-  <li>السعر المناسب للتاكسي: قائمة أسعار InEgypt، تقدير من مراجعات تحريرية، {{ taxi.lastVerifiedAt | monthYear("ar") }}.</li>
+  <li>إرشادات الاستلام لتطبيقات التوصيل: <a href="https://www.uber.com/global/en/r/airports/cai/pickup/" rel="noopener" hreflang="en">دليل أوبر لنقاط الاستلام في مطار القاهرة</a> (بالإنجليزية).</li>
+  <li>السعر المناسب للتاكسي (وسط القاهرة): قائمة أسعار InEgypt، تقدير من مراجعات تحريرية، {{ taxi.lastVerifiedAt | monthYear("ar") }}.</li>
   <li>نصائح الوصول: إرشادات الأمان في InEgypt، {{ atoms.atoms.scam_airport_taxi.lastVerifiedAt | monthYear("ar") }}.</li>
 </ul>
 

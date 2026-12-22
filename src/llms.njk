@@ -53,19 +53,37 @@ US prices: {{ "en" | proPrices(false) | striptags | safe }}.
 
 - [Home]({{ "/" | absUrl }}): Overview of InEgypt for visitors and residents
 - [Arabic Home]({{ "/ar/" | absUrl }}): الواجهة العربية لتطبيق InEgypt
+- [Russian Home]({{ "/ru/" | absUrl }}): Русскоязычная версия сайта InEgypt
 - [Download]({{ "/download/" | absUrl }}): Direct App Store link and scannable QR code for iPhone and iPad
 - [Features]({{ "/features/" | absUrl }}): Detailed feature breakdown
 - [InEgypt Pro]({{ "/pro/" | absUrl }}): Free vs Pro comparison and pricing
 - [About InEgypt]({{ "/about/" | absUrl }}): Mission, data methodology, and independent maker
 - [All Travel & Transit Guides]({{ "/guides/" | absUrl }}): Index of dated Egypt guides
+- [Arabic Travel & Transit Guides]({{ "/ar/guides/" | absUrl }}): فهرس أدلة السفر والمواصلات في مصر
+- [Russian Travel & Transit Guides]({{ "/ru/guides/" | absUrl }}): Все гиды по поездкам и транспорту в Египте
 - [Support]({{ "/support.html" | absUrl }}): Frequently asked questions and error reporting
 - [Privacy Policy]({{ "/privacy.html" | absUrl }}) · [Terms of Use]({{ "/terms.html" | absUrl }})
+
+## Free web travel tools
+
+{% for tool in tools -%}
+- [{{ tool.en.title }}]({{ tool.href.en | absUrl }}): {{ tool.en.short }}
+{% if tool.ar and tool.href.ar and not tool.enOnlyAr -%}
+- [{{ tool.ar.title }}]({{ tool.href.ar | absUrl }}): {{ tool.ar.short }}
+{% endif -%}
+{% if tool.ru and tool.href.ru -%}
+- [{{ tool.ru.title }}]({{ tool.href.ru | absUrl }}): {{ tool.ru.short }}
+{% endif -%}
+{% endfor %}
 
 ## Travel and transit guides
 
 {% for slug, g in guideIndex %}{% if slug != "_note" -%}
-- [{{ g.title }}]({{ ("/guides/" + slug + "/") | absUrl }}): {{ g.short }}
+- [{{ g.title }}]({{ ("/guides/" + slug + "/") | absUrl }}): {{ g.short | fillAtoms(atoms.atoms) | fillFacts }}
 {% if g.ar -%}
-- [{{ g.ar.title }}]({{ ("/ar/guides/" + slug + "/") | absUrl }}): {{ g.ar.short }}
+- [{{ g.ar.title }}]({{ ("/ar/guides/" + slug + "/") | absUrl }}): {{ g.ar.short | fillAtoms(atoms.atoms) | fillFacts }}
+{% endif -%}
+{% if g.ru -%}
+- [{{ g.ru.title }}]({{ ("/ru/guides/" + slug + "/") | absUrl }}): {{ g.ru.short | fillAtoms(atoms.atoms) | fillFacts }}
 {% endif -%}
 {% endif %}{% endfor %}

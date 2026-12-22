@@ -7,8 +7,9 @@ permalink: /guides/apps-for-egypt/index.html
 title: Which apps do you need for visiting Egypt?
 description: An honest guide to the apps travelers actually need in Egypt (ride-hailing, maps, official tickets, translation, local SIMs, and trip planning), written by the maker of InEgypt.
 lang: en
+altUrls: { en: "/guides/apps-for-egypt/", ru: "/ru/guides/apps-for-egypt/" }
 navCt: web_guide_apps
-atomIds: [price_airport_taxi, price_metro_single_journey, price_sim_card_tourist, process_enr_official_booking, emergency_tourist_police]
+atomIds: [price_airport_taxi, price_metro_single_journey, price_sim_card_tourist, process_sim_registration_and_phone_exemption, scam_sim_markup, process_enr_official_booking, emergency_tourist_police]
 related: [check-your-egypt-itinerary, cairo-airport-to-city, egypt-scams]
 faq:
   - q: "What is the best combination of apps for visiting Egypt?"
@@ -23,6 +24,7 @@ faq:
 {%- set sim = atoms.atoms.price_sim_card_tourist -%}
 {%- set metro = atoms.atoms.price_metro_single_journey -%}
 {%- set taxi = atoms.atoms.price_airport_taxi -%}
+{%- set simRule = atoms.atoms.process_sim_registration_and_phone_exemption -%}
 <p class="small muted">Written by Ahmed Elawady, the maker of InEgypt.</p>
 <div class="answer">
   <p class="lead" style="color: var(--ink)">No single app covers everything in Egypt. Independent visitors typically rely on <b>Uber / InDrive</b> for cars, <b>Google Maps</b> for walking and place pins, <b>Google Translate</b> for Arabic signs, an <b>official ticket portal</b> (GEM / Ministry of Tourism / Abela Trains) for bookings, and <b>InEgypt</b> (iPhone/iPad) for day-by-day trip planning, Egypt public transit, and dated fair prices.</p>
@@ -43,6 +45,18 @@ faq:
 </table></div>
 
 {{ appbox("Add InEgypt to your Egypt travel stack, on iPhone & iPad.", [], "web_guide_apps", compact=true) }}
+
+<h2 id="sim-esim">Tourist SIM vs eSIM comparison</h2>
+<p>Confirm the exact package name, data allowance, validity and total price before paying at any airport kiosk. Under NTRA Telephony rules, foreign roaming SIMs and international travel eSIMs are unaffected by local device registration; when you buy an Egyptian tourist SIM or local eSIM, your original passport is required and your phone IMEI receives a temporary 90-day tourist exemption separate from the mobile data bundle validity ({{ source(simRule) }}).</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Comparing mobile data options for visitors to Egypt</caption>
+  <thead><tr><th scope="col">Option</th><th scope="col">Data &amp; local calls</th><th scope="col">Activation &amp; passport rule</th><th scope="col">Reference price &amp; source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Local physical SIM (e&amp;, Vodafone, Orange)</th><td>Generous data + Egyptian mobile number for calls/SMS and Uber driver contact</td><td>Original passport at official carrier desk/store; 90-day tourist phone exemption applies</td><td>e&amp; Traveler (7–40 GB): <bdi>{{ sim | priceText }}</bdi> ({{ source(sim) }})</td></tr>
+    <tr><th scope="row">Local carrier eSIM</th><td>Same local number and Egypt carrier coverage on eSIM-capable phones</td><td>Still requires official passport registration at carrier desk or store</td><td>Same carrier bundles; verify activation fee before paying</td></tr>
+    <tr><th scope="row">International travel eSIM</th><td>Data-only in most plans; no local Egyptian phone number for voice calls</td><td>Install before flying; unaffected by the 90-day local-SIM phone registration rule</td><td>Varies by provider; compare against local e&amp; Traveler pricing above</td></tr>
+  </tbody>
+</table></div>
 
 <h2>What InEgypt does not replace</h2>
 <ul>

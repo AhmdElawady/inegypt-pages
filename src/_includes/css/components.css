@@ -157,6 +157,7 @@
 }
 .watch b { display: block; font-family: var(--font-head); margin-block-end: 3px; color: var(--ink); }
 .sources { font-size: 14px; color: var(--ink-2); }
+.guide__byline { margin-block-start: -4px; }
 .line-chip { display: inline-block; padding: 1px 8px; border-radius: 6px; color: #fff; font: 600 13px/1.5 var(--font-head); background: var(--c); }
 .answer bdi, .guide__body p bdi { white-space: nowrap; }
 

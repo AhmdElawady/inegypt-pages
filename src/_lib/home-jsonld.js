@@ -7,9 +7,11 @@ const LANGS = { English: "en", Arabic: "ar", German: "de", French: "fr", Spanish
 
 export function homeJsonld(lang) {
   const facts = read("../_data/facts.json");
+  const factsRu = lang === "ru" ? read("../_data/factsRu.json") : null;
   const home = read(`../_data/home/${lang}.json`);
   const base = facts.site.url.value + facts.site.pathPrefix.value;
   const pageUrl = lang === "en" ? base : `${base}${lang}/`;
+  const desc = facts.sentence[lang] || (factsRu && factsRu.sentence) || facts.sentence.en;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -17,7 +19,7 @@ export function homeJsonld(lang) {
         "@type": "SoftwareApplication", "@id": base + "#app",
         name: facts.app.name.value,
         softwareVersion: "3.14",
-        description: facts.sentence[lang], applicationCategory: "TravelApplication", operatingSystem: "iOS 18 or later",
+        description: desc, applicationCategory: "TravelApplication", operatingSystem: "iOS 18 or later",
         url: pageUrl, downloadUrl: facts.app.appStoreUrl.value,
         image: base + "assets/logo/icon-1024.png",
         screenshot: [

@@ -8,7 +8,7 @@
 
 {% macro watch(ids) -%}
 {%- set L = lang or "en" -%}
-<ul class="watch">{% for id in ids %}{% set a = atoms.atoms[id] %}{% if a and a.siteUsable %}
-  <li><b>{{ a[L].title }}</b>{{ " " if L == "ar" }}{{ a[L].detail or a[L].note }} <span class="meta">({{ source(a) }})</span></li>{% endif %}{% endfor %}
+<ul class="watch">{% for id in ids %}{% set a = atoms.atoms[id] %}{% if a and a.siteUsable %}{% set txt = a | atomText(L, atomsRu) %}
+  <li><b>{{ txt.title }}</b>{{ " " }}{{ txt.detail or txt.note }} <span class="meta">({{ source(a) }})</span></li>{% endif %}{% endfor %}
 </ul>
 {%- endmacro %}

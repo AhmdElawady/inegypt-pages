@@ -1,0 +1,111 @@
+---
+footerQr: true
+qrCt: web_ru_guide_gem_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/gem-and-pyramids-ru.png
+permalink: /ru/guides/gem-and-pyramids/index.html
+title: Как посетить Большой Египетский музей и пирамиды Гизы?
+description: Безналичные билеты по времени, два реалистичных плана дня, схема переезда, калькулятор дня в Гизе и советы против уловок.
+lang: ru
+navCt: web_ru_guide_gem
+altUrls: { en: "/guides/gem-and-pyramids/", ar: "/ar/guides/gem-and-pyramids/", ru: "/ru/guides/gem-and-pyramids/" }
+atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, price_city_taxi_metered, price_bottled_water, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
+related: [egypt-scams, cairo-metro, check-your-egypt-itinerary]
+faq:
+  - q: "Можно ли платить наличными в кассах GEM или пирамид Гизы?"
+    a: "Нет. И в Большом Египетском музее, и на плато Гиза принимают только банковские карты или официальные онлайн-билеты."
+  - q: "Сколько стоит вход на плато Гиза для иностранного взрослого?"
+    a: "Вход на территорию плато Гиза для иностранного взрослого стоит {price_giza_plateau_area_entry_foreign_adult} (официальный тариф). Билеты внутрь пирамид и гробниц оплачиваются отдельно."
+  - q: "Можно ли посетить GEM и пирамиды в один день?"
+    a: "Да, они находятся рядом в Гизе. Забронируйте слот в GEM заранее и оставьте 20–30 минут запаса на дорогу и досмотр между объектами."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set gem = atoms.atoms.process_gem_timed_entry -%}
+{%- set gizaPrice = atoms.atoms.price_giza_plateau_area_entry_foreign_adult -%}
+{%- set gizaScope = atoms.atoms.process_giza_ticket_scope -%}
+{%- set camelShort = atoms.atoms.price_camel_ride_short -%}
+{%- set camelTour = atoms.atoms.price_camel_tour -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">И <b>Большой Египетский музей (GEM)</b>, и <b>плато пирамид Гизы</b> требуют банковскую карту или официальную онлайн-бронь: наличные в кассах не принимают. Вход на плато Гиза для иностранца стоит <bdi>{{ gizaPrice | priceText }}</bdi> ({{ source(gizaPrice) }}), а для GEM нужен слот по времени на <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> ({{ source(gem) }}).</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы гида по Гизе">
+  <a href="#giza-tickets">Билеты и правила</a>
+  <a href="#giza-cost-calculator">Калькулятор дня</a>
+  <a href="#timed-plans">Планы по времени</a>
+  <a href="#giza-scams">Чего избегать</a>
+</nav>
+
+<h2 id="giza-tickets">Билеты, цены и правила входа</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Основные правила посещения GEM и плато Гиза</caption>
+  <thead><tr><th scope="col">Пункт</th><th scope="col">Правило или цена</th><th scope="col">Источник и дата</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Большой Египетский музей (GEM)</th><td>Вход по времени, только безналичная оплата через <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>.</td><td class="meta">{{ source(gem) }}</td></tr>
+    <tr><th scope="row">Вход на плато Гиза (иностранец)</th><td class="num-cell"><bdi>{{ gizaPrice | priceText }}</bdi></td><td class="meta">{{ source(gizaPrice) }}</td></tr>
+    <tr><th scope="row">Оплата и объем билета</th><td>Карта или <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a> (без наличных). Внутрь пирамид нужны отдельные билеты.</td><td class="meta">{{ source(gizaScope) }}</td></tr>
+    <tr><th scope="row">Короткая прогулка на верблюде (15–20 мин)</th><td class="num-cell"><bdi>{{ camelShort | priceText }}</bdi></td><td class="meta">{{ source(camelShort) }}</td></tr>
+    <tr><th scope="row">Тур на верблюде (1–2 часа)</th><td class="num-cell"><bdi>{{ camelTour | priceText }}</bdi></td><td class="meta">{{ source(camelTour) }}</td></tr>
+  </tbody>
+</table></div>
+
+{% include "components/giza-day-calculator.njk" %}
+
+<h2 id="timed-plans">Два реалистичных плана на один день</h2>
+<p>Оба объекта расположены в западной части Большого Каира, поэтому их удобно объединить. Заложите не менее 20–30 минут на переезд и досмотр между входами.</p>
+
+<figure class="route-diagram">
+  <svg viewBox="0 0 720 116" role="img" aria-labelledby="giza-diagram-title-ru">
+    <title id="giza-diagram-title-ru">Маршрут и запас времени между центром Каира, плато Гиза и GEM</title>
+    <line x1="88" y1="48" x2="360" y2="48" stroke="#28425D" stroke-width="4" stroke-linecap="round"/>
+    <line x1="360" y1="48" x2="626" y2="48" stroke="#B84400" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <circle cx="88" cy="48" r="10" fill="#28425D"/>
+    <circle cx="360" cy="48" r="10" fill="#1E7A34"/>
+    <circle cx="626" cy="48" r="10" fill="#B84400"/>
+    <text x="88" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">Центр Каира</text>
+    <text x="360" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">Вход на плато Гиза</text>
+    <text x="626" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">GEM (слот по времени)</text>
+    <text x="224" y="80" text-anchor="middle" font-size="12" fill="#555D69">Приложение такси или метро + такси</text>
+    <text x="493" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#B84400">20–30 мин переезд и досмотр</text>
+    <text x="360" y="102" text-anchor="middle" font-size="12" fill="#555D69">На обоих входах только карта или онлайн-билет</text>
+  </svg>
+  <figcaption>Езжайте прямо к официальному входу для посетителей и не останавливайтесь по дороге по подсказкам зазывал.</figcaption>
+</figure>
+
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Вариант А · Для теплого сезона</span>
+    <h3>Пирамиды утром, GEM днем</h3>
+    <ol>
+      <li><b>07:30–08:00</b> Приезд к официальному входу на плато Гиза до жары и автобусов.</li>
+      <li><b>08:00–11:30</b> Осмотр пирамид, панорамы и Сфинкса.</li>
+      <li><b>11:30–13:00</b> Обед и запас 20–30 минут на дорогу и досмотр в GEM.</li>
+      <li><b>13:30–17:00</b> Посещение кондиционированного музея GEM по забронированному слоту.</li>
+    </ol>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">Вариант Б · Мягкий свет вечером</span>
+    <h3>GEM утром, пирамиды днем</h3>
+    <ol>
+      <li><b>09:00–12:30</b> Утренний слот в Большом Египетском музее.</li>
+      <li><b>12:30–14:00</b> Обед и переезд 20–30 минут к входу на плато Гиза.</li>
+      <li><b>14:00–16:30</b> Прогулка по плато и у Сфинкса (уточните сезонное время закрытия касс).</li>
+    </ol>
+  </article>
+</div>
+
+<h2 id="giza-scams">На что обратить внимание</h2>
+{{ watch(["scam_closed_road", "scam_fake_tickets", "scam_unofficial_guides", "scam_ride_pricing"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} InEgypt не продает билеты, а ведет напрямую на официальные сайты (<bdi>tickets.gem.eg</bdi> и <bdi>egymonuments.gov.eg</bdi>).</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Билеты GEM: <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>, проверено {{ gem.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Вход на плато Гиза: <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a>, проверено {{ gizaScope.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Оценка прогулок на верблюде: список цен InEgypt, проверено {{ camelShort.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Планируйте Гизу и GEM без лишних расходов", ["Прямые ссылки на официальные билеты", "Маршруты из центра Каира и Маади", "Советы против уловок и актуальные цены"], "web_ru_guide_gem", false, "ru") }}

@@ -1,0 +1,133 @@
+{#- Flagship Cairo First-Day Budget Calculator (EN, AR & RU). Renders a complete no-JS 2-adult baseline from atoms.json. -#}
+{%- set ar = lang == "ar" -%}
+{%- set ru = lang == "ru" -%}
+{%- set aTaxi = atoms.atoms.price_airport_taxi -%}
+{%- set aMeal = atoms.atoms.price_local_restaurant -%}
+{%- set aWater = atoms.atoms.price_bottled_water -%}
+{%- set aTip = atoms.atoms.price_restaurant_tip -%}
+{%- set baseMin = aTaxi.min + (aMeal.min * 2) + (aWater.min * 2) -%}
+{%- set baseMax = aTaxi.max + (aMeal.max * 2) + (aWater.max * 2) -%}
+{%- set basePpMin = (baseMin / 2) | round -%}
+{%- set basePpMax = (baseMax / 2) | round -%}
+{%- set latestCheck = [aTaxi.lastVerifiedAt, aMeal.lastVerifiedAt, aWater.lastVerifiedAt] | sort | last -%}
+
+{%- set itemDefs = [
+  { id: "price_airport_taxi", basis: "per_vehicle", defaultQty: 1, group: "core", isFood: false, guide: "/guides/cairo-airport-to-city/", guideLabelEn: "Airport guide", guideLabelAr: "دليل المطار", guideLabelRu: "Гид по аэропорту" },
+  { id: "price_local_restaurant", basis: "per_person", defaultQty: 1, group: "core", isFood: true },
+  { id: "price_bottled_water", basis: "per_person", defaultQty: 1, group: "core", isFood: false },
+  { id: "price_metro_single_journey", basis: "per_person", defaultQty: 0, group: "addon", isFood: false, guide: "/guides/cairo-metro-fare-calculator/", guideLabelEn: "Metro calculator", guideLabelAr: "حاسبة المترو", guideLabelRu: "Калькулятор метро" },
+  { id: "price_city_taxi_metered", basis: "per_vehicle", defaultQty: 0, group: "addon", isFood: false },
+  { id: "price_street_food", basis: "per_person", defaultQty: 0, group: "addon", isFood: true },
+  { id: "price_midrange_restaurant", basis: "per_person", defaultQty: 0, group: "addon", isFood: true },
+  { id: "price_coffee_tea", basis: "per_person", defaultQty: 0, group: "addon", isFood: true },
+  { id: "price_giza_plateau_area_entry_foreign_adult", basis: "per_person", defaultQty: 0, group: "addon", isFood: false, guide: "/guides/gem-and-pyramids/", guideLabelEn: "Giza & GEM guide", guideLabelAr: "دليل الجيزة", guideLabelRu: "Гид по Гизе" },
+  { id: "price_camel_ride_short", basis: "per_person", defaultQty: 0, group: "addon", isFood: false, guide: "/guides/gem-and-pyramids/", guideLabelEn: "Giza & GEM guide", guideLabelAr: "دليل الجيزة", guideLabelRu: "Гид по Гизе" },
+  { id: "price_sim_card_tourist", basis: "per_item", defaultQty: 0, group: "addon", isFood: false },
+  { id: "price_hotel_porter", basis: "per_item", defaultQty: 0, group: "addon", isFood: false },
+  { id: "price_housekeeping_day", basis: "per_day", defaultQty: 0, group: "addon", isFood: false }
+] -%}
+{%- set calcItems = [] -%}
+{%- for def in itemDefs -%}
+  {%- set atom = atoms.atoms[def.id] -%}
+  {%- if atom and atom.siteUsable -%}
+    {%- set at = atom | atomText(lang, atomsRu) -%}
+    {%- set _ = calcItems.push({
+      "id": def.id,
+      "title": at.title,
+      "min": atom.min,
+      "max": atom.max,
+      "currency": atom.currency,
+      "basis": def.basis,
+      "defaultQty": def.defaultQty,
+      "group": def.group,
+      "isFood": def.isFood,
+      "checkedAt": atom.lastVerifiedAt,
+      "guideHref": (def.guide | localUrl(lang) | url) if def.guide else "",
+      "guideLabel": (def.guideLabelAr if ar else (def.guideLabelRu if ru else def.guideLabelEn)) if def.guide else ""
+    }) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set aTipText = aTip | atomText(lang, atomsRu) -%}
+
+{%- set calcCopy = {
+  lang: lang,
+  currency: "EGP",
+  pageUrl: (page.url | absUrl) + "#budget-calculator",
+  title: "ميزانية أول يوم في القاهرة" if ar else ("Бюджет первого дня в Каире" if ru else "First day in Cairo estimate"),
+  travelers: "عدد المسافرين" if ar else ("Путешественники" if ru else "Travelers"),
+  coreHeading: "أساسيات الوصول" if ar else ("Базовые траты при прилете" if ru else "Arrival essentials"),
+  addonHeading: "أضف المواصلات والطعام والمزارات (10 خيارات)" if ar else ("Добавить транспорт, еду, SIM и места (10 опций)" if ru else "Add transit, food, SIM cards & sights (10 options)"),
+  totalLabel: "الإجمالي للبنود المختارة" if ar else ("Итого по выбранным пунктам" if ru else "Total for selected items"),
+  perPersonLabel: "لكل شخص" if ar else ("на человека" if ru else "per person"),
+  perVehicle: "لكل سيارة (لا يُضرب في العدد)" if ar else ("За машину (общая)" if ru else "Per car (shared)"),
+  perPerson: "لكل شخص" if ar else ("На человека" if ru else "Per person"),
+  perItem: "لكل قطعة / مرة" if ar else ("За штуку / услугу" if ru else "Per item"),
+  perDay: "لكل يوم" if ar else ("В день" if ru else "Per day"),
+  tipLabel: (aTipText.title ~ " (" ~ aTip.min ~ "–" ~ aTip.max ~ " % " ~ ("على الطعام فقط)" if ar else ("только на еду)" if ru else "on food only)"))),
+  tipSub: "تُضاف فقط إلى إجمالي المطاعم والطعام" if ar else ("Начисляются только на еду и рестораны" if ru else "Applied only to food & meal subtotals"),
+  fxSummary: "حوّل بسعر الصرف الذي تختاره" if ar else ("Перевести по своему курсу" if ru else "Convert with your own exchange rate"),
+  fxCodeLabel: "العملة" if ar else ("Валюта" if ru else "Currency"),
+  fxRateLabel: "كم جنيه يساوي 1" if ar else ("EGP за 1" if ru else "EGP per 1"),
+  fxUsing: "بسعر الصرف الذي أدخلته" if ar else ("По вашему курсу" if ru else "Using your rate"),
+  copyBtn: "انسخ الميزانية" if ar else ("Копировать бюджет" if ru else "Copy budget"),
+  shareBtn: "شارك التقدير" if ar else ("Поделиться" if ru else "Share this estimate"),
+  resetBtn: "إعادة المثال" if ar else ("Сбросить пример" if ru else "Reset example"),
+  copiedMsg: "تم نسخ الميزانية" if ar else ("Бюджет скопирован" if ru else "Budget copied"),
+  emptyNote: "أضف بندًا واحدًا على الأقل لحساب التكلفة." if ar else ("Выберите хотя бы один пункт для расчета." if ru else "Select at least one item to calculate a total."),
+  exclusions: "البنود المختارة فقط. لا تشمل الطيران أو الإقامة أو التذاكر أو البقشيش غير المحدد." if ar else ("Только выбранные пункты. Без учета перелета, жилья и невыбранных билетов или чаевых." if ru else "Selected items only. Excludes flights, accommodation, and unchosen tickets or tips."),
+  checkedLabel: "آخر مراجعة للأسعار" if ar else ("Цены проверены по" if ru else "Prices checked through"),
+  decrease: "تقليل" if ar else ("Уменьшить" if ru else "Decrease"),
+  increase: "زيادة" if ar else ("Увеличить" if ru else "Increase"),
+  tipMin: aTip.min,
+  tipMax: aTip.max,
+  latestCheck: latestCheck
+} -%}
+
+<section class="budget-calc" id="budget-calculator" aria-labelledby="budget-calc-title">
+  <div class="budget-calc__head">
+    <p class="page-label">{{ "أداة مجانية · تعمل في المتصفح" if ar else ("Бесплатный инструмент · без регистрации" if ru else "Free tool · No account needed") }}</p>
+    <h2 id="budget-calc-title">{{ "كم يكلّف يومك الأول في القاهرة؟" if ar else ("Сколько будет стоить первый день в Каире?" if ru else "What will my first day in Cairo cost?") }}</h2>
+    <p>{{ "مثال لشخصين عند الوصول إلى وسط القاهرة، قابل للتعديل حسب عددكم والمواصلات والزيارات." if ar else ("Начните с примера для двоих в центре Каира, затем измените число людей, поездки, еду и достопримечательности." if ru else "Start with a two-adult arrival estimate for central Cairo, then adjust travelers, rides, meals and optional sights.") }}</p>
+  </div>
+
+  <div data-budget-static>
+    <div class="table-wrap"><table class="facts-table facts-table--prices">
+      <caption>{{ "مثال لشخصين بالغين (البنود المختارة فقط)" if ar else ("Пример для двух взрослых (только выбранные пункты)" if ru else "Example for two adults (selected items only)") }}</caption>
+      <thead><tr><th scope="col">{{ "البند" if ar else ("Расход" if ru else "Selected expense") }}</th><th scope="col">{{ "التكلفة المقدّرة" if ar else ("Оценка" if ru else "Estimated cost") }}</th><th scope="col">{{ "التسعير" if ar else ("Расчет" if ru else "Basis") }}</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{ "توصيلة مطار مشتركة واحدة إلى وسط القاهرة" if ar else ("Один общий трансфер из аэропорта в центр Каира" if ru else "One shared airport ride to central Cairo") }}</th>
+          <td class="num-cell"><bdi dir="ltr">{{ aTaxi.min }}–{{ aTaxi.max }} EGP</bdi></td>
+          <td class="price-method">{{ "لكل سيارة" if ar else ("За машину" if ru else "Per car") }}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{ "وجبتان في مطعم محلي" if ar else ("Два обеда в местном ресторане" if ru else "Two local restaurant meals") }}</th>
+          <td class="num-cell"><bdi dir="ltr">{{ aMeal.min * 2 }}–{{ aMeal.max * 2 }} EGP</bdi></td>
+          <td class="price-method">{{ "لكل شخص × 2" if ar else ("На человека × 2" if ru else "Per person × 2") }}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{ "زجاجتا مياه معبأة" if ar else ("Две бутылки воды" if ru else "Two bottles of water") }}</th>
+          <td class="num-cell"><bdi dir="ltr">{{ aWater.min * 2 }}–{{ aWater.max * 2 }} EGP</bdi></td>
+          <td class="price-method">{{ "لكل شخص × 2" if ar else ("На человека × 2" if ru else "Per person × 2") }}</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>{{ "إجمالي البنود المختارة" if ar else ("Итого по выбранным пунктам" if ru else "Total selected expenses") }}</strong><div class="meta"><bdi dir="ltr">{{ basePpMin }}–{{ basePpMax }} EGP</bdi> {{ calcCopy.perPersonLabel }}</div></th>
+          <td class="num-cell"><strong><bdi dir="ltr">{{ baseMin | formatNum }}–{{ baseMax | formatNum }} EGP</bdi></strong></td>
+          <td class="meta">{{ calcCopy.exclusions }}</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div data-budget-app hidden></div>
+
+  <div class="budget-next">
+    <a class="arrow-link" href="{{ '/guides/first-day-in-egypt/' | localUrl(lang) | url }}">{{ "جهّز حزمة وصول كاملة لأول يوم (بطاقة السائق + الطوارئ)" if ar else ("Собрать полную памятку первого дня (водитель + номера)" if ru else "Build a complete First-Day Arrival Pack") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+    <a class="arrow-link" href="{{ '/guides/egypt-trip-budget-calculator/' | localUrl(lang) | url }}">{{ "احسب ميزانية رحلة مصر متعددة الأيام" if ar else ("Рассчитать бюджет всей поездки по Египту" if ru else "Multi-day Egypt Trip Budget") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+    <a class="arrow-link" href="{{ '/guides/gem-and-pyramids/' | localUrl(lang) | url }}">{{ "خطّط ليومك التالي في الجيزة والمتحف الكبير" if ar else ("Спланируйте следующий день в Гизе" if ru else "Plan your next day in Giza") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+    <a class="arrow-link" href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">{{ "احسب سعر تذكرة مترو القاهرة" if ar else ("Рассчитайте билет на метро Каира" if ru else "Calculate Cairo Metro fare") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+  </div>
+  <p class="small muted">{{ calcCopy.checkedLabel }} <time datetime="{{ latestCheck }}"><bdi>{{ latestCheck }}</bdi></time>. {{ calcCopy.exclusions }}</p>
+  <script id="budget-data" type="application/json">{{ { "items": calcItems, "copy": calcCopy } | json | safe }}</script>
+  <script type="module" src="{{ '/assets/js/budget-calc.js' | url }}?v={{ assetVersion.budget }}"></script>
+</section>

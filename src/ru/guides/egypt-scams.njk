@@ -1,0 +1,51 @@
+---
+footerQr: true
+qrCt: web_ru_guide_scams_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-scams-ru.png
+permalink: /ru/guides/egypt-scams/index.html
+title: Какие мошенничества с туристами часты в Египте и как их избежать?
+description: "Практичный разбор без нагнетания: аэропорт, такси, пирамиды, билеты, вокзалы, банкоматы и покупки в Египте, с точными правилами защиты."
+lang: ru
+navCt: web_ru_guide_scams
+altUrls: { en: "/guides/egypt-scams/", ar: "/ar/guides/egypt-scams/", ru: "/ru/guides/egypt-scams/" }
+atomIds: [scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination, scam_closed_road, scam_unofficial_guides, scam_museum_helpers, scam_fake_tickets, scam_ride_pricing, scam_metro_ticket, scam_metro_helper, scam_station_tout, scam_porter_grab, scam_atm_dcc, scam_currency_mixup, scam_sim_markup, scam_menu_no_prices, scam_service_vs_tip, scam_free_gift, scam_no_price_anchor]
+related: [cairo-airport-to-city, gem-and-pyramids, egypt-prices]
+faq:
+  - q: "Как избежать уловок таксистов в аэропорту Каира?"
+    a: "Проходите мимо всех, кто предлагает поездку внутри терминала, пользуйтесь официальной стоянкой такси или приложением и проверяйте счетчик или цену в приложении до начала поездки."
+  - q: "Могут ли возле пирамид продавать официальные билеты или быть официальные гиды?"
+    a: "Нет. Покупайте билеты только в официальных кассах или на официальных сайтах и игнорируйте тех, кто утверждает, что объект или дорога закрыты."
+  - q: "В какой валюте платить в банкоматах и терминалах Египта?"
+    a: "Всегда выбирайте египетские фунты (EGP). Выбор домашней валюты запускает невыгодную конвертацию (DCC) с дополнительной наценкой."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import watch with context -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Большинство туристических уловок в Египте случаются в четырех предсказуемых ситуациях: прилет и такси, билеты и гиды у достопримечательностей, вокзалы, а также обмен валюты и покупки. Знать честную цену заранее, покупать только в официальных кассах и спокойно говорить <b>«ля, шукран»</b> (нет, спасибо) решает почти все проблемы.</p>
+</div>
+<p>{{ factsRu.sentence }}</p>
+
+<h2>Аэропорт и такси</h2>
+{{ watch(["scam_airport_taxi", "warning_airport_taxi_meter", "scam_ridehail_pickup", "scam_different_destination", "scam_closed_road"]) }}
+
+{{ appbox("InEgypt показывает честные цены и предупреждения прямо рядом с местом, куда вы идете.", [], "web_ru_guide_scams", true, "ru") }}
+
+<h2>Пирамиды, храмы и музеи</h2>
+{{ watch(["scam_fake_tickets", "scam_unofficial_guides", "scam_museum_helpers", "scam_ride_pricing"]) }}
+
+<h2>Метро и вокзалы</h2>
+{{ watch(["scam_metro_ticket", "scam_metro_helper", "scam_station_tout", "scam_porter_grab"]) }}
+
+<h2>Деньги, SIM-карты, еда и покупки</h2>
+{{ watch(["scam_atm_dcc", "scam_currency_mixup", "scam_sim_markup", "scam_menu_no_prices", "scam_service_vs_tip", "scam_free_gift", "scam_no_price_anchor"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>InEgypt не заменяет полицию и экстренные службы. Предупреждения, честные цены и экстренные номера собраны в приложении, а экран экстренной помощи открывается офлайн.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Каждое предупреждение выше взято из проверенного списка безопасности InEgypt со ссылками на источники и датой проверки.</li>
+</ul>
+
+{{ appbox("Честные цены и проверка уловок всегда под рукой", ["Более 20 проверенных предупреждений по ситуациям", "Диапазоны цен в EGP с датами проверки", "Экстренные номера доступны офлайн"], "web_ru_guide_scams", false, "ru") }}

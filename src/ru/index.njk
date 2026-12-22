@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+permalink: /ru/index.html
+footerQr: true
+lang: ru
+bodyClass: journey-home
+navCt: web_ru_home_nav
+altUrls: { en: "/", ar: "/ar/", ru: "/ru/" }
+shareImage: /assets/share/home-ru.png
+eleventyComputed:
+  title: "{{ home.ru.title }}"
+  description: "{{ home.ru.description }}"
+---
+{% include "pages/home.njk" %}

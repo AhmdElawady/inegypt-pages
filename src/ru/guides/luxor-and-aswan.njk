@@ -1,0 +1,114 @@
+---
+footerQr: true
+qrCt: web_ru_guide_luxor_aswan_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/luxor-and-aswan-ru.png
+permalink: /ru/guides/luxor-and-aswan/index.html
+title: Как реалистично спланировать Луксор и Асуан?
+description: Как разделить Восточный и Западный берег Луксора, добраться в Асуан, честные цены на поездки и готовый план на 4 дня.
+lang: ru
+altUrls: { en: "/guides/luxor-and-aswan/", ru: "/ru/guides/luxor-and-aswan/" }
+navCt: web_ru_guide_luxor_aswan
+atomIds: [process_enr_official_booking, price_major_sites, price_temples, price_horse_carriage, price_felucca_hour, scam_station_tout, scam_unofficial_guides, scam_ride_pricing]
+related: [egypt-trains, 7-day-egypt-itinerary, egypt-prices]
+faq:
+  - q: "Как добраться из Луксора в Асуан?"
+    a: "Чаще всего выбирают дневной поезд ENR (около 3–3,5 часов), машину с водителем и остановками в храмах Эдфу и Ком-Омбо или круиз по Нилу."
+  - q: "Сколько дней нужно на Луксор и Асуан?"
+    a: "Закладывайте минимум 4 дня: 2 полных дня в Луксоре (Западный и Восточный берег по отдельности) и 2 дня в Асуане для храма Филе, прогулки на фелуке и, по желанию, Абу-Симбела."
+  - q: "Стоит ли совмещать Восточный и Западный берег Луксора в один день?"
+    a: "Лучше разделить их на два дня, особенно в теплые месяцы. Начните Западный берег на рассвете с Долины Царей и храма Хатшепсут, а Карнак и Луксорский храм оставьте на отдельный день."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set major = atoms.atoms.price_major_sites -%}
+{%- set temples = atoms.atoms.price_temples -%}
+{%- set carriage = atoms.atoms.price_horse_carriage -%}
+{%- set felucca = atoms.atoms.price_felucca_hour -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Закладывайте на <b>Луксор и Асуан</b> минимум <b>4 дня</b>: по одному утру на Западный и Восточный берег Луксора, полдня на переезд поездом, машиной или круизом и 1,5–2 дня в Асуане и у храма Филе. Разделение берегов избавляет от спешки в дневную жару.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы гида по Луксору и Асуану">
+  <a href="#luxor-banks">Восточный и Западный берег</a>
+  <a href="#luxor-to-aswan">Луксор – Асуан</a>
+  <a href="#aswan-highlights">Асуан и цены</a>
+  <a href="#luxor-aswan-plan">План на 4 дня</a>
+</nav>
+
+<h2 id="luxor-banks">Луксор: Восточный и Западный берег</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Западный берег · Старт на рассвете</span>
+    <h3>Гробницы и заупокойные храмы</h3>
+    <ul>
+      <li><b>Долина Царей:</b> приезжайте рано, до туристических автобусов и жары в ущелье.</li>
+      <li><b>Храм Хатшепсут:</b> три террасы в скале прямо под утренними воздушными шарами.</li>
+      <li><b>Колоссы Мемнона:</b> короткая фото-остановка по пути обратно к Нилу.</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">Восточный берег · Утро или закат</span>
+    <h3>Карнак и Луксорский храм</h3>
+    <ul>
+      <li><b>Карнакский храм:</b> выделите минимум 2,5–3 часа на Гипостильный зал и священное озеро.</li>
+      <li><b>Луксорский храм:</b> особенно красив перед закатом, когда включают подсветку.</li>
+      <li><b>Набережная Корниш:</b> спокойная прогулка у реки рядом с отелями и кафе.</li>
+    </ul>
+  </article>
+</div>
+
+<h2 id="luxor-to-aswan">Как добраться из Луксора в Асуан</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Варианты дороги Луксор – Асуан (~230 км вдоль Нила)</caption>
+  <thead><tr><th scope="col">Вариант</th><th scope="col">Время в пути</th><th scope="col">Что учесть</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Поезд ENR</th><td>~3–3,5 часа</td><td>Частые дневные рейсы. Иностранцы покупают билет с паспортом в кассе (<a href="{{ '/guides/egypt-trains/#booking-walkthrough' | localUrl(lang) | url }}">гид по поездам</a>).</td></tr>
+    <tr><th scope="row">Машина с остановками</th><td>~5–7 часов</td><td>Позволяет заехать в храмы <b>Эдфу</b> и <b>Ком-Омбо</b> по пути. Заранее фиксируйте общую цену и время ожидания.</td></tr>
+    <tr><th scope="row">Круиз по Нилу (3–4 ночи)</th><td>Несколько дней</td><td>Размеренный темп: каюта, питание и экскурсии в Эдфу и Ком-Омбо.</td></tr>
+  </tbody>
+</table></div>
+<p class="small muted">Едете в Луксор с побережья Красного моря? Сравните выезд одним днем и с ночевкой в нашем <a href="{{ '/ru/guides/hurghada-travel-guide/#hurghada-to-luxor' | url }}">гиде Хургада – Луксор</a>.</p>
+
+<h2 id="aswan-highlights">Асуан и ориентировочные цены</h2>
+<p>Асуан спокойнее Каира и Луксора. Постройте дни вокруг <b>храма Филе</b> (короткая поездка на моторной лодке), закатной прогулки на <b>фелуке</b> и, при желании, ранней поездки в <b>Абу-Симбел</b>.</p>
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>Справочные диапазоны цен в Верхнем Египте</caption>
+  <thead><tr><th scope="col">Позиция</th><th scope="col">Честный диапазон</th><th scope="col">Как считается</th><th scope="col">Источник и дата</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">{{ (major | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ major | priceText }}</bdi></td><td class="price-method">{{ major | pricingMethod("ru") }}</td><td class="meta">{{ source(major) }}</td></tr>
+    <tr><th scope="row">{{ (temples | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ temples | priceText }}</bdi></td><td class="price-method">{{ temples | pricingMethod("ru") }}</td><td class="meta">{{ source(temples) }}</td></tr>
+    <tr><th scope="row">{{ (carriage | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ carriage | priceText }}</bdi></td><td class="price-method">{{ carriage | pricingMethod("ru") }}</td><td class="meta">{{ source(carriage) }}</td></tr>
+    <tr><th scope="row">{{ (felucca | atomText("ru", atomsRu)).title }}</th><td class="num-cell"><bdi>{{ felucca | priceText }}</bdi><div class="meta">{{ felucca.unit | unitText("ru") }}</div></td><td class="price-method">{{ felucca | pricingMethod("ru") }}</td><td class="meta">{{ source(felucca) }}</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="luxor-aswan-plan" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Готовый план на 4 дня (Луксор и Асуан)</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="День 1 (Восточный берег Луксора): Карнакский храм утром, отдых днем, Луксорский храм на закате.&#10;День 2 (Западный берег Луксора): Долина Царей рано утром, храм Хатшепсут, колоссы Мемнона.&#10;День 3 (переезд в Асуан): утренний поезд ENR или машина с остановками в Эдфу и Ком-Омбо; фелука на закате в Асуане.&#10;День 4 (Асуан): ранняя лодка в храм Филе, набережная или нубийская деревня днем (либо выезд на весь день в Абу-Симбел)." data-copied="План скопирован">{% icon "copy" %}<span>Копировать план на 4 дня</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>День 1 (Восточный берег Луксора):</b> Карнакский храм утром, отдых днем, Луксорский храм на закате.</li>
+    <li><b>День 2 (Западный берег Луксора):</b> Долина Царей рано утром, храм Хатшепсут, колоссы Мемнона.</li>
+    <li><b>День 3 (Луксор – Асуан):</b> поезд ENR или машина с Эдфу и Ком-Омбо; фелука на закате в Асуане.</li>
+    <li><b>День 4 (Асуан):</b> храм Филе на лодке утром, набережная или нубийская деревня днем (либо выезд в Абу-Симбел).</li>
+  </ol>
+</section>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["scam_station_tout", "scam_unofficial_guides", "scam_ride_pricing"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>{{ factsRu.sentence }} Приложение не продает круизы, билеты на поезда или лодки, но собирает храмы, маршруты ENR, честные цены и предупреждения рядом с каждой остановкой.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Правила ENR: <a href="{{ atoms.atoms.process_enr_official_booking.source.url }}" rel="noopener">enr.gov.eg</a>, проверено {{ atoms.atoms.process_enr_official_booking.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Диапазоны цен на храмы, кареты и фелуки: база цен InEgypt (источник и дата указаны в каждой строке таблицы).</li>
+</ul>
+
+{{ appbox("Карта Луксора и Асуана на вашем iPhone", ["Восточный, Западный берег и Асуан в одном плане по дням", "Расписания поездов ENR и официальные ссылки", "Честные цены на фелуки, кареты и входные билеты"], "web_ru_guide_luxor_aswan", false, "ru") }}

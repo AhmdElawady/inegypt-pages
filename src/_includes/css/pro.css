@@ -165,6 +165,10 @@ html:has(body.page-pro) { background: var(--obsidian); }
   .pro-switch button { min-block-size: 42px; padding-inline: 12px; }
   .pro-plans { grid-template-columns: minmax(0, 1fr); }
   .pro-fit { grid-template-columns: minmax(0, 1fr); }
-  .pro-table th, .pro-table td { padding: 13px 12px; }
-  .pro-table tbody th { font-size: 14.5px; }
+  .pro-table { table-layout: fixed; }
+  .pro-table th, .pro-table td { padding: 11px 8px; overflow-wrap: anywhere; hyphens: auto; }
+  .pro-table thead th { font-size: 13px; line-height: 1.25; }
+  .pro-table th + th, .pro-table th + td { inline-size: 80px; }
+  .pro-table td + td, .pro-table thead th:last-child { inline-size: 58px; }
+  .pro-table tbody th { font-size: 14px; }
 }

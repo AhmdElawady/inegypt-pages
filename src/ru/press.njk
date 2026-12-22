@@ -1,0 +1,144 @@
+---
+layout: layouts/base.njk
+footerQr: true
+qrCt: web_ru_press_qr
+shareImage: /assets/share/home-ru.png
+permalink: /ru/press/index.html
+title: Пресс-кит InEgypt · описания, факты, логотип и скриншоты
+description: Готовые описания InEgypt в одном предложении, 100 и 300 слов, факты версии 3.14, логотип, скриншоты и контакты для журналистов и блогеров.
+lang: ru
+navCt: web_ru_press
+altUrls: { en: "/press/", ar: "/ar/press/", ru: "/ru/press/" }
+---
+{%- from "components/media.njk" import picture with context -%}
+{%- set f = facts -%}
+{%- set R = factsRu -%}
+{%- set langCount = f.app.languages.value | length -%}
+
+<section class="page-hero" aria-labelledby="pr-title">
+  <div class="container">
+    <div class="page-hero__head">
+      <p class="page-label">Пресс-кит · Версия 3.14</p>
+      <h1 id="pr-title">Пресс-кит InEgypt</h1>
+      <p class="lead">Используйте любой текст, логотип или скриншот ниже без изменений. Все цифры взяты напрямую из данных приложения ({{ R[f.coverage.countedAt.value] or f.coverage.countedAt.value }}).</p>
+      <div class="page-actions">
+        <a class="btn btn--plan" href="{{ '/assets/press/InEgypt-press-kit.zip' | url }}" download>{% icon "arrow-circle-down-fill" %}<span>Скачать пресс-кит (ZIP, 8 МБ)</span></a>
+        <a class="btn btn--quiet" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span dir="ltr">{{ f.site.contactEmail.value }}</span></a>
+      </div>
+    </div>
+
+    <ul class="stats" aria-label="InEgypt в цифрах">
+      <li class="card">
+        <span class="num"><bdi dir="ltr">2020</bdi></span>
+        <span>В App Store с {{ R[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }}</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.routes.display }}</bdi></span>
+        <span>маршрутов у {{ f.coverage.routes.breakdown.operators }} операторов</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ f.coverage.attractions.display }}</bdi></span>
+        <span>мест в {{ f.coverage.cities.display }} городах</span>
+      </li>
+      <li class="card">
+        <span class="num"><bdi dir="ltr">{{ langCount }}</bdi></span>
+        <span>языков · iPhone и iPad</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--soft" aria-labelledby="pr-copy-title">
+  <div class="container pr-stack">
+    <header class="band__head"><h2 id="pr-copy-title">Готовые описания</h2></header>
+
+    <article class="card pr-copy">
+      <h3>В одном предложении</h3>
+      <p>{{ R.sentence }}</p>
+    </article>
+
+    <div class="grid-2 pr-copy-cols">
+      <article class="card pr-copy">
+        <h3>В 100 словах</h3>
+        <p>InEgypt – бесплатное приложение для iPhone и iPad для поездок и передвижения по Египту. Его создает Ахмед Элавади, независимый разработчик в Египте. Приложение планирует поездку по дням или проверяет маршрут из ChatGPT с реальным временем дороги. В одном поиске доступны метро Каира, монорельс, LRT, BRT, поезда ENR, автобусы и паромы по Нилу с тарифами. Для каждого места показаны честные цены и частые уловки с датой проверки. Поддерживается {{ langCount }} языков, аккаунт не нужен.</p>
+      </article>
+
+      <article class="card pr-copy">
+        <h3>В 300 словах</h3>
+        <p>InEgypt – бесплатное приложение для iPhone и iPad для путешествий и передвижения по Египту. Его создает Ахмед Элавади, независимый разработчик в Египте. Приложение доступно в App Store с {{ R[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }}.</p>
+        <p>Для планирования InEgypt строит маршрут по дням или проверяет уже готовый план из ChatGPT, блога или заметок, размещая места на карте и отмечая переезды и пятничные часы.</p>
+        <p>Для транспорта InEgypt объединяет метро Каира, монорельс, LRT, BRT, поезда ENR, междугородние автобусы, городской транспорт Каира и Александрии, региональные микроавтобусы, паромы и внутренние рейсы: всего {{ f.coverage.routes.display }} маршрутов и {{ f.coverage.stops.display }} остановок.</p>
+        <p>Чтобы не переплачивать, в приложении собраны диапазоны цен на такси, еду, чаевые и билеты, предупреждения об уловках и экстренные номера офлайн.</p>
+        <p>InEgypt бесплатен. Подписка InEgypt Pro или Trip Pass добавляет офлайн-поиск маршрутов, раздел Discover офлайн, автоматическое создание планов, прогноз погоды на 10 дней и учет расходов: {{ 'ru' | proPrices | safe }} (цены США).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pr-assets-title">
+  <div class="container pr-stack">
+    <header class="band__head"><h2 id="pr-assets-title">Логотип, цвета и скриншоты версии 3.14</h2></header>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Логотип и иконка</h3>
+        <p>Оранжевый знак из двух треугольников. Пожалуйста, сохраняйте пропорции и цвета.</p>
+        <div class="logo-row">
+          <a href="{{ '/assets/logo/mark-orange.svg' | url }}" download><img src="{{ '/assets/logo/mark-orange.svg' | url }}" width="72" height="72" alt="">На светлом (SVG)</a>
+          <a class="on-dark" href="{{ '/assets/logo/mark-white.svg' | url }}" download><img src="{{ '/assets/logo/mark-white.svg' | url }}" width="72" height="72" alt="">На темном (SVG)</a>
+          <a href="{{ '/assets/logo/icon-1024.png' | url }}" download><img src="{{ '/assets/logo/icon-1024.png' | url }}" width="72" height="72" alt="">Иконка (1024 px)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Название и цвета</h3>
+        <p>Пишите название одним словом: <strong dir="ltr">InEgypt</strong>.</p>
+        <ul class="press-swatches">
+          <li><span class="press-swatch__chip" style="background: #F25C00"></span><span>Оранжевый</span><code dir="ltr">#F25C00</code></li>
+          <li><span class="press-swatch__chip" style="background: #FF7A29"></span><span>На темном</span><code dir="ltr">#FF7A29</code></li>
+          <li><span class="press-swatch__chip" style="background: #28425D"></span><span>Темно-синий</span><code dir="ltr">#28425D</code></li>
+          <li><span class="press-swatch__chip" style="background: #090B0F"></span><span>Фон</span><code dir="ltr">#090B0F</code></li>
+          <li><span class="press-swatch__chip" style="background: #F5F5F7"></span><span>Светлый</span><code dir="ltr">#F5F5F7</code></li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="pr-shots__head">
+        <div>
+          <h3>Скриншоты (версия 3.14)</h3>
+          <p>ZIP-архив содержит 8 скриншотов App Store, чистые экраны приложения (EN и AR) и логотипы.</p>
+        </div>
+        <a class="btn" href="{{ '/assets/press/InEgypt-press-kit.zip' | url }}" download>{% icon "arrow-circle-down-fill" %}<span>Скачать пресс-кит (ZIP, 8 МБ)</span></a>
+      </div>
+      <div class="press-shots">
+        <figure>{{ picture("screens/trip-dashboard-light-framed", "Обзор поездки", "(max-width: 639px) 44vw, 240px") }}<figcaption>Обзор поездки: план, отели, рейсы и расходы</figcaption></figure>
+        <figure>{{ picture("screens/route-result-light-framed", "Маршрут метро", "(max-width: 639px) 44vw, 240px") }}<figcaption>Маршрут метро с пересадками и ценой</figcaption></figure>
+        <figure>{{ picture("screens/trains-light-framed", "Поезда Каир – Луксор", "(max-width: 639px) 44vw, 240px") }}<figcaption>Поезда Каир – Луксор с ценами по классам</figcaption></figure>
+        <figure>{{ picture("screens/situations-light-framed", "Ситуации и советы", "(max-width: 639px) 44vw, 240px") }}<figcaption>Ситуации и советы для туристов</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band band--join" aria-labelledby="pr-facts-title">
+  <div class="container">
+    <div class="vault">
+      <div class="vault__main">
+        <h2 id="pr-facts-title">Факты и ссылки</h2>
+        <ul class="pr-facts">
+          <li><strong>Разработчик:</strong> {{ R[f.app.maker.value] or f.app.maker.value }}</li>
+          <li><strong>В App Store с:</strong> {{ R[f.app.onAppStoreSince.value] or f.app.onAppStoreSince.value }} · {{ R[f.app.platforms.value] or f.app.platforms.value }}</li>
+          <li><strong>О проекте:</strong> <a href="{{ '/ru/about/' | url }}">О InEgypt и источниках данных</a></li>
+          <li><strong>App Store:</strong> <a href="{{ 'web_ru_press' | appLink }}" dir="ltr">{{ f.app.appStoreUrl.value }}</a></li>
+        </ul>
+      </div>
+
+      <aside class="vault__side">
+        <h3>Контакты для прессы</h3>
+        <p>Для интервью, промокодов для обзора или дополнительных скриншотов напишите напрямую разработчику.</p>
+        <a class="btn btn--light" href="mailto:{{ f.site.contactEmail.value }}">{% icon "envelope-simple" %}<span dir="ltr">{{ f.site.contactEmail.value }}</span></a>
+      </aside>
+    </div>
+  </div>
+</section>

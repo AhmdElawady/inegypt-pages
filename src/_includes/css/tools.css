@@ -1,0 +1,501 @@
+/* Free Travel Tools & Practical Guide UI (Emergency Card, Budget/Cost Estimators, Driver Card,
+   Route Diagram, Comparison Cards, Itinerary Reality Checker). Logical CSS properties only. */
+
+/* ---------- Quick jump pills on guides ---------- */
+.guide-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-block: calc(var(--s2) * -1) var(--s2); }
+.guide-jumps a {
+  display: inline-flex; align-items: center; min-block-size: 36px; padding: 5px 14px;
+  border-radius: 999px; background: var(--soft); color: var(--ink); text-decoration: none;
+  font: 600 13.5px/1.3 var(--font-head); box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .08);
+  transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+}
+.guide-jumps a:hover, .guide-jumps a:focus-visible { background: var(--warm); color: var(--link); }
+.guide__body h2[id] { scroll-margin-block-start: 84px; }
+
+/* ---------- Mobile-friendly price cards (no horizontal scroll on 320px/390px) ---------- */
+@media (max-width: 639px) {
+  .table-wrap:has(.facts-table--prices) { overflow-x: visible; margin-inline: 0; padding: 0; }
+  .facts-table--prices,
+  .facts-table--prices:has(thead th:nth-child(4)) {
+    min-inline-size: 0; display: block; background: transparent; box-shadow: none; overflow: visible;
+  }
+  .facts-table--prices caption { display: block; padding-inline: 0; }
+  .facts-table--prices thead { display: none; }
+  .facts-table--prices tbody { display: grid; gap: 10px; }
+  .facts-table--prices tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: start;
+    padding: 14px 16px; border-radius: var(--r-inner); background: var(--surface);
+    box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .07);
+  }
+  .facts-table--prices tbody th,
+  .facts-table--prices tbody td {
+    padding: 0; border-block-end: 0; inline-size: auto !important;
+  }
+  .facts-table--prices tbody th { grid-column: 1; grid-row: 1; font-size: 15.5px; }
+  .facts-table--prices tbody td.num-cell { grid-column: 2; grid-row: 1; text-align: end; font-size: 15.5px; }
+  .facts-table--prices tbody td.price-method {
+    grid-column: 1 / -1; inline-size: fit-content; padding: 2px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--ink); font: 600 12.5px/1.35 var(--font-head);
+  }
+  .facts-table--prices tbody td.meta { grid-column: 1 / -1; font-size: 12.5px; }
+}
+
+/* ---------- Bilingual Emergency Card & tap-to-call links ---------- */
+.tel-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tel-link:hover, .tel-link:focus-visible { text-decoration: underline; }
+.emergency-card {
+  display: grid; gap: var(--s4); padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--r-panel); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+  scroll-margin-block-start: 84px;
+}
+.emergency-card__head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s3);
+}
+.emergency-card__head h2 { margin: 0; font-size: clamp(21px, 1.8vw, 26px); }
+.emergency-card__head p { margin-block-start: 4px; max-inline-size: 56ch; }
+.emergency-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.emergency-card__actions .btn { min-block-size: 40px; padding: 8px 14px; font-size: 14px; }
+.emergency-tiles { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 520px) { .emergency-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.emergency-tile {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 16px 18px; border-radius: var(--r-inner); background: var(--surface);
+  color: var(--ink); text-decoration: none;
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .08);
+  border-inline-start: 4px solid var(--safe);
+  transition: transform 200ms var(--spring), box-shadow 200ms var(--spring);
+}
+.emergency-tile--visitor { border-inline-start-color: var(--route); }
+.emergency-tile:hover, .emergency-tile:focus-visible {
+  transform: translateY(-2px); box-shadow: 0 10px 22px rgba(17, 19, 24, .10), 0 0 0 1px rgba(17, 19, 24, .14);
+}
+.emergency-tile__names { display: grid; gap: 2px; min-inline-size: 0; }
+.emergency-tile__names strong { font: 600 15.5px/1.25 var(--font-head); color: var(--ink); }
+.emergency-tile__names span { font-size: 13.5px; color: var(--ink-2); }
+.emergency-tile__dial { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.emergency-tile__dial .num { font-size: clamp(22px, 2vw, 28px); line-height: 1; color: var(--ink); }
+
+/* ---------- Shared Cost Estimator (Cairo Budget & Giza Sightseeing Day) ---------- */
+.budget-calc {
+  display: grid; gap: var(--s4); padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--r-panel); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+  scroll-margin-block-start: 84px;
+}
+.budget-calc [hidden] { display: none !important; }
+.budget-calc__head { display: grid; gap: 6px; }
+.budget-calc__head h2 { margin: 0; font-size: var(--fs-h2-narrow); }
+.budget-calc__head p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.budget-travelers {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 14px 16px; border-radius: var(--r-inner); background: var(--surface);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .07);
+}
+.budget-travelers__label { font: 600 15.5px/1.3 var(--font-head); color: var(--ink); }
+.budget-stepper { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.budget-stepper button {
+  display: grid; place-items: center; inline-size: 36px; block-size: 36px; padding: 0;
+  border: 1px solid rgba(17, 19, 24, .18); border-radius: 50%;
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease);
+}
+.budget-stepper button .icon { inline-size: 16px; block-size: 16px; }
+.budget-stepper button:hover:not(:disabled),
+.budget-stepper button:focus-visible:not(:disabled) {
+  background: var(--warm); border-color: var(--focus-ring); color: var(--link);
+}
+.budget-stepper button:disabled { opacity: .4; cursor: not-allowed; }
+.budget-stepper output {
+  min-inline-size: 28px; text-align: center; font: 600 16px/1 var(--font-head);
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.budget-group-title {
+  margin: 0; font: 600 13.5px/1.3 var(--font-head); color: var(--ink-2);
+  text-transform: none; padding-block-start: var(--s2);
+}
+.budget-rows { display: grid; gap: 8px; }
+.budget-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center;
+  padding: 12px 14px; border-radius: var(--r-inner); background: var(--surface);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06);
+}
+.budget-row.is-active { box-shadow: var(--e1), 0 0 0 1.5px rgba(184, 68, 0, .28); }
+.budget-row__info { display: grid; gap: 2px; min-inline-size: 0; }
+.budget-row__title { font: 600 15px/1.3 var(--font-head); color: var(--ink); }
+.budget-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; color: var(--ink-2); }
+.budget-row__meta a { font-weight: 600; }
+.budget-row__basis {
+  padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--ink-2); font-weight: 600;
+}
+.budget-row__controls { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.budget-row__sub { font: 600 13.5px/1.2 var(--font-head); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.budget-tip-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 12px 14px; border-radius: var(--r-inner); background: var(--surface);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06); cursor: pointer;
+}
+.budget-tip-toggle__left { display: flex; align-items: center; gap: 10px; min-inline-size: 0; }
+.budget-tip-toggle input { inline-size: 18px; block-size: 18px; accent-color: var(--plan); flex: none; cursor: pointer; }
+.budget-summary {
+  display: grid; gap: var(--s3); padding: clamp(18px, 2.6vw, 24px);
+  border-radius: var(--r-card); background: var(--surface);
+  border-inline-start: 4px solid var(--price);
+  box-shadow: var(--e2), 0 0 0 1px rgba(17, 19, 24, .08);
+}
+.budget-summary__totals { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.budget-summary__label { font: 600 13px/1.3 var(--font-head); color: var(--ink-2); }
+.budget-summary__total { font: 700 clamp(26px, 3vw, 36px)/1.1 var(--font-head); font-variant-numeric: tabular-nums; color: var(--ink); }
+.budget-summary__pp { font: 600 16px/1.3 var(--font-head); font-variant-numeric: tabular-nums; color: var(--price); }
+.budget-fx { border-block-start: 1px solid var(--hairline); padding-block-start: var(--s3); }
+.budget-fx summary { cursor: pointer; font: 600 14px/1.4 var(--font-head); color: var(--link); list-style: none; }
+.budget-fx summary::-webkit-details-marker { display: none; }
+.budget-fx__presets {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 10px;
+}
+.budget-fx__preset {
+  min-block-size: 34px; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid rgba(17, 19, 24, .16); background: var(--surface); color: var(--ink);
+  font: 600 13px/1.2 var(--font-head); cursor: pointer;
+}
+.budget-fx__preset[aria-pressed="true"] {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.budget-fx__preset:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.budget-fx__fields {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block-start: 10px; font-size: 14px;
+}
+.budget-fx__fields input,
+.budget-fx__fields select {
+  min-block-size: 38px; padding: 6px 10px; border: 1px solid rgba(17, 19, 24, .18);
+  border-radius: 10px; background: var(--paper); color: var(--ink); font: 500 14.5px/1.2 var(--font-body);
+}
+.budget-fx__fields input[type="number"] { inline-size: 104px; }
+.budget-fx__fields input[type="text"] { inline-size: 72px; text-transform: uppercase; }
+.budget-fx__result { margin-block-start: 8px; font: 600 14.5px/1.4 var(--font-head); color: var(--ink); }
+.budget-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.budget-actions .btn { min-block-size: 40px; padding: 8px 14px; font-size: 14px; }
+.budget-next { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-block-start: var(--s2); border-block-start: 1px solid var(--hairline); }
+.budget-addons > summary {
+  cursor: pointer; padding: 10px 14px; border-radius: var(--r-inner);
+  background: var(--surface); box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06);
+  font: 600 14.5px/1.4 var(--font-head); color: var(--link); list-style: none;
+}
+.budget-addons > summary::-webkit-details-marker { display: none; }
+.budget-addons[open] > summary { margin-block-end: 10px; }
+.budget-addons .budget-rows { gap: 8px; }
+.budget-categories, .budget-quotes { display: grid; gap: 8px; }
+.budget-quotes > p { margin: 0; }
+.budget-quote-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center;
+  padding: 12px 14px; border-radius: var(--r-inner); background: var(--surface);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06);
+}
+.budget-quote-input {
+  inline-size: 112px; min-block-size: 40px; padding: 6px 10px;
+  border: 1px solid rgba(17, 19, 24, .18); border-radius: 10px;
+  background: var(--paper); color: var(--ink); font: 600 15px/1.2 var(--font-head);
+  font-variant-numeric: tabular-nums;
+}
+.budget-quote-input:focus { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 3px rgba(184, 68, 0, .14); }
+.budget-unknowns {
+  margin: 0; padding: 9px 12px; border-radius: 10px;
+  background: var(--warm); color: var(--ink); font-size: 13.5px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(184, 68, 0, .25);
+}
+
+/* ---------- Bilingual Cairo Airport Driver Card ---------- */
+.driver-card {
+  display: grid; gap: var(--s4); padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--r-panel); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+  scroll-margin-block-start: 84px;
+}
+.driver-card__head { display: grid; gap: 6px; }
+.driver-card__head h2 { margin: 0; font-size: clamp(21px, 1.8vw, 26px); }
+.driver-card__controls { display: grid; gap: 10px; }
+.driver-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.driver-pill {
+  min-block-size: 38px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(17, 19, 24, .16); background: var(--surface); color: var(--ink);
+  font: 600 13.5px/1.3 var(--font-head); cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease);
+}
+.driver-pill:hover, .driver-pill:focus-visible { border-color: var(--focus-ring); color: var(--link); }
+.driver-pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.driver-screen {
+  display: grid; gap: 10px; padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--r-card); background: var(--surface);
+  border-inline-start: 5px solid var(--route);
+  box-shadow: var(--e2), 0 0 0 1px rgba(17, 19, 24, .08);
+}
+.driver-screen__ar { font-family: var(--font-head-ar); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; line-height: 1.4; color: var(--ink); }
+.driver-screen__en { font: 600 16px/1.4 var(--font-head); color: var(--ink-2); }
+.driver-screen__rule { padding-block-start: 10px; border-block-start: 1px solid var(--hairline); display: grid; gap: 4px; }
+.driver-screen__rule-ar { font-family: var(--font-body-ar); font-size: 16.5px; font-weight: 600; color: var(--ink); }
+.driver-screen__rule-en { font-size: 14px; color: var(--ink-2); }
+.driver-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.driver-card__actions .btn { min-block-size: 40px; padding: 8px 14px; font-size: 14px; }
+
+/* ---------- Inline SVG Corridor Diagram (Giza & GEM) ---------- */
+.route-diagram {
+  margin: 0; padding: clamp(16px, 2.6vw, 24px);
+  border-radius: var(--r-card); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+  display: grid; gap: 10px;
+}
+.route-diagram svg { inline-size: 100%; block-size: auto; }
+.route-diagram figcaption { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* ---------- Two-Column Comparison Cards (Timed Plans & Before/After Itineraries) ---------- */
+.itinerary-compare { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .itinerary-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.compare-card {
+  display: grid; align-content: start; gap: 12px; padding: clamp(20px, 2.6vw, 26px);
+  border-radius: var(--r-card); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+  border-block-start: 4px solid var(--route);
+}
+.compare-card--good { border-block-start-color: var(--price); }
+.compare-card--warn { border-block-start-color: var(--safe); }
+.compare-card--alt { border-block-start-color: var(--plan); }
+.compare-card h3 { font-size: 19px; line-height: 1.3; margin: 0; }
+.compare-card__tag {
+  inline-size: fit-content; padding: 3px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--ink); font: 600 12px/1.2 var(--font-head);
+}
+.compare-card ol, .compare-card ul { margin: 0; padding-inline-start: 1.25em; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; }
+
+/* ---------- Copyable Checklist Box (Trains & Itineraries) ---------- */
+.checklist-card {
+  display: grid; gap: 12px; padding: clamp(18px, 2.6vw, 24px);
+  border-radius: var(--r-card); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+}
+.checklist-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.checklist-card__head h3 { margin: 0; font-size: 18px; }
+.checklist-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.checklist-card__actions .btn { min-block-size: 38px; padding: 6px 14px; font-size: 14px; }
+
+/* ---------- Interactive Itinerary Reality Checker ---------- */
+.itinerary-checker {
+  display: grid; gap: var(--s4); padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--r-panel); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .07);
+  scroll-margin-block-start: 84px;
+}
+.itinerary-checker [hidden] { display: none !important; }
+.itinerary-checker__head { display: grid; gap: 6px; }
+.itinerary-checker__head h2 { margin: 0; font-size: var(--fs-h2-narrow); }
+.itinerary-checker label { font: 600 14.5px/1.3 var(--font-head); color: var(--ink); }
+.itinerary-checker textarea {
+  inline-size: 100%; min-block-size: 180px; padding: 14px 16px;
+  border: 1px solid rgba(17, 19, 24, .18); border-radius: var(--r-inner);
+  background: var(--surface); color: var(--ink); font: 400 15px/1.55 var(--font-body);
+  resize: vertical;
+}
+.itinerary-checker textarea:focus { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 3px rgba(184, 68, 0, .14); }
+.itinerary-checker__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.itinerary-checker__actions .btn { min-block-size: 40px; padding: 8px 14px; font-size: 14px; }
+.checker-results { display: grid; gap: 10px; }
+.checker-finding {
+  display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--r-inner);
+  background: var(--surface); box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .07);
+  border-inline-start: 4px solid var(--route);
+}
+.checker-finding--high { border-inline-start-color: var(--safe); }
+.checker-finding--timing { border-inline-start-color: var(--plan); }
+.checker-finding--ok { border-inline-start-color: var(--price); }
+.checker-finding__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.checker-finding__title { font: 600 15.5px/1.3 var(--font-head); color: var(--ink); }
+.checker-finding__badge {
+  padding: 2px 9px; border-radius: 999px; background: var(--soft); color: var(--ink);
+  font: 600 12px/1.2 var(--font-head);
+}
+.checker-finding--high .checker-finding__badge { color: var(--safe); }
+.checker-finding--timing .checker-finding__badge { color: var(--plan); }
+.checker-finding--ok .checker-finding__badge { color: var(--price); }
+.checker-finding p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.checker-finding a { font-size: 14px; font-weight: 600; inline-size: fit-content; }
+
+.emergency-card--compact {
+  position: fixed; inset: 10px; z-index: 90; overflow-y: auto;
+  background: var(--paper); box-shadow: 0 0 0 100vmax rgba(9, 11, 15, .82), var(--e2);
+  border: 2px solid var(--safe); align-content: start; padding: 14px; gap: 10px;
+}
+.emergency-card--compact .emergency-card__head { gap: 8px; }
+.emergency-card--compact .emergency-card__head h2 { font-size: 18px; }
+.emergency-card--compact .emergency-card__head p { display: none; }
+.emergency-card--compact .emergency-tiles { gap: 8px; }
+.emergency-card--compact .emergency-tile { padding: 10px 12px; gap: 8px; }
+.emergency-card--compact .emergency-tile__names strong { font-size: 14px; line-height: 1.2; }
+.emergency-card--compact .emergency-tile__names span { font-size: 12.5px; }
+.emergency-card--compact .emergency-tile__dial .num { font-size: 20px; }
+.emergency-card--compact .emergency-tile__dial .tile { inline-size: 28px; block-size: 28px; }
+@media (max-height: 620px) {
+  .emergency-card--compact { inset: 6px; padding: 10px; gap: 6px; }
+  .emergency-card--compact .emergency-card__head .page-label { display: none; }
+  .emergency-card--compact .emergency-card__head h2 { font-size: 16px; }
+  .emergency-card--compact .emergency-card__actions .btn { min-block-size: 34px; padding: 5px 10px; font-size: 12.5px; }
+  .emergency-card--compact .emergency-tiles { gap: 5px; }
+  .emergency-card--compact .emergency-tile { padding: 7px 9px; }
+  .emergency-card--compact .emergency-tile__names strong { font-size: 12.5px; }
+  .emergency-card--compact .emergency-tile__names span { font-size: 11px; }
+  .emergency-card--compact .emergency-tile__dial .num { font-size: 18px; }
+  .emergency-card--compact .emergency-tile__dial .tile { inline-size: 24px; block-size: 24px; }
+}
+.driver-screen__hotel { font: 600 14.5px/1.35 var(--font-head); color: var(--plan); margin: 0 0 4px; text-align: center; }
+.driver-screen__hotel[hidden] { display: none !important; }
+.fd-handoff {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  padding: 12px 16px; border-radius: var(--r-inner); background: var(--warm);
+  border: 1px solid rgba(184, 68, 0, .24); font-size: 14px; color: var(--ink);
+}
+.fd-handoff[hidden] { display: none !important; }
+.fd-handoff__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.budget-sticky.is-hidden { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+.budget-sticky { transition: opacity .18s ease, transform .18s ease; }
+.emergency-card__print-note, .driver-card__print-note, .fd-print-note { display: none; }
+
+/* ---------- My First Day in Egypt Arrival Planner ---------- */
+.first-day { grid-template-columns: minmax(0, 1fr); }
+.first-day [hidden] { display: none !important; }
+.fd-builder { display: grid; gap: var(--s4); }
+.fd-builder h2 { margin: 0; font-size: var(--fs-h2-narrow); }
+.fd-step { display: grid; gap: 8px; min-inline-size: 0; }
+.fd-step__label { font: 600 14.5px/1.3 var(--font-head); color: var(--ink); padding: 0; }
+.fd-grid { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 680px) { .fd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fd-field { display: grid; gap: 6px; min-inline-size: 0; }
+.fd-field label { font: 600 14.5px/1.3 var(--font-head); color: var(--ink); }
+.fd-field input {
+  inline-size: 100%; min-block-size: 46px; padding: 8px 14px;
+  border: 1px solid rgba(17, 19, 24, .18); border-radius: var(--r-btn);
+  background: var(--paper); color: var(--ink); font: 400 15.5px/1.3 var(--font-body);
+}
+.fd-field input:focus { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 3px rgba(184, 68, 0, .14); }
+.fd-extras { margin: 0; padding: 0; border: 0; display: grid; gap: 10px; }
+.fd-extras__grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .fd-extras__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fd-extra-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  border-radius: var(--r-inner); background: var(--surface);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06); cursor: pointer;
+}
+.fd-extra-item input { inline-size: 18px; block-size: 18px; margin-block-start: 2px; accent-color: var(--plan); flex: none; }
+.fd-extra-item > span { display: grid; gap: 2px; min-inline-size: 0; }
+.fd-extra-item strong { font: 600 14.5px/1.3 var(--font-head); color: var(--ink); }
+.fd-pack {
+  display: grid; gap: var(--s4); padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--r-panel); background: var(--soft);
+  box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .08);
+  scroll-margin-block-start: 84px;
+}
+.fd-pack__head { display: grid; gap: var(--s3); }
+.fd-pack__head h2 { margin: 2px 0 4px; font-size: var(--fs-h2-narrow); }
+.fd-pack__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fd-pack__actions .btn { min-block-size: 40px; padding: 8px 14px; font-size: 14px; }
+.fd-budget {
+  display: grid; gap: 10px; padding: clamp(18px, 2.6vw, 24px);
+  border-radius: var(--r-card); background: var(--surface);
+  border-inline-start: 4px solid var(--price);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .07);
+}
+.fd-quote-note {
+  margin: 0; padding: 10px 14px; border-radius: 12px;
+  background: var(--warm); color: var(--ink); font-size: 14px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(184, 68, 0, .25);
+}
+.fd-lines {
+  list-style: none; margin: 0; padding: 10px 0 0; border-block-start: 1px solid var(--hairline);
+  display: grid; gap: 6px;
+}
+.fd-lines li {
+  max-inline-size: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  font-size: 14.5px; color: var(--ink);
+}
+.fd-lines bdi { font-family: var(--font-head); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fd-checklist, .fd-emergency { display: grid; gap: 12px; }
+.fd-checklist h3, .fd-emergency h3 { margin: 0; font-size: 19px; }
+.fd-steps { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; }
+
+/* ---------- Multi-day Egypt Trip Budget Planner ---------- */
+.trip-budget { grid-template-columns: minmax(0, 1fr); }
+.trip-budget [hidden] { display: none !important; }
+.tb-days-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.tb-subtotals { display: grid; justify-items: end; gap: 2px; }
+@media (max-width: 520px) { .tb-subtotals { justify-items: start; } }
+.tb-visa-pill {
+  margin: 0; padding: 8px 12px; border-radius: 10px;
+  background: var(--soft); color: var(--ink); font-size: 14px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(46, 74, 120, .24);
+}
+.tb-cats { display: grid; gap: 8px; }
+.tb-cat-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px;
+  padding: 12px 16px; border-radius: var(--r-inner); background: var(--surface);
+  box-shadow: var(--e1), 0 0 0 1px rgba(17, 19, 24, .06); font-size: 14.5px; color: var(--ink);
+}
+.tb-cat-row strong { font-family: var(--font-head); font-variant-numeric: tabular-nums; }
+.budget-sticky {
+  position: sticky; inset-block-start: calc(var(--nav-h) + 8px); z-index: 12;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  padding: 10px 14px; border-radius: var(--r-inner); background: var(--surface);
+  border-inline-start: 4px solid var(--price);
+  box-shadow: var(--e2), 0 0 0 1px rgba(17, 19, 24, .10);
+}
+.budget-sticky__nums { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.budget-sticky__total { font: 700 18px/1.15 var(--font-head); font-variant-numeric: tabular-nums; color: var(--ink); }
+.budget-sticky__pp { font: 600 13.5px/1.2 var(--font-head); font-variant-numeric: tabular-nums; color: var(--price); }
+.budget-sticky__jump {
+  min-block-size: 32px; padding: 4px 12px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font: 600 12.5px/1.2 var(--font-head); cursor: pointer;
+}
+.budget-sticky__jump:hover, .budget-sticky__jump:focus-visible { background: #2A2A2A; }
+.sr-only {
+  position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Print Wallet Card Support ---------- */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  .nav, .footer, .appbox, .related, .share, .emergency-card__actions, .driver-card__controls,
+  .driver-card__actions, .guide__byline, .skip-link, .lang-bar, .budget-sticky { display: none !important; }
+  body { padding-block-start: 0 !important; background: #fff !important; font-size: 11pt !important; }
+  .section { padding-block: 6px !important; }
+  .guide__body:has(#emergency-card) { gap: 10px !important; max-inline-size: none !important; }
+  .guide__body:has(#emergency-card) > .page-hero__head,
+  .guide__body:has(#emergency-card) > .answer,
+  .guide__body:has(#emergency-card) > h2,
+  .guide__body:has(#emergency-card) > p,
+  .guide__body:has(#emergency-card) > .sources { display: none !important; }
+  .guide__body:has(#emergency-card) .table-wrap { overflow: visible !important; }
+  .guide__body:has(#emergency-card) .facts-table { box-shadow: none !important; border: 1px solid #999; font-size: 9.5pt !important; }
+  .guide__body:has(#emergency-card) .facts-table th,
+  .guide__body:has(#emergency-card) .facts-table td { padding: 5px 8px !important; }
+  .guide__body:has(#emergency-card) .facts-table caption { padding-block-end: 4px !important; font-size: 9.5pt !important; }
+  .guide__body:has(#driver-card) { gap: 10px !important; max-inline-size: none !important; }
+  .guide__body:has(#driver-card) > :not(#driver-card) { display: none !important; }
+  .guide__body:has(#driver-card) #driver-card [data-driver-static-list] { display: none !important; }
+  .driver-card__print-note { display: block !important; font-size: 9pt !important; color: #444 !important; margin: 0 !important; }
+  .guide__body:has(#first-day-pack) { gap: 10px !important; max-inline-size: none !important; }
+  .guide__body:has(#first-day-pack) > :not(#first-day-pack) { display: none !important; }
+  .fd-pack__actions { display: none !important; }
+  .fd-print-note { display: block !important; font-size: 8.5pt !important; color: #444 !important; margin: 0 !important; }
+  .fd-pack { background: #fff !important; box-shadow: none !important; border: 1px solid #999; padding: 12px !important; gap: 10px !important; }
+  .fd-budget { box-shadow: none !important; border: 1px solid #bbb; padding: 10px 12px !important; }
+  .fd-steps { font-size: 9.5pt !important; gap: 4px !important; }
+  .guide__body:has(#trip-budget-output) { gap: 10px !important; max-inline-size: none !important; }
+  .guide__body:has(#trip-budget-output) > :not(#trip-budget-output) { display: none !important; }
+  .tb-cat-row { box-shadow: none !important; border: 1px solid #bbb; padding: 6px 10px !important; }
+  .emergency-card, .driver-card { background: #fff !important; box-shadow: none !important; border: 1px solid #999; padding: 14px !important; gap: 10px !important; break-inside: avoid; }
+  .emergency-card__print-note { display: block !important; font-size: 8.5pt !important; color: #444 !important; margin: 0 !important; }
+  .emergency-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .emergency-tile { padding: 8px 10px !important; box-shadow: none !important; border: 1px solid #bbb; }
+  .emergency-tile__names strong { font-size: 11pt !important; }
+  .emergency-tile__names span { font-size: 9.5pt !important; }
+  .emergency-tile__dial .num { font-size: 16pt !important; }
+  .emergency-tile__dial .tile { inline-size: 26px !important; block-size: 26px !important; }
+  .driver-screen { box-shadow: none !important; border: 1px solid #bbb; }
+}

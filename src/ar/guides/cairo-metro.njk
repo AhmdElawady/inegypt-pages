@@ -8,7 +8,7 @@ title: كيف يعمل مترو القاهرة، وكم سعر التذكرة؟
 description: أسعار تذاكر مترو القاهرة حسب عدد المحطات، والخطوط الثلاثة وأماكن التقائها، وطريقة شراء التذكرة والركوب، والحيل التي تتجنبها.
 lang: ar
 navCt: web_ar_guide_metro
-altUrls: { en: "/guides/cairo-metro/", ar: "/ar/guides/cairo-metro/" }
+altUrls: { en: "/guides/cairo-metro/", ar: "/ar/guides/cairo-metro/", ru: "/ru/guides/cairo-metro/" }
 atomIds: [price_metro_single_journey, scam_metro_ticket, scam_metro_route, scam_metro_helper, process_metro_access_fares]
 related: [egypt-trains, cairo-airport-to-city, egypt-prices]
 ---
@@ -23,7 +23,6 @@ related: [egypt-trains, cairo-airport-to-city, egypt-prices]
   <p class="lead" style="color: var(--ink)">سعر تذكرة مترو القاهرة للرحلة الواحدة <bdi dir="ltr">{{ fare | priceText }}</bdi> حسب عدد المحطات التي تركبها (أسعار رسمية، روجعت في {{ fare.lastVerifiedAt | monthYear("ar") }}). هناك <bdi>{{ metro.lines | length }}</bdi> خطوط فيها <bdi>{{ metro.stations }}</bdi> محطة، منها <bdi>{{ metro.interchanges | length }}</bdi> محطات تبديل. اشترِ التذكرة المناسبة لعدد محطاتك واحتفظ بها حتى تخرج، لأنك ستحتاجها عند بوابة الخروج.</p>
 </div>
 <p><a class="arrow-link" href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">احسب سعر تذكرة مترو القاهرة <span aria-hidden="true">→</span></a></p>
-<p>InEgypt تطبيق مجاني على iPhone لزيارة مصر والتنقل فيها. يخطط رحلتك يومًا بيوم، ويجد المسارات بالمترو والقطار والأتوبيس وغيرها من المواصلات العامة، ويعرض الأسعار المناسبة والحيل الشائعة قبل أن تدفع.</p>
 
 <h2>أسعار التذاكر</h2>
 <p>يعتمد السعر على عدد المحطات التي تقطعها، من محطة الدخول إلى محطة الخروج، بما في ذلك التبديل بين الخطوط.</p>
@@ -58,7 +57,7 @@ related: [egypt-trains, cairo-airport-to-city, egypt-prices]
 {{ watch(["scam_metro_ticket", "scam_metro_route", "scam_metro_helper"]) }}
 
 <h2>ما يفعله InEgypt هنا وما لا يفعله</h2>
-<p>لا يبيع InEgypt تذاكر المترو، ولا يعرض أين القطارات الآن أو متى يصل القطار التالي؛ فهو يعتمد على الجداول المنشورة وجدول الأسعار الرسمي. لكنه يخطط الرحلة كلها: المشي إلى المحطة، والخط والاتجاه، ومكان التبديل، والأجرة، وكيف تكمل بالأتوبيس أو المونوريل أو القطار الكهربائي الخفيف أو القطار.</p>
+<p>InEgypt تطبيق مجاني على iPhone لزيارة مصر والتنقل فيها. لا يبيع تذاكر المترو، ولا يعرض أين القطارات الآن أو متى يصل القطار التالي؛ فهو يعتمد على الجداول المنشورة وجدول الأسعار الرسمي. لكنه يخطط الرحلة كلها: المشي إلى المحطة، والخط والاتجاه، ومكان التبديل، والأجرة، وكيف تكمل بالأتوبيس أو المونوريل أو القطار الكهربائي الخفيف أو القطار.</p>
 
 <h2>المصادر</h2>
 <ul class="sources">

@@ -5,9 +5,9 @@ layout: layouts/guide.njk
 shareImage: /assets/share/cairo-airport-to-city.png
 permalink: /guides/cairo-airport-to-city/index.html
 title: How do I get from Cairo Airport to the city?
-description: Taxi, ride-hailing car or bus and metro from Cairo International Airport, what a fair taxi fare is, and the tricks to avoid at arrivals.
+description: Compare Cairo Airport transfers to Downtown, Giza, Maadi and New Cairo, terminal pickup steps, fair central Cairo fares, bilingual driver card, and arrival scams to avoid.
 lang: en
-altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/" }
+altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/", ru: "/ru/guides/cairo-airport-to-city/" }
 navCt: web_guide_airport
 atomIds: [price_airport_taxi, scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination]
 related: [egypt-scams, cairo-metro, egypt-prices, apps-for-egypt]
@@ -17,23 +17,51 @@ related: [egypt-scams, cairo-metro, egypt-prices, apps-for-egypt]
 {%- set taxi = atoms.atoms.price_airport_taxi -%}
 {%- set meter = atoms.atoms.warning_airport_taxi_meter -%}
 <div class="answer">
-  <p class="lead" style="color: var(--ink)">A taxi or ride-hailing car from Cairo International Airport to the city center should cost about <bdi>{{ taxi | priceText }}</bdi> (InEgypt estimate, checked {{ taxi.lastVerifiedAt | monthYear }}). Use the official taxi rank or a car booked in a ride-hailing app, agree the price or pricing method before you get in, and ignore anyone who offers a ride inside the terminal.</p>
+  <p class="lead" style="color: var(--ink)">A taxi or ride-hailing car from Cairo International Airport to <b>central Cairo</b> should cost about <bdi>{{ taxi | priceText }}</bdi> (InEgypt estimate, checked {{ taxi.lastVerifiedAt | monthYear }}; rides to Giza, New Cairo or Maadi vary by distance and traffic). Use the official taxi rank or a car booked in a ride-hailing app, agree the price or pricing method before you get in, and ignore anyone who offers a ride inside the terminal.</p>
 </div>
-<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, finds routes by metro, train, bus and other public transport, and shows fair prices and common scams before you pay. This guide is for <b>Cairo International Airport</b> only.</p>
 
-<h2>Your options from the airport</h2>
+<nav class="guide-jumps" aria-label="Airport guide sections">
+  <a href="#airport-options">Transport options</a>
+  <a href="#airport-destinations">By Cairo area</a>
+  <a href="#terminal-pickup">Terminal pickup</a>
+  <a href="#driver-card">Driver card</a>
+</nav>
+
+<h2 id="airport-options">Your options from the airport</h2>
 <div class="table-wrap"><table class="facts-table">
   <caption>Ways from Cairo International Airport to the city</caption>
   <thead><tr><th scope="col">Option</th><th scope="col">What to expect</th><th scope="col">Fair price</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Ride-hailing car</th><td>Booked in the app; the fare is shown before you confirm, and the trip is recorded.</td><td class="num-cell" rowspan="2"><bdi>{{ taxi | priceText }}</bdi><div class="meta">{{ source(taxi) }}</div></td></tr>
+    <tr><th scope="row">Ride-hailing car</th><td>Booked in the app; the fare is shown before you confirm, and the trip is recorded.</td><td class="num-cell" rowspan="2"><bdi>{{ taxi | priceText }}</bdi><div class="meta">Central Cairo · {{ source(taxi) }}</div></td></tr>
     <tr><th scope="row">Taxi from the official rank</th><td>White taxis use meters; agree that the meter is on before you leave.</td></tr>
     <tr><th scope="row">Airport transfer services</th><td>Negotiated or fixed prices by destination or car category. Confirm the service and how it is priced first.</td><td class="meta">{{ source(meter) }}</td></tr>
-    <tr><th scope="row">Bus to the metro, then the metro</th><td>Usually the cheapest way, and slower, with a change or two. Easier with light luggage and outside rush hour.</td><td class="meta">InEgypt shows the fare in each route result</td></tr>
+    <tr><th scope="row">Bus to the metro, then the metro</th><td>Usually the cheapest way, and slower, with a change or two. Easier with light luggage and outside rush hour. <a href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">Calculate your metro fare</a>.</td><td class="meta">Metro fares: <bdi>{{ atoms.atoms.price_metro_single_journey | priceText }}</bdi></td></tr>
+  </tbody>
+</table></div>
+<p><a class="arrow-link" href="{{ '/guides/egypt-prices/#budget-calculator' | localUrl(lang) | url }}">Estimate your first day in Cairo <span aria-hidden="true">→</span></a></p>
+
+<h2 id="airport-destinations">Travel times by Cairo area</h2>
+<p>Drive times depend heavily on rush-hour traffic (roughly 08:00 to 10:30 and 15:00 to 19:00 on weekdays). InEgypt only publishes a dated fare estimate for central Cairo; for outer districts, check the fare quoted in your ride-hailing app before confirming.</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Typical drive times and fare guidance from Cairo International Airport (CAI)</caption>
+  <thead><tr><th scope="col">Destination</th><th scope="col">Typical drive time</th><th scope="col">Fare &amp; route note</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Heliopolis &amp; Nasr City</th><td>15–35 min</td><td>Closest districts to CAI; shorter than a central Cairo ride.</td></tr>
+    <tr><th scope="row">Downtown Cairo &amp; Zamalek</th><td>30–60+ min</td><td><bdi>{{ taxi | priceText }}</bdi> ({{ source(taxi) }}); central Cairo reference range.</td></tr>
+    <tr><th scope="row">New Cairo (Fifth Settlement)</th><td>25–55 min</td><td>East of the airport via Suez Road or Ring Road. Check the app quote before booking.</td></tr>
+    <tr><th scope="row">Maadi</th><td>40–75+ min</td><td>South Cairo along the Ring Road or Salah Salem. Check the app quote before booking.</td></tr>
+    <tr><th scope="row">Giza &amp; Pyramids area</th><td>50–90+ min</td><td>Opposite side of Greater Cairo across the Nile; allow extra buffer for arrivals near sunset.</td></tr>
   </tbody>
 </table></div>
 
-{{ appbox("InEgypt shows the options from your terminal to your hotel and the fair price for each.", [], "web_guide_airport", compact=true) }}
+{% include "components/airport-driver-card.njk" %}
+
+<h2 id="terminal-pickup">Terminal pickup &amp; luggage tips</h2>
+<ul>
+  <li><b>Terminals 1, 2 and 3:</b> Walk outside past the arrivals hall solicitors. Official taxis queue at the signed outdoor rank, while ride-hailing apps direct you to designated outdoor parking or pickup lanes (see <a href="https://www.uber.com/global/en/r/airports/cai/pickup/" rel="noopener">Uber's CAI pickup guide</a> for app-specific walking steps).</li>
+  <li><b>Two or more large suitcases:</b> Choose a ride-hailing car, metered white taxi or pre-booked transfer. Bus-plus-metro transfers require walking and stair/turnstile navigation that is harder with heavy bags.</li>
+  <li><b>Confirm Terminal number for departure later:</b> Cairo International Airport uses separate terminals with road transfers between them; verify your exact terminal on your boarding pass before heading back.</li>
+</ul>
 
 <h2>Step by step at arrivals</h2>
 <ol>
@@ -49,12 +77,13 @@ related: [egypt-scams, cairo-metro, egypt-prices, apps-for-egypt]
 {{ watch(["scam_airport_taxi", "warning_airport_taxi_meter", "scam_ridehail_pickup", "scam_different_destination"]) }}
 
 <h2>What InEgypt does and does not do here</h2>
-<p>InEgypt does not book taxis or rides, and it has no live tracking of buses or cars. It shows the ways to get from the airport to your address, with time, changes and the fare for public transport, and the fair price for a taxi, so you know the number before anyone names one. The emergency page opens offline.</p>
+<p>This guide is for <b>Cairo International Airport</b> only. InEgypt is a free iPhone app for visiting and getting around Egypt. It does not book taxis or rides, and it has no live tracking of buses or cars. It shows the ways to get from the airport to your address, with time, changes and the fare for public transport, and the fair price for a taxi, so you know the number before anyone names one. The emergency page opens offline.</p>
 
 <h2>Sources</h2>
 <ul class="sources">
   <li>Cairo Airport, "Move from/to the airport": <a href="{{ meter.source.url }}" rel="noopener">cairo-airport.com</a>, checked {{ meter.lastVerifiedAt | monthYear }}.</li>
-  <li>Fair taxi price: InEgypt's price list, an estimate from editorial checks, {{ taxi.lastVerifiedAt | monthYear }}.</li>
+  <li>Ride-hailing pickup instructions: <a href="https://www.uber.com/global/en/r/airports/cai/pickup/" rel="noopener">Uber CAI Airport pickup guide</a>.</li>
+  <li>Fair taxi price (central Cairo): InEgypt's price list, an estimate from editorial checks, {{ taxi.lastVerifiedAt | monthYear }}.</li>
   <li>Arrival tips: InEgypt safety guidance, {{ atoms.atoms.scam_airport_taxi.lastVerifiedAt | monthYear }}.</li>
 </ul>
 

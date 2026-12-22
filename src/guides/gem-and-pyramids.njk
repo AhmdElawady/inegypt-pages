@@ -5,19 +5,19 @@ layout: layouts/guide.njk
 shareImage: /assets/share/gem-and-pyramids.png
 permalink: /guides/gem-and-pyramids/index.html
 title: How do you visit the Grand Egyptian Museum and Giza Pyramids?
-description: Official cashless ticket rules for the Grand Egyptian Museum and Giza Plateau, foreign adult entry fees, getting there from Cairo, camel ride fair prices, and scams to avoid.
+description: Official cashless ticket rules, two realistic timed day plans, route buffer diagram, Giza sightseeing day cost estimator, and scams to avoid.
 lang: en
 navCt: web_guide_gem
-altUrls: { en: "/guides/gem-and-pyramids/", ar: "/ar/guides/gem-and-pyramids/" }
-atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
+altUrls: { en: "/guides/gem-and-pyramids/", ar: "/ar/guides/gem-and-pyramids/", ru: "/ru/guides/gem-and-pyramids/" }
+atomIds: [process_gem_timed_entry, price_giza_plateau_area_entry_foreign_adult, process_giza_ticket_scope, price_camel_ride_short, price_camel_tour, price_city_taxi_metered, price_bottled_water, scam_unofficial_guides, scam_fake_tickets, scam_ride_pricing, scam_closed_road]
 related: [egypt-scams, cairo-metro, check-your-egypt-itinerary]
 faq:
   - q: "Can I pay cash at the Grand Egyptian Museum or Giza Pyramids ticket windows?"
     a: "No. Both the Grand Egyptian Museum and the Giza Plateau ticket windows require bank cards or official online booking. Cash is not accepted."
   - q: "How much is Giza Plateau entry for a foreign adult?"
-    a: "Giza Plateau area entry for a foreign adult is 700 EGP (official Ministry of Tourism and Antiquities price), excluding separately ticketed pyramid interiors and tombs."
+    a: "Giza Plateau area entry for a foreign adult is {price_giza_plateau_area_entry_foreign_adult} (official Ministry of Tourism and Antiquities price), excluding separately ticketed pyramid interiors and tombs."
   - q: "Can I visit the Grand Egyptian Museum and Giza Pyramids on the same day?"
-    a: "Yes, they sit in the same Giza area, so pairing them in one day avoids crossing Cairo twice. Book your timed GEM slot first and allow enough buffer between them."
+    a: "Yes, they sit in the same Giza area, so pairing them in one day avoids crossing Cairo twice. Book your timed GEM slot first and allow a 20 to 30 minute transfer and security buffer between them."
 ---
 {%- from "components/content.njk" import appbox with context -%}
 {%- from "components/guide.njk" import source, watch with context -%}
@@ -29,36 +29,77 @@ faq:
 <div class="answer">
   <p class="lead" style="color: var(--ink)">Both the <b>Grand Egyptian Museum (GEM)</b> and the <b>Giza Pyramids Plateau</b> require bank cards or official online booking. Cash is not accepted at the ticket gates. Giza Plateau area entry for a foreign adult is <bdi>{{ gizaPrice | priceText }}</bdi> ({{ source(gizaPrice) }}), while the Grand Egyptian Museum requires a timed-entry slot booked via <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> ({{ source(gem) }}).</p>
 </div>
-<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, links to official attraction ticket portals, and shows routes and fair prices before you pay.</p>
 
-<h2>Tickets, prices and rules</h2>
+<nav class="guide-jumps" aria-label="Giza guide sections">
+  <a href="#giza-tickets">Tickets &amp; rules</a>
+  <a href="#giza-cost-calculator">Cost estimator</a>
+  <a href="#timed-plans">Timed day plans</a>
+  <a href="#giza-scams">Watch out for</a>
+</nav>
+
+<h2 id="giza-tickets">Tickets, prices and entrance rules</h2>
 <div class="table-wrap"><table class="facts-table">
   <caption>Grand Egyptian Museum and Giza Plateau visitor essentials</caption>
   <thead><tr><th scope="col">Item</th><th scope="col">Rule or fair price</th><th scope="col">Source &amp; date</th></tr></thead>
   <tbody>
     <tr><th scope="row">Grand Egyptian Museum (GEM)</th><td>Timed-entry slot required; cashless card payment only via <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a>.</td><td class="meta">{{ source(gem) }}</td></tr>
     <tr><th scope="row">Giza Plateau area entry (foreign adult)</th><td class="num-cell"><bdi>{{ gizaPrice | priceText }}</bdi></td><td class="meta">{{ source(gizaPrice) }}</td></tr>
-    <tr><th scope="row">Giza ticket scope &amp; payment</th><td>Bank cards or <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a> only (no cash). Pyramid interiors &amp; tombs cost extra.</td><td class="meta">{{ source(gizaScope) }}</td></tr>
+    <tr><th scope="row">Giza ticket scope &amp; payment</th><td>Bank cards or <a href="{{ gizaScope.source.url }}" rel="noopener">egymonuments.gov.eg</a> only (no cash). Pyramid interiors &amp; tombs are ticketed separately.</td><td class="meta">{{ source(gizaScope) }}</td></tr>
     <tr><th scope="row">Short camel ride (15–20 min)</th><td class="num-cell"><bdi>{{ camelShort | priceText }}</bdi></td><td class="meta">{{ source(camelShort) }}</td></tr>
     <tr><th scope="row">Camel tour (1–2 hours)</th><td class="num-cell"><bdi>{{ camelTour | priceText }}</bdi></td><td class="meta">{{ source(camelTour) }}</td></tr>
   </tbody>
 </table></div>
 
-{{ appbox("InEgypt shows public transport routes to Giza & GEM, official ticket links, and fair ride prices.", [], "web_guide_gem", compact=true) }}
+{% include "components/giza-day-calculator.njk" %}
 
-<h2>Getting there and planning the day</h2>
-<ol>
-  <li><b>Pair GEM and the Pyramids on the same day.</b> Both sit on the western Giza plateau, saving hours of cross-Cairo traffic.</li>
-  <li><b>Book your GEM time slot ahead</b> on <a href="{{ gem.source.url }}" rel="noopener">tickets.gem.eg</a> and bring a physical bank card.</li>
-  <li><b>Use ride-hailing or Metro + bus/taxi</b> to the official Giza Plateau visitor entrance rather than stopping along approach roads.</li>
-  <li><b>Agree any camel or horse ride price in writing or clearly in EGP</b> (including duration and whether the return is included) before mounting.</li>
-</ol>
+<h2 id="timed-plans">Two realistic ways to do GEM and the Pyramids in one day</h2>
+<p>Both sites sit on the western Giza side of Greater Cairo, so combining them avoids crossing the Nile twice. Always book your GEM timed-entry slot first and keep at least 20 to 30 minutes for the road transfer and security check between sites.</p>
 
-<h2>Watch out for</h2>
+<figure class="route-diagram">
+  <svg viewBox="0 0 720 116" role="img" aria-labelledby="giza-diagram-title">
+    <title id="giza-diagram-title">Route and transfer buffer between Central Cairo, Giza Plateau Entrance and the Grand Egyptian Museum</title>
+    <line x1="88" y1="48" x2="360" y2="48" stroke="#28425D" stroke-width="4" stroke-linecap="round"/>
+    <line x1="360" y1="48" x2="626" y2="48" stroke="#B84400" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <circle cx="88" cy="48" r="10" fill="#28425D"/>
+    <circle cx="360" cy="48" r="10" fill="#1E7A34"/>
+    <circle cx="626" cy="48" r="10" fill="#B84400"/>
+    <text x="88" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">Central Cairo</text>
+    <text x="360" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">Giza Plateau Entrance</text>
+    <text x="626" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#101010">GEM (timed slot)</text>
+    <text x="224" y="80" text-anchor="middle" font-size="12" fill="#555D69">Ride-hailing or Metro + taxi</text>
+    <text x="493" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#B84400">20–30 min transfer + security buffer</text>
+    <text x="360" y="102" text-anchor="middle" font-size="12" fill="#555D69">Card / online tickets only at both gates</text>
+  </svg>
+  <figcaption>Do not stop along approach roads before the official visitor entrances. Book GEM slots ahead so the transfer buffer fits comfortably.</figcaption>
+</figure>
+
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">Option A · Best in warm months</span>
+    <h3>Pyramids morning, GEM afternoon</h3>
+    <ol>
+      <li><b>07:30–08:00</b> Arrive at the official Giza Plateau visitor entrance before midday heat and tour buses.</li>
+      <li><b>08:00–11:30</b> Explore the Pyramids, panorama viewpoints and Great Sphinx (allow extra time if entering a pyramid).</li>
+      <li><b>11:30–13:00</b> Lunch break plus 20–30 min transfer and security buffer toward GEM.</li>
+      <li><b>13:30–17:00</b> Enter the air-conditioned Grand Egyptian Museum on your pre-booked timed slot.</li>
+    </ol>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">Option B · Cooler afternoon light</span>
+    <h3>GEM morning, Pyramids afternoon</h3>
+    <ol>
+      <li><b>09:00–12:30</b> Start fresh inside the Grand Egyptian Museum on a morning timed-entry slot.</li>
+      <li><b>12:30–14:00</b> Lunch break plus 20–30 min transfer to the official Giza Plateau entrance.</li>
+      <li><b>14:00–16:30</b> Walk the Giza Plateau and Sphinx in softer afternoon light (confirm seasonal last-entry time before booking).</li>
+    </ol>
+  </article>
+</div>
+
+<h2 id="giza-scams">Watch out for</h2>
 {{ watch(["scam_closed_road", "scam_fake_tickets", "scam_unofficial_guides", "scam_ride_pricing"]) }}
 
 <h2>What InEgypt does and does not do here</h2>
-<p>InEgypt does not sell museum or pyramid tickets; it links directly to the official portals (<bdi>tickets.gem.eg</bdi> and <bdi>egymonuments.gov.eg</bdi>). Inside the trip planner, it groups Giza and GEM sensibly and warns you when a day is overloaded.</p>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It does not sell museum or pyramid tickets; it links directly to the official portals (<bdi>tickets.gem.eg</bdi> and <bdi>egymonuments.gov.eg</bdi>). Inside the trip planner, it groups Giza and GEM sensibly and warns you when a day is overloaded.</p>
 
 <h2>Sources</h2>
 <ul class="sources">

@@ -5,9 +5,9 @@ layout: layouts/guide.njk
 shareImage: /assets/share/egypt-trains.png
 permalink: /guides/egypt-trains/index.html
 title: How do trains in Egypt work, and how can visitors book tickets?
-description: Cairo to Alexandria and Luxor–Aswan trains, how foreign visitors buy intercity and sleeper tickets, station porter prices, and what to watch out for.
+description: Foreigner booking walkthrough for ENR trains and Abela sleepers, Ramses vs Bashtil station guide, Cairo to Luxor comparison, and copyable checklist.
 lang: en
-altUrls: { en: "/guides/egypt-trains/", ar: "/ar/guides/egypt-trains/" }
+altUrls: { en: "/guides/egypt-trains/", ar: "/ar/guides/egypt-trains/", ru: "/ru/guides/egypt-trains/" }
 navCt: web_guide_trains
 atomIds: [process_enr_official_booking, warning_train_keep_ticket, scam_station_tout, scam_porter_grab, price_station_porter]
 related: [getting-around-egypt, cairo-metro, egypt-scams]
@@ -15,7 +15,7 @@ faq:
   - q: "Can foreign tourists book Egyptian National Railways (ENR) trains online?"
     a: "Usually no for regular intercity trains: the official ENR website and app normally issue Egyptian-national fares, while foreign visitors buy intercity tickets with a passport at the station ticket window. Overnight sleeper trains book through Abela Trains."
   - q: "Which stations do Cairo trains leave from?"
-    a: "Most mainline trains to Alexandria, Luxor and Aswan depart from Ramses Station (Misr Station) in central Cairo, connected directly to Metro Lines 1 and 2 at Al-Shohadaa. Some Upper Egypt services also start or stop at Bashtil (Upper Egypt Station)."
+    a: "Most mainline trains to Alexandria, Luxor and Aswan depart from Ramses Station (Misr Station) in central Cairo, connected directly to Metro Lines 1 and 2 at Al Shohadaa. Some Upper Egypt services also start or stop at Bashtil (Upper Egypt Station) in Giza."
   - q: "Do I need to keep my train ticket after boarding?"
     a: "Yes. Egyptian National Railways requires passengers to keep their paper or digital ticket until they exit the destination station."
 ---
@@ -27,39 +27,67 @@ faq:
 <div class="answer">
   <p class="lead" style="color: var(--ink)">Egyptian National Railways (ENR) runs frequent trains between Cairo, Alexandria, Luxor and Aswan, with overnight sleeper trains operated via <a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a>. While the ENR website and app generally sell Egyptian-national fares, foreign visitors buy regular intercity tickets with a passport at the station ticket window ({{ source(booking) }}). Keep your ticket until you exit the arrival station.</p>
 </div>
-<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It plans your trip day by day, finds routes by metro, train, bus and other public transport, and shows fair prices and common scams before you pay.</p>
 
-<h2>Main corridors and booking channels</h2>
+<nav class="guide-jumps" aria-label="Egypt trains guide sections">
+  <a href="#booking-walkthrough">Foreigner booking</a>
+  <a href="#train-comparison">Cairo to Luxor options</a>
+  <a href="#station-checklist">Station checklist</a>
+  <a href="#train-scams">Watch out for</a>
+</nav>
+
+<h2 id="booking-walkthrough">Foreigner booking walkthrough</h2>
+<p>If <a href="https://obs.enr.gov.eg/o-city/obs/enr/railway/en/home" rel="noopener">obs.enr.gov.eg</a> or the ENR app declines a foreign card or asks for an Egyptian national ID, do not use unofficial street touts. Follow the official options below:</p>
 <div class="table-wrap"><table class="facts-table">
   <caption>How intercity and sleeper trains are booked</caption>
-  <thead><tr><th scope="col">Service</th><th scope="col">Main routes</th><th scope="col">Official channel</th></tr></thead>
+  <thead><tr><th scope="col">Service</th><th scope="col">Main routes</th><th scope="col">Official channel for visitors</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Day &amp; evening intercity trains</th><td>Cairo ↔ Alexandria · Cairo ↔ Luxor ↔ Aswan</td><td>Station ticket windows (passport required for foreign visitors; {{ source(booking) }})</td></tr>
-    <tr><th scope="row">Overnight sleeper trains</th><td>Cairo ↔ Luxor ↔ Aswan</td><td><a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a> official sleeper portal</td></tr>
+    <tr><th scope="row">Day &amp; evening intercity trains</th><td>Cairo ↔ Alexandria · Cairo ↔ Luxor ↔ Aswan</td><td>Station ticket windows (bring physical passport; buy 1–3 days ahead in peak season; {{ source(booking) }})</td></tr>
+    <tr><th scope="row">Overnight sleeper trains</th><td>Cairo ↔ Luxor ↔ Aswan</td><td><a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a> official sleeper portal (passport + international card)</td></tr>
     <tr><th scope="row">Station porter (optional)</th><td>Carrying bags to the platform</td><td class="num-cell"><bdi>{{ porter | priceText }}</bdi> <div class="meta">{{ source(porter) }}</div></td></tr>
   </tbody>
 </table></div>
 
-{{ appbox("InEgypt includes " ~ facts.coverage.routes.breakdown.enrTrainServices ~ " ENR train services and shows how to reach the station by metro.", [], "web_guide_trains", compact=true) }}
+<p><b>Check your Cairo departure station:</b> Many trains leave from <b>Ramses (Misr Station)</b>, connected directly to Metro Lines 1 and 2 at <b>Al Shohadaa</b> (<a href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">calculate your metro fare</a>). Several Upper Egypt trains start or stop at <b>Bashtil (Upper Egypt Station)</b> in Giza. Always read the exact departure station printed on your ticket before ordering a ride.</p>
 
-<h2>Step by step at the station</h2>
-<ol>
-  <li><b>Bring your passport.</b> Foreign visitor intercity tickets are issued at the station window with passport details.</li>
-  <li><b>Arrive early at Ramses or Bashtil.</b> Reach Ramses Station via Metro Line 1 or Line 2 (Al-Shohadaa), and allow extra time for security and platform checks.</li>
-  <li><b>Buy only at the official window.</b> Ignore anyone outside saying the ticket office is closed.</li>
-  <li><b>Check the printed details before leaving the counter:</b> date, train number, departure and arrival stations, carriage and seat.</li>
-  <li><b>Keep the ticket until you exit</b> the destination station (<span class="meta">{{ source(keepTicket) }}</span>).</li>
-</ol>
+<h2 id="train-comparison">Cairo to Luxor: train, sleeper, coach or flight?</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Side-by-side comparison for foreign visitors traveling between Cairo and Luxor</caption>
+  <thead><tr><th scope="col">Option</th><th scope="col">Typical time</th><th scope="col">Booking &amp; best for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ENR Day / Evening Train (Talgo, VIP, AC)</th><td>~9–11 hours</td><td>Buy at station window with passport. Best for daytime Nile Valley views or budget-conscious rail travel.</td></tr>
+    <tr><th scope="row">Abela Overnight Sleeper</th><td>~11–13 hours overnight</td><td>Book online at <a href="https://www.abelatrains.com/" rel="noopener">abelatrains.com</a>. Best for saving a hotel night with private cabin beds.</td></tr>
+    <tr><th scope="row">Intercity Coach</th><td>~9–11 hours</td><td>Private operators (such as Go Bus). Flexible departure times and online card booking on operator sites.</td></tr>
+    <tr><th scope="row">Domestic Flight</th><td>~1 hour in air</td><td>Airline portals (plus airport transfers and security). Best when you have under 7 days in Egypt.</td></tr>
+  </tbody>
+</table></div>
 
-<h2>Watch out for</h2>
+<section class="checklist-card" id="station-checklist" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Station &amp; booking checklist</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Egypt train station checklist&#10;1. Bring physical passport for station ticket windows.&#10;2. Confirm exact Cairo station on ticket: Ramses (Al Shohadaa metro) or Bashtil.&#10;3. Buy only at official windows (or abelatrains.com for sleepers).&#10;4. Check date, train number, carriage and seat before stepping away.&#10;5. Agree porter price first (if used).&#10;6. Keep your ticket until you exit the arrival station.&#10;https://inegypt.app/guides/egypt-trains/" data-copied="Checklist copied">{% icon "copy" %}<span>Copy checklist</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Bring your passport.</b> Foreign visitor intercity tickets are issued at the station window with passport details.</li>
+    <li><b>Confirm Ramses vs Bashtil</b> on the ticket and reach Ramses via Metro Line 1 or Line 2 (Al Shohadaa), allowing extra time for security.</li>
+    <li><b>Buy only at the official window.</b> Ignore anyone outside saying the ticket office is closed.</li>
+    <li><b>Check printed details before leaving the counter:</b> date, train number, departure and arrival stations, carriage and seat.</li>
+    <li><b>Keep the ticket until you exit</b> the destination station (<span class="meta">{{ source(keepTicket) }}</span>).</li>
+  </ol>
+</section>
+
+<h2 id="train-scams">Watch out for</h2>
 {{ watch(["scam_station_tout", "scam_porter_grab", "warning_train_keep_ticket"]) }}
 
 <h2>What InEgypt does and does not do here</h2>
-<p>InEgypt does not sell train tickets and has no live tracking of vehicles; it uses published ENR schedules. It links to official booking channels where available, shows train options alongside intercity coaches, and routes you to and from the station by metro, LRT, monorail or bus.</p>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It does not sell train tickets and has no live tracking of vehicles; it uses published ENR schedules. It links to official booking channels where available, shows train options alongside intercity coaches, and routes you to and from the station by metro, LRT, monorail or bus.</p>
 
 <h2>Sources</h2>
 <ul class="sources">
   <li>Official booking channels: Egyptian National Railways, <a href="{{ booking.source.url }}" rel="noopener">enr.gov.eg</a>, checked {{ booking.lastVerifiedAt | monthYear }}.</li>
+  <li>Overnight sleeper booking: <a href="https://www.abelatrains.com/" rel="noopener">Abela Trains</a>.</li>
   <li>Ticket retention rule: Cairo Governorate / ENR notice, <a href="{{ keepTicket.source.url }}" rel="noopener">cairo.gov.eg</a>, checked {{ keepTicket.lastVerifiedAt | monthYear }}.</li>
   <li>Station porter estimate: InEgypt price list, checked {{ porter.lastVerifiedAt | monthYear }}.</li>
 </ul>

@@ -1,37 +1,124 @@
-{#- Photo-backed editorial Guides Hub (English & Arabic). Orders Arabic guides first on /ar/guides/. -#}
+{#- Photo-backed editorial Guides Hub (EN, AR & RU), organized around Free Travel Tools and visitor needs. -#}
 {%- from "components/content.njk" import appbox, guideCard with context -%}
+{%- from "components/calls.njk" import arrowLink with context -%}
 {%- set ar = lang == "ar" -%}
-{%- set ct = "web_ar_guides_index" if ar else "web_guides_index" -%}
+{%- set ru = lang == "ru" -%}
+{%- set ct = "web_ar_guides_index" if ar else ("web_ru_guides_index" if ru else "web_guides_index") -%}
 {%- set totalGuides = (guideIndex | length) - 1 -%}
+{%- set updatedMonth = factsAr[facts.coverage.countedAt.value] if ar else (factsRu[facts.coverage.countedAt.value] if ru else facts.coverage.countedAt.value) -%}
+{%- set sections = [
+  {
+    id: "before-you-fly",
+    title: "قبل السفر" if ar else ("До поездки" if ru else "Before you fly"),
+    sub: "الأسعار والميزانية وخطط الرحلات وزيارة الجيزة والمتحف الكبير." if ar else ("Бюджет, цены, готовые маршруты, проверка плана и посещение Гизы и музея GEM." if ru else "Costs, budgets, itineraries, itinerary checks, and planning Giza and the Grand Egyptian Museum."),
+    slugs: ["egypt-prices", "7-day-egypt-itinerary", "check-your-egypt-itinerary", "gem-and-pyramids"]
+  },
+  {
+    id: "from-the-airport",
+    title: "من المطار" if ar else ("Из аэропорта" if ru else "From the airport"),
+    sub: "طريقة الوصول من مطار القاهرة والتطبيقات الأساسية لأول يوم." if ar else ("Трансфер из аэропорта Каира в город и нужные приложения для первого дня." if ru else "Getting from Cairo International Airport to your hotel and the essential apps to install."),
+    slugs: ["cairo-airport-to-city", "apps-for-egypt"]
+  },
+  {
+    id: "getting-around",
+    title: "التنقل في مصر" if ar else ("Транспорт в Египте" if ru else "Getting around"),
+    sub: "المترو والقطارات وأتوبيسات السفر والأقصر وأسوان والمواصلات اليومية." if ar else ("Метро Каира, поезда, автобусы, Луксор и Асуан и городской транспорт." if ru else "Cairo Metro, national trains, intercity coaches, Luxor & Aswan, and car-free transit."),
+    slugs: ["cairo-metro", "egypt-trains", "getting-around-egypt", "luxor-and-aswan", "living-in-cairo-transit"]
+  },
+  {
+    id: "red-sea",
+    title: "البحر الأحمر" if ar else ("Красное море" if ru else "Red Sea coast"),
+    sub: "أدلة الغردقة وشرم الشيخ (بالإنجليزية والروسية حاليًا): المطار والمناطق والفيزا والرحلات." if ar else ("Хургада и Шарм-эль-Шейх: аэропорты, районы отелей, Синайский штамп, экскурсии и транспорт." if ru else "Hurghada and Sharm El-Sheikh: airport arrivals, hotel zones, visa rules, and day-trip reality."),
+    slugs: ["hurghada-travel-guide", "sharm-el-sheikh-travel-guide"]
+  },
+  {
+    id: "need-help-now",
+    title: "مساعدة فورية" if ar else ("Срочная помощь" if ru else "Need help now"),
+    sub: "أرقام الطوارئ الرسمية والتنبيهات العملية لتفادي الحيل الشائعة." if ar else ("Официальные номера экстренных служб и советы против частых уловок." if ru else "Official emergency numbers and practical rules for avoiding common tourist scams."),
+    slugs: ["egypt-emergency-numbers", "egypt-scams"]
+  }
+] -%}
 
 <section class="page-body" aria-labelledby="guides-hub-title">
   <div class="container">
-    <header class="page-hero__head">
-      <p class="page-label">
-        {%- if ar -%}<bdi>{{ totalGuides }}</bdi> دليلًا عمليًا · مراجَعة {{ factsAr[facts.coverage.countedAt.value] or facts.coverage.countedAt.value }}{%- else -%}{{ totalGuides }} fact-checked guides · Updated {{ facts.coverage.countedAt.value }}{%- endif -%}
+    <header class="page-hero__head hub-hero">
+      <h1 id="guides-hub-title">{{ "أدلة وأدوات السفر في مصر" if ar else ("Гиды и инструменты по Египту" if ru else "Egypt guides and travel tools") }}</h1>
+      <p class="lead">{{ "ابدأ بأداة لحساب الأجرة أو الميزانية، أو ابحث عن الدليل المناسب بأسعار مؤرّخة ومصادر رسمية." if ar else ("Рассчитайте билет или бюджет либо найдите нужный гид с актуальными ценами и источниками." if ru else "Start with a fare or budget tool, or search dated guides with official sources.") }}</p>
+      <div class="hub-search" data-hub-search hidden>
+        <label class="sr-only" for="hub-search-input">{{ "ابحث في الأدوات والأدلة" if ar else ("Поиск по инструментам и гидам" if ru else "Search tools and guides") }}</label>
+        <span class="hub-search__icon" aria-hidden="true">{% icon "magnifying-glass" %}</span>
+        <input id="hub-search-input" type="search" autocomplete="off" placeholder="{{ 'بماذا تحتاج مساعدة؟' if ar else ('С чем вам помочь?' if ru else 'What do you need help with?') }}">
+      </div>
+      <p class="hub-search-status small muted" data-hub-search-status role="status" aria-live="polite" hidden></p>
+      <div class="hub-results" data-hub-search-results hidden></div>
+      <div class="hub-quick-tools" aria-label="{{ 'أدوات سريعة' if ar else ('Быстрые инструменты' if ru else 'Quick travel tools') }}">
+        <a class="hub-quick-tool" href="{{ '/guides/first-day-in-egypt/' | localUrl(lang) | url }}">{% icon "airplane" %}<span>{{ "خطة الوصول" if ar else ("План прилёта" if ru else "Plan my arrival") }}</span></a>
+        <a class="hub-quick-tool" href="{{ '/guides/egypt-trip-budget-calculator/' | localUrl(lang) | url }}">{% icon "calculator" %}<span>{{ "ميزانية الرحلة" if ar else ("Бюджет поездки" if ru else "Calculate my trip budget") }}</span></a>
+        <a class="hub-quick-tool" href="{{ '/guides/egypt-emergency-numbers/#emergency-card' | localUrl(lang) | url }}">{% icon "phone" %}<span>{{ "أرقام الطوارئ" if ar else ("Экстренные номера" if ru else "Emergency numbers") }}</span></a>
+      </div>
+      <p class="hub-meta small muted">
+        {%- if ar -%}<span class="hub-stat"><bdi>{{ totalGuides }}</bdi> دليلًا عمليًا</span> · <span class="hub-stat"><bdi>{{ tools | length }}</bdi> أدوات مجانية</span> · <span class="hub-stat">مراجَعة {{ updatedMonth }}</span>
+        {%- elif ru -%}<span class="hub-stat"><bdi>{{ totalGuides }}</bdi>&nbsp;гидов</span> · <span class="hub-stat"><bdi>{{ tools | length }}</bdi>&nbsp;бесплатных инструментов</span> · <span class="hub-stat">обновлено: {{ updatedMonth }}</span>
+        {%- else -%}<span class="hub-stat">{{ totalGuides }} fact-checked guides</span> · <span class="hub-stat">{{ tools | length }} free tools</span> · <span class="hub-stat">Updated {{ updatedMonth }}</span>{%- endif -%}
       </p>
-      <h1 id="guides-hub-title">{{ "أسئلة يطرحها المسافرون عن مصر، بإجابات مؤرخة." if ar else "Questions travelers ask about Egypt, answered with dates." }}</h1>
-      <p class="lead">{{ "كل دليل يجيب عن سؤال واحد بالكامل، بأسعار من قائمة InEgypt وروابط للمصادر الرسمية. الأدلة التي لم تُترجم بعد تظهر بالإنجليزية." if ar else "Each guide answers one question in full, with dated fair prices from InEgypt’s knowledge base and links to official sources." }}</p>
-      <ul class="chips" aria-label="{{ 'معايير الأدلة' if ar else 'Guide standards' }}">
-        <li>{{ "أسعار مؤرّخة" if ar else "Dated prices" }}</li>
-        <li>{{ "مصادر رسمية" if ar else "Official sources" }}</li>
-        <li>{{ "دون إعلانات" if ar else "Zero ads" }}</li>
+      <ul class="chips" aria-label="{{ 'معايير الأدلة' if ar else ('Стандарты гидов' if ru else 'Guide standards') }}">
+        <li>{{ "أسعار مؤرّخة" if ar else ("Цены с датами" if ru else "Dated prices") }}</li>
+        <li>{{ "مصادر رسمية" if ar else ("Официальные источники" if ru else "Official sources") }}</li>
+        <li>{{ "دون إعلانات" if ar else ("Без рекламы" if ru else "Zero ads") }}</li>
       </ul>
+      <nav class="hub-jumps" aria-label="{{ 'أقسام الأدلة' if ar else ('Разделы гидов' if ru else 'Guide sections') }}">
+        <a href="#travel-tools">{{ "أدوات سفر مجانية" if ar else ("Инструменты" if ru else "Free travel tools") }}</a>
+        {%- for sec in sections %}
+        <a href="#{{ sec.id }}">{{ sec.title }}</a>
+        {%- endfor %}
+      </nav>
     </header>
 
-    <div class="guides-hub__grid">
-      {#- Arabic page: the guides written in Arabic first, then the English ones, marked as such. -#}
-      {%- for slug, g in guideIndex %}{% if slug != "_note" and (not ar or g.ar) %}
-      {{ guideCard(slug, lang, "h2") }}
-      {%- endif %}{% endfor %}
-      {%- if ar %}{% for slug, g in guideIndex %}{% if slug != "_note" and not g.ar %}
-      {{ guideCard(slug, lang, "h2") }}
-      {%- endif %}{% endfor %}{% endif %}
-    </div>
+    <section class="hub-section hub-tools" id="travel-tools" aria-labelledby="travel-tools-title">
+      <div class="hub-section__head">
+        <p class="page-label">{{ "تعمل في المتصفح دون تسجيل" if ar else ("Работают в браузере без регистрации" if ru else "Works on any browser · No account") }}</p>
+        <h2 id="travel-tools-title">{{ "أدوات سفر مجانية" if ar else ("Бесплатные инструменты" if ru else "Free travel tools") }}</h2>
+        <p class="muted">{{ "احسب تكلفة رحلتك بالمترو أو ميزانية يومك الأول أو افتح بطاقة الطوارئ مباشرة على الهاتف أو الكمبيوتر." if ar else ("Рассчитайте билет на метро, бюджет первого дня или откройте карточки для водителя и экстренные номера." if ru else "Calculate a Cairo Metro fare, estimate your first day in Cairo or Giza, check an itinerary, or open the bilingual driver and emergency cards.") }}</p>
+      </div>
+      <div class="grid-3 hub-tools__grid">
+        {%- for tool in tools %}
+        {%- set copy = tool[lang] or tool.en %}
+        {%- set enOnly = (ar and tool.enOnlyAr) or (ru and tool.enOnlyRu) %}
+        <article class="card tool-card"{% if tool.keywords %} data-search-terms="{{ tool.keywords }}"{% endif %}>
+          <div class="tool-card__top">
+            <span class="tile tile--filled tile--lg area-{{ tool.area }}" aria-hidden="true">{% icon tool.glyph %}</span>
+            <span class="tool-card__badge">{{ ("بالإنجليزية" if ar else "На английском") + " · English" if enOnly else copy.badge }}</span>
+          </div>
+          <h3{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ copy.title }}</h3>
+          <p{% if enOnly %} lang="en" dir="ltr"{% endif %}>{{ copy.short }}</p>
+          {{ arrowLink(tool.href[lang] | url, copy.cta, enOnly) }}
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    {%- for sec in sections %}
+    <section class="hub-section" id="{{ sec.id }}" aria-labelledby="{{ sec.id }}-title">
+      <div class="hub-section__head">
+        <h2 id="{{ sec.id }}-title">{{ sec.title }}</h2>
+        <p class="muted">{{ sec.sub }}</p>
+      </div>
+      <div class="guides-hub__grid">
+        {%- for slug in sec.slugs %}{% set g = guideIndex[slug] %}{% if g and (lang == "en" or g[lang]) %}
+        {{ guideCard(slug, lang, "h3") }}
+        {%- endif %}{% endfor %}
+        {%- if lang != "en" %}{% for slug in sec.slugs %}{% set g = guideIndex[slug] %}{% if g and not g[lang] %}
+        {{ guideCard(slug, lang, "h3") }}
+        {%- endif %}{% endfor %}{% endif %}
+      </div>
+    </section>
+    {%- endfor %}
 
     <div class="page-close">
       {%- if ar %}
       {{ appbox("كل هذه الأدلة داخل تطبيق واحد على iPhone وiPad", ["مسارات المترو والقطارات والأتوبيسات في بحث واحد", "أسعار عادلة وتنبيهات حيل وأرقام طوارئ دون اتصال", "مخطّط رحلات يومًا بيوم مع خريطة اليوم"], ct, false, "ar") }}
+      {%- elif ru %}
+      {{ appbox("Все эти гиды в одном приложении для iPhone и iPad", ["Метро, поезда и автобусы в одном поиске", "Честные цены, предупреждения и экстренные номера офлайн", "Планировщик поездок по дням на карте"], ct, false, "ru") }}
       {%- else %}
       {{ appbox("Keep all of these guides inside your trip on iPhone & iPad", ["Metro, train and coach routes in one search", "Dated fair prices, scam alerts and offline emergency numbers", "Day-by-day trip planner on the map"], ct, false, "en") }}
       {%- endif %}

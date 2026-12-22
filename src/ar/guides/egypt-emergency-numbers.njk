@@ -5,9 +5,9 @@ layout: layouts/guide.njk
 shareImage: /assets/share/egypt-emergency-numbers-ar.png
 permalink: /ar/guides/egypt-emergency-numbers/index.html
 title: ما هي أرقام الطوارئ في مصر؟
-description: أرقام الطوارئ وشرطة السياحة والخدمات الرسمية في مصر (112، 122، 123، 180، 126، 19654) مع المصادر الرسمية وتواريخ المراجعة.
+description: أرقام الطوارئ وشرطة السياحة والخدمات الرسمية في مصر (112، 122، 123، 180، 126، 19654) مع أزرار اتصال مباشر وبطاقة ثنائية اللغة والمصادر الرسمية وتواريخ المراجعة.
 lang: ar
-altUrls: { en: "/guides/egypt-emergency-numbers/", ar: "/ar/guides/egypt-emergency-numbers/" }
+altUrls: { en: "/guides/egypt-emergency-numbers/", ar: "/ar/guides/egypt-emergency-numbers/", ru: "/ru/guides/egypt-emergency-numbers/" }
 navCt: web_ar_guide_emergency
 atomIds: [emergency_unified, emergency_police, emergency_ambulance, emergency_fire, emergency_tourist_police, contact_tourism_hotline, emergency_traffic, emergency_gas, emergency_electricity, contact_cairo_transport_complaints]
 related: [cairo-airport-to-city, cairo-metro, egypt-prices]
@@ -21,11 +21,53 @@ faq:
 ---
 {%- from "components/content.njk" import appbox with context -%}
 {%- from "components/guide.njk" import source with context -%}
+{%- set primaryIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline"] -%}
 {%- set contactIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline", "emergency_traffic", "emergency_gas", "emergency_electricity", "contact_cairo_transport_complaints"] -%}
 <div class="answer">
-  <p class="lead" style="color: var(--ink)">في مصر، اتصل بـ <bdi>112</bdi> للطوارئ العامة، و<bdi>122</bdi> للشرطة، و<bdi>123</bdi> للإسعاف، و<bdi>180</bdi> للحماية المدنية، و<bdi>126</bdi> لشرطة السياحة، و<bdi>19654</bdi> للخط الساخن لوزارة السياحة والآثار.</p>
+  <p class="lead" style="color: var(--ink)">في مصر، اتصل بـ <a class="tel-link" href="tel:112"><bdi dir="ltr">112</bdi></a> للطوارئ العامة، و<a class="tel-link" href="tel:122"><bdi dir="ltr">122</bdi></a> للشرطة، و<a class="tel-link" href="tel:123"><bdi dir="ltr">123</bdi></a> للإسعاف، و<a class="tel-link" href="tel:180"><bdi dir="ltr">180</bdi></a> للحماية المدنية، و<a class="tel-link" href="tel:126"><bdi dir="ltr">126</bdi></a> لشرطة السياحة، و<a class="tel-link" href="tel:19654"><bdi dir="ltr">19654</bdi></a> للخط الساخن لوزارة السياحة والآثار.</p>
 </div>
-<p>{{ facts.sentence.ar }} صفحة الطوارئ في التطبيق متاحة بدون إنترنت.</p>
+
+<section class="emergency-card" id="emergency-card" aria-labelledby="emergency-card-title" data-copy-group>
+  <div class="emergency-card__head">
+    <div>
+      <h2 id="emergency-card-title">اضغط للاتصال · بطاقة طوارئ ثنائية اللغة</h2>
+      <p class="small muted">التقط صورة للبطاقة أو اطبعها للاحتفاظ بها دون إنترنت. الضغط على الرقم يفتح لوحة الاتصال فقط ولا يجري المكالمة تلقائيًا.</p>
+    </div>
+    <div class="emergency-card__actions">
+      <button type="button" class="btn btn--plan" data-download-emergency-png>{% icon "arrow-circle-down-fill" %}<span>حفظ صورة البطاقة</span></button>
+      <button type="button" class="btn btn--quiet" data-print-card>{% icon "printer" %}<span>طباعة / حفظ PDF</span></button>
+      <button type="button" class="btn btn--quiet" data-compact-card aria-pressed="false" data-enter-label="وضع لقطة الشاشة" data-exit-label="إنهاء العرض">{% icon "device-mobile" %}<span>وضع لقطة الشاشة</span></button>
+      {%- set copyLines = ["أرقام الطوارئ في مصر"] -%}
+      {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}{% set _ = copyLines.push(c.number ~ " · " ~ c.ar.title ~ " (" ~ c.en.title ~ ")") %}{% endif %}{% endfor -%}
+      {%- set _ = copyLines.push("https://inegypt.app/ar/guides/egypt-emergency-numbers/") -%}
+      <button type="button" class="btn btn--quiet" data-copy-text="{{ copyLines | join('\n') }}" data-copied="تم نسخ الأرقام">{% icon "copy" %}<span>انسخ كل الأرقام ({{ contactIds | length }})</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  {%- set pngPrimary = [] -%}
+  {%- set pngSecondary = [] -%}
+  {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable -%}
+    {%- if id in primaryIds %}{% set _ = pngPrimary.push({ title: c.ar.title, arTitle: c.en.title, number: c.number, visitor: (id == "emergency_tourist_police" or id == "contact_tourism_hotline") }) -%}
+    {%- else %}{% set _ = pngSecondary.push({ title: c.ar.title, number: c.number }) -%}{% endif -%}
+  {%- endif %}{% endfor -%}
+  <script id="emergency-card-data" type="application/json">{{ { lang: "ar", title: "أرقام الطوارئ في مصر", subtitle: "الأرقام الرسمية وخطوط مساعدة الزوار · احتفظ بها دون إنترنت", url: "https://inegypt.app/ar/guides/egypt-emergency-numbers/", primary: pngPrimary, secondary: pngSecondary } | json | safe }}</script>
+  <p class="emergency-card__print-note">InEgypt · https://inegypt.app/ar/guides/egypt-emergency-numbers/ · أرقام الطوارئ والخدمات الرسمية في مصر.</p>
+  <div class="emergency-tiles">
+    {%- for id in primaryIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}
+    {%- set isVisitor = id == "emergency_tourist_police" or id == "contact_tourism_hotline" %}
+    <a class="emergency-tile{% if isVisitor %} emergency-tile--visitor{% endif %}" href="tel:{{ c.number }}" aria-label="اتصل بـ {{ c.ar.title }} {{ c.number }}">
+      <span class="emergency-tile__names">
+        <strong>{{ c.ar.title }}</strong>
+        <span lang="en" dir="ltr">{{ c.en.title }}</span>
+      </span>
+      <span class="emergency-tile__dial">
+        <bdi class="num" dir="ltr">{{ c.number }}</bdi>
+        <span class="tile tile--filled {{ 'area-route' if isVisitor else 'area-safe' }}" aria-hidden="true">{% icon "phone" %}</span>
+      </span>
+    </a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
 
 <h2>أرقام الطوارئ والخدمات الرسمية</h2>
 <div class="table-wrap"><table class="facts-table">
@@ -34,22 +76,20 @@ faq:
   <tbody>
     {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}
     <tr>
-      <th scope="row">{{ c.ar.title }}</th>
-      <td class="num-cell"><bdi>{{ c.number }}</bdi></td>
+      <th scope="row">{{ c.ar.title }}<div class="meta" lang="en" dir="ltr">{{ c.en.title }}</div></th>
+      <td class="num-cell"><a class="tel-link" href="tel:{{ c.number }}" aria-label="اتصل بـ {{ c.ar.title }} {{ c.number }}"><bdi dir="ltr">{{ c.number }}</bdi></a></td>
       <td>{{ c.ar.subtitle }}<div class="meta">{{ source(c) }}</div></td>
     </tr>
     {%- endif %}{% endfor %}
   </tbody>
 </table></div>
 
-{{ appbox("تفتح صفحة أرقام الطوارئ بدون إنترنت في InEgypt.", [], "web_ar_guide_emergency", compact=true, lang="ar") }}
-
 <h2>ما يفعله التطبيق وما لا يفعله</h2>
-<p>يعرض InEgypt أرقام الطوارئ الرسمية في قائمة تفتح بدون إنترنت، مع زر اتصال لكل رقم. التطبيق مستقل وغير تابع لأي جهة حكومية.</p>
+<p>{{ facts.sentence.ar }} يعرض InEgypt أرقام الطوارئ الرسمية في قائمة تفتح بدون إنترنت، مع زر اتصال لكل رقم. التطبيق مستقل وغير تابع لأي جهة حكومية، ولا يسجّل هذا الموقع الرقم الذي تضغط عليه أو تنسخه.</p>
 
 <h2>المصادر</h2>
 <ul class="sources">
   <li>الجهاز القومي لتنظيم الاتصالات (NTRA) ووزارة الداخلية ووزارة السياحة والآثار ومحافظة القاهرة. كل رقم يعرض مصدره وتاريخ مراجعته في الجدول أعلاه.</li>
 </ul>
 
-{{ appbox("احتفظ بأرقام الطوارئ بدون إنترنت", ["112 و122 و123 و126 و19654 تفتح بدون إنترنت", "تنبيهات الحيل والأسعار العادلة بـ 9 لغات", "الرحلات المحفوظة تفتح بدون إنترنت"], "web_ar_guide_emergency", lang="ar") }}
+{{ appbox("احتفظ بأرقام الطوارئ دون اتصال على iPhone", ["112 و122 و123 و126 و19654 تفتح بدون إنترنت", "تنبيهات الحيل والأسعار العادلة بـ 9 لغات", "الرحلات المحفوظة تفتح بدون إنترنت"], "web_ar_guide_emergency", lang="ar") }}

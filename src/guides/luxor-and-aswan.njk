@@ -1,0 +1,114 @@
+---
+footerQr: true
+qrCt: web_guide_luxor_aswan_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/luxor-and-aswan.png
+permalink: /guides/luxor-and-aswan/index.html
+title: How do you plan Luxor and Aswan realistically?
+description: East Bank vs West Bank pacing in Luxor, how to travel from Luxor to Aswan, Aswan highlights, dated fair ride prices, and a copyable 4-day plan.
+lang: en
+altUrls: { en: "/guides/luxor-and-aswan/", ru: "/ru/guides/luxor-and-aswan/" }
+navCt: web_guide_luxor_aswan
+atomIds: [process_enr_official_booking, price_major_sites, price_temples, price_horse_carriage, price_felucca_hour, scam_station_tout, scam_unofficial_guides, scam_ride_pricing]
+related: [egypt-trains, 7-day-egypt-itinerary, egypt-prices]
+faq:
+  - q: "How do you get from Luxor to Aswan?"
+    a: "Most travelers choose between a daytime ENR train (about 3 to 3.5 hours), a private driver stopping at Edfu and Kom Ombo temples along the Nile, or a multi-day Nile cruise."
+  - q: "How many days do you need for Luxor and Aswan?"
+    a: "Plan at least 4 days combined: 2 full days in Luxor (one for the West Bank and one for the East Bank) and 2 days in Aswan to see Philae Temple, the Nile by felucca, and optionally Abu Simbel."
+  - q: "Should you do Luxor East Bank and West Bank on the same day?"
+    a: "Splitting them across two days works far better, especially in warm months. Start the West Bank early at sunrise for Valley of the Kings and Hatshepsut Temple, and visit Karnak and Luxor Temple on the East Bank separately."
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set major = atoms.atoms.price_major_sites -%}
+{%- set temples = atoms.atoms.price_temples -%}
+{%- set carriage = atoms.atoms.price_horse_carriage -%}
+{%- set felucca = atoms.atoms.price_felucca_hour -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Give <b>Luxor and Aswan</b> at least <b>4 days</b> combined: one morning each for Luxor’s West Bank and East Bank, a half-day transfer south by train, private car or Nile cruise, and 1.5 to 2 days around Aswan and Philae Temple. Splitting the banks avoids rushing major tombs and temples in midday heat.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Luxor and Aswan sections">
+  <a href="#luxor-banks">East vs West Bank</a>
+  <a href="#luxor-to-aswan">Luxor to Aswan</a>
+  <a href="#aswan-highlights">Aswan &amp; fair prices</a>
+  <a href="#luxor-aswan-plan">4-day plan</a>
+</nav>
+
+<h2 id="luxor-banks">Luxor: East Bank vs West Bank pacing</h2>
+<div class="itinerary-compare">
+  <article class="compare-card compare-card--good">
+    <span class="compare-card__tag">West Bank · Start at sunrise</span>
+    <h3>Tombs &amp; mortuary temples</h3>
+    <ul>
+      <li><b>Valley of the Kings:</b> Go early before tour buses and heat build inside the canyon.</li>
+      <li><b>Hatshepsut Temple:</b> Three dramatic cliff terraces directly below sunrise hot-air balloons.</li>
+      <li><b>Colossi of Memnon:</b> Quick photo stop on the road back toward the river.</li>
+    </ul>
+  </article>
+  <article class="compare-card compare-card--alt">
+    <span class="compare-card__tag">East Bank · Morning or late afternoon</span>
+    <h3>Karnak &amp; Luxor Temple</h3>
+    <ul>
+      <li><b>Karnak Temple Complex:</b> Allow at least 2.5 to 3 hours for the Hypostyle Hall and sacred lake.</li>
+      <li><b>Luxor Temple:</b> Beautiful around late afternoon and sunset when the stone turns gold and floodlights switch on.</li>
+      <li><b>Corniche walk:</b> Relaxed riverfront stroll connecting hotels and cafés.</li>
+    </ul>
+  </article>
+</div>
+
+<h2 id="luxor-to-aswan">Getting from Luxor to Aswan</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Options between Luxor and Aswan (~230 km along the Nile)</caption>
+  <thead><tr><th scope="col">Option</th><th scope="col">Typical time</th><th scope="col">What to know</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ENR Train</th><td>~3–3.5 hours</td><td>Frequent daytime trains. Foreign visitors buy tickets with a passport at the station window (<a href="{{ '/guides/egypt-trains/#booking-walkthrough' | url }}">booking guide</a>).</td></tr>
+    <tr><th scope="row">Private car with stops</th><td>~5–7 hours</td><td>Lets you break up the drive at <b>Edfu</b> and <b>Kom Ombo</b> temples along the way. Agree the total price and waiting time upfront.</td></tr>
+    <tr><th scope="row">Nile Cruise (3–4 nights)</th><td>Multi-day</td><td>Slow scenic pace combining cabin lodging with guided stops at Edfu and Kom Ombo.</td></tr>
+  </tbody>
+</table></div>
+<p class="small muted">Visiting Luxor from the Red Sea coast? Compare day-trip versus overnight schedules in our <a href="{{ '/guides/hurghada-travel-guide/#hurghada-to-luxor' | url }}">Hurghada to Luxor guide</a>.</p>
+
+<h2 id="aswan-highlights">Aswan highlights &amp; dated reference prices</h2>
+<p>Aswan feels calmer and slower than Cairo or Luxor. Anchor your visit around <b>Philae Temple</b> (reached by short motorboat from the marina), a sunset <b>felucca sail</b> around Kitchener’s Island, and an optional early morning excursion to <b>Abu Simbel</b>.</p>
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>Reference ranges for Upper Egypt sights and rides</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col">Fair range</th><th scope="col">How it’s priced</th><th scope="col">Checked and source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">{{ major.en.title }}</th><td class="num-cell"><bdi>{{ major | priceText }}</bdi></td><td class="price-method">{{ major | pricingMethod("en") }}</td><td class="meta">{{ source(major) }}</td></tr>
+    <tr><th scope="row">{{ temples.en.title }}</th><td class="num-cell"><bdi>{{ temples | priceText }}</bdi></td><td class="price-method">{{ temples | pricingMethod("en") }}</td><td class="meta">{{ source(temples) }}</td></tr>
+    <tr><th scope="row">{{ carriage.en.title }}</th><td class="num-cell"><bdi>{{ carriage | priceText }}</bdi></td><td class="price-method">{{ carriage | pricingMethod("en") }}</td><td class="meta">{{ source(carriage) }}</td></tr>
+    <tr><th scope="row">{{ felucca.en.title }}</th><td class="num-cell"><bdi>{{ felucca | priceText }}</bdi><div class="meta">{{ felucca.unit | unitText("en") }}</div></td><td class="price-method">{{ felucca | pricingMethod("en") }}</td><td class="meta">{{ source(felucca) }}</td></tr>
+  </tbody>
+</table></div>
+
+<section class="checklist-card" id="luxor-aswan-plan" data-copy-group>
+  <div class="checklist-card__head">
+    <h3>Copyable 4-day Luxor &amp; Aswan plan</h3>
+    <div class="checklist-card__actions">
+      <button type="button" class="btn btn--quiet" data-copy-text="Day 1 (Luxor East Bank): Karnak Temple Complex morning, rest midday, Luxor Temple at sunset.&#10;Day 2 (Luxor West Bank): Valley of the Kings early morning, Hatshepsut Temple, Colossi of Memnon.&#10;Day 3 (Transfer to Aswan): Morning ENR train or private car stopping at Edfu and Kom Ombo; sunset felucca ride in Aswan.&#10;Day 4 (Aswan): Early boat to Philae Temple, Unfinished Obelisk or Nubian village afternoon (or substitute full-day Abu Simbel trip)." data-copied="Plan copied">{% icon "copy" %}<span>Copy 4-day plan</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol>
+    <li><b>Day 1 (Luxor East Bank):</b> Karnak Temple Complex morning, midday rest, Luxor Temple at sunset.</li>
+    <li><b>Day 2 (Luxor West Bank):</b> Valley of the Kings early, Hatshepsut Temple, Colossi of Memnon.</li>
+    <li><b>Day 3 (Luxor to Aswan):</b> ENR train or car with Edfu &amp; Kom Ombo stops; sunset felucca sail in Aswan.</li>
+    <li><b>Day 4 (Aswan):</b> Philae Temple by motorboat morning, Corniche or Nubian village afternoon (swap for a full-day Abu Simbel excursion if prioritized).</li>
+  </ol>
+</section>
+
+<h2>Watch out for</h2>
+{{ watch(["scam_station_tout", "scam_unofficial_guides", "scam_ride_pricing"]) }}
+
+<h2>What InEgypt does and does not do here</h2>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It does not book cruises, trains or boats; it maps Luxor and Aswan sights, shows published ENR rail services and routes, and keeps dated fair prices and scam warnings beside each stop.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Egyptian National Railways booking rules: <a href="{{ atoms.atoms.process_enr_official_booking.source.url }}" rel="noopener">enr.gov.eg</a>, checked {{ atoms.atoms.process_enr_official_booking.lastVerifiedAt | monthYear }}.</li>
+  <li>Temple, carriage and felucca ranges: InEgypt price list (each row shows its own source and checked month above).</li>
+</ul>
+
+{{ appbox("Map Luxor and Aswan on your iPhone", ["East Bank, West Bank and Aswan sights in one day-by-day planner", "Published ENR train connections and official ticket links", "Dated fair prices for feluccas, carriages and entries"], "web_guide_luxor_aswan") }}

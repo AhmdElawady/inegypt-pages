@@ -2,7 +2,7 @@
     Copy: _data/pro/<lang>.json. The table mirrors the app's What's Included screen (title, "All you can do", a line under
     every row, Free rows first, then Pro rows in the app's order); prices come from facts.json through fillFacts. -#}
 {%- set p = pro[lang] -%}
-{%- set ct = "web_ar_pro_" if lang == "ar" else "web_pro_" -%}
+{%- set ct = "web_ar_pro_" if lang == "ar" else ("web_ru_pro_" if lang == "ru" else "web_pro_") -%}
 {%- macro mark(inc, isPro) -%}
 <td>{% if inc %}<span class="pro-tick{% if isPro %} pro-tick--pro{% endif %}">{% icon "check-circle-fill" %}</span><span class="visually-hidden">{{ p.included }}</span>{% else %}<span class="pro-cross">{% icon "x" %}</span><span class="visually-hidden">{{ p.notIncluded }}</span>{% endif %}</td>
 {%- endmacro -%}
@@ -47,7 +47,7 @@
   </div>
   {%- endfor %}
   <a class="btn pro-cta" href="{{ (ct + 'cta') | appLink }}">{% icon "arrow-circle-down-fill" %}{{ p.cta }}</a>
-  <p class="pro-note">{{ p.priceNote }} <a href="{{ '/terms.html' | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ p.legalLinks.terms }}</a> · <a href="{{ '/privacy.html' | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ p.legalLinks.privacy }}</a></p>
+  <p class="pro-note">{{ p.priceNote }} <a href="{{ '/terms.html' | url }}"{% if lang != "en" %} hreflang="en"{% endif %}>{{ p.legalLinks.terms }}</a> · <a href="{{ '/privacy.html' | url }}"{% if lang != "en" %} hreflang="en"{% endif %}>{{ p.legalLinks.privacy }}</a></p>
 </section>
 
 {#- Which plan fits: the same three audiences the app's paywall uses (visitor → pass, resident → yearly/monthly, lifetime). -#}
@@ -99,6 +99,6 @@
     <details><summary><h3>{{ it.q }}</h3>{% icon "caret-down" %}</summary><p>{{ it.a }}</p></details>
     {%- endfor %}
   </div>
-  <p class="pro-note"><a href="{{ '/terms.html' | url }}"{% if lang == "ar" %} hreflang="en"{% endif %}>{{ p.legalLinks.terms }}</a></p>
+  <p class="pro-note"><a href="{{ '/terms.html' | url }}"{% if lang != "en" %} hreflang="en"{% endif %}>{{ p.legalLinks.terms }}</a></p>
 </section>
 {%- endif %}

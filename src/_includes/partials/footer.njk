@@ -1,6 +1,6 @@
 {#- Links go to the page in the reader's language when it exists (localUrl). Privacy and Terms are the app's English text. -#}
 {%- from "components/calls.njk" import qrBlock with context -%}
-{%- set legalLang = ' hreflang="en"' if lang == "ar" else "" -%}
+{%- set legalLang = ' hreflang="en"' if lang != "en" else "" -%}
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -16,6 +16,7 @@
       <div><h2>{{ t.footer.guides }}</h2><ul>
         <li><a href="{{ '/guides/cairo-airport-to-city/' | localUrl(lang) | url }}">{{ t.footer.guideAirport }}</a></li>
         <li><a href="{{ '/guides/cairo-metro/' | localUrl(lang) | url }}">{{ t.footer.guideMetro }}</a></li>
+        <li><a href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">{{ t.footer.guideMetroCalc }}</a></li>
         <li><a href="{{ '/guides/egypt-trains/' | localUrl(lang) | url }}">{{ t.footer.guideTrains }}</a></li>
         <li><a href="{{ '/guides/egypt-prices/' | localUrl(lang) | url }}">{{ t.footer.guidePrices }}</a></li>
         <li><a href="{{ '/guides/egypt-emergency-numbers/' | localUrl(lang) | url }}">{{ t.footer.guideEmergency }}</a></li>
@@ -29,7 +30,7 @@
         <li><a href="{{ '/privacy.html' | url }}"{{ legalLang | safe }}>{{ t.footer.privacy }}</a></li>
         <li><a href="{{ '/terms.html' | url }}"{{ legalLang | safe }}>{{ t.footer.terms }}</a></li></ul></div>
       {%- if footerQr %}{#- the App Store QR, bottom corner; qrCt in front matter keeps a page's own campaign -#}
-      <div class="footer__qr">{{ qrBlock(qrCt or ("web_ar_footer_qr" if lang == "ar" else "web_footer_qr"), lang) }}</div>
+      <div class="footer__qr">{{ qrBlock(qrCt or ("web_ru_footer_qr" if lang == "ru" else ("web_ar_footer_qr" if lang == "ar" else "web_footer_qr")), lang) }}</div>
       {%- endif %}
     </div>
     <div class="footer__base">

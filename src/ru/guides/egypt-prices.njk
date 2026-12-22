@@ -1,0 +1,55 @@
+---
+footerQr: true
+qrCt: web_ru_guide_prices_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/egypt-prices-ru.png
+permalink: /ru/guides/egypt-prices/index.html
+metaTitle: Цены в Египте и калькулятор бюджета в Каире | InEgypt
+title: Сколько все стоит в Египте и калькулятор первого дня в Каире
+description: Рассчитайте бюджет первого дня в Каире и проверьте честные цены в египетских фунтах на такси, метро, еду, чаевые, SIM-карты и билеты.
+lang: ru
+navCt: web_ru_guide_prices
+altUrls: { en: "/guides/egypt-prices/", ar: "/ar/guides/egypt-prices/", ru: "/ru/guides/egypt-prices/" }
+related: [cairo-airport-to-city, cairo-metro, gem-and-pyramids, egypt-scams]
+atomIdsFrom: prices
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source with context -%}
+{%- set groups = atoms.atoms | priceGroups(priceGuideGroups, priceGuideExclude) -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Повседневные расходы в Египте обычно составляют от десятков до нескольких сотен египетских фунтов: метро стоит <bdi>{{ atoms.atoms.price_metro_single_journey | priceText }}</bdi>, обед в местном ресторане <bdi>{{ atoms.atoms.price_local_restaurant | priceText }}</bdi>, такси из аэропорта Каира в центр <bdi>{{ atoms.atoms.price_airport_taxi | priceText }}</bdi>. Пользуйтесь калькулятором ниже или перейдите к таблицам с датами проверки.</p>
+</div>
+
+{% include "components/budget-calculator.njk" %}
+
+<nav class="guide-jumps" aria-label="Категории цен">
+  {%- for grp in groups %}
+  <a href="#prices-{{ grp.topic }}">{{ grp.ru or grp.title }}</a>
+  {%- endfor %}
+</nav>
+<p><b>Как читать таблицы.</b> «Официальный источник» означает тариф оператора или министерства. «Источник» означает типичный рыночный диапазон, проверенный по ссылке. У каждой строки указана своя дата проверки.</p>
+
+{%- for grp in groups %}
+<h2 id="prices-{{ grp.topic }}">{{ grp.ru or grp.title }}</h2>
+{%- if grp.topic == "transport" %}
+<p><a class="arrow-link" href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">Рассчитать билет на метро Каира <span aria-hidden="true">→</span></a></p>
+{%- endif %}
+<div class="table-wrap"><table class="facts-table facts-table--prices">
+  <caption>{{ grp.ru or grp.title }}: честные диапазоны цен</caption>
+  <thead><tr><th scope="col">Позиция</th><th scope="col">Диапазон</th><th scope="col">Как рассчитывается</th><th scope="col">Проверка и источник</th></tr></thead>
+  <tbody>{% for a in grp.rows %}{% set at = a | atomText("ru", atomsRu) %}
+    <tr><th scope="row">{{ at.title }}{% if at.note %}<div class="meta">{{ at.note }}</div>{% endif %}</th>
+      <td class="num-cell"><bdi dir="ltr">{{ a | priceText }}</bdi>{% if a.unit | unitText("ru") %}<div class="meta">{{ a.unit | unitText("ru") }}</div>{% endif %}</td>
+      <td class="price-method">{{ a | pricingMethod("ru") }}</td>
+      <td class="meta">{{ source(a) }}</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{%- endfor %}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>InEgypt – бесплатное приложение для iPhone для путешествий и передвижения по Египту. Оно не продает билеты, а показывает эти же цены рядом с нужным местом или маршрутом вместе с предупреждениями об уловках и датами проверки.</p>
+
+<h2>Источники</h2>
+<p class="sources">В каждой строке указаны источник и месяц проверки. Если цифра устарела, напишите на <a href="mailto:{{ facts.site.contactEmail.value }}">{{ facts.site.contactEmail.value }}</a>.</p>
+
+{{ appbox("Держите честные цены на iPhone", ["Диапазоны для такси, еды, чаевых и билетов с датой проверки", "Предупреждения о частых уловках", "Экстренные номера открываются офлайн"], "web_ru_guide_prices", false, "ru") }}

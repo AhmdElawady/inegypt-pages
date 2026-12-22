@@ -1,0 +1,112 @@
+{#- Interactive Bilingual Cairo Airport Driver Card (EN, AR & RU). Show phone screen to your driver at arrivals. -#}
+{%- set ar = lang == "ar" -%}
+{%- set ru = lang == "ru" -%}
+{%- set areas = [
+  {
+    id: "downtown",
+    labelEn: "Downtown Cairo",
+    labelAr: "وسط البلد",
+    labelRu: "Центр Каира",
+    driverAr: "من فضلك، إلى وسط البلد (ميدان التحرير) مباشرة.",
+    driverEn: "Пожалуйста, отвезите меня прямо в центр Каира (площадь Тахрир)." if ru else "Please take me directly to Downtown Cairo (Tahrir Square)."
+  },
+  {
+    id: "zamalek",
+    labelEn: "Zamalek",
+    labelAr: "الزمالك",
+    labelRu: "Замалек",
+    driverAr: "من فضلك، إلى الزمالك مباشرة.",
+    driverEn: "Пожалуйста, отвезите меня прямо в Замалек." if ru else "Please take me directly to Zamalek."
+  },
+  {
+    id: "maadi",
+    labelEn: "Maadi",
+    labelAr: "المعادي",
+    labelRu: "Маади",
+    driverAr: "من فضلك، إلى المعادي مباشرة.",
+    driverEn: "Пожалуйста, отвезите меня прямо в Маади." if ru else "Please take me directly to Maadi."
+  },
+  {
+    id: "giza",
+    labelEn: "Giza / Pyramids",
+    labelAr: "الجيزة والأهرامات",
+    labelRu: "Гиза / Пирамиды",
+    driverAr: "من فضلك، إلى منطقة الهرم / الجيزة مباشرة.",
+    driverEn: "Пожалуйста, отвезите меня прямо в район пирамид Гизы." if ru else "Please take me directly to the Giza Pyramids area."
+  },
+  {
+    id: "newcairo",
+    labelEn: "New Cairo",
+    labelAr: "القاهرة الجديدة",
+    labelRu: "Новый Каир",
+    driverAr: "من فضلك، إلى القاهرة الجديدة (التجمع الخامس) مباشرة.",
+    driverEn: "Пожалуйста, отвезите меня прямо в Новый Каир (Пятый квартал)." if ru else "Please take me directly to New Cairo (Fifth Settlement)."
+  }
+] -%}
+{%- set methods = [
+  {
+    id: "app",
+    labelEn: "Ride-hailing app",
+    labelAr: "تطبيق توصيل",
+    labelRu: "Приложение такси",
+    ruleAr: "الرحلة عبر التطبيق والسعر ظاهر فيه، وبدون توقف في الطريق.",
+    ruleEn: "Поездка через приложение по указанной цене, без лишних остановок." if ru else "Booked via ride-hailing app at the shown fare. No extra stops on the way."
+  },
+  {
+    id: "meter",
+    labelEn: "Metered white taxi",
+    labelAr: "تاكسي أبيض بالعداد",
+    labelRu: "Белое такси по счетчику",
+    ruleAr: "من فضلك شغّل العداد، وإلى العنوان مباشرة بدون توقف.",
+    ruleEn: "Пожалуйста, включите счетчик и поезжайте прямо по адресу без остановок." if ru else "Please turn on the meter and go directly to the address with no extra stops."
+  }
+] -%}
+{%- set defArea = areas[0] -%}
+{%- set defMethod = methods[0] -%}
+
+<section class="driver-card" id="driver-card" aria-labelledby="driver-card-title" data-copy-group>
+  <div class="driver-card__head">
+    <p class="page-label">{{ "أداة مجانية · تعمل دون تسجيل" if ar else ("Бесплатный инструмент · работает офлайн после загрузки" if ru else "Free tool · Works offline once loaded") }}</p>
+    <h2 id="driver-card-title">{{ "بطاقة السائق ثنائية اللغة" if ar else ("Двуязычная карточка для водителя" if ru else "Bilingual destination card for your driver") }}</h2>
+    <p class="small muted">{{ "اختر وجهتك وطريقة الدفع ثم أظهر الشاشة للسائق أو انسخ النص." if ar else ("Выберите район Каира и способ оплаты, затем покажите экран водителю или скопируйте текст." if ru else "Pick your Cairo area and pricing method, then show your phone screen to the driver or copy the Arabic note.") }}</p>
+  </div>
+
+  <div class="driver-card__controls" data-driver-controls hidden>
+    <div class="driver-pills" role="group" aria-label="{{ 'اختر المنطقة' if ar else ('Выберите район' if ru else 'Choose destination area') }}">
+      {%- for a in areas %}
+      <button type="button" class="driver-pill" data-driver-area="{{ a.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ a.labelAr if ar else (a.labelRu if ru else a.labelEn) }}</button>
+      {%- endfor %}
+    </div>
+    <div class="driver-pills" role="group" aria-label="{{ 'طريقة التسعير' if ar else ('Способ оплаты' if ru else 'Choose pricing method') }}">
+      {%- for m in methods %}
+      <button type="button" class="driver-pill" data-driver-method="{{ m.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ m.labelAr if ar else (m.labelRu if ru else m.labelEn) }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <div class="driver-screen" aria-live="polite">
+    <p class="driver-screen__ar" lang="ar" dir="rtl" data-driver-ar>{{ defArea.driverAr }}</p>
+    <p class="driver-screen__en" data-driver-en>{{ defArea.driverEn }}</p>
+    <div class="driver-screen__rule">
+      <p class="driver-screen__rule-ar" lang="ar" dir="rtl" data-driver-rule-ar>{{ defMethod.ruleAr }}</p>
+      <p class="driver-screen__rule-en" data-driver-rule-en>{{ defMethod.ruleEn }}</p>
+    </div>
+  </div>
+
+  <div class="driver-card__actions">
+    <button type="button" class="btn btn--quiet" data-copy-text="{{ defArea.driverAr }}&#10;{{ defMethod.ruleAr }}&#10;&#10;{{ defArea.driverEn }}&#10;{{ defMethod.ruleEn }}" data-copied="{{ 'تم نسخ البطاقة' if ar else ('Текст скопирован' if ru else 'Driver note copied') }}">{% icon "copy" %}<span>{{ "انسخ البطاقة" if ar else ("Копировать текст" if ru else "Copy driver note") }}</span></button>
+    <button type="button" class="btn btn--quiet" data-print-card>{% icon "printer" %}<span>{{ "طباعة / حفظ PDF" if ar else ("Печать / PDF" if ru else "Print / Save PDF") }}</span></button>
+    <a class="btn btn--plan" href="{{ '/guides/first-day-in-egypt/' | localUrl(lang) | url }}?from=driver" data-driver-handoff>{% icon "airplane" %}<span>{{ "احفظ خطة الوصول إلى القاهرة" if ar else ("Сохранить план прилёта в Каир" if ru else "Save my Cairo arrival plan") }}</span></a>
+    <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+  </div>
+  <p class="driver-card__print-note">InEgypt · {{ page.url | absUrl }} · {{ "بطاقة توجيه السائق من مطار القاهرة" if ar else ("Карточка направления из аэропорта Каира" if ru else "Cairo Airport destination driver card") }}</p>
+
+  <ul class="small muted" data-driver-static-list>
+    {%- for a in areas %}
+    <li><bdi>{{ a.labelRu if ru else a.labelEn }}</bdi>: <bdi lang="ar" dir="rtl">{{ a.labelAr }}</bdi></li>
+    {%- endfor %}
+  </ul>
+
+  <script id="driver-card-data" type="application/json">{{ { "areas": areas, "methods": methods } | json | safe }}</script>
+  <script type="module" src="{{ '/assets/js/driver-card.js' | url }}?v={{ assetVersion.driver }}"></script>
+</section>

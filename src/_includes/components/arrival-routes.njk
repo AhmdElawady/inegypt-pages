@@ -1,0 +1,173 @@
+{%- set districts = [
+  {
+    id: "downtown",
+    downtownEstimateValid: true,
+    label: "وسط البلد" if ar else ("Центр Каира" if ru else "Downtown Cairo"),
+    driverAr: "من فضلك، إلى وسط البلد (ميدان التحرير) مباشرة.",
+    driverLocal: "من فضلك، إلى وسط البلد (ميدان التحرير) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в центр Каира (площадь Тахрир)." if ru else "Please take me directly to Downtown Cairo (Tahrir Square)."),
+    activityMorning: "تمشية خفيفة قرب ميدان التحرير أو كورنيش النيل بعد تسجيل الدخول." if ar else ("Спокойная прогулка у площади Тахрир или по набережной Нила после заселения." if ru else "Light walk around Tahrir Square or the Nile Corniche after check-in."),
+    activityEvening: "عشاء محلي بسيط ونوم مبكر استعدادًا للغد." if ar else ("Простой ужин рядом с отелем и ранний отдых перед завтрашним днем." if ru else "Simple dinner near your hotel and an early rest for tomorrow.")
+  },
+  {
+    id: "zamalek",
+    downtownEstimateValid: true,
+    label: "الزمالك" if ar else ("Замалек" if ru else "Zamalek"),
+    driverAr: "من فضلك، إلى الزمالك مباشرة.",
+    driverLocal: "من فضلك، إلى الزمالك مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Замалек." if ru else "Please take me directly to Zamalek."),
+    activityMorning: "جولة هادئة في شوارع الزمالك وعلى ضفة النيل مع قهوة محلية." if ar else ("Спокойная прогулка по острову Замалек и набережной с кофе." if ru else "Easy stroll along Zamalek's tree-lined streets and riverside cafés."),
+    activityEvening: "عشاء على الجزيرة أو تمشية قصيرة على الكورنيش." if ar else ("Ужин в районе острова и короткая прогулка у воды." if ru else "Relaxed dinner on the island before heading to sleep.")
+  },
+  {
+    id: "maadi",
+    downtownEstimateValid: false,
+    label: "المعادي" if ar else ("Маади" if ru else "Maadi"),
+    driverAr: "من فضلك، إلى المعادي مباشرة.",
+    driverLocal: "من فضلك، إلى المعادي مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Маади." if ru else "Please take me directly to Maadi."),
+    activityMorning: "تمشية في دجلة أو قرب محطة مترو المعادي وشراء ماء وبقالة خفيفة." if ar else ("Прогулка по кварталу Дегла и покупка воды и мелочей рядом." if ru else "Short walk around Degla or near Maadi Metro station for water and essentials."),
+    activityEvening: "عشاء هادئ في المعادي واستعداد لخطوط المترو في اليوم التالي." if ar else ("Спокойный ужин в Маади и проверка ближайшей станции метро на завтра." if ru else "Quiet dinner in Maadi and spot your nearest Metro station for tomorrow.")
+  },
+  {
+    id: "giza",
+    downtownEstimateValid: false,
+    label: "الجيزة والأهرامات" if ar else ("Гиза / Пирамиды" if ru else "Giza / Pyramids"),
+    driverAr: "من فضلك، إلى منطقة الهرم / الجيزة مباشرة.",
+    driverLocal: "من فضلك، إلى منطقة الهرم / الجيزة مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в район пирамид Гизы." if ru else "Please take me directly to the Giza Pyramids area."),
+    activityMorning: "استقرار في الفندق وشرب ماء ومراجعة موعد تذكرة المتحف الكبير إن وُجدت." if ar else ("Заселение, вода и проверка времени входа в GEM или на плато Гиза на завтра." if ru else "Settle in, rehydrate, and confirm your timed GEM or Giza tickets for tomorrow."),
+    activityEvening: "عشاء قرب الفندق ونوم مبكر لبدء الأهرامات في الصباح الباكر." if ar else ("Ранний ужин у отеля, чтобы выехать к пирамидам утром до жары." if ru else "Early dinner near your hotel so you can reach the Pyramids right at opening.")
+  },
+  {
+    id: "newcairo",
+    downtownEstimateValid: false,
+    label: "القاهرة الجديدة" if ar else ("Новый Каир" if ru else "New Cairo"),
+    driverAr: "من فضلك، إلى القاهرة الجديدة (التجمع الخامس) مباشرة.",
+    driverLocal: "من فضلك، إلى القاهرة الجديدة (التجمع الخامس) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Новый Каир (Пятый квартал)." if ru else "Please take me directly to New Cairo (Fifth Settlement)."),
+    activityMorning: "استراحة بعد الرحلة وشراء ماء وشريحة محلية إن احتجتها." if ar else ("Отдых после дороги и покупка воды или SIM-карты при необходимости." if ru else "Rest after your flight and pick up water or a local SIM if needed."),
+    activityEvening: "عشاء قريب وحساب زمن الطريق لوسط القاهرة في الغد (أوقات الذروة أطول)." if ar else ("Ужин рядом и запас времени на дорогу в центр завтра (пробки могут быть долгими)." if ru else "Dinner nearby and factor extra road time for heading into central Cairo tomorrow.")
+  }
+] -%}
+
+{%- set methods = [
+  {
+    id: "app",
+    label: "تطبيق توصيل (Uber / InDrive)" if ar else ("Приложение (Uber / InDrive)" if ru else "Ride-hailing app"),
+    ruleAr: "الرحلة عبر التطبيق والسعر ظاهر فيه، وبدون توقف في الطريق.",
+    ruleLocal: "الرحلة عبر التطبيق والسعر ظاهر فيه، وبدون توقف في الطريق." if ar else ("Поездка через приложение по указанной цене, без лишних остановок." if ru else "Booked via ride-hailing app at the shown fare. No extra stops on the way."),
+    pickup: "اخرج إلى نقطة الركوب المحددة في التطبيق وتجاهل عروض السائقين داخل الصالة." if ar else ("Выйдите к точке посадки приложения и проходите мимо зазывал внутри терминала." if ru else "Walk outside to the app pickup point and ignore ride offers inside the terminal.")
+  },
+  {
+    id: "meter",
+    label: "تاكسي أبيض بالعداد" if ar else ("Белое такси по счетчику" if ru else "Metered white taxi"),
+    ruleAr: "من فضلك شغّل العداد، وإلى العنوان مباشرة بدون توقف.",
+    ruleLocal: "من فضلك شغّل العداد، وإلى العنوان مباشرة بدون توقف." if ar else ("Пожалуйста, включите счетчик и поезжайте прямо по адресу без остановок." if ru else "Please turn on the meter and go directly to the address with no extra stops."),
+    pickup: "استخدم موقف التاكسي الرسمي فقط وتأكد من تشغيل العداد قبل تحرك السيارة." if ar else ("Пользуйтесь только официальной стоянкой такси и убедитесь, что счетчик включен." if ru else "Use only the official taxi rank outside arrivals and verify the meter starts before moving.")
+  },
+  {
+    id: "hotel",
+    label: "سيارة محجوزة من الفندق" if ar else ("Трансфер от отеля" if ru else "Pre-booked hotel car"),
+    ruleAr: "الحجز مسبق عبر الفندق والسعر متفق عليه معهم، وإلى الفندق مباشرة.",
+    ruleLocal: "الحجز مسبق عبر الفندق والسعر متفق عليه معهم، وإلى الفندق مباشرة." if ar else ("Трансфер заказан заранее через отель по согласованной цене, прямо в отель." if ru else "Pre-arranged directly with the hotel at the confirmed price. Direct drop-off only."),
+    pickup: "تأكد من الاسم المكتوب على اللوحة ومن تأكيد الفندق قبل ركوب السيارة." if ar else ("Сверьте имя на табличке и подтверждение отеля перед посадкой в машину." if ru else "Verify your name and booking details with the hotel representative before boarding.")
+  }
+] -%}
+
+{%- set hrgDistricts = [
+  {
+    id: "mamsha",
+    downtownEstimateValid: false,
+    label: "الممشى السياحي" if ar else ("Эль-Мамша" if ru else "El Mamsha"),
+    driverAr: "من فضلك، إلى الممشى السياحي (الغردقة) مباشرة.",
+    driverLocal: "من فضلك، إلى الممشى السياحي (الغردقة) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в район Эль-Мамша (Хургада)." if ru else "Please take me directly to El Mamsha / Village Road (Hurghada)."),
+    activityMorning: "استلم غرفتك واشترِ ماءً وتأكّد من سعر النقل داخل المدينة قبل التحرك." if ar else ("Заселение, вода и письменное подтверждение цены на трансфер или экскурсии." if ru else "Check in, grab water, and confirm written quotes for any resort taxis or excursions."),
+    activityEvening: "تمشية هادئة على الممشى السياحي وعشاء قريب من الفندق." if ar else ("Спокойная прогулка по променаду Эль-Мамша и ужин рядом с отелем." if ru else "Easy walk along the El Mamsha promenade and dinner near your hotel.")
+  },
+  {
+    id: "sekalla",
+    downtownEstimateValid: false,
+    label: "السقالة / الدهار" if ar else ("Саккала / Дахар" if ru else "Sekalla / El Dahar"),
+    driverAr: "من فضلك، إلى السقالة / وسط مدينة الغردقة مباشرة.",
+    driverLocal: "من فضلك، إلى السقالة / وسط مدينة الغردقة مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в центр Хургады (Саккала / Дахар)." if ru else "Please take me directly to downtown Hurghada (Sekalla / El Dahar)."),
+    activityMorning: "تمشية قرب المارينا أو السوق المحلي ومراجعة أسعار الباقات الرسمية للاتصال." if ar else ("Прогулка к марине или рынку и проверка официальных тарифов связи." if ru else "Walk near Hurghada Marina or the local market and confirm official SIM pricing."),
+    activityEvening: "عشاء محلي بسيط وتفادي الزحمة المسائية في طريق شيراتون." if ar else ("Простой ужин в районе марины с запасом времени на вечерний трафик." if ru else "Casual dinner near the marina and allow buffer time for evening Sheraton Rd traffic.")
+  },
+  {
+    id: "sahl_hasheesh",
+    downtownEstimateValid: false,
+    label: "سهل حشيش" if ar else ("Сахл-Хашиш" if ru else "Sahl Hasheesh"),
+    driverAr: "من فضلك، إلى سهل حشيش مباشرة.",
+    driverLocal: "من فضلك، إلى سهل حشيش مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Сахл-Хашиш." if ru else "Please take me directly to Sahl Hasheesh."),
+    activityMorning: "استقرار بالمنتجع والاتفاق مسبقًا على مواعيد وأسعار العودة إن خرجت للمدينة." if ar else ("Отдых в отеле и заранее согласованная цена обратной машины до города." if ru else "Settle in at the resort and agree return pickup prices in advance before leaving the bay."),
+    activityEvening: "تمشية على الكورنيش البحري الهادئ وعشاء بالمنتجع." if ar else ("Прогулка вдоль спокойной бухты и ужин в отеле." if ru else "Relaxed walk along the bayfront promenade and dinner at the resort.")
+  },
+  {
+    id: "el_gouna",
+    downtownEstimateValid: false,
+    label: "الجونة" if ar else ("Эль-Гуна" if ru else "El Gouna"),
+    driverAr: "من فضلك، إلى الجونة مباشرة.",
+    driverLocal: "من فضلك، إلى الجونة مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Эль-Гуну." if ru else "Please take me directly to El Gouna."),
+    activityMorning: "استقرار قرب المارينا أو وسط الجونة واستخدام النقل الداخلي للمسافات القصيرة." if ar else ("Заселение и короткие поездки внутри лагуны на тук-туках или шаттле." if ru else "Settle in and use internal tuk-tuks or lagoon shuttles for short hops."),
+    activityEvening: "عشاء حول المارينا ومراجعة موعد التحرك المبكر لأي رحلة للأقصر." if ar else ("Ужин у марины и проверка раннего выезда для экскурсии в Луксор." if ru else "Dinner around the marina and confirm any early pickup time for Luxor day trips.")
+  },
+  {
+    id: "makadi",
+    downtownEstimateValid: false,
+    label: "مكادي / سوما باي" if ar else ("Макади / Сома-Бей" if ru else "Makadi / Soma Bay"),
+    driverAr: "من فضلك، إلى خليج مكادي / سوما باي مباشرة.",
+    driverLocal: "من فضلك، إلى خليج مكادي / سوما باي مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Макади-Бей / Сома-Бей." if ru else "Please take me directly to Makadi Bay / Soma Bay."),
+    activityMorning: "الطريق أطول من المطار؛ اترك وقتًا إضافيًا عند العودة وتأكد من مشمولات الرحلات البحرية." if ar else ("Дальняя зона от аэропорта: закладывайте запас времени на дорогу и проверяйте состав экскурсий." if ru else "Farther from HRG: allow extra return buffer and confirm all boat trip inclusions in writing."),
+    activityEvening: "راحة بالمنتجع بعد السفر وتجهيز مستلزمات البحر والماء." if ar else ("Отдых в отеле после дороги и подготовка воды и защиты от солнца." if ru else "Easy evening at the resort with water and sun protection ready for tomorrow.")
+  }
+] -%}
+
+{%- set sshDistricts = [
+  {
+    id: "sharks_bay",
+    downtownEstimateValid: false,
+    label: "خليج القرش / سوهو" if ar else ("Шаркс-Бей / SOHO" if ru else "Sharks Bay / SOHO Square"),
+    driverAr: "من فضلك، إلى خليج القرش / ميدان سوهو (شرم الشيخ) مباشرة.",
+    driverLocal: "من فضلك، إلى خليج القرش / ميدان سوهو (شرم الشيخ) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Шаркс-Бей / площадь SOHO." if ru else "Please take me directly to Sharks Bay / SOHO Square (Sharm El-Sheikh)."),
+    activityMorning: "تأكد من نوع الختم (ختم سيناء المجاني فقط لمن يبقى بجنوب سيناء) قبل مغادرة المطار." if ar else ("Проверьте штамп (бесплатный Sinai Only действует только в Южном Синае)." if ru else "Confirm your entry stamp (free Sinai Only applies solely inside South Sinai)."),
+    activityEvening: "جولة قصيرة في ميدان سوهو القريب وعشاء هادئ." if ar else ("Короткая прогулка по SOHO Square и спокойный ужин рядом." if ru else "Short evening stroll around SOHO Square and a relaxed dinner.")
+  },
+  {
+    id: "naama_bay",
+    downtownEstimateValid: false,
+    label: "خليج نعمة" if ar else ("Наама-Бей" if ru else "Naama Bay"),
+    driverAr: "من فضلك، إلى خليج نعمة (شرم الشيخ) مباشرة.",
+    driverLocal: "من فضلك، إلى خليج نعمة (شرم الشيخ) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Наама-Бей (Шарм-эль-Шейх)." if ru else "Please take me directly to Naama Bay (Sharm El-Sheikh)."),
+    activityMorning: "اشترِ ماءً واحتفظ بجواز السفر عند الخروج نحو دهب أو سانت كاترين." if ar else ("Купите воду и держите паспорт при себе для поездок в Дахаб или Каир." if ru else "Pick up water and keep your passport handy for checkpoints to Dahab or Cairo."),
+    activityEvening: "تمشية مسائية على ممشى خليج نعمة وتأكيد أي رحلة بحرية كتابةً." if ar else ("Прогулка по набережной Наама-Бей и проверка условий экскурсий письменно." if ru else "Evening walk along Naama Bay promenade and verify reef trip inclusions in writing.")
+  },
+  {
+    id: "nabq",
+    downtownEstimateValid: false,
+    label: "خليج نبق" if ar else ("Набк-Бей" if ru else "Nabq Bay"),
+    driverAr: "من فضلك، إلى خليج نبق (شرم الشيخ) مباشرة.",
+    driverLocal: "من فضلك، إلى خليج نبق (شرم الشيخ) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Набк-Бей (Шарм-эль-Шейх)." if ru else "Please take me directly to Nabq Bay (Sharm El-Sheikh)."),
+    activityMorning: "استراحة بالمنتجع وتأكيد أسعار المشاوير لوسط شرم مسبقًا." if ar else ("Отдых в отеле и согласование цены такси до центра заранее." if ru else "Settle into your resort and agree fixed taxi fares into central Sharm ahead of time."),
+    activityEvening: "عشاء هادئ وتفادي الرياح المسائية القوية في الشتاء." if ar else ("Спокойный ужин у отеля (зимой в Набке может быть ветрено)." if ru else "Quiet dinner near the hotel (expect cooler breezes in winter months).")
+  },
+  {
+    id: "hadaba",
+    downtownEstimateValid: false,
+    label: "الهضبة / السوق القديم" if ar else ("Хадаба / Старый город" if ru else "Hadaba / Old Market"),
+    driverAr: "من فضلك، إلى الهضبة / السوق القديم (شرم الشيخ) مباشرة.",
+    driverLocal: "من فضلك، إلى الهضبة / السوق القديم (شرم الشيخ) مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в район Хадаба / Старый рынок." if ru else "Please take me directly to Hadaba / Old Market (Sharm El-Sheikh)."),
+    activityMorning: "جولة خفيفة قرب مسجد الصحابة والسوق القديم والاتفاق على الأجرة قبل الركوب." if ar else ("Прогулка у мечети Аль-Сахаба и Старого рынка, цена такси фиксируется заранее." if ru else "Easy walk near Al-Sahaba Mosque and Old Market; agree taxi fare before boarding."),
+    activityEvening: "عشاء محلي ومراجعة حجز الطيران والتأشيرة إن كنت تتجه للقاهرة." if ar else ("Ужин и проверка полной визы Египта, если планируется вылет в Каир." if ru else "Local dinner and confirm you hold a full Egypt visa if flying to Cairo.")
+  },
+  {
+    id: "dahab",
+    downtownEstimateValid: false,
+    label: "دهب (~1–1.5 ساعة)" if ar else ("Дахаб (~1–1,5 ч)" if ru else "Dahab (~1–1.5h)"),
+    driverAr: "من فضلك، إلى دهب مباشرة.",
+    driverLocal: "من فضلك، إلى دهب مباشرة." if ar else ("Пожалуйста, отвезите меня прямо в Дахаб." if ru else "Please take me directly to Dahab."),
+    activityMorning: "احتفظ بجواز السفر على نقاط التفتيش في الطريق من شرم الشيخ إلى دهب." if ar else ("Держите оригинал паспорта под рукой для проверок на дороге из Шарма." if ru else "Keep your original passport accessible for road checkpoints from SSH to Dahab."),
+    activityEvening: "تمشية على الممشى البحري في دهب واستقرار بعد الطريق." if ar else ("Спокойная прогулка вдоль набережной Дахаба и отдых после дороги." if ru else "Relaxed stroll along Dahab's seafront walkway after the transfer.")
+  }
+] -%}
+
+{%- set airports = [
+  { "id": "cai", "code": "CAI", "label": "مطار القاهرة (CAI)" if ar else ("Каир (CAI)" if ru else "Cairo (CAI)"), "districts": districts },
+  { "id": "hrg", "code": "HRG", "label": "مطار الغردقة (HRG)" if ar else ("Хургада (HRG)" if ru else "Hurghada (HRG)"), "districts": hrgDistricts },
+  { "id": "ssh", "code": "SSH", "label": "مطار شرم الشيخ (SSH)" if ar else ("Шарм-эль-Шейх (SSH)" if ru else "Sharm (SSH)"), "districts": sshDistricts }
+] -%}

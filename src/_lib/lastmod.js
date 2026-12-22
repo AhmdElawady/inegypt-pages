@@ -27,13 +27,36 @@ function textFiles(item) {
     return [input, "src/_includes/pages/metro-calculator.njk", "src/_data/metro.json",
       "src/_data/atoms.json", "src/assets/js/metro-fare.js"];
   }
+  if (name === "guides/egypt-prices") {
+    return [input, "src/_includes/components/budget-calculator.njk",
+      "src/_data/atoms.json", "src/assets/js/budget-calc.js"].filter((f) => fs.existsSync(f));
+  }
+  if (name === "guides/cairo-airport-to-city") {
+    return [input, "src/_includes/components/airport-driver-card.njk",
+      "src/_data/atoms.json", "src/assets/js/driver-card.js"].filter((f) => fs.existsSync(f));
+  }
+  if (name === "guides/gem-and-pyramids") {
+    return [input, "src/_includes/components/giza-day-calculator.njk",
+      "src/_data/atoms.json", "src/assets/js/budget-calc.js"].filter((f) => fs.existsSync(f));
+  }
+  if (name === "guides/check-your-egypt-itinerary") {
+    return [input, "src/_data/atoms.json", "src/assets/js/itinerary-check.js"].filter((f) => fs.existsSync(f));
+  }
+  if (name === "guides/first-day-in-egypt") {
+    return [input, "src/_includes/pages/first-day-planner.njk",
+      "src/_data/atoms.json", "src/assets/js/first-day.js"].filter((f) => fs.existsSync(f));
+  }
+  if (name === "guides/egypt-trip-budget-calculator") {
+    return [input, "src/_includes/pages/trip-budget-calculator.njk",
+      "src/_data/atoms.json", "src/assets/js/trip-budget.js"].filter((f) => fs.existsSync(f));
+  }
   const data = {
     "index": `src/_data/home/${lang}.json`,
     "support": "src/_data/support.json",
     "whats-new": "src/_data/releases.json",
-    "guides/index": "src/_data/guideIndex.json",
+    "guides/index": ["src/_data/guideIndex.json", "src/_data/tools.json"],
   }[name] || `src/_data/${name}/${lang}.json`;
-  return [input, data].filter((f) => fs.existsSync(f));
+  return [input, ...(Array.isArray(data) ? data : [data])].filter((f) => fs.existsSync(f));
 }
 
 /** "2026-12-12", or "" when the date is not known. `item` is an entry of collections.all. */

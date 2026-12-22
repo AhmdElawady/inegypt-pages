@@ -6,8 +6,15 @@
     "ct": "web_guide_airport",
     "thumb": "photos/P20",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Cairo Airport", "to the city"],
-    "shareSubtitle": ["Taxi, ride-hailing or public transport.", "See your options and what to pay."],
+    "updatedOn": "2026-12-22",
+    "shareTitle": [
+      "Cairo Airport",
+      "to the city"
+    ],
+    "shareSubtitle": [
+      "Taxi, ride-hailing or public transport.",
+      "See your options and what to pay."
+    ],
     "thumbAlt": "",
     "atoms": [
       "price_airport_taxi",
@@ -20,9 +27,29 @@
     "ar": {
       "title": "كيف أصل من مطار القاهرة إلى المدينة؟",
       "short": "التاكسي أو تطبيقات التوصيل أو الأتوبيس والمترو، وكم تدفع",
-      "shareTitle": ["من مطار القاهرة", "إلى وسط البلد"],
-      "shareSubtitle": ["تاكسي أو تطبيقات توصيل أو مواصلات عامة.", "اعرف خياراتك وكم تدفع."]
-    }
+      "shareTitle": [
+        "من مطار القاهرة",
+        "إلى وسط البلد"
+      ],
+      "shareSubtitle": [
+        "تاكسي أو تطبيقات توصيل أو مواصلات عامة.",
+        "اعرف خياراتك وكم تدفع."
+      ]
+    },
+    "ru": {
+      "title": "Как добраться из аэропорта Каира в город?",
+      "short": "Такси, приложения, автобус и метро: варианты, время и цены",
+      "shareTitle": [
+        "Аэропорт Каира",
+        "путь в город"
+      ],
+      "shareSubtitle": [
+        "Такси, приложения или метро.",
+        "Все варианты, время и цены."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "airport CAI taxi Uber InDrive transfer terminal pickup driver card аэропорт трансфер такси карточка مطار القاهرة تاكسي اوبر"
   },
   "cairo-metro": {
     "title": "How does the Cairo Metro work, and what does a ticket cost?",
@@ -30,8 +57,14 @@
     "ct": "web_guide_metro",
     "thumb": "photos/P15",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Cairo Metro", "fares and routes"],
-    "shareSubtitle": ["Ticket prices by station count,", "where to change and how to ride."],
+    "shareTitle": [
+      "Cairo Metro",
+      "fares and routes"
+    ],
+    "shareSubtitle": [
+      "Ticket prices by station count,",
+      "where to change and how to ride."
+    ],
     "thumbAlt": "",
     "atoms": [
       "price_metro_single_journey",
@@ -44,9 +77,29 @@
     "ar": {
       "title": "كيف يعمل مترو القاهرة، وكم سعر التذكرة؟",
       "short": "الخطوط، والأسعار حسب عدد المحطات، وطريقة الركوب",
-      "shareTitle": ["مترو القاهرة", "الأسعار والخطوط"],
-      "shareSubtitle": ["سعر التذكرة حسب عدد المحطات،", "وأماكن التبديل وطريقة الركوب."]
-    }
+      "shareTitle": [
+        "مترو القاهرة",
+        "الأسعار والخطوط"
+      ],
+      "shareSubtitle": [
+        "سعر التذكرة حسب عدد المحطات،",
+        "وأماكن التبديل وطريقة الركوب."
+      ]
+    },
+    "ru": {
+      "title": "Как работает метро Каира и сколько стоит билет?",
+      "short": "Линии, тарифы по числу станций, пересадки и правила проезда",
+      "shareTitle": [
+        "Метро Каира",
+        "линии и тарифы"
+      ],
+      "shareSubtitle": [
+        "Цена билета по станциям,",
+        "пересадки и как ехать."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "metro subway lines fare ticket stations Adly Mansour Shohadaa Sadat Maadi метро линии билет пересадка مترو القاهرة تذكرة خطوط"
   },
   "egypt-prices": {
     "title": "What do things cost in Egypt?",
@@ -54,17 +107,44 @@
     "ct": "web_guide_prices",
     "thumb": "photos/P21",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["What things", "cost in Egypt"],
-    "shareSubtitle": ["Price ranges for transport, food,", "tips and sights, with sources and dates."],
+    "updatedOn": "2026-12-22",
+    "shareTitle": [
+      "What things",
+      "cost in Egypt"
+    ],
+    "shareSubtitle": [
+      "Price ranges for transport, food,",
+      "tips and sights, with sources and dates."
+    ],
     "thumbAlt": "",
     "atoms": "prices",
     "first": "Fair price ranges in Egyptian pounds for transport, food, tips and sights, each with the month it was checked.",
     "ar": {
       "title": "كم تكلّف الأشياء في مصر؟",
       "short": "نطاقات أسعار مناسبة للمواصلات والطعام والبقشيش والمزارات",
-      "shareTitle": ["كم تكلّف الأشياء", "في مصر؟"],
-      "shareSubtitle": ["أسعار المواصلات والأكل والبقشيش والمزارات،", "مع المصادر وتواريخ المراجعة."]
-    }
+      "shareTitle": [
+        "كم تكلّف الأشياء",
+        "في مصر؟"
+      ],
+      "shareSubtitle": [
+        "أسعار المواصلات والأكل والبقشيش والمزارات،",
+        "مع المصادر وتواريخ المراجعة."
+      ]
+    },
+    "ru": {
+      "title": "Сколько все стоит в Египте?",
+      "short": "Честные цены на транспорт, еду, чаевые и билеты плюс калькулятор бюджета",
+      "shareTitle": [
+        "Цены в Египте",
+        "и калькулятор"
+      ],
+      "shareSubtitle": [
+        "Транспорт, еда, чаевые и билеты",
+        "с источниками и датами."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "prices cost budget money cash tip tipping restaurant water SIM eSIM taxi цены бюджет сколько стоит чаевые сим карта сим-карта есим الأسعار الميزانية بقشيش شريحة"
   },
   "egypt-trains": {
     "title": "How do trains in Egypt work, and how can visitors book tickets?",
@@ -72,8 +152,15 @@
     "ct": "web_guide_trains",
     "thumb": "photos/P18",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Trains in Egypt", "and how to book"],
-    "shareSubtitle": ["Cairo to Alexandria, Luxor & Aswan,", "official booking channels and station tips."],
+    "updatedOn": "2026-12-22",
+    "shareTitle": [
+      "Trains in Egypt",
+      "and how to book"
+    ],
+    "shareSubtitle": [
+      "Cairo to Alexandria, Luxor & Aswan,",
+      "official booking channels and station tips."
+    ],
     "thumbAlt": "",
     "atoms": [
       "process_enr_official_booking",
@@ -86,9 +173,29 @@
     "ar": {
       "title": "كيف تعمل قطارات مصر، وكيف تحجز تذكرة؟",
       "short": "خطوط السكك الحديدية، قطارات النوم، والقنوات الرسمية للحجز",
-      "shareTitle": ["قطارات مصر", "وطرق الحجز"],
-      "shareSubtitle": ["القاهرة إلى الإسكندرية والأقصر وأسوان،", "القنوات الرسمية ونصائح المحطة."]
-    }
+      "shareTitle": [
+        "قطارات مصر",
+        "وطرق الحجز"
+      ],
+      "shareSubtitle": [
+        "القاهرة إلى الإسكندرية والأقصر وأسوان،",
+        "القنوات الرسمية ونصائح المحطة."
+      ]
+    },
+    "ru": {
+      "title": "Как работают поезда в Египте и как купить билет?",
+      "short": "Поезда ENR, спальные вагоны Abela, паспортные правила и вокзалы",
+      "shareTitle": [
+        "Поезда Египта",
+        "как купить билет"
+      ],
+      "shareSubtitle": [
+        "Каир, Александрия, Луксор и Асуан,",
+        "кассы и спальные поезда."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "trains ENR sleeper Abela Ramses Bashtil ticket booking passport Luxor Aswan Alexandria поезда вокзал Рамсес спальный билет قطارات حجز تذكرة"
   },
   "egypt-scams": {
     "title": "What are the most common tourist scams in Egypt, and how do you avoid them?",
@@ -96,8 +203,14 @@
     "ct": "web_guide_scams",
     "thumb": "photos/P07",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Common scams", "in Egypt"],
-    "shareSubtitle": ["Taxis, sights, stations and money:", "practical rules to avoid overpaying."],
+    "shareTitle": [
+      "Common scams",
+      "in Egypt"
+    ],
+    "shareSubtitle": [
+      "Taxis, sights, stations and money:",
+      "practical rules to avoid overpaying."
+    ],
     "thumbAlt": "",
     "atoms": [
       "scam_airport_taxi",
@@ -110,9 +223,29 @@
     "ar": {
       "title": "ما أشهر حيل السائحين في مصر، وكيف تتجنبها؟",
       "short": "تاكسي المطار والأهرامات ومحطات القطار وماكينات الصرف وقواعد التسوق",
-      "shareTitle": ["أشهر حيل السائحين", "في مصر"],
-      "shareSubtitle": ["التاكسي والمزارات والمحطات والمال:", "قواعد عملية لتتجنب دفع أكثر من اللازم."]
-    }
+      "shareTitle": [
+        "أشهر حيل السائحين",
+        "في مصر"
+      ],
+      "shareSubtitle": [
+        "التاكسي والمزارات والمحطات والمال:",
+        "قواعد عملية لتتجنب دفع أكثر من اللازم."
+      ]
+    },
+    "ru": {
+      "title": "Какие частые уловки встречаются в Египте и как их избежать?",
+      "short": "Такси, пирамиды, вокзалы, банкоматы и покупки: практичные правила",
+      "shareTitle": [
+        "Частые уловки",
+        "в Египте"
+      ],
+      "shareSubtitle": [
+        "Такси, билеты, вокзалы и деньги:",
+        "как не переплачивать."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "scams tourist overcharge taxi ATM DCC free gift haggle fake tickets мошенничество развод обман банкомат نصب احتيال فصال"
   },
   "egypt-emergency-numbers": {
     "title": "What are the emergency numbers in Egypt?",
@@ -120,8 +253,14 @@
     "ct": "web_guide_emergency",
     "thumb": "photos/P22",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Emergency numbers", "in Egypt"],
-    "shareSubtitle": ["112, Police, Ambulance, Tourist Police", "and official hotlines, with sources."],
+    "shareTitle": [
+      "Emergency numbers",
+      "in Egypt"
+    ],
+    "shareSubtitle": [
+      "112, Police, Ambulance, Tourist Police",
+      "and official hotlines, with sources."
+    ],
     "thumbAlt": "",
     "atoms": [
       "emergency_unified",
@@ -134,18 +273,45 @@
     "ar": {
       "title": "ما هي أرقام الطوارئ في مصر؟",
       "short": "112، الشرطة 122، الإسعاف 123، شرطة السياحة 126، والخط الساخن 19654",
-      "shareTitle": ["أرقام الطوارئ", "في مصر"],
-      "shareSubtitle": ["112 والشرطة والإسعاف وشرطة السياحة", "والخطوط الساخنة الرسمية."]
-    }
+      "shareTitle": [
+        "أرقام الطوارئ",
+        "في مصر"
+      ],
+      "shareSubtitle": [
+        "112 والشرطة والإسعاف وشرطة السياحة",
+        "والخطوط الساخنة الرسمية."
+      ]
+    },
+    "ru": {
+      "title": "Какие экстренные номера действуют в Египте?",
+      "short": "112, полиция 122, скорая 123, туристическая полиция 126 и 19654",
+      "shareTitle": [
+        "Экстренные",
+        "номера Египта"
+      ],
+      "shareSubtitle": [
+        "112, полиция, скорая, турполиция",
+        "и официальные горячие линии."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "emergency police ambulance fire tourist police 112 122 123 126 19654 hotline card экстренные номера полиция скорая помощь طوارئ شرطة اسعاف"
   },
   "gem-and-pyramids": {
     "title": "How do you visit the Grand Egyptian Museum and Giza Pyramids?",
-    "short": "Cashless timed tickets, 700 EGP entry, getting there & camel prices",
+    "short": "Cashless timed tickets, {price_giza_plateau_area_entry_foreign_adult} entry, getting there & camel prices",
     "ct": "web_guide_gem",
     "thumb": "photos/P23",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["GEM & Giza", "Pyramids guide"],
-    "shareSubtitle": ["Cashless timed entry, official prices,", "routes and scams to avoid."],
+    "updatedOn": "2026-12-22",
+    "shareTitle": [
+      "GEM & Giza",
+      "Pyramids guide"
+    ],
+    "shareSubtitle": [
+      "Cashless timed entry, official prices,",
+      "routes and scams to avoid."
+    ],
     "thumbAlt": "",
     "atoms": [
       "process_gem_timed_entry",
@@ -156,10 +322,30 @@
     "first": "Giza Plateau foreign adult entry is {price_giza_plateau_area_entry_foreign_adult} (card/online only); GEM requires timed entry.",
     "ar": {
       "title": "كيف تزور المتحف المصري الكبير وأهرامات الجيزة؟",
-      "short": "التذاكر غير النقدية بموعد محدد، ودخول الجيزة 700 جنيه، والوصول وأسعار الجمال",
-      "shareTitle": ["المتحف الكبير", "وأهرامات الجيزة"],
-      "shareSubtitle": ["الحجز المسبق غير النقدي، والأسعار الرسمية،", "وطرق الوصول والحيل التي تتجنبها."]
-    }
+      "short": "التذاكر غير النقدية بموعد محدد، ودخول الجيزة {price_giza_plateau_area_entry_foreign_adult}، والوصول وأسعار الجمال",
+      "shareTitle": [
+        "المتحف الكبير",
+        "وأهرامات الجيزة"
+      ],
+      "shareSubtitle": [
+        "الحجز المسبق غير النقدي، والأسعار الرسمية،",
+        "وطرق الوصول والحيل التي تتجنبها."
+      ]
+    },
+    "ru": {
+      "title": "Как посетить Большой Египетский музей и пирамиды Гизы?",
+      "short": "Безналичные билеты, вход в Гизу {price_giza_plateau_area_entry_foreign_adult}, планы дня и расчет бюджета",
+      "shareTitle": [
+        "GEM и пирамиды",
+        "Гизы"
+      ],
+      "shareSubtitle": [
+        "Онлайн-билеты, расписание дня,",
+        "буфер времени и цены."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "GEM Grand Egyptian Museum Giza Pyramids Sphinx Giza tickets cashless timed entry camel пирамида пирамиды Гиза GEM билеты верблюд المتحف الكبير أهرامات الجيزة تذاكر"
   },
   "check-your-egypt-itinerary": {
     "title": "Made an Egypt itinerary with ChatGPT? How to check if it actually works",
@@ -167,15 +353,36 @@
     "ct": "web_guide_itinerary",
     "thumb": "photos/P02",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Check your", "Egypt itinerary"],
-    "shareSubtitle": ["Spot impossible day trips, Friday hours", "and traffic traps before you fly."],
+    "updatedOn": "2026-12-22",
+    "shareTitle": [
+      "Check your",
+      "Egypt itinerary"
+    ],
+    "shareSubtitle": [
+      "Spot impossible day trips, Friday hours",
+      "and traffic traps before you fly."
+    ],
     "thumbAlt": "",
     "atoms": [
       "process_gem_timed_entry",
       "process_enr_official_booking",
       "warning_alexandria_tram_suspended"
     ],
-    "first": "Paste any ChatGPT or blog itinerary into InEgypt's Bring your plan to check travel times and dates."
+    "first": "Paste any ChatGPT or blog itinerary into InEgypt's Bring your plan to check travel times and dates.",
+    "ru": {
+      "title": "Составили маршрут по Египту в ChatGPT? Проверьте его онлайн",
+      "short": "Интерактивная проверка 7 частых ошибок ИИ-маршрутов и исправленный план на 3 дня в Каире",
+      "shareTitle": [
+        "Проверка плана",
+        "по Египту"
+      ],
+      "shareSubtitle": [
+        "Найдите ошибки с Луксором,",
+        "пятницей и пробками Каира."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "itinerary checker ChatGPT AI plan Friday Luxor day trip traffic Raml tram проверка маршрута план чатгпт فحص خطة الرحلة"
   },
   "getting-around-egypt": {
     "title": "How do you travel between cities in Egypt?",
@@ -183,8 +390,14 @@
     "ct": "web_guide_getting_around",
     "thumb": "photos/P04",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Getting around", "between cities"],
-    "shareSubtitle": ["Trains, intercity coaches and flights", "for Cairo, Luxor, Aswan & the coast."],
+    "shareTitle": [
+      "Getting around",
+      "between cities"
+    ],
+    "shareSubtitle": [
+      "Trains, intercity coaches and flights",
+      "for Cairo, Luxor, Aswan & the coast."
+    ],
     "thumbAlt": "",
     "atoms": [
       "process_enr_official_booking",
@@ -195,9 +408,29 @@
     "ar": {
       "title": "كيف تتنقل بين المدن في مصر؟",
       "short": "القطارات وقطارات النوم وأتوبيسات السفر والطيران الداخلي عبر مصر",
-      "shareTitle": ["التنقل بين المدن", "في مصر"],
-      "shareSubtitle": ["القطارات وأتوبيسات السفر والطيران", "بين القاهرة والأقصر وأسوان والسواحل."]
-    }
+      "shareTitle": [
+        "التنقل بين المدن",
+        "في مصر"
+      ],
+      "shareSubtitle": [
+        "القطارات وأتوبيسات السفر والطيران",
+        "بين القاهرة والأقصر وأسوان والسواحل."
+      ]
+    },
+    "ru": {
+      "title": "Как передвигаться между городами Египта?",
+      "short": "Поезда ENR, спальные вагоны, автобусы и внутренние рейсы по стране",
+      "shareTitle": [
+        "Транспорт между",
+        "городами Египта"
+      ],
+      "shareSubtitle": [
+        "Поезда, автобусы и авиарейсы:",
+        "Каир, Луксор, Асуан и море."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "intercity transport bus coach GoBus SuperJet train flight Hurghada Sharm Dahab Alexandria транспорт автобус перелет Хургада Шарм مواصلات اتوبيس سفر"
   },
   "living-in-cairo-transit": {
     "title": "Living in Cairo without a car: Metro, Monorail, LRT, BRT and fair fares",
@@ -205,8 +438,14 @@
     "ct": "web_guide_expat_cairo",
     "thumb": "photos/P15",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Cairo transit", "for residents"],
-    "shareSubtitle": ["Metro, Monorail, LRT, BRT, metered taxis", "and official fare rules."],
+    "shareTitle": [
+      "Cairo transit",
+      "for residents"
+    ],
+    "shareSubtitle": [
+      "Metro, Monorail, LRT, BRT, metered taxis",
+      "and official fare rules."
+    ],
     "thumbAlt": "",
     "atoms": [
       "price_metro_single_journey",
@@ -214,7 +453,21 @@
       "price_city_taxi_metered",
       "contact_cairo_transport_complaints"
     ],
-    "first": "Cross Greater Cairo by Metro ({price_metro_single_journey}), LRT, Monorail, BRT, or metered taxi."
+    "first": "Cross Greater Cairo by Metro ({price_metro_single_journey}), LRT, Monorail, BRT, or metered taxi.",
+    "ru": {
+      "title": "Жизнь в Каире без машины: метро, монорельс, LRT, BRT и такси",
+      "short": "Гид для экспатов и резидентов по рельсовому транспорту и тарифам Каира",
+      "shareTitle": [
+        "Транспорт Каира",
+        "для резидентов"
+      ],
+      "shareSubtitle": [
+        "Метро, монорельс, LRT, BRT,",
+        "такси по счетчику и жалобы."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "expat resident living Cairo car-free metro LRT monorail BRT microbus tariff 15496 жизнь в Каире резидент монорельс микроавтобус اقامة القاهرة"
   },
   "apps-for-egypt": {
     "title": "Which apps do you need for visiting Egypt?",
@@ -222,14 +475,188 @@
     "ct": "web_guide_apps",
     "thumb": "photos/P05",
     "publishedOn": "2026-12-11",
-    "shareTitle": ["Apps for", "visiting Egypt"],
-    "shareSubtitle": ["Uber, Google Maps, official ticket sites", "and InEgypt: what each app does."],
+    "shareTitle": [
+      "Apps for",
+      "visiting Egypt"
+    ],
+    "shareSubtitle": [
+      "Uber, Google Maps, official ticket sites",
+      "and InEgypt: what each app does."
+    ],
     "thumbAlt": "",
     "atoms": [
       "price_airport_taxi",
       "price_metro_single_journey",
       "price_sim_card_tourist"
     ],
-    "first": "The practical app stack for Egypt: Uber/InDrive, Google Maps, Google Translate, official ticket portals, and InEgypt."
+    "first": "The practical app stack for Egypt: Uber/InDrive, Google Maps, Google Translate, official ticket portals, and InEgypt.",
+    "ru": {
+      "title": "Какие приложения нужны для поездки в Египет?",
+      "short": "Честный разбор: такси, карты, билеты, переводчик и планирование",
+      "shareTitle": [
+        "Приложения",
+        "для Египта"
+      ],
+      "shareSubtitle": [
+        "Uber, карты, официальные сайты",
+        "и InEgypt: что для чего нужно."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "apps SIM eSIM Vodafone Orange e& Egypt Uber InDrive Google Maps Translate offline iPhone приложения сим карта сим-карта сим-карты есим интернет تطبيقات شريحة نت"
+  },
+  "luxor-and-aswan": {
+    "title": "How do you plan Luxor and Aswan realistically?",
+    "short": "East vs West Bank pacing, trains & cruise transfers, Aswan feluccas and a 4-day plan",
+    "ct": "web_guide_luxor_aswan",
+    "thumb": "photos/P32",
+    "publishedOn": "2026-12-22",
+    "shareTitle": [
+      "Luxor & Aswan",
+      "4-day plan"
+    ],
+    "shareSubtitle": [
+      "East vs West Bank pacing, trains,",
+      "Aswan highlights and fair ride prices."
+    ],
+    "thumbAlt": "",
+    "atoms": [
+      "process_enr_official_booking",
+      "price_major_sites",
+      "price_temples",
+      "price_horse_carriage",
+      "price_felucca_hour"
+    ],
+    "first": "Give Luxor and Aswan at least 4 days: split East and West Banks in Luxor, then transfer south by train or car to Aswan.",
+    "ru": {
+      "title": "Как разумно спланировать Луксор и Асуан?",
+      "short": "Восточный и Западный берега, поезда и трансферы, фелуки в Асуане и план на 4 дня",
+      "shareTitle": [
+        "Луксор и Асуан",
+        "план на 4 дня"
+      ],
+      "shareSubtitle": [
+        "Разделение берегов, поезда,",
+        "достопримечательности и честные цены."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "Luxor Aswan Valley of the Kings Karnak Philae Abu Simbel Edfu Kom Ombo felucca cruise 4 days Луксор Асуан Карнак Долина Царей Филе фелука الأقصر أسوان"
+  },
+  "7-day-egypt-itinerary": {
+    "title": "What does a realistic 7-day Egypt itinerary look like?",
+    "short": "Cairo, Giza, Luxor & Aswan in one balanced week without transit burnout",
+    "ct": "web_guide_7day",
+    "thumb": "photos/P05",
+    "publishedOn": "2026-12-22",
+    "shareTitle": [
+      "7-day Egypt",
+      "itinerary"
+    ],
+    "shareSubtitle": [
+      "Cairo, Giza, Luxor and Aswan",
+      "with realistic pacing and buffers."
+    ],
+    "thumbAlt": "",
+    "atoms": [
+      "process_gem_timed_entry",
+      "price_giza_plateau_area_entry_foreign_adult",
+      "process_enr_official_booking",
+      "price_airport_taxi",
+      "price_felucca_hour"
+    ],
+    "first": "Split 7 days cleanly: 3 days Cairo & Giza, 2 days Luxor, 2 days Aswan.",
+    "ru": {
+      "title": "Как выглядит реалистичный маршрут по Египту на 7 дней?",
+      "short": "Каир, Гиза, Луксор и Асуан за одну неделю без спешки и лишних переездов",
+      "shareTitle": [
+        "Египет за 7 дней",
+        "готовый маршрут"
+      ],
+      "shareSubtitle": [
+        "Каир, Гиза, Луксор и Асуан",
+        "с реальным темпом и запасом времени."
+      ],
+      "publishedOn": "2026-12-22"
+    },
+    "keywords": "7 days seven days 7 day one week itinerary plan Cairo Giza Luxor Aswan 5 days 10 days 7 дней неделя маршрут план 7 أيام أسبوع خطة رحلة"
+  },
+  "hurghada-travel-guide": {
+    "title": "How do you plan Hurghada, airport transfers and a Luxor trip?",
+    "short": "HRG hotel zones, transfer rules, Luxor day-trip vs overnight reality, dated visa and meal prices",
+    "ct": "web_guide_hurghada",
+    "thumb": "photos/P24",
+    "publishedOn": "2026-12-22",
+    "shareTitle": [
+      "Hurghada",
+      "travel guide"
+    ],
+    "shareSubtitle": [
+      "Hotel zones, HRG transfers, visa,",
+      "and Hurghada to Luxor reality."
+    ],
+    "thumbAlt": "",
+    "keywords": "Hurghada HRG Red Sea El Gouna Makadi Sahl Hasheesh Soma Bay Luxor excursion visa SIM Хургада Эль-Гуна Макади Луксор экскурсия Красное море الغردقة",
+    "atoms": [
+      "price_visa_on_arrival",
+      "process_entry_visa_and_passport",
+      "warning_red_sea_excursion_inclusions",
+      "price_sim_card_tourist",
+      "price_local_restaurant",
+      "price_bottled_water"
+    ],
+    "first": "Hurghada has no passenger rail. Confirm HRG airport transfer quotes in writing by hotel zone, check the {price_visa_on_arrival} visa rule, and allow 4 to 4.5 hours each way by road for Luxor.",
+    "ru": {
+      "title": "Как спланировать Хургаду, трансфер и поездку в Луксор?",
+      "short": "Районы отелей, трансфер из HRG, экскурсия в Луксор одним днем или с ночевкой, виза и честные цены",
+      "publishedOn": "2026-12-22",
+      "shareTitle": [
+        "Хургада",
+        "гид по курорту"
+      ],
+      "shareSubtitle": [
+        "Районы, трансфер из HRG, виза",
+        "и поездка в Луксор."
+      ]
+    }
+  },
+  "sharm-el-sheikh-travel-guide": {
+    "title": "How do you plan Sharm El-Sheikh, the Sinai stamp and Cairo trips?",
+    "short": "Free 15-day Sinai stamp vs full visa, SSH zones, flight vs road to Cairo, and excursion checks",
+    "ct": "web_guide_sharm",
+    "thumb": "photos/P25",
+    "publishedOn": "2026-12-22",
+    "shareTitle": [
+      "Sharm El-Sheikh",
+      "travel guide"
+    ],
+    "shareSubtitle": [
+      "Free Sinai stamp vs full visa,",
+      "zones, Dahab and Cairo flights."
+    ],
+    "thumbAlt": "",
+    "keywords": "Sharm El Sheikh SSH Sinai stamp free 15 days Naama Bay Nabq Old Market Hadaba Sharks Bay Dahab Cairo flight Шарм-эль-Шейх Синайский штамп Наама-Бей Набк Каир Дахаб شرم الشيخ",
+    "atoms": [
+      "process_south_sinai_free_stamp",
+      "price_visa_on_arrival",
+      "warning_red_sea_excursion_inclusions",
+      "price_sim_card_tourist",
+      "price_local_restaurant",
+      "price_bottled_water"
+    ],
+    "first": "Eligible arrivals at SSH can request the free 15-day Sinai Only stamp covering Sharm and Dahab; leaving Sinai for Cairo or Luxor requires the standard {price_visa_on_arrival} Egypt tourist visa.",
+    "ru": {
+      "title": "Как спланировать Шарм-эль-Шейх, Синайский штамп и Каир?",
+      "short": "Бесплатный штамп на 15 дней или виза, районы SSH, перелет или автобус в Каир и чек-лист экскурсий",
+      "publishedOn": "2026-12-22",
+      "shareTitle": [
+        "Шарм-эль-Шейх",
+        "гид по курорту"
+      ],
+      "shareSubtitle": [
+        "Синайский штамп или виза,",
+        "районы, Дахаб и путь в Каир."
+      ]
+    }
   }
 }

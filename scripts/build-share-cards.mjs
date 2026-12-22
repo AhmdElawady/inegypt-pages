@@ -17,7 +17,7 @@ const HEADER = path.join(
 if (!process.argv.includes("--guides") && fs.existsSync(HEADER)) {
   const { width, height } = await sharp(HEADER).metadata();
   const w = Math.round((height * 1200) / 630);
-  for (const name of ["home", "home-ar"]) {
+  for (const name of ["home", "home-ar", "home-ru"]) {
     const out = `src/assets/share/${name}.png`;
     await sharp(HEADER).extract({ left: Math.round((width - w) / 2), top: 0, width: w, height }).resize(1200, 630)
       .flatten({ background: "#101C23" }).png({ compressionLevel: 9, palette: true, quality: 92, dither: 0.6 }).toFile(out);
@@ -31,10 +31,19 @@ if (!process.argv.includes("--guides") && fs.existsSync(HEADER)) {
   );
 }
 for (const [slug, guide] of Object.entries(guideIndex)) {
-  for (const [locale, copy] of [["en", guide], ["ar", guide.ar]]) {
+  for (const [locale, copy] of [["en", guide], ["ar", guide.ar], ["ru", guide.ru]]) {
     if (!copy?.shareTitle) continue;
     const rtl = locale === "ar";
-    cards.push({ name: rtl ? `${slug}-ar` : slug, rtl, title: copy.shareTitle, sub: copy.shareSubtitle, photo: guide.thumb, position: "centre" });
+    cards.push({ name: locale === "en" ? slug : `${slug}-${locale}`, rtl, title: copy.shareTitle, sub: copy.shareSubtitle, photo: guide.thumb, position: "centre" });
+  }
+}
+const tools = JSON.parse(fs.readFileSync("src/_data/tools.json", "utf8"));
+for (const tool of tools) {
+  if (!tool.thumb) continue;
+  for (const [locale, copy] of [["en", tool.en], ["ar", tool.ar], ["ru", tool.ru]]) {
+    if (!copy?.shareTitle) continue;
+    const rtl = locale === "ar";
+    cards.push({ name: locale === "en" ? tool.id : `${tool.id}-${locale}`, rtl, title: copy.shareTitle, sub: copy.shareSubtitle, photo: tool.thumb, position: "centre" });
   }
 }
 const images = JSON.parse(fs.readFileSync("src/_data/images.json", "utf8"));

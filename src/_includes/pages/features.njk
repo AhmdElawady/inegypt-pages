@@ -6,7 +6,9 @@
 {%- set fx = features[lang] -%}
 {%- set L = fx.labels -%}
 {%- set ar = lang == "ar" -%}
-{%- set ct = "web_ar_features" if ar else "web_features" -%}
+{%- set ru = lang == "ru" -%}
+{%- set notEn = lang != "en" -%}
+{%- set ct = "web_ar_features" if ar else ("web_ru_features" if ru else "web_features") -%}
 
 {%- macro tierBadge(tier, labels) -%}
   {%- if tier == "pro" -%}
@@ -79,7 +81,7 @@
           {%- endif %}
 
           {%- if it.link %}
-          {{ arrowLink(it.link.href | url, it.link.text, ar and it.link.enOnly) }}
+          {{ arrowLink(it.link.href | url, it.link.text, notEn and it.link.enOnly) }}
           {%- endif %}
         </div>
 

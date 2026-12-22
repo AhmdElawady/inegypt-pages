@@ -3,7 +3,8 @@
 {%- from "components/content.njk" import appbox with context -%}
 {%- from "components/identity.njk" import tile with context -%}
 {%- set ar = lang == "ar" -%}
-{%- set ct = "web_ar_whatsnew" if ar else "web_whatsnew" -%}
+{%- set ru = lang == "ru" -%}
+{%- set ct = "web_ar_whatsnew" if ar else ("web_ru_whatsnew" if ru else "web_whatsnew") -%}
 {%- set latest = releases.items[0] -%}
 {%- set secStyle = [
   { area: "plan", glyph: "sparkle-fill" },
@@ -16,16 +17,16 @@
     <header class="page-hero__head">
       <p class="page-label">
         {%- if latest -%}
-          {{ ("سجل التحديثات · الإصدار " + latest.version) if ar else ("Release notes · Version " + latest.version) }}
+          {{ ("سجل التحديثات · الإصدار " + latest.version) if ar else (("История версий · Версия " + latest.version) if ru else ("Release notes · Version " + latest.version)) }}
         {%- else -%}
-          {{ "سجل التحديثات" if ar else "Release notes" }}
+          {{ "سجل التحديثات" if ar else ("История версий" if ru else "Release notes") }}
         {%- endif -%}
       </p>
-      <h1 id="wn-title">{{ "الجديد في InEgypt" if ar else "What’s new in InEgypt" }}</h1>
-      <p class="lead">{{ "ملاحظات الإصدارات، الأحدث أولًا، بالكلمات نفسها المنشورة على App Store." if ar else "Release notes, newest first, in the same words as the App Store." }}</p>
+      <h1 id="wn-title">{{ "الجديد في InEgypt" if ar else ("Что нового в InEgypt" if ru else "What’s new in InEgypt") }}</h1>
+      <p class="lead">{{ "ملاحظات الإصدارات، الأحدث أولًا، بالكلمات نفسها المنشورة على App Store." if ar else ("Список обновлений, сначала новые, как в App Store." if ru else "Release notes, newest first, in the same words as the App Store.") }}</p>
       <div class="page-actions">
-        <a class="btn btn--plan" href="{{ ct | appLink }}">{% icon "arrow-circle-down-fill" %}<span>{{ "حمّل من App Store" if ar else "Get InEgypt" }}</span></a>
-        <a class="btn btn--quiet" href="{{ ('/features/' | localUrl(lang)) | url }}">{{ "استكشف المزايا" if ar else "Explore features" }}</a>
+        <a class="btn btn--plan" href="{{ ct | appLink }}">{% icon "arrow-circle-down-fill" %}<span>{{ "حمّل من App Store" if ar else ("Скачать в App Store" if ru else "Get InEgypt") }}</span></a>
+        <a class="btn btn--quiet" href="{{ ('/features/' | localUrl(lang)) | url }}">{{ "استكشف المزايا" if ar else ("Смотреть функции" if ru else "Explore features") }}</a>
       </div>
     </header>
 
@@ -33,16 +34,17 @@
     <div class="wn-list">
       {%- for r in releases.items %}
       {%- set useAr = ar and (r.notesAr or r.introAr) %}
-      {%- set notes = r.notesAr if useAr else r.notes %}
-      {%- set intro = r.introAr if useAr else r.intro %}
-      {%- set sections = r.sectionsAr if useAr else r.sections %}
-      <article class="card wn-release" id="v{{ r.version }}"{% if ar and not useAr %} lang="en" dir="ltr"{% endif %}>
+      {%- set useRu = ru and (r.notesRu or r.introRu) %}
+      {%- set notes = r.notesAr if useAr else (r.notesRu if useRu else r.notes) %}
+      {%- set intro = r.introAr if useAr else (r.introRu if useRu else r.intro) %}
+      {%- set sections = r.sectionsAr if useAr else (r.sectionsRu if useRu else r.sections) %}
+      <article class="card wn-release" id="v{{ r.version }}"{% if (ar and not useAr) or (ru and not useRu) %} lang="en" dir="ltr"{% endif %}>
         <div class="wn-release__head">
           <span class="page-label" dir="ltr" lang="en">v{{ r.version }}</span>
           <time class="wn-date" datetime="{{ r.date }}">{{ r.date | monthYear(lang) }}</time>
         </div>
 
-        <h2>{{ "الإصدار" if ar else "Version" }} <bdi dir="ltr">{{ r.version }}</bdi></h2>
+        <h2>{{ "الإصدار" if ar else ("Версия" if ru else "Version") }} <bdi dir="ltr">{{ r.version }}</bdi></h2>
 
         {%- if intro %}<p class="wn-release__intro">{{ intro }}</p>{% endif %}
         {%- for p in notes %}<p class="wn-release__intro">{{ p }}</p>{% endfor %}
@@ -73,6 +75,8 @@
     <div class="page-close">
       {%- if ar %}
       {{ appbox("جرّب الإصدار 3.14 على iPhone وiPad", ["خطط رحلات تلقائية أو الصق خطة من ChatGPT", "أسعار القطارات حسب الدرجة ومسارات النقل عبر مصر", "دون إعلانات ودون أدوات تتبّع إعلاني"], ct, false, "ar") }}
+      {%- elif ru %}
+      {{ appbox("Попробуйте версию 3.14 на iPhone и iPad", ["Автомаршруты или импорт плана из ChatGPT", "Цены на поезда по классам и транспорт по всему Египту", "Без рекламы и рекламных трекеров"], ct, false, "ru") }}
       {%- else %}
       {{ appbox("Try version 3.14 on iPhone & iPad", ["Automatic trip plans or Bring your plan from ChatGPT", "ENR train fares by class & nationwide transit routes", "Zero ads and zero ad tracking"], ct, false, "en") }}
       {%- endif %}

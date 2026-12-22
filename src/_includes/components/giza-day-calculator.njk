@@ -1,0 +1,157 @@
+{#- Giza & Pyramids Sightseeing Day Cost Estimator (EN, AR & RU). Reuses the shared budget-calc.js module. -#}
+{%- set ar = lang == "ar" -%}
+{%- set ru = lang == "ru" -%}
+{%- set aEntry = atoms.atoms.price_giza_plateau_area_entry_foreign_adult -%}
+{%- set aTaxi = atoms.atoms.price_city_taxi_metered -%}
+{%- set aWater = atoms.atoms.price_bottled_water -%}
+{%- set baseMin = (aEntry.min * 2) + aTaxi.min + (aWater.min * 2) -%}
+{%- set baseMax = (aEntry.max * 2) + aTaxi.max + (aWater.max * 2) -%}
+{%- set basePpMin = (baseMin / 2) | round -%}
+{%- set basePpMax = (baseMax / 2) | round -%}
+{%- set latestCheck = [aEntry.lastVerifiedAt, aTaxi.lastVerifiedAt, aWater.lastVerifiedAt] | sort | last -%}
+
+{%- set itemDefs = [
+  { id: "price_giza_plateau_area_entry_foreign_adult", basis: "per_person", defaultQty: 1, group: "core", isFood: false },
+  { id: "price_city_taxi_metered", basis: "per_vehicle", defaultQty: 1, group: "core", isFood: false },
+  { id: "price_bottled_water", basis: "per_person", defaultQty: 1, group: "core", isFood: false },
+  { id: "price_camel_ride_short", basis: "per_person", defaultQty: 0, group: "addon", isFood: false },
+  { id: "price_camel_tour", basis: "per_person", defaultQty: 0, group: "addon", isFood: false },
+  { id: "price_local_restaurant", basis: "per_person", defaultQty: 0, group: "addon", isFood: true },
+  { id: "price_tour_guide_day", basis: "per_item", defaultQty: 0, group: "addon", isFood: false },
+  { id: "price_private_driver_day", basis: "per_vehicle", defaultQty: 0, group: "addon", isFood: false }
+] -%}
+{%- set calcItems = [] -%}
+{%- for def in itemDefs -%}
+  {%- set atom = atoms.atoms[def.id] -%}
+  {%- if atom and atom.siteUsable -%}
+    {%- set at = atom | atomText(lang, atomsRu) -%}
+    {%- set _ = calcItems.push({
+      "id": def.id,
+      "title": at.title,
+      "min": atom.min,
+      "max": atom.max,
+      "currency": atom.currency,
+      "basis": def.basis,
+      "defaultQty": def.defaultQty,
+      "group": def.group,
+      "isFood": def.isFood,
+      "checkedAt": atom.lastVerifiedAt
+    }) -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- set calcCopy = {
+  lang: lang,
+  currency: "EGP",
+  defaultTravelers: 2,
+  pageUrl: (page.url | absUrl) + "#giza-cost-calculator",
+  title: "تقدير تكلفة يوم الجيزة والأهرامات" if ar else ("Оценка дня в Гизе" if ru else "Giza sightseeing day estimate"),
+  travelers: "عدد الزوار" if ar else ("Путешественники" if ru else "Travelers"),
+  ticketBaseTitle: "دخول هضبة الجيزة" if ar else ("Вход на плато Гиза" if ru else "Giza Plateau area entry"),
+  needsQuoteBadge: "أدخل السعر" if ar else ("Укажите цену" if ru else "Enter quote"),
+  coreHeading: "أساسيات يوم الأهرامات" if ar else ("Базовые траты на плато Гиза" if ru else "Core Giza Plateau items"),
+  addonHeading: "أضف جولة جمال أو غداءً أو مرشدًا أو سائقًا (5 خيارات)" if ar else ("Добавить верблюда, обед, гида или водителя (5 опций)" if ru else "Add camel ride, lunch, guide or driver (5 options)"),
+  totalLabel: "الإجمالي للبنود المختارة" if ar else ("Итого по выбранным пунктам" if ru else "Total for selected items"),
+  perPersonLabel: "لكل شخص" if ar else ("на человека" if ru else "per person"),
+  perVehicle: "لكل سيارة (لا يُضرب في العدد)" if ar else ("За машину (общая)" if ru else "Per car (shared)"),
+  perPerson: "لكل شخص" if ar else ("На человека" if ru else "Per person"),
+  perItem: "للمجموعة / لكل حجز" if ar else ("За группу / услугу" if ru else "Shared per group / item"),
+  perDay: "لكل يوم" if ar else ("В день" if ru else "Per day"),
+  fxSummary: "حوّل بسعر الصرف الذي تختاره" if ar else ("Перевести по своему курсу" if ru else "Convert with your own exchange rate"),
+  fxCodeLabel: "العملة" if ar else ("Валюта" if ru else "Currency"),
+  fxRateLabel: "كم جنيه يساوي 1" if ar else ("EGP за 1" if ru else "EGP per 1"),
+  fxUsing: "بسعر الصرف الذي أدخلته" if ar else ("По вашему курсу" if ru else "Using your rate"),
+  copyBtn: "انسخ التقدير" if ar else ("Копировать расчет" if ru else "Copy estimate"),
+  shareBtn: "شارك التقدير" if ar else ("Поделиться" if ru else "Share this estimate"),
+  resetBtn: "إعادة المثال" if ar else ("Сбросить пример" if ru else "Reset example"),
+  copiedMsg: "تم نسخ التقدير" if ar else ("Расчет скопирован" if ru else "Estimate copied"),
+  emptyNote: "أضف بندًا واحدًا على الأقل لحساب التكلفة." if ar else ("Выберите хотя бы один пункт для расчета." if ru else "Select at least one item to calculate a total."),
+  exclusions: "لا يشمل تذاكر المتحف المصري الكبير (GEM) أو دخول الأهرامات والمقابر ذات التذاكر المنفصلة. تحقّق من الأسعار الرسمية الحالية على tickets.gem.eg وegymonuments.gov.eg." if ar else ("Не включает билеты в Большой Египетский музей (GEM) и отдельные билеты внутрь пирамид и гробниц. Проверяйте цены на tickets.gem.eg и egymonuments.gov.eg." if ru else "Excludes Grand Egyptian Museum (GEM) timed-entry tickets and separately ticketed pyramid interiors or tombs. Check current official prices on tickets.gem.eg and egymonuments.gov.eg."),
+  exclusionsBase: "البنود المختارة فقط. تحقّق من الأسعار الرسمية الحالية على tickets.gem.eg وegymonuments.gov.eg." if ar else ("Только выбранные пункты. Проверяйте актуальные официальные цены на tickets.gem.eg и egymonuments.gov.eg." if ru else "Selected items only. Check current official prices on tickets.gem.eg and egymonuments.gov.eg."),
+  checkedLabel: "آخر مراجعة للأسعار" if ar else ("Цены проверены по" if ru else "Prices checked through"),
+  decrease: "تقليل" if ar else ("Уменьшить" if ru else "Decrease"),
+  increase: "زيادة" if ar else ("Увеличить" if ru else "Increase"),
+  categoryLabel: "فئة الزائر (لتذكرة هضبة الجيزة)" if ar else ("Категория билета (плато Гиза)" if ru else "Traveler category (Giza Plateau entry)"),
+  categoryQuoteLabel: "سعر تذكرة هضبة الجيزة لهذه الفئة (EGP)" if ar else ("Ваша цена входа на плато Гиза (EGP)" if ru else "Giza Plateau ticket for this category (EGP)"),
+  categoryQuotePlaceholder: "مثال: 350" if ar else ("например, 350" if ru else "e.g. 350"),
+  quotesHeading: "أضف تذاكر المتحف الكبير أو داخل الأهرامات (اختياري)" if ar else ("Добавить билеты в GEM или внутрь пирамид (необязательно)" if ru else "Add GEM or pyramid interior tickets (optional)"),
+  quotesSub: "لا نخمّن أسعار التذاكر غير المضمّنة في قاعدة الأسعار الموثقة: أدخل السعر الرسمي المعروض لك لإضافته للإجمالي." if ar else ("Мы не угадываем цены без проверенного источника: введите актуальную цену с официального сайта." if ru else "We do not guess unverified ticket prices: enter the official quote shown to you to include it in the total."),
+  quotePerPerson: "لكل شخص (EGP)" if ar else ("На человека (EGP)" if ru else "Per person (EGP)"),
+  unknownsLabel: "بنود لم تُحسب بعد (تحتاج سعرًا)" if ar else ("Не включено (нужна цена)" if ru else "Not yet included (needs quote)"),
+  officialSite: "الموقع الرسمي" if ar else ("Официальный сайт" if ru else "Official site"),
+  latestCheck: latestCheck
+} -%}
+
+{%- set calcCategories = [
+  { "id": "foreign_adult", "shortLabel": "أجنبي بالغ" if ar else ("Иностранный взрослый" if ru else "Foreign adult"), "label": ("أجنبي بالغ (" ~ aEntry.min ~ " EGP موثّق)") if ar else (("Иностранный взрослый (" ~ aEntry.min ~ " EGP)") if ru else ("Foreign adult (" ~ aEntry.min ~ " EGP verified)")) },
+  { "id": "foreign_student", "shortLabel": "طالب أجنبي" if ar else ("Иностранный студент" if ru else "Foreign student"), "label": "طالب أجنبي" if ar else ("Иностранный студент" if ru else "Foreign student") },
+  { "id": "egyptian_arab", "shortLabel": "مصري / عربي" if ar else ("Гражданин Египта / Араб" if ru else "Egyptian / Arab"), "label": "مصري / عربي" if ar else ("Гражданин Египта / Араб" if ru else "Egyptian / Arab") }
+] -%}
+
+{%- set calcCustomTickets = [
+  {
+    "id": "gem_ticket",
+    "title": "تذكرة المتحف المصري الكبير (GEM)" if ar else ("Билет в Большой Египетский музей (GEM)" if ru else "Grand Egyptian Museum (GEM) timed ticket"),
+    "basis": "per_person",
+    "placeholder": "EGP",
+    "sourceUrl": "https://tickets.gem.eg/",
+    "sourceLabel": "tickets.gem.eg"
+  },
+  {
+    "id": "pyramid_interior",
+    "title": "تذكرة دخول داخل أحد الأهرامات أو المقابر" if ar else ("Вход внутрь пирамиды или гробницы" if ru else "Pyramid interior or tomb ticket"),
+    "basis": "per_person",
+    "placeholder": "EGP",
+    "sourceUrl": "https://egymonuments.gov.eg/",
+    "sourceLabel": "egymonuments.gov.eg"
+  }
+] -%}
+
+<section class="budget-calc" id="giza-cost-calculator" aria-labelledby="giza-calc-title">
+  <div class="budget-calc__head">
+    <p class="page-label">{{ "أداة مجانية · تعمل في المتصفح" if ar else ("Бесплатный инструмент · без регистрации" if ru else "Free tool · No account needed") }}</p>
+    <h2 id="giza-calc-title">{{ "كم يكلّف يوم زيارة هضبة الجيزة؟" if ar else ("Сколько стоит день на плато Гиза?" if ru else "How much will our Giza sightseeing day cost?") }}</h2>
+    <p>{{ "تقدير لشخصين بالغين أجنبيين يشمل دخول هضبة الجيزة ومشوار تاكسي محلي وزجاجتي مياه، مع إمكانية إضافة الجمال أو المرشد أو السائق." if ar else ("Расчет для двух иностранных взрослых: вход на плато Гиза, местное такси и вода, плюс дополнительные опции." if ru else "Start with two foreign adults for Giza Plateau entry, one local taxi transfer and water, then add optional rides, lunch, a guide or a driver.") }}</p>
+  </div>
+
+  <div data-budget-static>
+    <div class="table-wrap"><table class="facts-table facts-table--prices">
+      <caption>{{ "مثال لشخصين بالغين أجنبيين (دخول المنطقة فقط)" if ar else ("Пример для двух взрослых иностранцев (только вход на территорию)" if ru else "Example for two foreign adults (plateau area entry only)") }}</caption>
+      <thead><tr><th scope="col">{{ "البند" if ar else ("Расход" if ru else "Selected expense") }}</th><th scope="col">{{ "التكلفة المقدّرة" if ar else ("Оценка" if ru else "Estimated cost") }}</th><th scope="col">{{ "التسعير" if ar else ("Расчет" if ru else "Basis") }}</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{ "تذكرتا دخول هضبة الجيزة (بالغان أجنبيان)" if ar else ("Два входных билета на плато Гиза" if ru else "Two Giza Plateau area entries (foreign adults)") }}</th>
+          <td class="num-cell"><bdi dir="ltr">{% if aEntry.min == aEntry.max %}{{ (aEntry.min * 2) | formatNum }} EGP{% else %}{{ (aEntry.min * 2) | formatNum }}–{{ (aEntry.max * 2) | formatNum }} EGP{% endif %}</bdi></td>
+          <td class="price-method">{{ "لكل شخص × 2" if ar else ("На человека × 2" if ru else "Per person × 2") }}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{ "تاكسي محلي واحد بعداد" if ar else ("Одна поездка на местном такси" if ru else "One local metered taxi transfer") }}</th>
+          <td class="num-cell"><bdi dir="ltr">{{ aTaxi.min }}–{{ aTaxi.max }} EGP</bdi></td>
+          <td class="price-method">{{ "لكل سيارة" if ar else ("За машину" if ru else "Per car") }}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{ "زجاجتا مياه معبأة" if ar else ("Две бутылки воды" if ru else "Two bottles of water") }}</th>
+          <td class="num-cell"><bdi dir="ltr">{{ aWater.min * 2 }}–{{ aWater.max * 2 }} EGP</bdi></td>
+          <td class="price-method">{{ "لكل شخص × 2" if ar else ("На человека × 2" if ru else "Per person × 2") }}</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>{{ "إجمالي البنود المختارة" if ar else ("Итого по выбранным пунктам" if ru else "Total selected expenses") }}</strong><div class="meta"><bdi dir="ltr">{{ basePpMin | formatNum }}–{{ basePpMax | formatNum }} EGP</bdi> {{ calcCopy.perPersonLabel }}</div></th>
+          <td class="num-cell"><strong><bdi dir="ltr">{{ baseMin | formatNum }}–{{ baseMax | formatNum }} EGP</bdi></strong></td>
+          <td class="meta">{{ calcCopy.exclusions }}</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div data-budget-app hidden></div>
+
+  <div class="budget-next">
+    <a class="arrow-link" href="#timed-plans">{{ "قارن الخطتين العمليتين ليوم الجيزة والمتحف الكبير" if ar else ("Сравнить два плана дня для Гизы и GEM" if ru else "Compare the two timed Giza + GEM day plans") }} <span aria-hidden="true">↓</span></a>
+    <a class="arrow-link" href="{{ '/guides/first-day-in-egypt/' | localUrl(lang) | url }}">{{ "جهّز حزمة وصول أول يوم في مصر" if ar else ("Собрать памятку первого дня в Египте" if ru else "Build a First-Day Arrival Pack") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+    <a class="arrow-link" href="{{ '/guides/egypt-trip-budget-calculator/' | localUrl(lang) | url }}">{{ "حاسبة ميزانية رحلة مصر متعددة الأيام" if ar else ("Калькулятор бюджета всей поездки по Египту" if ru else "Multi-day Egypt Trip Budget") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+    <a class="arrow-link" href="{{ '/guides/egypt-prices/' | localUrl(lang) | url }}#budget-calculator">{{ "حاسبة ميزانية أول يوم في القاهرة" if ar else ("Калькулятор бюджета в Каире" if ru else "Cairo First-Day Budget Calculator") }} <span aria-hidden="true">{% icon "arrow-right" %}</span></a>
+  </div>
+  <p class="small muted">{{ calcCopy.checkedLabel }} <time datetime="{{ latestCheck }}"><bdi>{{ latestCheck }}</bdi></time>. {{ calcCopy.exclusions }}</p>
+  <script id="budget-data" type="application/json">{{ { "items": calcItems, "copy": calcCopy, "categories": calcCategories, "categoryTicketId": "price_giza_plateau_area_entry_foreign_adult", "customTickets": calcCustomTickets } | json | safe }}</script>
+  <script type="module" src="{{ '/assets/js/budget-calc.js' | url }}?v={{ assetVersion.budget }}"></script>
+</section>

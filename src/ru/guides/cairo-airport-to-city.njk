@@ -1,0 +1,79 @@
+---
+footerQr: true
+qrCt: web_ru_guide_airport_qr
+layout: layouts/guide.njk
+shareImage: /assets/share/cairo-airport-to-city-ru.png
+permalink: /ru/guides/cairo-airport-to-city/index.html
+title: Как добраться из аэропорта Каира в город?
+description: Сравнение трансферов из аэропорта Каира в центр, Гизу, Маади и Новый Каир, инструкции по терминалам, карточка для водителя и советы по прибытию.
+lang: ru
+altUrls: { en: "/guides/cairo-airport-to-city/", ar: "/ar/guides/cairo-airport-to-city/", ru: "/ru/guides/cairo-airport-to-city/" }
+navCt: web_ru_guide_airport
+atomIds: [price_airport_taxi, scam_airport_taxi, warning_airport_taxi_meter, scam_ridehail_pickup, scam_different_destination]
+related: [egypt-scams, cairo-metro, egypt-prices, apps-for-egypt]
+---
+{%- from "components/content.njk" import appbox with context -%}
+{%- from "components/guide.njk" import source, watch with context -%}
+{%- set taxi = atoms.atoms.price_airport_taxi -%}
+{%- set meter = atoms.atoms.warning_airport_taxi_meter -%}
+<div class="answer">
+  <p class="lead" style="color: var(--ink)">Такси или машина из приложения от аэропорта Каира до <b>центра Каира</b> обычно стоит <bdi>{{ taxi | priceText }}</bdi> (оценка InEgypt, проверено {{ taxi.lastVerifiedAt | monthYear("ru") }}; поездки в Гизу, Маади и Новый Каир зависят от расстояния и пробок). Используйте официальную стоянку или приложение и игнорируйте предложения внутри терминала.</p>
+</div>
+
+<nav class="guide-jumps" aria-label="Разделы гида по аэропорту">
+  <a href="#airport-options">Варианты</a>
+  <a href="#airport-destinations">По районам Каира</a>
+  <a href="#terminal-pickup">Терминалы и багаж</a>
+  <a href="#driver-card">Карточка для водителя</a>
+</nav>
+
+<h2 id="airport-options">Как уехать из аэропорта</h2>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Способы добраться из аэропорта Каира (CAI) в город</caption>
+  <thead><tr><th scope="col">Способ</th><th scope="col">Чего ожидать</th><th scope="col">Ориентир цены</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Приложение такси</th><td>Цена видна до подтверждения, маршрут записывается.</td><td class="num-cell" rowspan="2"><bdi>{{ taxi | priceText }}</bdi><div class="meta">Центр Каира · {{ source(taxi) }}</div></td></tr>
+    <tr><th scope="row">Официальное белое такси</th><td>Работает по счетчику; договоритесь включить счетчик до старта.</td></tr>
+    <tr><th scope="row">Трансфер аэропорта</th><td>Фиксированная или договорная цена по району или классу машины.</td><td class="meta">{{ source(meter) }}</td></tr>
+    <tr><th scope="row">Автобус + метро</th><td>Самый бюджетный вариант с 1–2 пересадками; удобнее с легким багажом. <a href="{{ '/guides/cairo-metro-fare-calculator/' | localUrl(lang) | url }}">Калькулятор метро</a>.</td><td class="meta">Метро: <bdi>{{ atoms.atoms.price_metro_single_journey | priceText }}</bdi></td></tr>
+  </tbody>
+</table></div>
+<p><a class="arrow-link" href="{{ '/guides/egypt-prices/#budget-calculator' | localUrl(lang) | url }}">Рассчитать бюджет первого дня в Каире <span aria-hidden="true">→</span></a></p>
+
+<h2 id="airport-destinations">Время в пути по районам Каира</h2>
+<p>Длительность поездки сильно зависит от пробок (примерно 08:00–10:30 и 15:00–19:00 в будни). Для районов за пределами центра проверяйте точную цену в приложении перед подтверждением.</p>
+<div class="table-wrap"><table class="facts-table">
+  <caption>Ориентировочное время в пути из аэропорта Каира</caption>
+  <thead><tr><th scope="col">Район</th><th scope="col">Время в пути</th><th scope="col">Примечание</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Гелиополис и Наср-Сити</th><td>15–35 мин</td><td>Ближайшие районы к аэропорту; обычно дешевле центра.</td></tr>
+    <tr><th scope="row">Центр Каира и Замалек</th><td>30–60+ мин</td><td><bdi>{{ taxi | priceText }}</bdi> ({{ source(taxi) }}); базовый ориентир.</td></tr>
+    <tr><th scope="row">Новый Каир (Пятый квартал)</th><td>25–55 мин</td><td>К востоку от аэропорта по Suez Road или Ring Road.</td></tr>
+    <tr><th scope="row">Маади</th><td>40–75+ мин</td><td>Юг Каира. Сверьте цену в приложении до посадки.</td></tr>
+    <tr><th scope="row">Гиза и пирамиды</th><td>50–90+ мин</td><td>Противоположный берег Нила; заложите запас времени.</td></tr>
+  </tbody>
+</table></div>
+
+{% include "components/airport-driver-card.njk" %}
+
+<h2 id="terminal-pickup">Терминалы 1, 2 и 3 и багаж</h2>
+<ul>
+  <li><b>Выход из зала прилета:</b> проходите мимо зазывал. Официальные такси ждут на уличной стоянке, а машины из приложений подают к парковкам и выделенным полосам (<a href="https://www.uber.com/global/en/r/airports/cai/pickup/" rel="noopener" hreflang="en">инструкция Uber для CAI</a> (на английском)).</li>
+  <li><b>Два и более больших чемодана:</b> выбирайте такси, приложение или трансфер. Связка автобус+метро менее удобна с тяжелым багажом.</li>
+  <li><b>Проверяйте терминал на обратный вылет:</b> терминалы разделены дорогой.</li>
+</ul>
+
+<h2>На что обратить внимание</h2>
+{{ watch(["scam_airport_taxi", "warning_airport_taxi_meter", "scam_ridehail_pickup", "scam_different_destination"]) }}
+
+<h2>Что InEgypt делает и чего не делает</h2>
+<p>Этот гид касается только <b>аэропорта Каира</b>. InEgypt – бесплатное приложение для iPhone. Оно не заказывает такси и не показывает машины на карте вживую, но сравнивает транспорт, тарифы и советы при прилете. Экстренные номера открываются офлайн.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li>Аэропорт Каира: <a href="{{ meter.source.url }}" rel="noopener">cairo-airport.com</a>, проверено {{ meter.lastVerifiedAt | monthYear("ru") }}.</li>
+  <li>Посадка из приложений: <a href="https://www.uber.com/global/en/r/airports/cai/pickup/" rel="noopener" hreflang="en">Uber CAI Airport pickup guide</a>.</li>
+  <li>Оценка такси (центр Каира): список цен InEgypt, проверено {{ taxi.lastVerifiedAt | monthYear("ru") }}.</li>
+</ul>
+
+{{ appbox("Спокойный прилет в Каир", ["Все способы добраться из аэропорта до отеля", "Честная цена такси с датой проверки", "Экстренные номера открываются офлайн"], "web_ru_guide_airport", false, "ru") }}

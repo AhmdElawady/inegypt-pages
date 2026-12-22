@@ -1,0 +1,87 @@
+---
+layout: layouts/base.njk
+lang: en
+footerQr: true
+qrCt: web_guide_first_day_qr
+navCt: web_guide_first_day
+permalink: /guides/first-day-in-egypt/index.html
+altUrls: { en: "/guides/first-day-in-egypt/", ar: "/ar/guides/first-day-in-egypt/", ru: "/ru/guides/first-day-in-egypt/" }
+title: Egypt Airport Arrival Planner for Cairo, Hurghada & Sharm El-Sheikh
+description: Build a personalized arrival pack for Cairo (CAI), Hurghada (HRG) or Sharm El-Sheikh (SSH) with an Arabic driver card, costs, checklist and emergency numbers. Save offline.
+shareImage: /assets/share/first-day-in-egypt.png
+atomIds: [price_airport_taxi, price_local_restaurant, price_bottled_water, price_sim_card_tourist, price_hotel_porter, emergency_unified, emergency_police, emergency_ambulance, emergency_fire, emergency_tourist_police, contact_tourism_hotline]
+updatedOn: "2026-12-22"
+copy:
+  label: Free flagship tool · Works offline once saved
+  lead: Pick Cairo (CAI), Hurghada (HRG) or Sharm El-Sheikh (SSH), your zone, transfer and group to build one offline arrival pack. Zero account, zero cookies.
+  privacyBadge: Hotel details stay on your device only
+  builderTitle: 1. Set your arrival details
+  airportLabel: Arrival airport
+  districtLabel: District or resort zone
+  methodLabel: Transfer method
+  quoteHintRedSea: Enter the price for the whole car in EGP. Enter 0 if your hotel includes pickup.
+  quoteMissingRedSea: Transfer cost not included yet because InEgypt does not publish a fixed airport taxi rate for this airport. Enter your shared per-car quote above to include it.
+  handoffTitle: "Use your selected driver card route?"
+  handoffApply: Apply route
+  handoffKeep: Keep current plan
+  continueTripBudget: Continue to Multi-Day Trip Budget
+  timeLabel: Arrival time
+  travelersLabel: Travelers
+  decreaseTravelers: Decrease travelers
+  increaseTravelers: Increase travelers
+  hotelLabel: Optional hotel name or street
+  hotelPlaceholder: e.g. Steigenberger El Tahrir
+  hotelPrefix: Hotel
+  notePrefix: Note
+  offlineBrand: "InEgypt · Offline Arrival Pack"
+  hotelPrivacy: Included only in your local card and downloaded file. Never uploaded.
+  quoteLabel: Optional transfer quote (EGP)
+  quotePlaceholder: e.g. 600
+  quoteHintVerified: Central Cairo estimate per car. Check the fare before riding or enter your own quote.
+  quoteHintNeeded: Enter the price for the whole car in EGP. Enter 0 for a free pickup.
+  extrasLabel: 2. First-day essentials
+  perPerson: per person
+  perItem: shared / per item
+  perPersonLabel: per person
+  fxSummary: Convert total with your own exchange rate
+  fxCodeLabel: Currency
+  fxRateLabel: EGP per 1 unit
+  fxUsing: Using your rate
+  packEyebrow: Ready for airplane mode
+  packTitle: Your First-Day Arrival Pack
+  saveHtmlBtn: Save offline HTML
+  savePngBtn: Save PNG card
+  copyBtn: Copy brief
+  printBtn: Print / PDF
+  resetBtn: Reset
+  copiedMsg: Arrival brief copied
+  savedHtmlMsg: Offline HTML file downloaded
+  savedPngMsg: PNG card downloaded
+  totalLabel: Estimated selected total
+  quoteMissingNote: Transfer excluded until you enter a price for this route. Enter 0 for a free pickup.
+  customQuoteBadge: Your quote
+  verifiedQuoteBadge: Central Cairo estimate
+  checkedLabel: Prices checked through
+  exclusions: Excludes flights, accommodation, and unchosen tickets or tips.
+  checklistTitle: Your arrival checklist & first-day plan
+  stepAtm: At an airport ATM or card terminal, always choose EGP (local currency) to avoid extra conversion markups.
+  stepSim: If buying a tourist SIM at arrivals, confirm the total price and data allowance before handing over cash.
+  stepSavePack: Download the offline HTML or PNG card above before landing so everything opens without mobile data.
+  stepLateArrival: Since you land late at night, skip sightseeing, keep your driver card visible, and go straight to check-in.
+  stepEveningArrival: Because traffic can be heavy in the evening, leave buffer time and plan only a short dinner near your hotel.
+  emergencyTitle: Essential emergency numbers (tap to call)
+  faqTitle: Common questions
+  appTitle: Keep your full Egypt trip offline on iPhone & iPad
+  appPoints:
+    - Day-by-day trip planner across Egypt
+    - Metro, ENR trains and coach routing in one search
+    - Fair prices, scam alerts and emergency numbers offline
+faq:
+  - q: "Is my hotel name or arrival plan uploaded anywhere?"
+    a: "No. Everything runs locally in your browser. Your selections stay in sessionStorage during your visit, and downloaded HTML/PNG files live strictly on your device."
+  - q: "Why does Giza, Maadi or New Cairo ask for my own transfer quote?"
+    a: "The airport taxi estimate covers Downtown Cairo and Zamalek. For other destinations and pre-booked cars, enter the total for the vehicle. Enter 0 if your hotel includes pickup."
+  - q: "Does the saved HTML arrival pack work in airplane mode?"
+    a: "Yes. It is a single self-contained HTML file with inline styles, zero external requests, your Arabic driver card, costs, checklist and tap-to-call emergency numbers."
+---
+{% include "pages/first-day-planner.njk" %}

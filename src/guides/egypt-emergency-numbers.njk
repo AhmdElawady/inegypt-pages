@@ -5,9 +5,9 @@ layout: layouts/guide.njk
 shareImage: /assets/share/egypt-emergency-numbers.png
 permalink: /guides/egypt-emergency-numbers/index.html
 title: What are the emergency numbers in Egypt?
-description: Official emergency and tourist police phone numbers in Egypt (112, 122, 123, 180, 126, 19654), with government sources and checked dates.
+description: Official emergency and tourist police phone numbers in Egypt (112, 122, 123, 180, 126, 19654), with tap-to-call links, bilingual card, government sources and checked dates.
 lang: en
-altUrls: { en: "/guides/egypt-emergency-numbers/", ar: "/ar/guides/egypt-emergency-numbers/" }
+altUrls: { en: "/guides/egypt-emergency-numbers/", ar: "/ar/guides/egypt-emergency-numbers/", ru: "/ru/guides/egypt-emergency-numbers/" }
 navCt: web_guide_emergency
 atomIds: [emergency_unified, emergency_police, emergency_ambulance, emergency_fire, emergency_tourist_police, contact_tourism_hotline, emergency_traffic, emergency_gas, emergency_electricity, contact_cairo_transport_complaints]
 related: [egypt-scams, cairo-airport-to-city, egypt-prices]
@@ -21,11 +21,53 @@ faq:
 ---
 {%- from "components/content.njk" import appbox with context -%}
 {%- from "components/guide.njk" import source with context -%}
+{%- set primaryIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline"] -%}
 {%- set contactIds = ["emergency_unified", "emergency_police", "emergency_ambulance", "emergency_fire", "emergency_tourist_police", "contact_tourism_hotline", "emergency_traffic", "emergency_gas", "emergency_electricity", "contact_cairo_transport_complaints"] -%}
 <div class="answer">
-  <p class="lead" style="color: var(--ink)">In Egypt, call <bdi>112</bdi> for general emergencies, <bdi>122</bdi> for Police, <bdi>123</bdi> for Ambulance, <bdi>180</bdi> for Fire, <bdi>126</bdi> for Tourist Police, and <bdi>19654</bdi> for the Ministry of Tourism and Antiquities hotline.</p>
+  <p class="lead" style="color: var(--ink)">In Egypt, call <a class="tel-link" href="tel:112"><bdi dir="ltr">112</bdi></a> for general emergencies, <a class="tel-link" href="tel:122"><bdi dir="ltr">122</bdi></a> for Police, <a class="tel-link" href="tel:123"><bdi dir="ltr">123</bdi></a> for Ambulance, <a class="tel-link" href="tel:180"><bdi dir="ltr">180</bdi></a> for Fire, <a class="tel-link" href="tel:126"><bdi dir="ltr">126</bdi></a> for Tourist Police, and <a class="tel-link" href="tel:19654"><bdi dir="ltr">19654</bdi></a> for the Ministry of Tourism and Antiquities hotline.</p>
 </div>
-<p>InEgypt is a free iPhone app for visiting and getting around Egypt. Its emergency numbers page opens offline, with no account.</p>
+
+<section class="emergency-card" id="emergency-card" aria-labelledby="emergency-card-title" data-copy-group>
+  <div class="emergency-card__head">
+    <div>
+      <h2 id="emergency-card-title">Tap to call · Bilingual emergency card</h2>
+      <p class="small muted">Screenshot this card or print it for offline access. Tapping a number opens your phone dialer without placing a call automatically.</p>
+    </div>
+    <div class="emergency-card__actions">
+      <button type="button" class="btn btn--plan" data-download-emergency-png>{% icon "arrow-circle-down-fill" %}<span>Save PNG card</span></button>
+      <button type="button" class="btn btn--quiet" data-print-card>{% icon "printer" %}<span>Print / Save PDF</span></button>
+      <button type="button" class="btn btn--quiet" data-compact-card aria-pressed="false" data-enter-label="Screenshot view" data-exit-label="Exit full view">{% icon "device-mobile" %}<span>Screenshot view</span></button>
+      {%- set copyLines = ["Egypt emergency numbers"] -%}
+      {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}{% set _ = copyLines.push(c.number ~ " · " ~ c.en.title ~ " (" ~ c.ar.title ~ ")") %}{% endif %}{% endfor -%}
+      {%- set _ = copyLines.push("https://inegypt.app/guides/egypt-emergency-numbers/") -%}
+      <button type="button" class="btn btn--quiet" data-copy-text="{{ copyLines | join('\n') }}" data-copied="Numbers copied">{% icon "copy" %}<span>Copy all {{ contactIds | length }} numbers</span></button>
+      <span class="small muted" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  {%- set pngPrimary = [] -%}
+  {%- set pngSecondary = [] -%}
+  {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable -%}
+    {%- if id in primaryIds %}{% set _ = pngPrimary.push({ title: c.en.title, arTitle: c.ar.title, number: c.number, visitor: (id == "emergency_tourist_police" or id == "contact_tourism_hotline") }) -%}
+    {%- else %}{% set _ = pngSecondary.push({ title: c.en.title, number: c.number }) -%}{% endif -%}
+  {%- endif %}{% endfor -%}
+  <script id="emergency-card-data" type="application/json">{{ { lang: "en", title: "Egypt Emergency Numbers", subtitle: "Official services & visitor hotlines · Save for offline use", url: "https://inegypt.app/guides/egypt-emergency-numbers/", primary: pngPrimary, secondary: pngSecondary } | json | safe }}</script>
+  <p class="emergency-card__print-note">InEgypt · https://inegypt.app/guides/egypt-emergency-numbers/ · Official Egyptian emergency and assistance numbers.</p>
+  <div class="emergency-tiles">
+    {%- for id in primaryIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}
+    {%- set isVisitor = id == "emergency_tourist_police" or id == "contact_tourism_hotline" %}
+    <a class="emergency-tile{% if isVisitor %} emergency-tile--visitor{% endif %}" href="tel:{{ c.number }}" aria-label="Call {{ c.en.title }} {{ c.number }}">
+      <span class="emergency-tile__names">
+        <strong>{{ c.en.title }}</strong>
+        <span lang="ar" dir="rtl">{{ c.ar.title }}</span>
+      </span>
+      <span class="emergency-tile__dial">
+        <bdi class="num" dir="ltr">{{ c.number }}</bdi>
+        <span class="tile tile--filled {{ 'area-route' if isVisitor else 'area-safe' }}" aria-hidden="true">{% icon "phone" %}</span>
+      </span>
+    </a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
 
 <h2>Official emergency and service numbers</h2>
 <div class="table-wrap"><table class="facts-table">
@@ -34,18 +76,16 @@ faq:
   <tbody>
     {%- for id in contactIds %}{% set c = atoms.atoms[id] %}{% if c and c.siteUsable %}
     <tr>
-      <th scope="row">{{ c.en.title }}</th>
-      <td class="num-cell"><bdi>{{ c.number }}</bdi></td>
+      <th scope="row">{{ c.en.title }}<div class="meta" lang="ar" dir="rtl">{{ c.ar.title }}</div></th>
+      <td class="num-cell"><a class="tel-link" href="tel:{{ c.number }}" aria-label="Call {{ c.en.title }} {{ c.number }}"><bdi dir="ltr">{{ c.number }}</bdi></a></td>
       <td>{{ c.en.subtitle }}<div class="meta">{{ source(c) }}</div></td>
     </tr>
     {%- endif %}{% endfor %}
   </tbody>
 </table></div>
 
-{{ appbox("The emergency page opens offline in InEgypt.", [], "web_guide_emergency", compact=true) }}
-
 <h2>What InEgypt does and does not do here</h2>
-<p>InEgypt lists official Egyptian emergency and visitor hotline numbers for quick offline access and one-tap calling on your iPhone. InEgypt is an independent app and is not affiliated with any government ministry or emergency service.</p>
+<p>InEgypt is a free iPhone app for visiting and getting around Egypt. It lists official Egyptian emergency and visitor hotline numbers for quick offline access and one-tap calling with no account. InEgypt is an independent app and is not affiliated with any government ministry or emergency service. This website never logs which number you tap or copy.</p>
 
 <h2>Sources</h2>
 <ul class="sources">
@@ -54,4 +94,4 @@ faq:
   <li>Ministry of Tourism and Antiquities hotline <bdi>19654</bdi> and Cairo Governorate fare complaints <bdi>15496</bdi>.</li>
 </ul>
 
-{{ appbox("Save emergency numbers offline before you fly", ["112, 122, 123, 126 and 19654 always open offline", "Scam warnings and fair local prices in 9 languages", "Your saved trip itinerary works without signal"], "web_guide_emergency") }}
+{{ appbox("Keep emergency numbers offline on your iPhone", ["112, 122, 123, 126 and 19654 always open offline", "Scam warnings and fair local prices in 9 languages", "Your saved trip itinerary works without signal"], "web_guide_emergency") }}
